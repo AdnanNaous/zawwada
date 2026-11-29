@@ -403,3 +403,31 @@ html.pwa .top{padding-top:calc(10px + env(safe-area-inset-top))}
 #rep .chart text{fill:#7d6754}#rep .chart .br{fill:#8a5a36}#rep .chart .ln{stroke:#6b4226}#rep .chart .ax{stroke:#e8dcc8}
 @media(max-width:339px){.trk{grid-template-columns:repeat(2,minmax(0,1fr))}.heroin{grid-template-columns:minmax(0,1fr) 84px}.ring{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.lks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lk{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--card2,#fffaf1);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+.lk:active{transform:translateY(3px);box-shadow:none}
+.lk b{font-size:15px}.lk small{color:var(--mut);font-size:12.5px}
+.madeby{display:block;text-align:center;margin:14px auto 4px;color:var(--mut);font-size:13.5px;text-decoration:none}
+.madeby b{color:var(--acc,#7a4a24)}
+.credit .bigfire{font-size:40px;text-align:center}
+
+.wk summary{display:flex;gap:8px;align-items:center}.wc{font-size:18px}
+.wsrc{font-size:12.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.hubt.wide{width:100%;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;text-align:start;align-items:center;margin:8px 0;padding:14px}
+.hubt.wide i{grid-row:1/3;font-size:28px;font-style:normal}.hubt.wide small{grid-column:2}.hubt.wide.on{outline:2px solid var(--ok)}
+.onbs{animation:onbIn .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes onbIn{from{opacity:0;transform:translateX(-28px) scale(.97)}to{opacity:1;transform:none}}
+.welcome .logoA{display:flex;justify-content:center;margin:6px 0 4px;animation:logoPop .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes logoPop{0%{transform:scale(.3) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+.welcome h3{font-size:30px;margin:4px 0;font-family:'Noto Naskh Arabic',serif}
+.onbs .hubt.wide{animation:onbIn .5s both}.onbs .hubt.wide:nth-of-type(2){animation-delay:.08s}.onbs label.hubt.wide{animation-delay:.16s}
+.tour{text-align:center}.tsc{background:linear-gradient(180deg,#fffaf1,#f6ead6);border-radius:22px;padding:10px;margin-bottom:8px;border:1px solid var(--line)}
+.tsvg{width:100%;max-width:300px;height:auto;display:block;margin:auto}
+.tour h3{font-size:21px;margin:8px 0 4px}
+.locbox{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:18px;background:#fffaf1;border:1px solid var(--line);margin-bottom:10px}
+.locbox .pin{font-size:34px;animation:pinB 1.4s ease-in-out infinite}.locbox b{font-size:19px}
+@keyframes pinB{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mloc summary{cursor:pointer;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.onbs,.welcome .logoA,.locbox .pin,.onbs .hubt.wide{animation:none}}
+.hubt.wide small{white-space:normal;line-height:1.5}.hubt.wide b{font-size:16px}
