@@ -1,0 +1,142 @@
+<div class="bgdeco" aria-hidden="true"><div class="star"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<svg class="palms" viewBox="0 0 420 220"><g fill="#6b4226"><path d="M90 220c3-48 9-96 20-140l6 1c-9 44-14 92-16 139z"/><path d="M110 82c-24-17-52-19-78-7 26-2 50 5 74 17zM110 82c-7-26-28-42-54-47 21 9 38 26 47 50zM113 80c12-24 36-36 62-33-24 5-43 17-55 35zM112 82c26-7 52 0 71 19-21-12-45-17-69-12zM110 85c-17 17-24 40-19 64 2-24 12-45 26-60z"/><path d="M200 220c2-34 5-67 12-98l5 1c-6 31-9 64-10 97z"/><path d="M214 124c-17-12-38-14-57-5 19-1 37 4 55 12zM214 124c-5-19-20-31-39-35 15 7 27 19 34 36zM216 122c10-17 26-25 45-24-18 4-31 12-40 25zM215 125c-12 12-17 29-14 46 2-17 8-32 18-42z"/><path d="M0 220h420v-8c-80-12-160-14-250-7S50 218 0 214z"/></g></svg></div>
+
+<header class="top"><div class="wrap topin">
+  <div class="brand"><i></i><span>زوّادة</span></div>
+  <div class="daynav"><button id="prev" aria-label="اليوم اللي قبل">›</button><label id="dlab"><span id="dayTitle">اليوم</span><input type="date" id="dpick" aria-label="اختار يوم"></label><button id="next" aria-label="اليوم اللي بعد">‹</button></div>
+  <span class="saved" id="saved">✓ انحفظ</span><button class="pill sm pcdl" id="dlTop">⬇ نزّل التطبيق</button><button class="icon" data-sheet="work" aria-label="شغلي"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></button><button class="icon" data-sheet="alarms" aria-label="المنبّهات"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button><button class="icon" id="fs" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="icon" id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></header>
+
+<main class="wrap">
+<!-- TODAY -->
+<section class="view on" id="v-today">
+  <div class="glass hero"><div class="sadu"></div>
+    <div class="gbar"><button class="fire" id="fire" data-sheet="game" aria-label="الستريك والإنجازات"></button><button class="lvl" id="lvl" data-sheet="game" aria-label="الليفل"></button></div>
+    <div class="heroin"><div><div class="hdate" id="hdate"></div><div class="nxt"><span id="nxN"></span><b id="nxL"></b><span id="nxA"></span></div></div>
+    <div class="ring"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" id="ringV" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div><span><b id="ringP">0%</b><small>من يومك</small></span></div></div></div>
+    <div class="prs" id="prs"></div>
+  </div>
+  <div class="glass card"><div class="hub" id="hub"></div></div>
+  <div class="grid2">
+  <div>
+    <div class="glass card now"><div class="act" id="nowAct"></div><div class="chips" id="quick"></div><ul class="sug" id="sug"></ul></div>
+    <div class="trk" id="trk"></div>
+    <div class="glass card"><h3>جدول اليوم <small id="modeL"></small></h3><div id="warns"></div><ol class="tl" id="tl"></ol></div>
+  </div>
+  <div>
+    <div class="glass card" id="aiDay"><h3>المساعد <small id="aiDayS"></small></h3><div id="aiDayB"></div>
+      <div id="aiAsk" class="hide"><div class="chips" id="aiChips"><button class="pill sm" data-q="رتّبلي باقي يومي من هلق بشكل واقعي">رتّبلي باقي يومي</button><button class="pill sm" data-q="شو آكل هلق من أكل البيت لحتى أوصل لهدف البروتين؟">شو آكل هلق؟</button><button class="pill sm" data-q="تعبان وما إلي خلق، شو أقل شي لازم أعمله اليوم لحتى ما يروح يومي؟">تعبان، شو أقل شي؟</button><button class="pill sm" data-q="اعطيني خطة مذاكرة للساعتين الجايين">خطة مذاكرة لساعتين</button></div><textarea id="aiQ" placeholder="اسألني عن يومك: نمت متأخر وتعبان شو أعمل؟ اقترحلي شي لساعة فاضية..."></textarea><div class="chips"><button class="pill pri" id="aiGo">اسأل</button><button class="pill" id="aiWeek">حلّل أسبوعي</button></div><div id="aiOut" class="aiout hide"></div></div></div>
+    <div class="glass card"><h3>دفتر اليوم <small id="jS"></small></h3><p class="note" style="margin:0 0 10px">خطتك، وشو نجحت فيه، وشو ما زبط، وتقييم يومك.</p><button class="pill pri" data-sheet="journal">افتح الدفتر</button></div>
+  </div>
+  </div>
+</section>
+
+<!-- GYM -->
+<section class="view" id="v-gym">
+  <div class="grid2">
+  <div>
+    <div class="ghero" id="gHero"></div>
+    <div class="glass card"><div class="seg" id="gPlace" style="margin-bottom:10px"></div><div class="phase" id="gPhase"></div></div>
+    <div class="glass card"><h3><span id="gTitle"></span><small id="gSub"></small></h3>
+      <div class="seg" id="gDay"></div>
+      <p class="note" id="gNote"></p>
+      <div id="gEx"></div>
+      <button class="pill pri hide" id="gShare" style="width:100%;margin-top:12px;min-height:48px">شارك تمرينك</button>
+    </div>
+  </div>
+  <div>
+    <div class="glass card"><h3>خطتك <small id="gPlanT"></small></h3><div class="tiles" id="gPlan"></div><p class="note" id="gPlanN"></p></div>
+    <div class="glass card"><h3>الخطوات والجسم <small id="stepG"></small></h3>
+      <div class="row"><label for="stepIn">خطواتي اليوم</label><input id="stepIn" type="number" inputmode="numeric" min="0" style="width:120px" placeholder="من الجوال"></div>
+      <div class="row"><label for="bwIn">وزني (كغ)</label><input id="bwIn" type="number" inputmode="decimal" step="0.1" style="width:120px"></div>
+      <div class="row"><label for="waistIn">محيط الخصر (سم)</label><input id="waistIn" type="number" inputmode="decimal" step="0.5" style="width:120px"></div>
+      <p class="note">الخطوات خدها من تطبيق الصحة بجوالك (Apple Health أو Google Fit). الوزن والخصر مرة بالأسبوع الصبح قبل الأكل كفاية.</p>
+      <div id="gCharts"></div></div>
+    <div class="glass card"><h3>مجموعات هالأسبوع لكل عضلة <small>الهدف 10+</small></h3><div class="bars" id="gVol"></div></div>
+    <div class="glass card"><h3>البرنامج الكامل</h3><div id="gProg"></div></div>
+    <div class="glass card"><h3>مكتبة التمارين <small id="libN"></small></h3><input class="in" id="libQ" placeholder="دوّر: سكوات، صدر، كيبل..." style="width:100%"><div class="chips" id="libF"></div><div class="lib" id="lib"></div></div>
+  </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section class="view" id="v-food">
+  <div class="grid2">
+  <div>
+    <div class="glass card"><h3>أكل اليوم</h3><div class="fring"><div id="fRing"></div><div class="bars" id="fTot"></div></div><p class="note" id="fHint"></p>
+      <div class="phs hide" id="fPh"></div><label class="scan"><input type="file" id="fCam" accept="image/*" capture="environment" class="hide"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg><span><b>صوّر أكلك</b><small>احفظها بالسجل، أو حلّلها بالذكاء الاصطناعي اللي بتحبه</small></span></label></div>
+    <div class="glass card"><h3>زيد أكلة</h3>
+      <input class="in" id="fSearch" placeholder="دوّر: بيض، كبسة، تونة..." style="width:100%;margin-bottom:8px">
+      <div class="foods" id="fList"></div>
+      <h3 style="font-size:15px;margin:14px 0 8px">أو اكتبها بإيدك</h3>
+      <div class="addf"><input id="fn" placeholder="اسم الأكلة"><input id="fk" type="number" inputmode="numeric" placeholder="سعرات"><input id="fp" type="number" inputmode="decimal" placeholder="بروتين غ"></div><div class="addf" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px"><input id="fc" type="number" inputmode="decimal" placeholder="كربوهيدرات غ (اختياري)"><input id="ff" type="number" inputmode="decimal" placeholder="دهون غ (اختياري)"></div>
+      <div class="chips"><button class="pill pri" id="fAdd">ضيف</button><button class="pill" id="fAI">قدّرلي السعرات</button><label class="pill" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fSave"> احفظها بأكلاتي</label></div>
+      <p class="note">إذا ما بتعرف السعرات، اكتب اسم الأكلة وكميتها (مثلاً: صحن كبسة دجاج متوسط) واضغط «قدّرلي».</p>
+    </div>
+  </div>
+  <div>
+    <div class="glass card"><h3>اللي أكلته</h3><ol class="lst" id="fLog"></ol></div>
+    <div class="glass card"><h3>أهدافك</h3><div id="fProf"></div></div>
+  </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="view" id="v-stats">
+  <div class="glass card"><div class="seg" id="rng"><button data-r="7" class="on">أسبوع</button><button data-r="30">شهر</button><button data-r="365">سنة</button></div>
+    <div class="tiles" id="sTiles" style="margin-top:12px"></div></div>
+  <div class="grid2"><div id="sCharts"></div>
+  <div>
+    <div class="glass card"><h3>تحليل الأسبوع <small id="wkS"></small></h3><div id="wkAI" class="aiout">لسا ما في تحليل.</div><div class="chips"><button class="pill" id="wkGo">حلّل هلق</button></div></div>
+    <div class="glass card"><h3>تقارير وتصدير</h3>
+      <div class="chips" style="flex-wrap:wrap"><button class="pill pri" id="pdf">تقرير PDF</button><button class="pill" id="csv">ملف Excel (CSV)</button><button class="pill" id="json">نسخة احتياطية (JSON)</button><button class="pill" id="copyAI">انسخ لأي ذكاء اصطناعي</button></div>
+      <p class="note">التقرير بيطلع للفترة اللي مختارها فوق (أسبوع، شهر، أو سنة). «انسخ لأي ذكاء اصطناعي» بينسخلك بياناتك مع طلب تحليل، فبتقدر تلصقه بـ ChatGPT أو Gemini أو أي واحد.</p></div>
+    <div class="glass card"><h3>كل الأيام <small>اضغط على أي يوم لتعدّل عليه</small></h3><ol class="lst" id="hist"></ol></div>
+  </div></div>
+</section>
+
+<!-- MORE -->
+<section class="view" id="v-more">
+  <div class="glass card menu">
+    <button data-go="hisn"><span>حصن المسلم <small>· الكتاب كامل مع عداد</small></span><span>‹</span></button>
+    <button data-go="notes"><span>ملاحظاتي <small>· مع بحث ذكي</small></span><span>‹</span></button>
+    <button data-go="guide"><span>الدليل <small>· كيف تعيش يومك، وجداول علمية</small></span><span>‹</span></button>
+    <button data-sheet="game"><span>النار والإنجازات <small>· الستريك والليفل</small></span><span>‹</span></button>
+    <button data-sheet="settings"><span>الإعدادات</span><span>‹</span></button>
+    <button data-sheet="install"><span>نزّل زوّادة كتطبيق على جوالك</span><span>‹</span></button>
+    <button id="deskInst" class="hide"><span>ثبّت زوّادة كتطبيق على الكمبيوتر</span><span>‹</span></button>
+    <button data-sheet="news"><span>الجديد بزوّادة</span><span>‹</span></button>
+  </div>
+  <p class="note" id="sync" style="text-align:center"></p>
+</section>
+
+<section class="view" id="v-hisn">
+  <div class="glass card"><h3>حصن المسلم <small>132 باب · سعيد بن وهف القحطاني</small></h3>
+  <input class="in" id="hSearch" placeholder="دوّر: الهم، السفر، المطر، الاستخارة..." style="width:100%;margin-bottom:8px">
+  <ol class="lst" id="hList"></ol></div>
+</section>
+
+<section class="view" id="v-notes">
+  <div class="glass card"><h3>ملاحظة جديدة</h3><textarea id="ntext" placeholder="فكرة، شي تعلمته، هدف..."></textarea><div class="chips"><button class="pill pri" id="nadd">احفظ</button></div></div>
+  <div class="glass card"><h3>دوّر أو اسأل</h3><input class="in" id="nsearch" placeholder="اكتب كلمة، أو وصف: الفكرة اللي كتبتها عن مشروع البرمجة..." style="width:100%"><div class="chips"><button class="pill" id="nAsk">اسأل ملاحظاتي بالذكاء</button></div><div id="nOut" class="aiout hide"></div></div>
+  <div class="glass card"><ol class="lst" id="nlist"></ol></div>
+</section>
+
+<section class="view" id="v-guide"><div class="glass card"><h3>دوّر بالدليل <small id="gqN"></small></h3><input class="in" id="gq" placeholder="نوم، بروتين، مقابلة شغل، خشوع، إنجليزي..." style="width:100%"></div><!--GUIDE--></section>
+</main>
+
+<nav class="tabbar glass" role="tablist">
+  <button role="tab" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 6.3L21 12l-6.4 2.7L12 21l-2.6-6.3L3 12l6.4-2.7z"/></svg>اليوم</button>
+  <button role="tab" data-tab="gym" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>الرياضة</button>
+  <button role="tab" data-tab="food" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 13v8M17 3c-2 2-3 5-3 8h3v10"/></svg>الأكل</button>
+  <button role="tab" data-tab="stats" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>السجل</button>
+  <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>المزيد</button>
+</nav>
+
+<div class="timer glass hide" id="timer"><span>راحة</span><b id="tmV">1:30</b><button class="pill sm" id="tmAdd">+30</button><button class="pill sm" id="tmX">خلص</button></div>
+<div class="toast glass" id="toast" role="status"></div>
+<div class="alert glass" id="alert" role="alert"></div>
+<div class="fadeT" aria-hidden="true"></div><div class="fadeB" aria-hidden="true"></div>
+<div class="cele" id="cele" role="status" aria-live="polite"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="glass"><div class="grab"></div><div class="shd"><h3 id="shT"></h3><button class="pill" id="shX">سكّر</button></div><div id="shB"></div></div></div>
+<div id="rep" aria-hidden="true"></div>
