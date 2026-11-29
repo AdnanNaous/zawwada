@@ -1,6 +1,6 @@
 import re
 css=open('style.css').read();g=open('guide.html').read();body=open('body.html').read().replace('<!--GUIDE-->',g)
-js='\n'.join(open(f).read() for f in ['prayer.js','surah.js','hisn.js','workout.js','T.js','food.js','wiki1.js','wiki2.js','game.js','app.js']).replace('</script','<\\/script')
+js='\n'.join(open(f).read() for f in ['prayer.js','surah.js','hisn.js','workout.js','T.js','food.js','wiki1.js','wiki2.js','game.js','app.js','extra.js']).replace('</script','<\\/script')
 html='''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
