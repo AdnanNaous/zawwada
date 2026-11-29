@@ -32,27 +32,8 @@
 - **احفظها برا الجهاز:** الإعدادات ← «احفظ نسختي برا الجهاز». على الجوال بتختار Drive أو واتساب أو تيليجرام. على الكمبيوتر فيك تختار مجلد مرة وحدة (متل مجلد Google Drive) وبعدها بتنحفظ فيه لحالها.
 - **ترجعها:** بأول فتحة اختار «عندي نسخة محفوظة»، أو من الإعدادات ← «رجّع من ملف».
 
-## تسجيل دخول Google وحفظ تلقائي (مجاني)
-زوّادة جاهزة لتسجيل الدخول بحساب Google، وبعدها كل شي بينحفظ بحسابك لحاله متل الألعاب، وبيرجع على أي جهاز. بيشتغل على خطة Firebase المجانية (Spark) وما بيحتاج بطاقة.
-1. ادخل console.firebase.google.com ← Add project ← سمّيه zawwada (طفّي Google Analytics).
-2. Build ← Authentication ← Get started ← Sign-in method ← فعّل **Google**.
-3. Authentication ← Settings ← Authorized domains ← ضيف `adnannaous.github.io`.
-4. Build ← Firestore Database ← Create database ← اختار أقرب منطقة ← Production mode.
-5. بتبويب Rules حط هالقواعد ← Publish:
-```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{db}/documents {
-    match /users/{uid}/{doc=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
-    }
-  }
-}
-```
-6. ⚙️ Project settings ← Your apps ← أيقونة الويب `</>` ← سجّل التطبيق ← انسخ `firebaseConfig`.
-7. حطه بملف `src/extra.js` مكان `const FB_CFG=null;` وابني من جديد.
-
-كل مستخدم بيشوف بياناته بس، وما حدا غيره بيقدر يقراها.
+## ملاحظاتك ومشاكلك
+من «المزيد» ← «ابعتلنا ملاحظتك». بتختار نوع الرسالة والقسم، وبتكتب باختصار، وبتضيف لحد صورتين، وزوّادة بتجهّز الإيميل لحالها.
 
 ## انشرها إلك مجاناً
 **GitHub Pages:** من إعدادات الريبو ← Pages ← Source: «Deploy from a branch» ← الفرع `main` والمجلد `/ (root)` ← Save. بعد دقيقة بيطلعلك رابط متل `adnannaous.github.io/zawwada`.

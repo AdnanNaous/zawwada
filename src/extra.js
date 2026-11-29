@@ -38,7 +38,7 @@ $('#shB').addEventListener('click',e=>{const t=e.target,u=UI();let hit=1;
   else hit=0;
   if(hit){saveG();applyUI();drawSheet();return}
   const ds=t.closest('[data-dest]');if(ds){saveTo(ds.dataset.dest);return}
-  const tid=(t.closest('button[id]')||{}).id;if(tid==='gIn')cloudIn();if(tid==='gOut')cloudOut()});
+});
 
 /* ---------- طرف الشاشة: أذكار وتحفيز وتذكير ---------- */
 const EDGE_DHIKR=['سبحان الله وبحمده، سبحان الله العظيم','لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','أستغفر الله وأتوب إليه','اللهم صلِّ وسلّم على نبينا محمد','لا حول ولا قوة إلا بالله','سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر','حسبي الله لا إله إلا هو، عليه توكلت','رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً'];
@@ -63,24 +63,73 @@ async function saveTo(k){G.dest=k;saveG();const nm=(DESTS.find(d=>d[0]===k)||[,'
   if(k==='dl'){const ok=await saveFile(bkName(),new Blob([JSON.stringify(backupDoc(),null,1)],{type:'application/json'}));if(ok){G.lastOut=Date.now();saveG()}return}
   toast('من القائمة اختار «'+nm+'»');await shareBackup()}
 
-/* ---------- تسجيل دخول Google ومزامنة تلقائية (مجاني، Firebase) ---------- */
-/* لتشغيلها: حط إعدادات مشروع Firebase هون (الشرح بملف README). إذا فاضية، الميزة بتختفي. */
-const FB_CFG=null;
-let FBU=null;
-const loadJS=s=>new Promise((r,j)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=j;document.head.appendChild(e)});
-function fsCol(db,uid){const c=db.collection('users').doc(uid).collection('data');
-  return{doc:k=>({set:v=>c.doc(k).set(v),get:async()=>{const d=await c.doc(k).get();return{exists:d.exists,data:()=>d.data()}},delete:()=>c.doc(k).delete()}),
-    limit:n=>({get:async()=>{const s=await c.limit(n).get();return{docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}}})}}
-async function cloudInit(){if(!FB_CFG||window.claude)return;try{const V='https://www.gstatic.com/firebasejs/10.12.2/';await loadJS(V+'firebase-app-compat.js');await loadJS(V+'firebase-auth-compat.js');await loadJS(V+'firebase-firestore-compat.js');
-  firebase.initializeApp(FB_CFG);firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{});
-  firebase.auth().onAuthStateChanged(async u=>{FBU=u;if(!u){COL=null;setSync('محفوظ على جهازك');if(SH==='settings')drawSheet();return}
-    setSync('عم يتزامن مع حسابك...');try{await mergeFrom(fsCol(firebase.firestore(),u.uid));setSync('محفوظ على حسابك ('+(u.email||'Google')+') ✓')}catch(e){setSync('محفوظ على جهازك، المزامنة رح ترجع لحالها')}if(SH==='settings')drawSheet()});
-  firebase.auth().getRedirectResult().catch(()=>{})}catch(e){}}
-async function cloudIn(){if(!window.firebase){toast('لحظة...');await cloudInit()}if(!window.firebase){toast('ما قدرت أتصل، جرّب بعدين');return}const pr=new firebase.auth.GoogleAuthProvider();
-  try{await firebase.auth().signInWithPopup(pr)}catch(e){if(e&&/popup|operation-not-supported/.test(e.code||''))firebase.auth().signInWithRedirect(pr);else toast('ما تم تسجيل الدخول')}}
-async function cloudOut(){try{await firebase.auth().signOut();toast('طلعت من الحساب. بياناتك لسا على جهازك')}catch(e){}}
-function cloudBox(){if(window.claude)return`<p class="note" style="margin:0 0 6px">✓ بياناتك بتتزامن لحالها مع حسابك على Claude.</p>`;
-  if(!FB_CFG)return'';return FBU?`<div class="row"><span>✓ مسجّل بـ ${esc(FBU.email||'Google')}<br><small class="note">كل شي بينحفظ بحسابك لحاله، وبيرجع على أي جهاز بتسجّل فيه</small></span><button class="pill sm" id="gOut">خروج</button></div>`
-  :`<button class="hubt wide" id="gIn"><i>🔐</i><b>سجّل دخول بـ Google</b><small>حفظ تلقائي بحسابك متل الألعاب، وبترجع بياناتك على أي جوال أو كمبيوتر</small></button>`}
-{const bi=document.querySelector('.brand i');if(bi)bi.style.background='url('+ICON+') center/cover';}
-applyUI();cloudInit();
+function cloudBox(){return window.claude?`<p class="note" style="margin:0 0 6px">✓ بياناتك بتتزامن لحالها مع حسابك على Claude.</p>`:''}
+applyUI();
+
+/* ---------- ملاحظاتك للمطوّر ---------- */
+const FB_TO=()=>atob('bW9jLmtvb2x0dW9Ac3VvYU4ubmFuZEE=').split('').reverse().join('');
+const FB_CATS=[['bug','🐞','مشكلة أو خطأ'],['idea','💡','اقتراح'],['q','❓','سؤال'],['thx','🤍','شكر']];
+const FB_AREAS=['الصلاة والأذكار','الرياضة','الأكل','السجل','الحفظ والنسخ','الشكل','شي تاني'];
+const FB_MAX=400,FB_PH=2,FB_WEEK=2,FB_H=[8,23];
+let FBD={c:'',a:'',t:'',ph:[]};
+function fbLog(){return ls.get('yawmi:fb',[]).filter(t=>Date.now()-t<7*864e5)}
+function fbBlock(){const k=ksa();if(k.h<FB_H[0]||k.h>=FB_H[1])return`الرسائل بتنستقبل من ${FB_H[0]} الصبح لـ ${FB_H[1]-12} بالليل (بتوقيت السعودية). ارجع بعدين 🌙`;
+  const l=fbLog();if(l.length>=FB_WEEK){const d=Math.ceil((Math.min(...l)+7*864e5-Date.now())/864e5);return`بعتت رسالتين هالأسبوع، شكراً إلك 🤍 فيك تبعت كمان بعد ${d} ${d===1?'يوم':'أيام'}.`}
+  if(l.length&&Date.now()-Math.max(...l)<3600e3)return'استنى ساعة بين الرسالة والتانية 🙏';return''}
+function drawFb(B){$('#shT').textContent='ابعتلنا ملاحظتك';const bl=fbBlock();
+  if(bl){B.innerHTML=`<div class="onbh"><div style="font-size:48px">⏳</div><p>${bl}</p></div>`;return}
+  B.innerHTML=`<p class="note" style="margin-top:0">صارت معك مشكلة أو عندك فكرة؟ اختار، وزوّادة بتجهّزلك الرسالة. (${FB_WEEK} رسائل بالأسبوع كحد أقصى)</p>
+  <h4 style="margin:8px 0 6px">نوع الرسالة</h4><div class="dests" style="grid-template-columns:repeat(4,1fr)">${FB_CATS.map(c=>`<button data-fbc="${c[0]}"${FBD.c===c[0]?' class="on"':''}><i>${c[1]}</i>${c[2]}</button>`).join('')}</div>
+  <h4 style="margin:12px 0 6px">وين؟</h4><div class="chips">${FB_AREAS.map((a,i)=>`<button class="pill sm${FBD.a===a?' pri':''}" data-fba="${i}">${a}</button>`).join('')}</div>
+  <h4 style="margin:12px 0 6px">احكيلنا باختصار <small class="note" id="fbN">${FBD.t.length}/${FB_MAX}</small></h4><textarea id="fbT" maxlength="${FB_MAX}" placeholder="شو صار معك بالزبط؟ أو شو فكرتك؟">${esc(FBD.t)}</textarea>
+  <div class="row"><span>صور (لحد ${FB_PH})${FBD.ph.length?' · '+FBD.ph.length+' ✓':''}</span><label class="pill sm" style="cursor:pointer">${FBD.ph.length?'غيّر':'ضيف صورة'}<input type="file" id="fbP" accept="image/*" multiple class="hide"></label></div>
+  ${FBD.ph.length?`<div class="chips">${FBD.ph.map(f=>`<img src="${URL.createObjectURL(f)}" style="width:64px;height:64px;object-fit:cover;border-radius:12px">`).join('')}</div>`:''}
+  <button class="pill pri big" id="fbGo" style="width:100%;margin-top:12px">جهّز الرسالة ✉️</button>
+  <p class="note">بيفتحلك تطبيق الإيميل والرسالة جاهزة، إنت بس اضغط «إرسال». بنضيف معلومات جهازك ونسخة زوّادة لحالهم لنقدر نصلّح المشكلة، وما بنبعت أي شي من بياناتك.</p>`}
+function fbBody(){const c=FB_CATS.find(x=>x[0]===FBD.c);return{sub:`[زوّادة ${VERSION}] ${c[2]} · ${FBD.a||'عام'}`,
+  body:`نوع الرسالة: ${c[2]}\nالقسم: ${FBD.a||'عام'}\n\n${FBD.t.trim()||'(بدون تفاصيل)'}\n\n———\nنسخة زوّادة: ${VERSION}\nالجهاز: ${navigator.userAgent.slice(0,140)}\nالشاشة: ${screen.width}×${screen.height}\nتطبيق مثبّت: ${STANDALONE&&matchMedia('(display-mode: standalone)').matches?'نعم':'لا'}`}}
+async function fbSend(){if(!FBD.c){toast('اختار نوع الرسالة');return}if(FBD.c!=='thx'&&FBD.t.trim().length<10){toast('احكيلنا شوي أكتر (10 أحرف على الأقل)');return}
+  const b=fbBody(),to=FB_TO(),done=()=>{const l=fbLog();l.push(Date.now());ls.set('yawmi:fb',l);FBD={c:'',a:'',t:'',ph:[]};closeSheet();celebrate('شكراً إلك 🤍 رسالتك بتفرق')};
+  if(FBD.ph.length&&navigator.canShare&&navigator.canShare({files:FBD.ph})){try{await navigator.clipboard.writeText(to)}catch(e){}
+    toast('انسخ عنوان الإيميل. اختار تطبيق الإيميل والصقه بخانة «إلى»');try{await navigator.share({files:FBD.ph,title:b.sub,text:b.sub+'\n\n'+b.body});done()}catch(e){if(!e||e.name!=='AbortError')location.href=`mailto:${to}?subject=${encodeURIComponent(b.sub)}&body=${encodeURIComponent(b.body)}`}return}
+  if(FBD.ph.length){for(const[i,f]of FBD.ph.entries())await saveFile('صورة-'+(i+1)+'-'+f.name,f);toast('نزّلت الصور، أرفقها بالإيميل')}
+  location.href=`mailto:${to}?subject=${encodeURIComponent(b.sub)}&body=${encodeURIComponent(b.body+(FBD.ph.length?'\n\n(مرفق '+FBD.ph.length+' صور)':''))}`;setTimeout(done,800)}
+$('#shB').addEventListener('click',e=>{if(SH!=='fb')return;const t=e.target,c=t.closest('[data-fbc]'),a=t.closest('[data-fba]');
+  if(c){FBD.c=c.dataset.fbc;drawSheet();return}if(a){const v=FB_AREAS[+a.dataset.fba];FBD.a=FBD.a===v?'':v;drawSheet();return}if(t.closest('#fbGo'))fbSend()});
+$('#shB').addEventListener('input',e=>{if(e.target.id==='fbT'){FBD.t=e.target.value.slice(0,FB_MAX);const n=$('#fbN');if(n)n.textContent=FBD.t.length+'/'+FB_MAX}});
+$('#shB').addEventListener('change',e=>{if(e.target.id==='fbP'){const fs=[...e.target.files].filter(f=>f.type.startsWith('image/')&&f.size<8e6).slice(0,FB_PH);if(e.target.files.length>FB_PH)toast('بس '+FB_PH+' صور');FBD.ph=fs;drawSheet()}});
+
+/* ---------- صلاحيات الجهاز ---------- */
+let WL=null;const P_ST={};
+async function pState(n){try{return(await navigator.permissions.query({name:n})).state}catch(e){return'?'}}
+async function refreshPerms(){P_ST.notif='Notification' in window?Notification.permission:'no';P_ST.geo=await pState('geolocation');
+  P_ST.persist=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():null;
+  try{const e=await navigator.storage.estimate();P_ST.used=e.usage;P_ST.quota=e.quota}catch(e){}if(SH==='perms')drawSheet()}
+function drawPerms(B){$('#shT').textContent='صلاحيات زوّادة';const s=P_ST,ok='<b style="color:var(--ok)">مفعّلة ✓</b>',mb=v=>(v/1048576).toFixed(1)+' ميغا';
+  const row=(ic,t,d,st,btn)=>`<div class="prm"><i>${ic}</i><div><b>${t}</b><small>${d}</small></div><span>${st?ok:btn}</span></div>`;
+  B.innerHTML=`<p class="note" style="margin-top:0">كل صلاحية بتخلي زوّادة أقوى، وكلها بتضل على جهازك.</p>
+  ${row('🔔','الإشعارات','تنبيه الصلاة، والمنبّهات، والتذكير',s.notif==='granted',s.notif==='no'?'<small>مو مدعومة</small>':s.notif==='denied'?'<small>مسكّرة من إعدادات الجهاز</small>':'<button class="pill sm pri" id="pmN">فعّل</button>')}
+  ${row('📍','الموقع','لأوقات الصلاة الدقيقة',s.geo==='granted'||!!(G.loc&&G.loc.lat!=null),'<button class="pill sm pri" id="oGeo">فعّل</button>')}
+  ${row('💾','الحفظ الدائم','بيمنع الجهاز يمسح بياناتك لما تمتلي الذاكرة'+(s.used!=null?` · مستخدم ${mb(s.used)}`:''),s.persist===true,s.persist===null?'<small>مو مدعوم</small>':'<button class="pill sm pri" id="pmS">فعّل</button>')}
+  ${row('📷','الكاميرا','لتصوير أكلك. بتنطلب لحالها أول ما تصوّر',false,'<small>عند الاستخدام</small>')}
+  ${row('🔆','الشاشة تضل شغالة','وقت التمرين الحي ما بتطفي الشاشة','wakeLock' in navigator&&UI().wake!==false,'wakeLock' in navigator?'<button class="pill sm" id="pmW">فعّل</button>':'<small>مو مدعوم</small>')}
+  ${row('🔴','عداد على الأيقونة','عدد الصلوات الباقية اليوم على أيقونة زوّادة',!!(navigator.setAppBadge&&UI().badge),navigator.setAppBadge?'<button class="pill sm" id="pmB">فعّل</button>':'<small>بعد التثبيت</small>')}
+  ${row('📳','الاهتزاز','اهتزاز خفيف مع الأزرار والمؤقت','vibrate' in navigator,'<small>مو مدعوم</small>')}
+  ${CANDIR?row('📁','مجلد الحفظ بالكمبيوتر','نسخة تلقائية كل يوم بالمجلد اللي بتختاره',!!G.dirName,'<button class="pill sm" id="pickDir">اختار</button>'):''}
+  <p class="note">إذا صلاحية «مسكّرة»: افتحها من إعدادات المتصفح أو الجوال ← المواقع ← زوّادة.</p>`}
+$('#shB').addEventListener('click',async e=>{if(SH!=='perms')return;const id=(e.target.closest('button[id]')||{}).id;
+  if(id==='pmN'){await Notification.requestPermission();refreshPerms()}
+  if(id==='pmS'){const r=await navigator.storage.persist();toast(r?'تمام، بياناتك محمية ✓':'المتصفح ما وافق، ثبّت زوّادة كتطبيق وجرّب مرة تانية');refreshPerms()}
+  if(id==='pmW'){UI().wake=true;saveG();drawSheet()}if(id==='pmB'){UI().badge=true;saveG();badgeTick();drawSheet()}
+  if(id==='oGeo')setTimeout(refreshPerms,3000)});
+/* إبقاء الشاشة شغالة بالتمرين الحي */
+setInterval(async()=>{const want=SH==='live'&&UI().wake!==false&&'wakeLock' in navigator&&!document.hidden;try{if(want&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>WL=null)}else if(!want&&WL){await WL.release();WL=null}}catch(e){}},2000);
+/* عداد الصلوات الباقية على أيقونة التطبيق */
+function badgeTick(){if(!navigator.setAppBadge||!UI().badge)return;try{const d=ALL[todayKey()],done=(d&&d.done)||[],P=prayers(new Date()),k=ksa(),n=k.h*60+k.mi;
+  const left=PK.filter(p=>P[p]<=n&&!done.includes(p)).length;left?navigator.setAppBadge(left):navigator.clearAppBadge()}catch(e){}}
+setInterval(badgeTick,60000);setTimeout(badgeTick,3000);
+/* حفظ دائم: بيتطلب لحالها بعد ما تثبّت أو تخلص المقدمة */
+if(navigator.storage&&navigator.storage.persist&&G.onb)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()});
+/* اختصارات الأيقونة (?go=) وفتح ملف النسخة من الكمبيوتر */
+{const q=new URLSearchParams(location.search).get('go');if(q)setTimeout(()=>{if(['food','gym','hisn','wiki','stats'].includes(q))go(q);else if(q==='fb')openSheet('fb')},600)}
+if('launchQueue' in window)launchQueue.setConsumer(async p=>{if(!p.files||!p.files.length)return;const f=await p.files[0].getFile(),n=importBackup(await f.text(),!G.onb);if(n<0)toast('هاد الملف مو نسخة زوّادة');else{G.onb=1;saveG();closeSheet();load();renderAll();celebrate('رجّعت '+n+' يوم من الملف ✓')}});

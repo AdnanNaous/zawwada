@@ -36,5 +36,60 @@
   "lifestyle",
   "health",
   "productivity"
- ]
+ ],
+ "shortcuts": [
+  {
+   "name": "الأذكار",
+   "url": "./?go=hisn",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "التمرين",
+   "url": "./?go=gym",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "الأكل",
+   "url": "./?go=food",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "الموسوعة",
+   "url": "./?go=wiki",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/json": [
+     ".json"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ }
 }

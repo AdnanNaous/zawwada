@@ -444,3 +444,5 @@ html.pwa .top{padding-top:calc(10px + env(safe-area-inset-top))}
 #edge button{border:0;background:transparent;font-size:18px;color:var(--mut);cursor:pointer;padding:0 4px}
 [dir=rtl] #edge{border-radius:18px 0 0 18px}
 .uip .seg button{white-space:nowrap;min-width:64px}
+.prm{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prm i{font-style:normal;font-size:24px}.prm b{display:block;font-size:15px}.prm small{color:var(--mut);font-size:12.5px;line-height:1.4;display:block}
