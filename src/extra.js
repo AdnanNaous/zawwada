@@ -64,6 +64,7 @@ async function saveTo(k){G.dest=k;saveG();const nm=(DESTS.find(d=>d[0]===k)||[,'
   toast('من القائمة اختار «'+nm+'»');await shareBackup()}
 
 function cloudBox(){return window.claude?`<p class="note" style="margin:0 0 6px">✓ بياناتك بتتزامن لحالها مع حسابك على Claude.</p>`:''}
+{const bi=document.querySelector('.brand i');if(bi)bi.style.background='url('+ICON+') center/cover';}
 applyUI();
 
 /* ---------- ملاحظاتك للمطوّر ---------- */
@@ -133,3 +134,21 @@ if(navigator.storage&&navigator.storage.persist&&G.onb)navigator.storage.persist
 /* اختصارات الأيقونة (?go=) وفتح ملف النسخة من الكمبيوتر */
 {const q=new URLSearchParams(location.search).get('go');if(q)setTimeout(()=>{if(['food','gym','hisn','wiki','stats'].includes(q))go(q);else if(q==='fb')openSheet('fb')},600)}
 if('launchQueue' in window)launchQueue.setConsumer(async p=>{if(!p.files||!p.files.length)return;const f=await p.files[0].getFile(),n=importBackup(await f.text(),!G.onb);if(n<0)toast('هاد الملف مو نسخة زوّادة');else{G.onb=1;saveG();closeSheet();load();renderAll();celebrate('رجّعت '+n+' يوم من الملف ✓')}});
+
+/* ---------- حركة سينمائية ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* شاشة البداية: مرة وحدة بكل فتحة */
+(()=>{if(RM)return;let seen=0;try{seen=sessionStorage.getItem('zwSp')}catch(e){}if(seen)return;try{sessionStorage.setItem('zwSp',1)}catch(e){}
+  const s=document.createElement('div');s.id='splash';s.innerHTML=`<img src="${ICON}" alt=""><b>زوّادة</b>`;document.body.appendChild(s);
+  setTimeout(()=>{s.classList.add('out');const v=document.querySelector('.view.on');if(v){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}},1250);setTimeout(()=>s.remove(),2150)})();
+/* مؤشّر الشريط السفلي */
+const tind=document.createElement('span');tind.className='tind';$('.tabbar').prepend(tind);
+function moveInd(){const b=document.querySelector('.tabbar button[aria-selected=true]'),bar=$('.tabbar');if(!b){tind.style.opacity=0;return}tind.style.opacity=1;
+  const r=b.getBoundingClientRect(),p=bar.getBoundingClientRect();tind.style.left=(r.left-p.left)+'px';tind.style.width=r.width+'px';tind.style.top=(r.top-p.top+2)+'px';tind.style.height=(r.height-4)+'px'}
+new MutationObserver(moveInd).observe($('.tabbar'),{subtree:true,attributes:true,attributeFilter:['aria-selected']});addEventListener('resize',moveInd);setTimeout(moveInd,50);
+/* انتقال ناعم بين الصفحات */
+{const go0=go;go=function(v){const cur0=(document.querySelector('.view.on')||{}).id;if(!RM&&document.startViewTransition&&cur0!=='v-'+v){document.startViewTransition(()=>go0(v))}else go0(v)}}
+/* ظهور البطاقات والقوائم الطويلة لما توصلها بالسكرول */
+const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+function markRv(root){if(RM)return;(root||document).querySelectorAll('.gs,.lst>li,.wk,.lk,.ex,.tl li,.ach').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rv');rio.observe(el)})}
+new MutationObserver(()=>{clearTimeout(markRv.t);markRv.t=setTimeout(()=>markRv(),60)}).observe($('main'),{childList:true,subtree:true});setTimeout(markRv,300);
