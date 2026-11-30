@@ -1,7 +1,7 @@
 import re,json
 s=open('/home/claude/zw/index.html').read()
 head='''<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="word-192.png">
+<link rel="icon" href="word-48.png" sizes="48x48"><link rel="icon" href="word-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@ _csp="default-src 'self'; script-src 'self' 'sha256-%s'; style-src 'self' 'unsaf
 s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="no-referrer">'%_csp,1)
 open('/home/claude/zw/dist/index.html','w').write(s)
 m={"name":"زوّادة","short_name":"زوّادة","description":"صلاتك، أذكارك، تمرينك، أكلك، ودراستك بمكان واحد","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","display_override":["fullscreen","standalone"],"orientation":"portrait","background_color":"#fbf7f0","theme_color":"#fbf7f0","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],"categories":["lifestyle","health","productivity"]}
-m["icons"]=[{"src":"word-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"word-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
+m["icons"]=[{"src":"word-48.png","sizes":"48x48","type":"image/png","purpose":"any"},{"src":"word-96.png","sizes":"96x96","type":"image/png","purpose":"any"},{"src":"word-144.png","sizes":"144x144","type":"image/png","purpose":"any"},{"src":"word-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"word-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
 m.pop("orientation",None)
 m["shortcuts"]=[{"name":"الأذكار","url":"./?go=hisn","icons":[{"src":"icon-192.png","sizes":"192x192"}]},{"name":"التمرين","url":"./?go=gym","icons":[{"src":"icon-192.png","sizes":"192x192"}]},{"name":"الأكل","url":"./?go=food","icons":[{"src":"icon-192.png","sizes":"192x192"}]},{"name":"الموسوعة","url":"./?go=wiki","icons":[{"src":"icon-192.png","sizes":"192x192"}]}]
 m["file_handlers"]=[{"action":"./","accept":{"application/json":[".json"]}}]
