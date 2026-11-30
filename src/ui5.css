@@ -101,3 +101,21 @@ body{font-size:16px;line-height:1.7}
 @keyframes bloom{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
 #splash b{display:none}
 .brand i.wordi{filter:drop-shadow(0 0 8px rgba(233,190,120,.35))}
+/* الشعار الحيّ */
+@font-face{font-family:ZLogo;src:url(vendor/zlogo.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+FE70-FEFF}
+.zlogo{position:relative;display:inline-grid;place-items:center;isolation:isolate;line-height:1;font-family:ZLogo,"Aref Ruqaa Ink","Aref Ruqaa",serif;font-weight:700;direction:rtl}
+.zlogo b{display:block;font-weight:700;transform:rotate(-7deg) skewX(-6deg);background:linear-gradient(180deg,#fff3da 0%,#ecca94 45%,#b98444 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(74,44,18,.9)) drop-shadow(0 6px 10px rgba(0,0,0,.45));padding:.12em .08em .2em}
+.zlogo::before{content:"";position:absolute;inset:-18% -10%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(233,190,120,.34),rgba(160,100,50,.12) 60%,transparent);filter:blur(14px);pointer-events:none}
+.zlogo.sm{font-size:25px}.zlogo.sm::before{filter:blur(8px);opacity:.8}
+.zlogo.lg{font-size:64px}.zlogo.xl{font-size:min(26vw,150px)}
+.zlogo.rail{display:none}
+html:not(.dark) .zlogo b{background:linear-gradient(180deg,#e9b36a 0%,#b9783a 55%,#7a4620 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 rgba(255,255,255,.6)) drop-shadow(0 6px 10px rgba(90,50,20,.25))}
+html:not(.dark) .zlogo::before{background:radial-gradient(closest-side,rgba(233,170,90,.25),transparent)}
+.logoA{display:flex;justify-content:center;margin:14px 0 2px;animation:emerge 1.1s cubic-bezier(.16,1,.3,1) both!important}
+.logoA+h3,.welcome>h3{display:none}
+#splash .zlogo{animation:emerge 1.3s cubic-bezier(.16,1,.3,1) both}
+#splash::before{display:none}
+.top .brand{display:flex;align-items:center}
+@media(min-width:1024px) and (pointer:fine){.tabbar::before{display:none!important}.zlogo.rail{display:grid;font-size:22px;margin:6px 0 14px}.zlogo.rail b{transform:rotate(-14deg) skewX(-4deg)}.top .brand{display:none!important}}
+.top .brand .zlogo{display:inline-grid!important}
+#splash .zlogo b{display:block!important;position:static!important;color:transparent!important;animation:none!important}

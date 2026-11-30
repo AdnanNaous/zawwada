@@ -92,3 +92,16 @@ $('#shB').addEventListener('click',e=>{if(e.target.closest('#icsGo'))exportICS()
 {const io=new IntersectionObserver(es=>{for(const e of es){const s=e.target;try{e.isIntersecting?s.unpauseAnimations():s.pauseAnimations()}catch(x){}}},{rootMargin:'80px'});
   const scan=()=>document.querySelectorAll('.ex svg,.libi svg,.fig svg,svg.fig').forEach(s=>{if(!s.dataset.io){s.dataset.io=1;try{s.pauseAnimations()}catch(x){}io.observe(s)}});
   let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,120)}).observe(document.querySelector('#v-gym')||document.body,{childList:true,subtree:true});setTimeout(scan,500)}
+
+/* ===== الشعار كنص حيّ حاد بأي دقة (بدل الصور) ===== */
+{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@700&display=swap';document.head.appendChild(l)}
+const zlogo=(c='')=>`<span class="zlogo ${c}" aria-label="زوّادة"><b>زوّادة</b></span>`;
+function swapLogos(){
+  const bi=document.querySelector('.brand i');if(bi&&!bi.dataset.z){bi.dataset.z=1;bi.style.display='none';bi.insertAdjacentHTML('afterend',zlogo('sm'))}
+  const sp=document.querySelector('#splash img');if(sp)sp.outerHTML=zlogo('xl');
+  const lk=document.querySelector('#lock .lk-in img');if(lk)lk.outerHTML=zlogo('lg');
+  const ob=document.querySelector('.logoA img');if(ob)ob.outerHTML=zlogo('lg');
+  const tb=document.querySelector('.tabbar');if(tb&&!tb.querySelector('.zlogo'))tb.insertAdjacentHTML('afterbegin',zlogo('rail'))}
+swapLogos();
+{const ds2=drawSheet;drawSheet=function(){ds2();if(SH==='onb')swapLogos()}}
+{const lu=lockUI;lockUI=function(){lu();swapLogos()}}
