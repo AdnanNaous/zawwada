@@ -81,11 +81,13 @@ setTimeout(()=>restoreDrafts(),800);
 const KEYS=[['Alt+1','الرئيسية',()=>go('today')],['Alt+2','الصحة',()=>go('health')],['Alt+3','الحياة',()=>go('life')],['Alt+4','الإنجازات',()=>go('stats')],['Alt+5','المزيد',()=>go('more')],
   ['F','فتلة',()=>go('fatla')],['M','المصحف',()=>go('mushaf')],['N','ملاحظة جديدة',()=>{go('notes');try{newNote('')}catch(e){}}],['S','الإعدادات',()=>openSheet('settings')],['Ctrl+K أو /','البحث',()=>{try{cmdOpen()}catch(e){}}],['?','قائمة الاختصارات',()=>openSheet('keys')],['Esc','إغلاق الورقة',()=>{}]];
 addEventListener('keydown',e=>{const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(e.ctrlKey||e.metaKey)return;
-  if(e.altKey&&/^[1-5]$/.test(e.key)){e.preventDefault();if(SH)closeSheet();KEYS[+e.key-1][2]();return}
-  if(e.altKey)return;const k=e.key;
-  if(k==='/'){e.preventDefault();try{cmdOpen()}catch(_){}return}
-  if(k==='?'){e.preventDefault();openSheet('keys');return}
-  if(SH)return;const m={f:'F',m:'M',n:'N',s:'S','ف':'F','ة':'M','ى':'N','س':'S'}[k.toLowerCase()];if(m){const x=KEYS.find(z=>z[0]===m);if(x){e.preventDefault();x[2]()}}});
+  const dg=/^Digit([1-5])$/.exec(e.code||'');if(e.altKey&&dg){e.preventDefault();if(SH)closeSheet();KEYS[+dg[1]-1][2]();return}
+  if(e.altKey)return;const c=e.code||'';
+  if(c==='Slash'&&e.shiftKey||e.key==='?'||e.key==='؟'){e.preventDefault();openSheet('keys');return}
+  if(c==='Slash'||e.key==='/'){e.preventDefault();try{cmdOpen()}catch(_){}return}
+  if(SH)return;const m={KeyF:'F',KeyM:'M',KeyN:'N',KeyS:'S'}[c]||{f:'F',m:'M',n:'N',s:'S'}[(e.key||'').toLowerCase()];if(m){const x=KEYS.find(z=>z[0]===m);if(x){e.preventDefault();x[2]()}}});
+/* Ctrl+K بأي تخطيط لوحة مفاتيح */
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'&&e.key!=='k'&&e.key!=='K'){e.preventDefault();try{cmdOpen()}catch(_){}}});
 function drawKeys(B){$('#shT').textContent='اختصارات لوحة المفاتيح';B.innerHTML=`<div class="keys">${KEYS.map(([k,t])=>`<div><kbd>${k}</kbd><span>${t}</span></div>`).join('')}</div><p class="note">تعمل الاختصارات على الكمبيوتر حين لا تكتب في حقل نصي.</p>`}
 
 /* فتلة في الشريط الجانبي للكمبيوتر بعد الأقسام الخمسة */

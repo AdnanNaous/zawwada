@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zlPFNrK0GqLPF9Thvmtd78N+mrm3hgt5keDVF9SjpJU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6Qy+113Ji7+ieXgtfb/d3p9GkWuzJb75xZgwOue7jMY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2569,7 +2569,7 @@ html:not(.dark)
 #hub{padding:0!important}
 #v-today .glass.card:has(#hub){background:transparent!important;border:0!important;padding:0!important;margin-bottom:18px}
 @media (min-width:1024px){
-  #v-today[data-hp=ov]{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 24px;max-width:1180px;margin-inline:auto;align-items:start}
+  #v-today.on[data-hp=ov]{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 24px;max-width:1180px;margin-inline:auto;align-items:start}
   #v-today[data-hp=ov]>#greet,#v-today[data-hp=ov]>.hpanes,#v-today[data-hp=ov]>#feed{grid-column:1/-1}
   #v-today[data-hp=ov]>[data-hpane]{max-width:none;margin-inline:0}
   #v-today[data-hp=ov] .glass.hero{grid-column:1;grid-row:span 2}
@@ -2741,6 +2741,10 @@ html.dark{--logo-ink:#f2f2f4;--logo-pat:url("data:image/svg+xml,%3Csvg xmlns='ht
 .zlogo b{display:block!important;font-family:Alx,Alexandria,sans-serif;font-weight:800!important;padding:.08em .06em .16em;color:transparent!important;
   background:var(--logo-pat) center/.42em .42em repeat,var(--logo-ink);-webkit-background-clip:text;background-clip:text;letter-spacing:0}
 .top .zlogo b{font-size:1.18em}
+
+/* الكمبيوتر: صفوف «المزيد» بعرض كامل، ومؤشر واضح للبحث */
+@media (min-width:1024px){#v-more .menu button,#v-more .lrow,#v-more .glass.card>button{width:100%!important;max-width:none!important}#v-more>*{max-width:1000px;margin-inline:auto}}
+.askbar,.gask .askbar{cursor:text}
 </style>
 </head>
 <body>
@@ -6359,11 +6363,13 @@ setTimeout(()=>restoreDrafts(),800);
 const KEYS=[['Alt+1','الرئيسية',()=>go('today')],['Alt+2','الصحة',()=>go('health')],['Alt+3','الحياة',()=>go('life')],['Alt+4','الإنجازات',()=>go('stats')],['Alt+5','المزيد',()=>go('more')],
   ['F','فتلة',()=>go('fatla')],['M','المصحف',()=>go('mushaf')],['N','ملاحظة جديدة',()=>{go('notes');try{newNote('')}catch(e){}}],['S','الإعدادات',()=>openSheet('settings')],['Ctrl+K أو /','البحث',()=>{try{cmdOpen()}catch(e){}}],['?','قائمة الاختصارات',()=>openSheet('keys')],['Esc','إغلاق الورقة',()=>{}]];
 addEventListener('keydown',e=>{const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(e.ctrlKey||e.metaKey)return;
-  if(e.altKey&&/^[1-5]$/.test(e.key)){e.preventDefault();if(SH)closeSheet();KEYS[+e.key-1][2]();return}
-  if(e.altKey)return;const k=e.key;
-  if(k==='/'){e.preventDefault();try{cmdOpen()}catch(_){}return}
-  if(k==='?'){e.preventDefault();openSheet('keys');return}
-  if(SH)return;const m={f:'F',m:'M',n:'N',s:'S','ف':'F','ة':'M','ى':'N','س':'S'}[k.toLowerCase()];if(m){const x=KEYS.find(z=>z[0]===m);if(x){e.preventDefault();x[2]()}}});
+  const dg=/^Digit([1-5])$/.exec(e.code||'');if(e.altKey&&dg){e.preventDefault();if(SH)closeSheet();KEYS[+dg[1]-1][2]();return}
+  if(e.altKey)return;const c=e.code||'';
+  if(c==='Slash'&&e.shiftKey||e.key==='?'||e.key==='؟'){e.preventDefault();openSheet('keys');return}
+  if(c==='Slash'||e.key==='/'){e.preventDefault();try{cmdOpen()}catch(_){}return}
+  if(SH)return;const m={KeyF:'F',KeyM:'M',KeyN:'N',KeyS:'S'}[c]||{f:'F',m:'M',n:'N',s:'S'}[(e.key||'').toLowerCase()];if(m){const x=KEYS.find(z=>z[0]===m);if(x){e.preventDefault();x[2]()}}});
+/* Ctrl+K بأي تخطيط لوحة مفاتيح */
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'&&e.key!=='k'&&e.key!=='K'){e.preventDefault();try{cmdOpen()}catch(_){}}});
 function drawKeys(B){$('#shT').textContent='اختصارات لوحة المفاتيح';B.innerHTML=`<div class="keys">${KEYS.map(([k,t])=>`<div><kbd>${k}</kbd><span>${t}</span></div>`).join('')}</div><p class="note">تعمل الاختصارات على الكمبيوتر حين لا تكتب في حقل نصي.</p>`}
 
 /* فتلة في الشريط الجانبي للكمبيوتر بعد الأقسام الخمسة */

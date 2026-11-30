@@ -424,7 +424,7 @@ html:not(.dark)
 #hub{padding:0!important}
 #v-today .glass.card:has(#hub){background:transparent!important;border:0!important;padding:0!important;margin-bottom:18px}
 @media (min-width:1024px){
-  #v-today[data-hp=ov]{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 24px;max-width:1180px;margin-inline:auto;align-items:start}
+  #v-today.on[data-hp=ov]{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 24px;max-width:1180px;margin-inline:auto;align-items:start}
   #v-today[data-hp=ov]>#greet,#v-today[data-hp=ov]>.hpanes,#v-today[data-hp=ov]>#feed{grid-column:1/-1}
   #v-today[data-hp=ov]>[data-hpane]{max-width:none;margin-inline:0}
   #v-today[data-hp=ov] .glass.hero{grid-column:1;grid-row:span 2}
@@ -596,3 +596,7 @@ html.dark{--logo-ink:#f2f2f4;--logo-pat:url("data:image/svg+xml,%3Csvg xmlns='ht
 .zlogo b{display:block!important;font-family:Alx,Alexandria,sans-serif;font-weight:800!important;padding:.08em .06em .16em;color:transparent!important;
   background:var(--logo-pat) center/.42em .42em repeat,var(--logo-ink);-webkit-background-clip:text;background-clip:text;letter-spacing:0}
 .top .zlogo b{font-size:1.18em}
+
+/* الكمبيوتر: صفوف «المزيد» بعرض كامل، ومؤشر واضح للبحث */
+@media (min-width:1024px){#v-more .menu button,#v-more .lrow,#v-more .glass.card>button{width:100%!important;max-width:none!important}#v-more>*{max-width:1000px;margin-inline:auto}}
+.askbar,.gask .askbar{cursor:text}
