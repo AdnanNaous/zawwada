@@ -55,3 +55,35 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SH&&!document.querySelector(
   f.innerHTML=`<span class="mfi">${I('sparkles')}</span><span><b>فتلة</b><small>تصفّح مفيد لا ينتهي: قرآن بالترتيب، وذكر، وعلم للصحة والحياة</small></span>${I('chev','mfc')}`;w.after(f)}}
 /* البدء: زر «تخطّى» يصبح «التالي» عند كتابة الاسم */
 document.addEventListener('input',e=>{if(e.target.id==='oName'){const b=$('#oNext');if(b)b.textContent=e.target.value.trim()?'التالي':'تخطّى'}});
+
+/* ===== حفظ تلقائي قوي: لا يضيع شيء عند الخروج أو الرجوع أو إطفاء الجهاز ===== */
+function flushAll(){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))a.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
+  try{clearTimeout(jt)}catch(e){}try{save()}catch(e){}try{saveG()}catch(e){}try{saveNotes()}catch(e){}}
+addEventListener('pagehide',flushAll);addEventListener('beforeunload',flushAll);document.addEventListener('freeze',flushAll);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushAll()});
+setInterval(()=>{if(!document.hidden)try{saveG()}catch(e){}},30000);
+/* اطلب تخزيناً دائماً حتى لا يحذف المتصفح بياناتك عند امتلاء الذاكرة */
+try{navigator.storage&&navigator.storage.persisted&&navigator.storage.persisted().then(p=>{if(!p&&navigator.storage.persist)navigator.storage.persist()})}catch(e){}
+/* المسودات: أي نص تكتبه يُحفظ لحظياً ويرجع لو أُغلقت الورقة أو التطبيق قبل الحفظ */
+const DRK='yawmi:drafts';
+const drafts=()=>{try{return JSON.parse(localStorage.getItem(DRK)||'{}')}catch(e){return{}}};
+const setDrafts=d=>{try{localStorage.setItem(DRK,JSON.stringify(d))}catch(e){}};
+const draftable=el=>el&&el.id&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|)$/.test(el.type||'')))&&!/^(mQ|libQ|fSearch|nsearch|cmdq|ckq)$/i.test(el.id)&&!el.closest('#pwbox');
+document.addEventListener('input',e=>{const el=e.target;if(!draftable(el))return;const d=drafts();if(el.value)d[el.id]={v:el.value,t:Date.now()};else delete d[el.id];setDrafts(d)},true);
+/* بعد الضغط على زر حفظ أو إرسال، نحذف مسودات ذلك القسم */
+document.addEventListener('click',e=>{const b=e.target.closest('button.pri,button[type=submit],#nAdd,#aiGo,#fAdd,#fbGo');if(!b)return;const box=b.closest('.sheet,.glass,.view,form')||document.body;
+  setTimeout(()=>{const d=drafts();let ch=0;box.querySelectorAll('textarea[id],input[id]').forEach(el=>{if(d[el.id]&&el.value!==d[el.id].v){delete d[el.id];ch=1}});if(ch)setDrafts(d)},120)},true);
+function restoreDrafts(root){const d=drafts();let n=0;(root||document).querySelectorAll('textarea[id],input[id]').forEach(el=>{const x=d[el.id];if(x&&!el.value&&draftable(el)&&Date.now()-x.t<7*864e5){el.value=x.v;n++}});return n}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches('textarea,input')||n.querySelector&&n.querySelector('textarea,input'))){restoreDrafts(n.parentElement||n);return}}).observe(document.body,{childList:true,subtree:true});
+setTimeout(()=>restoreDrafts(),800);
+
+/* ===== اختصارات لوحة المفاتيح (الكمبيوتر) ===== */
+const KEYS=[['Alt+1','الرئيسية',()=>go('today')],['Alt+2','الصحة',()=>go('health')],['Alt+3','الحياة',()=>go('life')],['Alt+4','الإنجازات',()=>go('stats')],['Alt+5','المزيد',()=>go('more')],
+  ['F','فتلة',()=>go('fatla')],['M','المصحف',()=>go('mushaf')],['N','ملاحظة جديدة',()=>{go('notes');try{newNote('')}catch(e){}}],['S','الإعدادات',()=>openSheet('settings')],['Ctrl+K أو /','البحث',()=>{try{cmdOpen()}catch(e){}}],['?','قائمة الاختصارات',()=>openSheet('keys')],['Esc','إغلاق الورقة',()=>{}]];
+addEventListener('keydown',e=>{const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(e.ctrlKey||e.metaKey)return;
+  if(e.altKey&&/^[1-5]$/.test(e.key)){e.preventDefault();if(SH)closeSheet();KEYS[+e.key-1][2]();return}
+  if(e.altKey)return;const k=e.key;
+  if(k==='/'){e.preventDefault();try{cmdOpen()}catch(_){}return}
+  if(k==='?'){e.preventDefault();openSheet('keys');return}
+  if(SH)return;const m={f:'F',m:'M',n:'N',s:'S','ف':'F','ة':'M','ى':'N','س':'S'}[k.toLowerCase()];if(m){const x=KEYS.find(z=>z[0]===m);if(x){e.preventDefault();x[2]()}}});
+function drawKeys(B){$('#shT').textContent='اختصارات لوحة المفاتيح';B.innerHTML=`<div class="keys">${KEYS.map(([k,t])=>`<div><kbd>${k}</kbd><span>${t}</span></div>`).join('')}</div><p class="note">تعمل الاختصارات على الكمبيوتر حين لا تكتب في حقل نصي.</p>`}

@@ -36,17 +36,17 @@ let celebrating=false;
 function checkUnlocks(){if(!G.ach)G.ach={};const si=streakInfo();if(si.n>(G.best||0)){G.best=si.n}const xi=xpInfo();const news=achList().filter(a=>a.ok&&!G.ach[a.id]);let lvUp=G.lv&&xi.lv>G.lv;
   if(!news.length&&!lvUp){if(G.lv!==xi.lv){G.lv=xi.lv;saveG()}return}
   for(const a of news)G.ach[a.id]=Date.now();G.lv=xi.lv;saveG();
-  if(news.length)celebrate('إنجاز جديد: '+news.map(a=>a.n).join('، '),news[0]);else celebrate('طلعت ليفل '+xi.lv+' · '+xi.name)}
+  if(news.length)celebrate('إنجاز جديد: '+news.map(a=>a.n).join('، '),news[0]);else celebrate('وصلت للمستوى '+xi.lv+' · '+xi.name)}
 function celebrate(msg,a){const box=$('#cele');box.innerHTML=`<div class="cbox glass">${a?medal(Object.assign({},a,{ok:true})):flame(streakInfo().n,48)}<b>${esc(msg)}</b><span>${a?esc(a.d):'كمّل هيك'}</span></div>`;box.classList.add('on');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const cols=['#f2b705','#e8401c','#6b4226','#2f8f6b','#ff8a1a','#f1e2c6'];let h='';for(let i=0;i<46;i++){h+=`<i style="--x:${(Math.random()*2-1)*48}vw;--y:${-(30+Math.random()*55)}vh;--r:${Math.random()*720-360}deg;--d:${.9+Math.random()*.9}s;background:${cols[i%cols.length]};left:50%;top:60%"></i>`}box.insertAdjacentHTML('beforeend','<div class="conf">'+h+'</div>')}
   try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}clearTimeout(celebrating);celebrating=setTimeout(()=>box.classList.remove('on'),3200)}
 function renderBadge(){const si=streakInfo(),xi=xpInfo(),t=tierOf(si.n);
   $('#fire').innerHTML=`${flame(si.n,26)}<b>${si.n}</b>`;$('#fire').title=t[3];$('#fire').classList.toggle('dim',!si.todayLit);
-  $('#lvl').innerHTML=`<small>ليفل</small><b>${xi.lv}</b><i style="width:${Math.round(xi.p*100)}%"></i>`}
+  $('#lvl').innerHTML=`<small>مستواك</small><b>${xi.lv}</b><i style="width:${Math.round(xi.p*100)}%"></i>`}
 function drawGame(){const si=streakInfo(),xi=xpInfo(),t=tierOf(si.n),nx=TIERS.find(x=>x[0]>si.n),A=achList(),ok=A.filter(a=>a.ok).length;
   $('#shT').textContent='النار والإنجازات';
   $('#shB').innerHTML=`<div class="gamehero"><div class="bigfire">${flame(si.n,86)}</div><div><b style="font-size:42px;line-height:1">${si.n}</b><span style="display:block;color:var(--mut)">يوم مولّع · ${t[3]}</span>${nx?`<span class="note" style="display:block">باقي ${nx[0]-si.n} يوم وبتصير النار «${nx[3]}»</span>`:''}</div></div>
   <div class="warn" style="border-color:var(--line);background:var(--soft)">${si.todayLit?'اليوم مولّع ✓ زاد على الستريك.':'اليوم لسا مو مولّع. خلّص الخمس صلوات (بوقتها أو قضاء) و40% من يومك لحتى يزيد الستريك.'}${si.miss?`<br>فاتك ${si.miss} ${si.miss===1?'يوم':'أيام'} ورا بعض. النار ما بتنطفي إلا إذا فاتك أسبوع كامل، يعني باقيلك ${si.left} ${si.left===1?'يوم':'أيام'}. وإذا رجعت عبّيت يوم فاتك، بيرجع ينحسب.`:''}</div>
-  <h4 style="margin:14px 0 6px">ليفل ${xi.lv} · ${xi.name}</h4><div class="xpbar"><i style="width:${Math.round(xi.p*100)}%"></i></div><p class="note">${xi.xp} نقطة · باقي ${xi.need} لليفل الجاي. النقاط من: الصلاة بوقتها (10)، القضاء (4)، الإنجاز، الدراسة، الورد، الحديد، الخطوات، والدفتر.</p>
+  <h4 style="margin:14px 0 6px">المستوى ${xi.lv} · ${xi.name}</h4><div class="xpbar"><i style="width:${Math.round(xi.p*100)}%"></i></div><p class="note">${xi.xp} نقطة · باقي ${xi.need} للمستوى الجاي. النقاط من: الصلاة بوقتها (10)، القضاء (4)، الإنجاز، الدراسة، الورد، الحديد، الخطوات، والدفتر.</p>
   <div class="tiersrow">${TIERS.slice(1).map(x=>`<div class="${si.n>=x[0]?'on':''}">${flame(si.n>=x[0]?x[0]:0,22)}<small>${x[0]}</small></div>`).join('')}</div>
   <h4 style="margin:16px 0 8px">الإنجازات ${ok}/${A.length}</h4><div class="achs">${A.map(a=>`<div class="ach${a.ok?' ok':''}">${medal(a)}<b>${esc(a.n)}</b><small>${esc(a.d)}</small>${a.ok?'':`<div class="xpbar sm"><i style="width:${Math.round(a.v/a.max*100)}%"></i></div><small>${a.v}/${a.max}</small>`}</div>`).join('')}</div>`}

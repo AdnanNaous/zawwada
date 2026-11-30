@@ -45,3 +45,16 @@ try{decorateGym()}catch(e){}
 /* الأكل: سجل اليوم قبل إضافة وجبة، والأهداف تُفتح من «خطتك» */
 {const lg=$('#fLog'),ad=$('#fSearch');const lc=lg&&lg.closest('.glass.card'),ac=ad&&ad.closest('.glass.card');if(lc&&ac&&ac.compareDocumentPosition(lc)&Node.DOCUMENT_POSITION_FOLLOWING)ac.before(lc)}
 document.addEventListener('click',e=>{const b=e.target.closest('#gPlanGo');if(!b)return;e.stopPropagation();go('food');setTimeout(()=>{const p=$('#fProf');if(p)p.closest('.glass.card').scrollIntoView({behavior:'smooth',block:'start'})},350)},true);
+/* الأكل: تصنيف المطابخ العربية فوق القائمة */
+{const fs=$('#fSearch');if(fs&&!$('#fCuis')){const c=document.createElement('div');c.className='fcats';c.id='fCuis';c.style.margin='8px -16px 6px';
+  c.innerHTML=CUIS.map(([k,n])=>`<button type="button" data-cu="${k}" class="${(UI().cuis||'all')===k?'on':''}"><span>${n}</span></button>`).join('');fs.after(c);
+  const note=document.createElement('p');note.className='note';note.style.margin='0 0 6px';note.textContent='السعرات تقريبية لحصة معتادة، وتختلف حسب طريقة الطبخ والكمية.';c.after(note)}}
+document.addEventListener('click',e=>{const b=e.target.closest('#fCuis [data-cu]');if(!b)return;UI().cuis=b.dataset.cu;saveG();document.querySelectorAll('#fCuis [data-cu]').forEach(x=>x.classList.toggle('on',x===b));try{renderFood()}catch(_){}});
+/* زر مشاركة واضح في بطاقة تمرين اليوم */
+function gymShareBtn(){const h=$('#gHero .ghtx');if(!h||h.querySelector('.gshare'))return;const b=document.createElement('button');b.type='button';b.className='gshare';b.setAttribute('aria-label','شارك تمرينك');b.innerHTML=I('share')+'<span>شارك</span>';h.appendChild(b)}
+document.addEventListener('click',async e=>{const b=e.target.closest('.gshare');if(!b)return;const pid=GV||S.wt;
+  if(dayEx(pid).some(x=>(S.w[x.id]||[]).some(s=>s&&s.d))){shareCard(pid);return}
+  const pr=prog().find(p=>p.id===pid),txt=`تمريني اليوم: ${pr.n} (${pr.sub})\n`+dayEx(pid).map(x=>`• ${x.ar} · ${x.en}: ${x.sets}×${x.rep}`).join('\n')+'\n\nمن زوّادة';
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(_){return}try{await navigator.clipboard.writeText(txt);toast('تم نسخ التمرين للمشاركة')}catch(_){}});
+{const rg=renderGym;renderGym=function(){rg();try{gymShareBtn()}catch(e){}}}
+try{gymShareBtn()}catch(e){}
