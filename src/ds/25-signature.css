@@ -24,8 +24,8 @@ html.no-orn #v-today .hero{border-bottom:1px solid var(--hair);padding-bottom:va
 /* mobile tab bar: «اليوم» sits in the middle as the main button */
 @media (max-width:1023px){
   .tabbar{overflow:visible}
-  .tabbar>button[data-tab=gym]{order:1}
-  .tabbar>button[data-tab=food]{order:2}
+  .tabbar>button[data-tab=health]{order:1}
+  .tabbar>button[data-tab=life]{order:2}
   .tabbar>button[data-tab=today]{order:3}
   .tabbar>button[data-tab=stats]{order:4}
   .tabbar>button[data-tab=more]{order:5}

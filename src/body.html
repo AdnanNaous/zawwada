@@ -11,7 +11,7 @@
 <!-- TODAY -->
 <section class="view on" id="v-today">
   <div class="glass hero"><div class="sadu"></div>
-    <div class="gbar"><button class="fire" id="fire" data-sheet="game" aria-label="سلسلة الالتزام والإنجازات"></button><button class="lvl" id="lvl" data-sheet="game" aria-label="المستوى"></button></div>
+    <div class="gbar"><button class="fire" id="fire" data-go="stats" aria-label="سلسلة الالتزام والإنجازات"></button><button class="lvl" id="lvl" data-go="stats" aria-label="المستوى"></button></div>
     <div class="heroin"><div><div class="hdate" id="hdate"></div><div class="nxt"><span id="nxN"></span><b id="nxL"></b><span id="nxA"></span></div></div>
     <div class="ring"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" id="ringV" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div><span><b id="ringP">0%</b><small>من يومك</small></span></div></div></div>
     <div class="prs" id="prs"></div>
@@ -83,6 +83,8 @@
 
 <!-- STATS -->
 <section class="view" id="v-stats">
+  <div id="prog"></div>
+  <h3 class="sttl">الإحصائيات</h3>
   <div class="glass card"><div class="seg" id="rng"><button data-r="7" class="on">أسبوع</button><button data-r="30">شهر</button><button data-r="365">سنة</button></div>
     <div class="tiles" id="sTiles" style="margin-top:12px"></div></div>
   <div class="grid2"><div id="sCharts"></div>
@@ -98,14 +100,11 @@
 <!-- MORE -->
 <section class="view" id="v-more">
   <div class="glass card menu">
-    <button data-go="hisn"><span>حصن المسلم <small>· الكتاب كاملاً مع عدّاد</small></span><span>‹</span></button>
-    <button data-go="notes"><span>ملاحظاتي <small>· مع بحث ذكي</small></span><span>‹</span></button>
     <button data-go="wiki"><span>📚 الموسوعة <small>· علوم ومعارف من مصادر عالمية بالعربية</small></span><span>‹</span></button>
     <button data-go="guide"><span>الدليل <small>· كيف تعيش يومك، وجداول علمية</small></span><span>‹</span></button>
-    <button data-sheet="game"><span>النار والإنجازات <small>· سلسلة الالتزام والمستوى</small></span><span>‹</span></button>
     <button data-sheet="settings"><span>الإعدادات</span><span>‹</span></button>
     <button data-sheet="install"><span>ثبّت زوّادة كتطبيق على جوالك</span><span>‹</span></button>
-    <button id="deskInst" class="hide"><span>ثبّت زوّادة كتطبيق على الكمبيوتر</span><span>‹</span></button>
+    <button id="deskInst" class="hide pconly2"><span>ثبّت زوّادة كتطبيق على الكمبيوتر</span><span>‹</span></button>
     <button data-go="links"><span>روابط مهمة <small>· المساحة السورية، جَرد، عمل ودراسة</small></span><span>‹</span></button>
     <button data-sheet="move"><span>📲 النقل بين الجوال والكمبيوتر <small>· ملف واحد يدمج كل بياناتك</small></span><span>‹</span></button>
     <button data-sheet="perms"><span>🔐 صلاحيات زوّادة <small>· إشعارات، موقع، حفظ دائم</small></span><span>‹</span></button>
@@ -115,6 +114,9 @@
   <a data-nonum class="madeby" href="https://linktr.ee/VC351" target="_blank" rel="noopener">صنع بحب ❤ عدنان نعوس · <b>VC351</b></a>
   <p class="note" id="sync" style="text-align:center"></p>
 </section>
+
+<!-- LIFE -->
+<section class="view" id="v-life"><div id="lifeB"></div></section>
 
 <section class="view" id="v-hisn">
   <div class="glass card"><h3>حصن المسلم <small>132 باب · سعيد بن وهف القحطاني</small></h3>
@@ -221,9 +223,9 @@
 
 <nav class="tabbar glass" role="tablist">
   <button role="tab" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
-  <button role="tab" data-tab="gym" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>الرياضة</button>
-  <button role="tab" data-tab="food" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 13v8M17 3c-2 2-3 5-3 8h3v10"/></svg>الأكل</button>
-  <button role="tab" data-tab="stats" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>السجل</button>
+  <button role="tab" data-tab="health" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>الصحة</button>
+  <button role="tab" data-tab="life" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>الحياة</button>
+  <button role="tab" data-tab="stats" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/></svg>الإنجازات</button>
   <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>المزيد</button>
 </nav>
 
