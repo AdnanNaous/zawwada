@@ -600,3 +600,9 @@ html.dark{--logo-ink:#f2f2f4;--logo-pat:url("data:image/svg+xml,%3Csvg xmlns='ht
 /* الكمبيوتر: صفوف «المزيد» بعرض كامل، ومؤشر واضح للبحث */
 @media (min-width:1024px){#v-more .menu button,#v-more .lrow,#v-more .glass.card>button{width:100%!important;max-width:none!important}#v-more>*{max-width:1000px;margin-inline:auto}}
 .askbar,.gask .askbar{cursor:text}
+/* الاحتفال لا يحجب الشاشة: بطاقة في الأعلى تختفي وحدها، ويبقى ما تحتها قابلاً للضغط */
+#cele{pointer-events:none!important}
+#cele.epic{background:transparent!important;backdrop-filter:none!important;align-items:flex-start!important;padding-top:calc(70px + env(safe-area-inset-top))}
+#cele .cbox{pointer-events:auto}
+.aiprm{margin:0 0 8px}.aiprm summary{cursor:pointer;font-size:13px;color:var(--t3)}.aiprm textarea{width:100%;margin-top:6px;border-radius:12px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font:inherit;font-size:12.5px;padding:8px}
+.fpost cite bdi{unicode-bidi:isolate}

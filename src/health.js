@@ -62,3 +62,9 @@ try{gymShareBtn()}catch(e){}
 /* شريط واحد للصحة في صفحة الأكل أيضاً */
 {const fv=$('#v-food');if(fv&&!$('#fPanes')){const n=document.createElement('div');n.className='gpanes';n.id='fPanes';n.setAttribute('role','tablist');
   n.innerHTML=GPANES.map(([k,t,i])=>`<button type="button" role="tab" data-gp="${k}" class="${k==='food'?'on':''}" aria-selected="${k==='food'}">${I(i)}<span>${t}</span></button>`).join('');fv.prepend(n)}}
+
+/* بطاقة التمرين: يوم الراحة واضح بدل اسم يوم البرنامج */
+function heroDayLabel(){const sm=$('#gHero .ghtx>small');if(!sm)return;const gv=GV||S.wt,pr=prog().find(p=>p.id===gv),td=PDAY[D.getDay()],pl=G.place==='gym'?'في الجيم':'في البيت';
+  sm.textContent=!td?`اليوم راحة · التمرين الجاي يوم ${pr.dn} · ${pl}`:td!==gv?`معاينة تمرين يوم ${pr.dn} · ${pl}`:`اليوم · ${pl}`}
+{const rg=renderGym;renderGym=function(){rg();try{heroDayLabel()}catch(e){}}}
+try{heroDayLabel()}catch(e){}
