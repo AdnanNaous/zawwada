@@ -4,7 +4,7 @@ function renderGreet(){const v=$('#v-today');if(!v)return;let g=$('#greet');
   if(!g){g=document.createElement('header');g.className='greet';g.id='greet';
     g.innerHTML='<h1 id="grH"></h1><p id="grS"></p><div class="gask"></div><div class="gsug" id="grSug"></div>';v.prepend(g)}
   const a=v.querySelector('.askbar');if(a&&a.parentElement!==g.querySelector('.gask')){a.querySelector('span').textContent='ابحث أو افتح أي شيء…';g.querySelector('.gask').appendChild(a)}
-  const nm=String(G.name||'').trim().split(/\s+/)[0];
+  const nw=String(G.name||'').trim().split(/\s+/),nm=/^(أم|ام|أبو|ابو|أبا)$/.test(nw[0])&&nw[1]?nw[0]+' '+nw[1]:nw[0];
   $('#grH').textContent=greetWord(new Date().getHours())+(nm?'، '+nm:'');
   $('#grS').textContent=($('#hdate')||{}).textContent||'';
   const q=$('#quick'),ch=q?[...q.querySelectorAll('button')].map(b=>b.outerHTML):[];

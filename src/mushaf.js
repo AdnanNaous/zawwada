@@ -33,7 +33,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#v-mushaf'
   const st=t.closest('[data-mp]');if(st){const m=MU();setPage(m.p+(+st.dataset.mp));if(+st.dataset.mp>0)toast('صفحة '+MU().p+' · تقبّل الله');return}
   const tb=t.closest('[data-mt]');if(tb){MTAB=tb.dataset.mt;renderMushaf();return}
   const g=t.closest('[data-mgo]');if(g){const p=+g.dataset.mgo;const m=MU();if(p!==m.p){m.p=p;saveG()}window.open(ksuUrl(p),'_blank','noopener');renderMushaf();return}
-  if(t.closest('[data-mmark]')){const m=MU();m.marks.push({id:Date.now().toString(36),p:m.p,t:pageInfo(m.p).s.split('، ')[0]+' · ص '+m.p,at:Date.now()});m.marks=m.marks.slice(-50);saveG();MTAB='marks';renderMushaf();toast('حُفظت العلامة');return}
+  if(t.closest('[data-mmark]')){const m=MU();m.marks.push({id:Date.now().toString(36),p:m.p,t:(()=>{const st=MP[m.p-1],nx=MP[m.p]||[115,1];let s=st[0];for(let k=st[0]+(st[1]===1?0:1);k<=114&&cmpA([k,1],nx)<0;k++)s=k;return MS[s-1][0]})()+' · ص '+m.p,at:Date.now()});m.marks=m.marks.slice(-50);saveG();MTAB='marks';renderMushaf();toast('حُفظت العلامة');return}
   const d=t.closest('[data-mdel]');if(d){const m=MU();m.marks=m.marks.filter(x=>x.id!==d.dataset.mdel);saveG();renderMushaf();return}});
 document.addEventListener('change',e=>{if(e.target.id==='mpIn'){const v=+e.target.value;if(v>=1&&v<=604)setPage(v)}});
 document.addEventListener('input',e=>{if(e.target.id==='mQ'){MQ=e.target.value.trim();const c=e.target.selectionStart;renderMushaf();const n=$('#mQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}}});

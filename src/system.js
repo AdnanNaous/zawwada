@@ -34,6 +34,7 @@ function renderLife(){const B=$('#lifeB');if(!B)return;const nm=nowM(),A=k=>{try
     ${ROW('data-open="wake"','sun','أذكار الاستيقاظ','عند الاستيقاظ',A('wake'))}
   </div>
   <h3 class="sttl">القرآن والكتب</h3><div class="lgrp">
+    ${ROW('data-go="mushaf"','book','المصحف الشريف','فهرس السور والأجزاء، وعلاماتك، وختمتك',false)}
     ${ROW('data-open="wird"','book','وردي اليوم',pg+' من '+goal+' صفحات',pg>=goal)}
     ${ROW('data-go="hisn"','book','حصن المسلم','الكتاب كاملاً مع عدّاد',false)}
   </div>`}

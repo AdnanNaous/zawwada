@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2XxSvhMvY3dD51vh7WE2i2ZvYgRZfUin+lUqGokOAmI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MvFPWfMgENG62MY2IGw7Cnlhcz5/XVm5ZCB66bfRbGE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4542,9 +4542,9 @@ let G=Object.assign({},GDEF,ls.get('yawmi:set',{}));G.prof=Object.assign({},GDEF
 if(G.city===undefined)G.city='';{const st0=ls.get('yawmi:set',{});if(st0.plan===undefined&&st0.onb)G.plan=true}
 function applyLoc(){if(G.loc&&G.loc.lat!=null)setLoc(G.loc);else setCity(G.city&&CITIES[G.city]?G.city:guessCity())}
 function locName(){if(G.loc&&G.loc.lat!=null)return placeName(G.loc.lat,G.loc.lng);return CITIES[G.city&&CITIES[G.city]?G.city:guessCity()][0]+(G.city?'':' (تقريبي)')}
-function cityOpts(sel){const by={};for(const k in CITIES){const c=CITIES[k];(by[c[4]]=by[c[4]]||[]).push([k,c[0]])}const order=['SY','SA','EG','JO','PS','LB','IQ','TR','AE','KW','QA','BH','OM','YE','SD','LY','TN','DZ','MA'];const ccs=Object.keys(by).sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)||(CTRY[a][0]).localeCompare(CTRY[b][0],'ar')});return ccs.map(cc=>`<optgroup label="${CTRY[cc][0]}">${by[cc].map(([k,n])=>`<option value="${k}"${sel===k?' selected':''}>${n}</option>`).join('')}</optgroup>`).join('')}
+function cityOpts(sel){const by={};for(const k in CITIES){const c=CITIES[k];(by[c[4]]=by[c[4]]||[]).push([k,c[0]])}const dc=(CITIES[guessCity()]||[])[4],order=[dc,'SA','SY','EG','JO','PS','LB','IQ','TR','AE','KW','QA','BH','OM','YE','SD','LY','TN','DZ','MA'];const ccs=Object.keys(by).sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)||(CTRY[a][0]).localeCompare(CTRY[b][0],'ar')});return ccs.map(cc=>`<optgroup label="${CTRY[cc][0]}">${by[cc].map(([k,n])=>`<option value="${k}"${sel===k?' selected':''}>${n}</option>`).join('')}</optgroup>`).join('')}
 applyLoc();
-const UI=()=>G.ui=Object.assign({th:'dark',fn:'plex',num:'en',sz:'md',edge:true,edgeN:false,wake:true,badge:false},G.ui||{});
+const UI=()=>G.ui=Object.assign({th:'auto',fn:'plex',num:'en',sz:'md',edge:true,edgeN:false,wake:true,badge:false},G.ui||{});
 const saveG=()=>{G.u=Date.now();ls.set('yawmi:set',G);queue('settings')};
 let COL=null,dirty=new Set(),writing=false,qt=0,syncMsg=window.claude?'محفوظ على هذا الجهاز':'محفوظ على جهازك · احفظ نسخة خارج الجهاز من الإعدادات';
 const setSync=t=>{syncMsg=t;const e=$('#sync');if(e)e.textContent=t};
@@ -5709,7 +5709,7 @@ function renderGreet(){const v=$('#v-today');if(!v)return;let g=$('#greet');
   if(!g){g=document.createElement('header');g.className='greet';g.id='greet';
     g.innerHTML='<h1 id="grH"></h1><p id="grS"></p><div class="gask"></div><div class="gsug" id="grSug"></div>';v.prepend(g)}
   const a=v.querySelector('.askbar');if(a&&a.parentElement!==g.querySelector('.gask')){a.querySelector('span').textContent='ابحث أو افتح أي شيء…';g.querySelector('.gask').appendChild(a)}
-  const nm=String(G.name||'').trim().split(/\s+/)[0];
+  const nw=String(G.name||'').trim().split(/\s+/),nm=/^(أم|ام|أبو|ابو|أبا)$/.test(nw[0])&&nw[1]?nw[0]+' '+nw[1]:nw[0];
   $('#grH').textContent=greetWord(new Date().getHours())+(nm?'، '+nm:'');
   $('#grS').textContent=($('#hdate')||{}).textContent||'';
   const q=$('#quick'),ch=q?[...q.querySelectorAll('button')].map(b=>b.outerHTML):[];
@@ -5763,6 +5763,7 @@ function renderLife(){const B=$('#lifeB');if(!B)return;const nm=nowM(),A=k=>{try
     ${ROW('data-open="wake"','sun','أذكار الاستيقاظ','عند الاستيقاظ',A('wake'))}
   </div>
   <h3 class="sttl">القرآن والكتب</h3><div class="lgrp">
+    ${ROW('data-go="mushaf"','book','المصحف الشريف','فهرس السور والأجزاء، وعلاماتك، وختمتك',false)}
     ${ROW('data-open="wird"','book','وردي اليوم',pg+' من '+goal+' صفحات',pg>=goal)}
     ${ROW('data-go="hisn"','book','حصن المسلم','الكتاب كاملاً مع عدّاد',false)}
   </div>`}
@@ -6036,7 +6037,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#v-mushaf'
   const st=t.closest('[data-mp]');if(st){const m=MU();setPage(m.p+(+st.dataset.mp));if(+st.dataset.mp>0)toast('صفحة '+MU().p+' · تقبّل الله');return}
   const tb=t.closest('[data-mt]');if(tb){MTAB=tb.dataset.mt;renderMushaf();return}
   const g=t.closest('[data-mgo]');if(g){const p=+g.dataset.mgo;const m=MU();if(p!==m.p){m.p=p;saveG()}window.open(ksuUrl(p),'_blank','noopener');renderMushaf();return}
-  if(t.closest('[data-mmark]')){const m=MU();m.marks.push({id:Date.now().toString(36),p:m.p,t:pageInfo(m.p).s.split('، ')[0]+' · ص '+m.p,at:Date.now()});m.marks=m.marks.slice(-50);saveG();MTAB='marks';renderMushaf();toast('حُفظت العلامة');return}
+  if(t.closest('[data-mmark]')){const m=MU();m.marks.push({id:Date.now().toString(36),p:m.p,t:(()=>{const st=MP[m.p-1],nx=MP[m.p]||[115,1];let s=st[0];for(let k=st[0]+(st[1]===1?0:1);k<=114&&cmpA([k,1],nx)<0;k++)s=k;return MS[s-1][0]})()+' · ص '+m.p,at:Date.now()});m.marks=m.marks.slice(-50);saveG();MTAB='marks';renderMushaf();toast('حُفظت العلامة');return}
   const d=t.closest('[data-mdel]');if(d){const m=MU();m.marks=m.marks.filter(x=>x.id!==d.dataset.mdel);saveG();renderMushaf();return}});
 document.addEventListener('change',e=>{if(e.target.id==='mpIn'){const v=+e.target.value;if(v>=1&&v<=604)setPage(v)}});
 document.addEventListener('input',e=>{if(e.target.id==='mQ'){MQ=e.target.value.trim();const c=e.target.selectionStart;renderMushaf();const n=$('#mQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}}});
@@ -6389,6 +6390,10 @@ function drawKeys(B){$('#shT').textContent='اختصارات لوحة المفا
 
 /* فتلة في الشريط الجانبي للكمبيوتر بعد الأقسام الخمسة */
 {const tb=$('.tabbar');if(tb&&!tb.querySelector('.dfatla')){const b=document.createElement('button');b.type='button';b.className='dfatla';b.dataset.go='fatla';b.innerHTML=I('sparkles')+'<span>فتلة</span>';const more=tb.querySelector('[data-tab=more]');(more||tb.lastChild).after(b)}}
+/* لا تُسجَّل صلاة قبل دخول وقتها (الضغط على الوقت للقراءة فقط) */
+document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p]');if(!b)return;const p=b.dataset.p;
+  if(typeof VK!=='undefined'&&VK===todayKey()&&P[p]!=null&&nowM()<P[p]&&!(S.done||[]).includes(p)){e.preventDefault();e.stopImmediatePropagation();
+    const d=P[p]-nowM();toast('ما دخل وقت '+PN[p]+' بعد · باقي '+(d>=60?Math.floor(d/60)+' س '+(d%60?d%60+' د':''):d+' د'))}},true);
 
 }
 </script>

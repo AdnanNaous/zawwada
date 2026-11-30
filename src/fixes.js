@@ -92,3 +92,7 @@ function drawKeys(B){$('#shT').textContent='اختصارات لوحة المفا
 
 /* فتلة في الشريط الجانبي للكمبيوتر بعد الأقسام الخمسة */
 {const tb=$('.tabbar');if(tb&&!tb.querySelector('.dfatla')){const b=document.createElement('button');b.type='button';b.className='dfatla';b.dataset.go='fatla';b.innerHTML=I('sparkles')+'<span>فتلة</span>';const more=tb.querySelector('[data-tab=more]');(more||tb.lastChild).after(b)}}
+/* لا تُسجَّل صلاة قبل دخول وقتها (الضغط على الوقت للقراءة فقط) */
+document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p]');if(!b)return;const p=b.dataset.p;
+  if(typeof VK!=='undefined'&&VK===todayKey()&&P[p]!=null&&nowM()<P[p]&&!(S.done||[]).includes(p)){e.preventDefault();e.stopImmediatePropagation();
+    const d=P[p]-nowM();toast('ما دخل وقت '+PN[p]+' بعد · باقي '+(d>=60?Math.floor(d/60)+' س '+(d%60?d%60+' د':''):d+' د'))}},true);
