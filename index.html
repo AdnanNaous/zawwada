@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MvFPWfMgENG62MY2IGw7Cnlhcz5/XVm5ZCB66bfRbGE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HcyerxTYLCIShPomQxgAMd9h20gq2DFxxxdquaZCFdU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2751,6 +2751,84 @@ html.dark{--logo-ink:#f2f2f4;--logo-pat:url("data:image/svg+xml,%3Csvg xmlns='ht
 #cele .cbox{pointer-events:auto}
 .aiprm{margin:0 0 8px}.aiprm summary{cursor:pointer;font-size:13px;color:var(--t3)}.aiprm textarea{width:100%;margin-top:6px;border-radius:12px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font:inherit;font-size:12.5px;padding:8px}
 .fpost cite bdi{unicode-bidi:isolate}
+
+/* ===== الرياضة: الأدوات والبرامج ===== */
+#v-gym.spx [data-legacy]{display:none!important}
+.sptop{max-width:760px;margin:0 auto}
+#v-gym:not([data-pane=today]) .sptop{display:none}
+.sptools{padding:14px!important}
+.ttabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--s2)}
+.ttabs button{all:unset;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:11px;font-size:13px;font-weight:600;color:var(--t2);cursor:pointer}
+.ttabs button .ic{width:16px;height:16px}.ttabs button.on{background:var(--bg1);color:var(--brand);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.tbody{text-align:center;padding:12px 0 2px}
+.tdig{font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15;direction:ltr;color:var(--t1)}
+.tdig.cnt{font-size:80px}
+.tph{font-size:13px;font-weight:700;color:var(--brand)}
+.sptools.rest .tdig{color:var(--c-health)}
+.tbtns{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.tbig{all:unset;min-width:140px;height:50px;padding:0 22px;border-radius:16px;background:var(--t1);color:var(--bg1);font-weight:700;font-size:16px;text-align:center;cursor:pointer;display:grid;place-items:center;transition:transform .2s var(--rise)}
+.tbig.pause{background:var(--brand)}.tbig:active{transform:scale(.96)}
+.tsec{all:unset;height:50px;padding:0 16px;border-radius:16px;background:var(--s2);color:var(--t1);font-weight:600;cursor:pointer;display:grid;place-items:center}
+.tsec:disabled{opacity:.4}
+.tpre{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}
+.tpre button{all:unset;padding:6px 12px;border-radius:999px;background:var(--s2);font-size:13px;font-weight:600;cursor:pointer}.tpre button.on{background:var(--brand-soft);color:var(--brand)}
+.ivset{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.ivset label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--t3)}
+.stp{display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.stp button{all:unset;width:34px;height:34px;border-radius:10px;background:var(--s2);display:grid;place-items:center;font-size:18px;cursor:pointer}
+.stp b{min-width:42px;font-size:15px;color:var(--t1)}
+.laps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13px}.laps li{display:flex;justify-content:space-between;padding:6px 12px;border-radius:10px;background:var(--s1)}
+.tnote{font-size:12.5px;color:var(--t3);margin:2px 0 0}
+.spact{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--brand-soft);color:var(--brand);font-size:13.5px;font-weight:600}
+.spact span{display:flex;align-items:center;gap:6px}.spact .ic{width:16px;height:16px}
+.sprest{display:flex;gap:12px;align-items:center;padding:16px;border-radius:18px;background:var(--s1);border:1px solid var(--hair);margin-bottom:12px}
+.sprest .ic{width:28px;height:28px;color:var(--brand)}.sprest b{display:block;font-size:17px}.sprest span{font-size:13.5px;color:var(--t2)}
+.sptd{border-radius:22px;background:var(--s1);border:1px solid var(--hair);padding:16px;margin-bottom:12px}
+.sptd-h small{color:var(--t3);font-size:12.5px}.sptd-h h3{margin:2px 0;font-size:22px}.sptd-h span{font-size:13px;color:var(--t2)}
+.sptd-h .xpbar{margin:10px 0 6px}
+.spx-ex{border-top:1px solid var(--hair)}
+.spx-h{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;cursor:pointer}
+.spx-h .n{width:28px;height:28px;border-radius:9px;background:var(--s2);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--t2);flex:none}
+.spx-h .t{flex:1;display:flex;flex-direction:column;line-height:1.4}.spx-h .t b{font-size:15.5px}.spx-h .t small{font-size:12px;color:var(--t3);direction:rtl}
+.spx-h .c{min-width:40px;height:26px;border-radius:13px;background:var(--s2);display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 8px}
+.spx-h .c.ok{background:var(--brand);color:var(--bg1)}.spx-h .c .ic{width:15px;height:15px}
+.spx-b{display:none;padding:0 0 14px}.spx-ex.open .spx-b{display:grid;gap:8px}
+.spset{display:grid;grid-template-columns:24px 1fr 1fr 48px;gap:8px;align-items:center}
+.spset>span{font-size:12px;color:var(--t3);text-align:center}
+.spset input{height:46px;border-radius:12px;border:1px solid transparent;background:var(--bg1);color:var(--t1);text-align:center;font-size:17px;font-weight:600;width:100%}
+.spck{all:unset;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--hair2);color:transparent;cursor:pointer}
+.spck.on{background:var(--brand);border-color:var(--brand);color:var(--bg1)}.spck .ic{width:20px;height:20px;stroke-width:2.5}
+.spfree{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;border:1.5px dashed var(--hair2);color:var(--t2);font-weight:600;cursor:pointer;margin-bottom:12px}
+.spfl{padding:12px 14px;border-radius:18px;background:var(--s1);border:1px solid var(--hair);margin-bottom:12px}.spfl h4{margin:0 0 6px}
+.spfi{display:flex;align-items:center;gap:8px;padding:6px 0}.spfi b{flex:1}.spfi span{font-size:12.5px;color:var(--t3)}
+.spfin{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:18px;margin:4px 0 18px;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 70%,#000));color:#fff;font-size:16.5px;font-weight:800;box-shadow:0 14px 30px -16px var(--brand)}
+.spfin .ic{width:22px;height:22px}
+.sph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sph h3{margin:0}.sph h3 small{font-size:12.5px;color:var(--t3);font-weight:500}
+.sptabs{margin-bottom:8px}.spdays{margin:0 -16px 10px}
+.spcur{font-size:12.5px;color:var(--t3);display:flex;align-items:center;gap:6px;margin-bottom:8px}.spcur .ic{width:14px;height:14px}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.spcard{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:var(--bg1);border:1px solid var(--hair);cursor:pointer;transition:transform .2s var(--rise),border-color .2s}
+.spcard:hover{border-color:var(--hair2);transform:translateY(-2px)}.spcard.on{border-color:var(--brand)}
+.spt{font-size:11.5px;font-weight:700;color:var(--brand)}.spcard b{font-size:15.5px;line-height:1.4}.spm{font-size:12.5px;color:var(--t2)}.spd{font-size:12px;color:var(--t3);line-height:1.6}
+.spon{position:absolute;top:12px;left:12px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--brand);display:flex;gap:4px;align-items:center}.spon .ic{width:13px;height:13px}
+.spwd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.spwd button{all:unset;padding:8px 12px;border-radius:12px;background:var(--s2);font-size:13.5px;font-weight:600;cursor:pointer}.spwd button.on{background:var(--brand);color:var(--bg1)}
+.sppd{padding:12px 14px;border-radius:16px;background:var(--s1);margin-bottom:8px}.sppd h4{margin:0 0 6px}.sppd ol{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.sppd li b{font-size:14.5px}.sppd li small{display:block;font-size:11.5px;color:var(--t3)}.sppd li span{font-size:12.5px;color:var(--brand);font-weight:600}
+.sppbtn{margin-top:12px}
+.bldl{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.bldl li{display:grid;grid-template-columns:1fr auto 90px 40px;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--s1)}
+.bldl li.note{display:block}.bldl .in{height:36px;padding:0 8px}
+.bldr{display:grid;gap:4px;margin-top:8px;max-height:300px;overflow:auto}.bldr button{all:unset;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--s1);cursor:pointer}.bldr b{flex:1;font-size:14px}.bldr small{font-size:11.5px;color:var(--t3)}.bldr .ic{width:16px;height:16px;color:var(--brand)}
+.spnd{margin-bottom:8px}.bldd{margin:0 -16px 8px}
+.xlist{display:grid;gap:2px;margin-top:6px}
+.xrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--hair);cursor:pointer}
+.xrow:hover{background:var(--s1)}.xi{width:36px;height:36px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}.xi .ic{width:18px;height:18px}
+.xt{flex:1;display:flex;flex-direction:column}.xt b{font-size:15px}.xt small{font-size:12px;color:var(--t3);direction:ltr;text-align:right}.xm{font-size:11.5px;color:var(--t3);white-space:nowrap}
+.xen{direction:ltr;text-align:right;color:var(--t3);margin:-6px 0 4px}
+.xlog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.xlog label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--t3)}.xlog input{height:44px;border-radius:12px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);text-align:center;font-size:16px}
+.spcardimg{width:100%;max-width:420px;display:block;margin:0 auto 12px;border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.spshare{justify-content:center}
+@media (min-width:1024px){.sptop{max-width:1120px;display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}.sptop .sptools{grid-row:span 2;position:sticky;top:80px}.spfin{grid-column:2}#spProgs,#spAll{max-width:1120px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -5872,6 +5950,509 @@ function heroDayLabel(){const sm=$('#gHero .ghtx>small');if(!sm)return;const gv=
   sm.textContent=!td?`اليوم راحة · التمرين الجاي يوم ${pr.dn} · ${pl}`:td!==gv?`معاينة تمرين يوم ${pr.dn} · ${pl}`:`اليوم · ${pl}`}
 {const rg=renderGym;renderGym=function(){rg();try{heroDayLabel()}catch(e){}}}
 try{heroDayLabel()}catch(e){}
+
+/* ===== قاعدة التمارين: أكثر من 200 تمرين (عربي + English) =====
+   النوع: bw وزن الجسم، cardio كارديو، db دمبل، bb بار، kb كيتل بيل، band مطاط، gym أجهزة وكيبل، st إطالة
+   العضلة: chest صدر، back ظهر، shoulders أكتاف، arms ذراعان، legs أرجل، glutes أرداف، core بطن، full كامل الجسم، cardio قلب، mob مرونة */
+const EXCAT={bw:'وزن الجسم',cardio:'كارديو',db:'دمبل',bb:'بار',kb:'كيتل بيل',band:'مطاط',gym:'جيم وأجهزة',st:'إطالة'};
+const EXMUS={chest:'صدر',back:'ظهر',shoulders:'أكتاف',arms:'ذراعان',legs:'أرجل',glutes:'أرداف',core:'بطن',full:'كامل الجسم',cardio:'قلب وتحمّل',mob:'مرونة'};
+const EXDB_SRC=`pu|ضغط أرضي|Push-up|bw|chest
+puw|ضغط واسع|Wide Push-up|bw|chest
+pud|ضغط ماسي|Diamond Push-up|bw|arms
+pui|ضغط مائل باليدين على مرتفع|Incline Push-up|bw|chest
+pudc|ضغط مائل بالرجلين على مرتفع|Decline Push-up|bw|chest
+puk|ضغط على الركبتين|Knee Push-up|bw|chest
+pup|ضغط بايك|Pike Push-up|bw|shoulders
+pua|ضغط الرامي|Archer Push-up|bw|chest
+pux|ضغط انفجاري|Plyometric Push-up|bw|chest
+chd|غطس على الكرسي|Chair Dips|bw|arms
+pl|عقلة|Pull-up|bw|back
+cu|عقلة بقبضة معكوسة|Chin-up|bw|back
+ir|تجديف مقلوب تحت الطاولة|Inverted Row|bw|back
+sm|سوبرمان|Superman|bw|back
+bsq|سكوات بوزن الجسم|Bodyweight Squat|bw|legs
+jsq|سكوات بالقفز|Jump Squat|bw|legs
+ssq|سكوات سومو|Sumo Squat|bw|legs
+spsq|سكوات منقسم|Split Squat|bw|legs
+bbss|سكوات بلغاري بوزن الجسم|Bodyweight Bulgarian Split Squat|bw|legs
+fl|طعنة أمامية|Forward Lunge|bw|legs
+rl|طعنة خلفية|Reverse Lunge|bw|legs
+wl|طعنة المشي|Walking Lunge|bw|legs
+ll|طعنة جانبية|Lateral Lunge|bw|legs
+stu|صعود على كرسي|Step-up|bw|legs
+ws|الجلوس على الحائط|Wall Sit|bw|legs
+gb|جسر الأرداف|Glute Bridge|bw|glutes
+sgb|جسر الأرداف برجل واحدة|Single-Leg Glute Bridge|bw|glutes
+cr|رفع السمانة|Calf Raise|bw|legs
+scr|رفع السمانة برجل واحدة|Single-Leg Calf Raise|bw|legs
+pis|سكوات المسدس بمساعدة|Assisted Pistol Squat|bw|legs
+nc|نوردك للخلفية|Nordic Hamstring Curl|bw|legs
+dk|ركلة الحمار|Donkey Kick|bw|glutes
+fh|فتح الورك (حنفية النار)|Fire Hydrant|bw|glutes
+pk|بلانك|Plank|bw|core
+spk|بلانك جانبي|Side Plank|bw|core
+cn|كرنش|Crunch|bw|core
+bcn|كرنش الدراجة|Bicycle Crunch|bw|core
+lr|رفع الرجلين|Lying Leg Raise|bw|core
+fk|رفرفة الرجلين|Flutter Kicks|bw|core
+db0|الحشرة الميتة|Dead Bug|bw|core
+bd|الطائر والكلب|Bird Dog|bw|core
+hh|ثبات التجويف|Hollow Hold|bw|core
+rt|اللف الروسي|Russian Twist|bw|core
+vu|في أب|V-up|bw|core
+rcn|كرنش عكسي|Reverse Crunch|bw|core
+hkr|رفع الركبتين معلّقاً|Hanging Knee Raise|bw|core
+mc|متسلق الجبل|Mountain Climber|cardio|cardio
+jj|قفز النجمة|Jumping Jacks|cardio|cardio
+hk|ركبتين عاليتين|High Knees|cardio|cardio
+bk|ركل المؤخرة|Butt Kicks|cardio|cardio
+bp|بيربي|Burpee|cardio|full
+skj|قفز المتزلج|Skater Jumps|cardio|cardio
+jr|نط الحبل|Jump Rope|cardio|cardio
+sbx|ملاكمة الظل|Shadow Boxing|cardio|cardio
+rip|جري في المكان|Running in Place|cardio|cardio
+bw2|مشي سريع|Brisk Walk|cardio|cardio
+run|جري|Running|cardio|cardio
+cyc|ركوب الدراجة|Cycling|cardio|cardio
+sbk|دراجة ثابتة|Stationary Bike|cardio|cardio
+tiw|مشي مائل على السير|Incline Treadmill Walk|cardio|cardio
+row|جهاز التجديف|Rowing Machine|cardio|full
+ell|جهاز الإليبتيكال|Elliptical|cardio|cardio
+stc|صعود الدرج|Stair Climber|cardio|cardio
+swm|سباحة|Swimming|cardio|full
+tj|قفز بضم الركبتين|Tuck Jump|cardio|legs
+bcr|زحف الدب|Bear Crawl|cardio|full
+spr|عدو متقطع|Sprint Intervals|cardio|cardio
+dbp|ضغط الصدر بالدمبل|Dumbbell Bench Press|db|chest
+dfp|ضغط الصدر على الأرض بالدمبل|Dumbbell Floor Press|db|chest
+idp|ضغط الصدر المائل بالدمبل|Incline Dumbbell Press|db|chest
+dfl|تفتيح بالدمبل|Dumbbell Fly|db|chest
+dpo|بول أوفر بالدمبل|Dumbbell Pullover|db|chest
+dor|تجديف بالدمبل بيد واحدة|One-Arm Dumbbell Row|db|back
+dbr|تجديف بالدمبل بانحناء|Dumbbell Bent-Over Row|db|back
+drf|تفتيح خلفي بالدمبل|Dumbbell Reverse Fly|db|shoulders
+dsp|ضغط الكتف بالدمبل|Dumbbell Shoulder Press|db|shoulders
+arp|ضغط أرنولد|Arnold Press|db|shoulders
+lat|رفرفة جانبية|Lateral Raise|db|shoulders
+frr|رفرفة أمامية|Front Raise|db|shoulders
+dur|سحب عمودي بالدمبل|Dumbbell Upright Row|db|shoulders
+dsh|رفع الكتفين بالدمبل|Dumbbell Shrug|db|back
+dcu|بايسبس بالدمبل|Dumbbell Curl|db|arms
+hmc|بايسبس هامر|Hammer Curl|db|arms
+ccu|بايسبس تركيز|Concentration Curl|db|arms
+icu|بايسبس على بنش مائل|Incline Dumbbell Curl|db|arms
+zcu|بايسبس زوتمان|Zottman Curl|db|arms
+dote|ترايسبس خلف الرأس بالدمبل|Overhead Dumbbell Triceps Extension|db|arms
+dsk|سكل كراشر بالدمبل|Dumbbell Skull Crusher|db|arms
+dkb|ترايسبس كيك باك|Dumbbell Kickback|db|arms
+gsq|سكوات بالدمبل أمام الصدر|Goblet Squat|db|legs
+dfs|سكوات أمامي بالدمبل|Dumbbell Front Squat|db|legs
+drdl|ديدلفت روماني بالدمبل|Dumbbell Romanian Deadlift|db|legs
+ddl|ديدلفت بالدمبل|Dumbbell Deadlift|db|legs
+dsdl|ديدلفت سومو بالدمبل|Dumbbell Sumo Deadlift|db|legs
+dlu|طعنات بالدمبل|Dumbbell Lunge|db|legs
+dwl|طعنة المشي بالدمبل|Dumbbell Walking Lunge|db|legs
+dsu|صعود بالدمبل|Dumbbell Step-up|db|legs
+dbss|سكوات بلغاري بالدمبل|Dumbbell Bulgarian Split Squat|db|legs
+dht|رفع الحوض بالدمبل|Dumbbell Hip Thrust|db|glutes
+dcr|رفع السمانة بالدمبل|Dumbbell Calf Raise|db|legs
+dth|ثراستر بالدمبل|Dumbbell Thruster|db|full
+dsn|خطف بالدمبل|Dumbbell Snatch|db|full
+drr|تجديف رينيغيد|Renegade Row|db|back
+dfc|مشي المزارع|Farmer's Carry|db|full
+dsb|انحناء جانبي بالدمبل|Dumbbell Side Bend|db|core
+dwc|قطع الخشب بالدمبل|Dumbbell Woodchop|db|core
+dmc|سحب ميدوز|Meadows Row|db|back
+dcsp|ضغط الكتف جالساً بالدمبل|Seated Dumbbell Shoulder Press|db|shoulders
+dsqp|ضغط سفين|Svend Press|db|chest
+bsq2|سكوات خلفي بالبار|Barbell Back Squat|bb|legs
+bfs|سكوات أمامي بالبار|Barbell Front Squat|bb|legs
+bbp|ضغط الصدر بالبار|Barbell Bench Press|bb|chest
+ibp|ضغط الصدر المائل بالبار|Incline Barbell Bench Press|bb|chest
+cgb|ضغط بقبضة ضيقة|Close-Grip Bench Press|bb|arms
+ohp|ضغط الكتف بالبار واقفاً|Overhead Press|bb|shoulders
+ppr|ضغط بدفع الرجلين|Push Press|bb|shoulders
+bdl|ديدلفت بالبار|Barbell Deadlift|bb|back
+brdl|ديدلفت روماني بالبار|Barbell Romanian Deadlift|bb|legs
+bsdl|ديدلفت سومو|Sumo Deadlift|bb|legs
+bbr|تجديف بالبار بانحناء|Barbell Bent-Over Row|bb|back
+pdr|تجديف بندلاي|Pendlay Row|bb|back
+bcu|بايسبس بالبار|Barbell Curl|bb|arms
+ezc|بايسبس بالبار المتعرّج|EZ-Bar Curl|bb|arms
+pcu|بايسبس على المسند|Preacher Curl|bb|arms
+skc|سكل كراشر|Skull Crusher|bb|arms
+bht|رفع الحوض بالبار|Barbell Hip Thrust|bb|glutes
+gm|صباح الخير بالبار|Good Morning|bb|legs
+blu|طعنات بالبار|Barbell Lunge|bb|legs
+bsh|رفع الكتفين بالبار|Barbell Shrug|bb|back
+bur|سحب عمودي بالبار|Barbell Upright Row|bb|shoulders
+lmp|ضغط لاندماين|Landmine Press|bb|shoulders
+lmr|تجديف لاندماين|Landmine Row|bb|back
+pwc|باور كلين|Power Clean|bb|full
+zsq|سكوات زيرشر|Zercher Squat|bb|legs
+kbs|أرجحة الكيتل بيل|Kettlebell Swing|kb|full
+kgs|سكوات بالكيتل بيل|Kettlebell Goblet Squat|kb|legs
+tgu|النهوض التركي|Turkish Get-up|kb|full
+kcp|كلين وضغط بالكيتل بيل|Kettlebell Clean and Press|kb|full
+ksn|خطف بالكيتل بيل|Kettlebell Snatch|kb|full
+khp|سحب عالٍ بالكيتل بيل|Kettlebell High Pull|kb|back
+kwm|طاحونة الهواء بالكيتل بيل|Kettlebell Windmill|kb|core
+kdl|ديدلفت بالكيتل بيل|Kettlebell Deadlift|kb|legs
+bpa|فتح المطاط للخلف|Band Pull-Apart|band|shoulders
+bfp|سحب الوجه بالمطاط|Band Face Pull|band|shoulders
+brw|تجديف بالمطاط|Band Row|band|back
+bcp|ضغط الصدر بالمطاط|Band Chest Press|band|chest
+bsqb|سكوات بالمطاط|Band Squat|band|legs
+blw|مشي جانبي بالمطاط|Band Lateral Walk|band|glutes
+btp|ترايسبس بالمطاط|Band Triceps Pushdown|band|arms
+bcb|بايسبس بالمطاط|Band Curl|band|arms
+lpd|سحب أمامي على الجهاز|Lat Pulldown|gym|back
+cgpd|سحب أمامي بقبضة ضيقة|Close-Grip Lat Pulldown|gym|back
+scr2|تجديف بالكيبل جالساً|Seated Cable Row|gym|back
+cfp|سحب الوجه بالكيبل|Cable Face Pull|gym|shoulders
+sap|سحب بذراعين مستقيمتين|Straight-Arm Pulldown|gym|back
+mrw|تجديف على الجهاز|Machine Row|gym|back
+tbr|تجديف تي بار|T-Bar Row|gym|back
+apu|عقلة بمساعدة الجهاز|Assisted Pull-up|gym|back
+cpm|ضغط الصدر على الجهاز|Machine Chest Press|gym|chest
+ipm|ضغط الصدر المائل على الجهاز|Incline Machine Press|gym|chest
+pdk|جهاز الفراشة|Pec Deck|gym|chest
+ccx|تفتيح بالكيبل|Cable Crossover|gym|chest
+lhf|تفتيح بالكيبل من الأسفل للأعلى|Low-to-High Cable Fly|gym|chest
+smb|ضغط الصدر على السميث|Smith Machine Bench Press|gym|chest
+sms|سكوات على السميث|Smith Machine Squat|gym|legs
+lp|دفع الرجلين|Leg Press|gym|legs
+hsq|هاك سكوات|Hack Squat|gym|legs
+lex|رفرفة أمامية للرجلين|Leg Extension|gym|legs
+slc|رفرفة خلفية جالساً|Seated Leg Curl|gym|legs
+llc|رفرفة خلفية منبطحاً|Lying Leg Curl|gym|legs
+hab|جهاز فتح الورك|Hip Abduction Machine|gym|glutes
+had|جهاز ضم الورك|Hip Adduction Machine|gym|legs
+scm|رفع السمانة واقفاً على الجهاز|Standing Calf Raise Machine|gym|legs
+scs|رفع السمانة جالساً|Seated Calf Raise|gym|legs
+gkb|ركلة الأرداف بالكيبل|Cable Glute Kickback|gym|glutes
+cpt|سحب الكيبل بين الرجلين|Cable Pull-Through|gym|glutes
+bex|تمديد الظهر|Back Extension|gym|back
+spm|ضغط الكتف على الجهاز|Machine Shoulder Press|gym|shoulders
+clr|رفرفة جانبية بالكيبل|Cable Lateral Raise|gym|shoulders
+rpd|فراشة عكسية|Reverse Pec Deck|gym|shoulders
+tpd|ترايسبس بالحبل على الكيبل|Rope Triceps Pushdown|gym|arms
+cote|ترايسبس خلف الرأس بالكيبل|Overhead Cable Triceps Extension|gym|arms
+ccu2|بايسبس بالكيبل|Cable Curl|gym|arms
+mpc|بايسبس على جهاز المسند|Machine Preacher Curl|gym|arms
+dip|متوازي|Dips|gym|chest
+adip|متوازي بمساعدة الجهاز|Assisted Dip|gym|arms
+ccn|كرنش بالكيبل|Cable Crunch|gym|core
+acm|جهاز البطن|Ab Crunch Machine|gym|core
+hlr|رفع الرجلين معلّقاً|Hanging Leg Raise|gym|core
+ckr|رفع الركبتين على الكرسي|Captain's Chair Knee Raise|gym|core
+cwc|قطع الخشب بالكيبل|Cable Woodchop|gym|core
+pal|ضغط بالوف|Pallof Press|gym|core
+lpcr|رفع السمانة على دفع الرجلين|Leg Press Calf Raise|gym|legs
+tbd|ديدلفت بالبار السداسي|Trap Bar Deadlift|gym|legs
+sld|دفع الزلاجة|Sled Push|gym|full
+btr|حبال المعركة|Battle Ropes|gym|cardio
+mbs|رمي الكرة الطبية|Medicine Ball Slam|gym|full
+bxj|قفز على الصندوق|Box Jump|gym|legs
+hs|إطالة الخلفية|Hamstring Stretch|st|mob
+qs|إطالة الفخذ الأمامي|Quad Stretch|st|mob
+hfs|إطالة ثاني الورك|Hip Flexor Stretch|st|mob
+pig|وضعية الحمامة|Pigeon Pose|st|mob
+chp|وضعية الطفل|Child's Pose|st|mob
+cc|القطة والبقرة|Cat-Cow|st|mob
+cob|إطالة الكوبرا|Cobra Stretch|st|mob
+dcs|إطالة الصدر على الباب|Doorway Chest Stretch|st|mob
+xbs|إطالة الكتف عبر الصدر|Cross-Body Shoulder Stretch|st|mob
+ots|إطالة الترايسبس فوق الرأس|Overhead Triceps Stretch|st|mob
+nks|إطالة الرقبة الجانبية|Neck Side Stretch|st|mob
+f4|إطالة الأرداف رقم 4|Figure-4 Glute Stretch|st|mob
+bfs2|إطالة الفراشة|Butterfly Stretch|st|mob
+cws|إطالة السمانة على الحائط|Calf Wall Stretch|st|mob
+obk|دوران الصدر (الكتاب المفتوح)|Open Book Thoracic Rotation|st|mob
+wgs|أعظم إطالة في العالم|World's Greatest Stretch|st|mob
+ddg|وضعية الكلب المقلوب|Downward Dog|st|mob
+sff|الانحناء للأمام جالساً|Seated Forward Fold|st|mob
+lst|لف العمود الفقري مستلقياً|Lying Spinal Twist|st|mob
+h90|إطالة الورك 90/90|90/90 Hip Stretch|st|mob
+frl|فرد العضلات بالرول|Foam Rolling|st|mob`;
+const EXDB={};EXDB_SRC.split('\n').forEach(l=>{const[id,ar,en,cat,m]=l.split('|');EXDB[id]={id,ar,en,cat,m}});
+/* ربط تمارين البرنامج الأصلي برسوماتها المتحركة */
+const EXFIG={dbp:'ua1',bbr:'ua2',dcsp:'ua3',lat:'ua4',bcu:'ua5',dote:'ua6',gsq:'la1',brdl:'la2',rl:'la3',bht:'la4',cr:'la5',pk:'la6',idp:'ub1',dor:'ub2',ohp:'ub3',drf:'ub4',hmc:'ub5',pud:'ub6',bdl:'lb1',dbss:'lb2',dsu:'lb3',sgb:'lb4',scr:'lb5',lr:'lb6',bsq2:'g1',bbp:'g2',pl:'g3',lpd:'g4',scr2:'g5',lp:'g6',lex:'g7',slc:'g8',cpm:'g9',pdk:'g10',tpd:'g11',cfp:'g12',dip:'g13',hsq:'g14',spm:'g15',clr:'g16',hlr:'g17',ccn:'g18',lpcr:'g19',pcu:'g20',pu:'h1',pup:'h2',dsh:'h3',dpo:'h4'};
+
+/* ===== البرامج: 40 للبيت و40 للجيم، تتولّد من أيام مدروسة وتتكيّف مع المستوى ===== */
+const SPB={
+bwA:['جسم كامل أ',[['bsq',3,'12-15'],['pu',3,'8-12'],['ir',3,'8-12'],['rl',3,'10 لكل رجل'],['gb',3,'15'],['pk',3,'30-45 ث']]],
+bwB:['جسم كامل ب',[['jsq',3,'10'],['pui',3,'10-15'],['sm',3,'12'],['spsq',3,'10 لكل رجل'],['pup',3,'8'],['spk',3,'30 ث']]],
+bwC:['جسم كامل ج',[['wl',3,'12'],['puw',3,'10'],['chd',3,'12'],['sgb',3,'12'],['mc',3,'40 ث'],['db0',3,'10']]],
+bwU:['علوي بوزن الجسم',[['pu',4,'8-12'],['pl',4,'5-10'],['pup',3,'8-10'],['ir',3,'10'],['pud',3,'8-12'],['chd',3,'12']]],
+bwL:['سفلي بوزن الجسم',[['bsq',4,'15'],['bbss',3,'10 لكل رجل'],['gb',3,'15'],['ll',3,'10'],['scr',3,'15'],['ws',3,'45 ث']]],
+core:['بطن وجذع',[['pk',3,'45 ث'],['spk',3,'30 ث'],['bcn',3,'20'],['lr',3,'12'],['hh',3,'20 ث'],['rt',3,'20']]],
+hiA:['هيت (HIIT) أ',[['jj',4,'40 ث'],['bp',4,'30 ث'],['mc',4,'40 ث'],['jsq',4,'30 ث'],['hk',4,'40 ث']]],
+hiB:['هيت (HIIT) ب',[['skj',4,'40 ث'],['pu',4,'30 ث'],['tj',4,'20 ث'],['bk',4,'40 ث'],['bcr',4,'30 ث']]],
+liss:['كارديو هادئ',[['bw2',1,'30-45 د'],['cc',1,'1 د'],['hs',1,'1 د']]],
+run:['جري وإطالة',[['run',1,'20-30 د'],['qs',1,'1 د'],['cws',1,'1 د'],['hfs',1,'1 د']]],
+dFA:['دمبل جسم كامل أ',[['gsq',3,'10-12'],['dbp',3,'8-12'],['dor',3,'10'],['dsp',3,'10'],['drdl',3,'10'],['pk',3,'45 ث']]],
+dFB:['دمبل جسم كامل ب',[['dlu',3,'10 لكل رجل'],['idp',3,'10'],['dbr',3,'10'],['lat',3,'12-15'],['dht',3,'12'],['dcu',3,'12']]],
+dUA:['دمبل علوي أ',[['dbp',4,'8-12'],['dor',4,'8-12'],['dsp',3,'10'],['lat',3,'15'],['dcu',3,'12'],['dote',3,'12']]],
+dUB:['دمبل علوي ب',[['idp',4,'10'],['dbr',4,'10'],['arp',3,'10'],['drf',3,'15'],['hmc',3,'12'],['dsk',3,'12']]],
+dLA:['دمبل سفلي أ',[['gsq',4,'10-12'],['drdl',4,'10'],['dbss',3,'10 لكل رجل'],['dht',3,'12'],['dcr',4,'15'],['pk',3,'45 ث']]],
+dLB:['دمبل سفلي ب',[['dfs',4,'10'],['dsdl',4,'10'],['dwl',3,'12'],['dsu',3,'10 لكل رجل'],['sgb',3,'12'],['lr',3,'12']]],
+dPu:['دمبل دفع',[['dbp',4,'8-12'],['idp',3,'10'],['dsp',3,'10'],['lat',4,'15'],['dote',3,'12'],['dkb',3,'15']]],
+dPl:['دمبل سحب',[['dor',4,'10'],['dbr',3,'10'],['dpo',3,'12'],['drf',3,'15'],['dcu',3,'12'],['hmc',3,'12']]],
+dLg:['دمبل أرجل',[['gsq',4,'12'],['drdl',4,'10'],['dbss',3,'10 لكل رجل'],['dht',3,'12'],['dcr',4,'15'],['rt',3,'20']]],
+b5A:['بار قوة أ',[['bsq2',5,'5'],['bbp',5,'5'],['bbr',5,'5'],['pk',3,'45 ث']]],
+b5B:['بار قوة ب',[['bsq2',5,'5'],['ohp',5,'5'],['bdl',1,'5'],['lr',3,'12']]],
+bU:['بار علوي',[['bbp',4,'6-8'],['bbr',4,'8'],['ohp',3,'8'],['bcu',3,'10'],['skc',3,'10']]],
+bL:['بار سفلي',[['bsq2',4,'6-8'],['brdl',4,'8'],['blu',3,'10 لكل رجل'],['bht',3,'10'],['cr',4,'15']]],
+stA:['إطالة وحركة أ',[['cc',1,'1 د'],['wgs',1,'1 د لكل جهة'],['hs',1,'1 د'],['hfs',1,'1 د لكل جهة'],['pig',1,'1 د لكل جهة'],['chp',1,'1 د']]],
+stB:['إطالة وحركة ب',[['ddg',1,'1 د'],['obk',1,'10 لكل جهة'],['dcs',1,'1 د'],['xbs',1,'30 ث لكل جهة'],['f4',1,'1 د لكل جهة'],['lst',1,'1 د'],['cws',1,'1 د']]],
+kbA:['كيتل بيل أ',[['kbs',4,'15'],['kgs',4,'12'],['kcp',3,'8 لكل يد'],['kdl',3,'12'],['tgu',2,'3 لكل جهة'],['pk',3,'45 ث']]],
+kbB:['كيتل بيل ب',[['ksn',4,'8 لكل يد'],['khp',3,'12'],['kwm',3,'6 لكل جهة'],['kbs',4,'20'],['rl',3,'10 لكل رجل']]],
+bnA:['مطاط جسم كامل',[['bcp',3,'15'],['brw',3,'15'],['bpa',3,'20'],['bsqb',3,'15'],['blw',3,'12 لكل جهة'],['bcb',3,'15'],['btp',3,'15']]],
+puA:['دفع أ',[['bbp',4,'6-8'],['idp',3,'8-10'],['spm',3,'10'],['clr',4,'12-15'],['tpd',3,'10-12'],['cote',3,'12']]],
+plA:['سحب أ',[['pl',4,'6-10'],['bbr',4,'8'],['scr2',3,'10'],['cfp',3,'15'],['bcu',3,'10'],['hmc',3,'12']]],
+lgA:['أرجل أ',[['bsq2',4,'6-8'],['brdl',3,'8'],['lp',3,'10-12'],['slc',3,'12'],['scm',4,'12'],['hlr',3,'12']]],
+puB:['دفع ب',[['ohp',4,'6-8'],['cpm',3,'10'],['ccx',3,'12'],['lat',4,'15'],['dip',3,'8-10'],['skc',3,'10']]],
+plB:['سحب ب',[['tbr',4,'8'],['lpd',4,'10'],['mrw',3,'10'],['rpd',3,'15'],['pcu',3,'10'],['ccu2',3,'12']]],
+lgB:['أرجل ب',[['hsq',4,'8-10'],['bht',3,'10'],['dbss',3,'10 لكل رجل'],['llc',3,'12'],['lex',3,'15'],['scs',4,'15']]],
+uA:['علوي أ',[['bbp',4,'6-8'],['bbr',4,'6-8'],['ohp',3,'8'],['lpd',3,'10'],['bcu',3,'10'],['tpd',3,'12']]],
+uB:['علوي ب',[['idp',4,'8-10'],['scr2',4,'10'],['spm',3,'10'],['clr',3,'15'],['hmc',3,'12'],['cote',3,'12']]],
+lA:['سفلي أ',[['bsq2',4,'6-8'],['brdl',4,'8'],['lp',3,'12'],['slc',3,'12'],['scm',4,'12'],['ccn',3,'15']]],
+lB:['سفلي ب',[['bdl',3,'5'],['hsq',3,'10'],['bht',3,'10'],['lex',3,'15'],['scs',4,'15'],['hlr',3,'12']]],
+fA:['جسم كامل أ',[['bsq2',3,'8'],['bbp',3,'8'],['lpd',3,'10'],['spm',3,'10'],['slc',3,'12'],['pk',3,'45 ث']]],
+fB:['جسم كامل ب',[['bdl',3,'5'],['idp',3,'10'],['scr2',3,'10'],['lp',3,'12'],['clr',3,'15'],['ccn',3,'15']]],
+fC:['جسم كامل ج',[['hsq',3,'10'],['cpm',3,'10'],['tbr',3,'10'],['bht',3,'10'],['tpd',3,'12'],['ccu2',3,'12']]],
+ch:['صدر',[['bbp',4,'6-8'],['idp',4,'8-10'],['pdk',3,'12'],['ccx',3,'15'],['dip',3,'10']]],
+bk:['ظهر',[['pl',4,'8'],['bbr',4,'8'],['lpd',3,'10'],['scr2',3,'10'],['sap',3,'12'],['bex',3,'12']]],
+sh:['أكتاف',[['ohp',4,'8'],['spm',3,'10'],['clr',4,'15'],['rpd',4,'15'],['cfp',3,'15'],['bsh',3,'12']]],
+ar:['ذراعان',[['bcu',4,'10'],['cgb',4,'8'],['pcu',3,'12'],['tpd',3,'12'],['hmc',3,'12'],['cote',3,'12']]],
+lgC:['أرجل',[['bsq2',4,'8'],['lp',4,'12'],['brdl',3,'10'],['lex',3,'15'],['llc',3,'12'],['scm',4,'15']]],
+s5A:['قوة 5×5 أ',[['bsq2',5,'5'],['bbp',5,'5'],['bbr',5,'5']]],
+s5B:['قوة 5×5 ب',[['bsq2',5,'5'],['ohp',5,'5'],['bdl',1,'5']]],
+gl:['أرداف وخلفية',[['bht',4,'8-12'],['brdl',3,'10'],['gkb',3,'15 لكل رجل'],['hab',3,'15'],['dbss',3,'10 لكل رجل'],['cpt',3,'15']]],
+pwU:['قوة علوي',[['bbp',5,'3-5'],['pdr',5,'5'],['ohp',3,'6'],['pl',3,'6-8'],['skc',3,'8']]],
+pwL:['قوة سفلي',[['bsq2',5,'3-5'],['bdl',3,'3'],['lp',3,'8'],['llc',3,'10'],['scm',4,'10']]],
+hyU:['ضخامة علوي',[['idp',4,'10-12'],['lpd',4,'10-12'],['pdk',3,'15'],['mrw',3,'12'],['clr',4,'15'],['ccu2',3,'15'],['tpd',3,'15']]],
+hyL:['ضخامة سفلي',[['hsq',4,'10-12'],['slc',4,'12'],['lex',3,'15'],['dbss',3,'12 لكل رجل'],['scs',4,'15'],['acm',3,'15']]],
+ci:['دائري حرق',[['lp',3,'15'],['cpm',3,'15'],['lpd',3,'15'],['spm',3,'15'],['slc',3,'15'],['btr',3,'30 ث'],['row',1,'10 د']]],
+at:['أداء رياضي',[['pwc',4,'3'],['bxj',4,'5'],['tbd',4,'5'],['sld',4,'20 م'],['mbs',3,'10'],['pal',3,'10 لكل جهة']]],
+co:['لياقة وتحمّل',[['row',1,'15 د'],['btr',5,'30 ث'],['bp',4,'10'],['sld',4,'20 م'],['mbs',4,'12']]],
+mA:['أجهزة أ',[['lp',3,'12'],['cpm',3,'12'],['lpd',3,'12'],['spm',3,'12'],['slc',3,'12'],['acm',3,'15']]],
+mB:['أجهزة ب',[['lex',3,'12'],['ipm',3,'12'],['mrw',3,'12'],['pdk',3,'12'],['llc',3,'12'],['tpd',3,'12']]]};
+const LVN=['','مبتدئ','متوسط','متقدم'];
+/* [المكان، الاسم، النوع، المستوى، الأيام] */
+const SPDEF=[
+['home','جسم كامل بوزن الجسم','وزن الجسم',1,['bwA','bwB','bwC']],['home','جسم كامل بوزن الجسم','وزن الجسم',2,['bwA','bwB','bwC']],['home','جسم كامل بوزن الجسم','وزن الجسم',2,['bwA','bwB','bwC','bwA']],['home','جسم كامل بوزن الجسم','وزن الجسم',3,['bwA','bwB','bwC','bwA','core']],
+['home','علوي وسفلي بوزن الجسم','وزن الجسم',1,['bwU','bwL','bwU','bwL']],['home','علوي وسفلي بوزن الجسم','وزن الجسم',2,['bwU','bwL','bwU','bwL']],['home','علوي وسفلي بوزن الجسم','وزن الجسم',3,['bwU','bwL','bwU','bwL']],['home','علوي وسفلي بوزن الجسم','وزن الجسم',3,['bwU','bwL','core','bwU','bwL','hiA']],
+['home','كارديو وهيت','كارديو',1,['hiA','liss','hiB']],['home','كارديو وهيت','كارديو',2,['hiA','liss','hiB','run']],['home','كارديو وهيت','كارديو',3,['hiA','run','hiB','liss','hiA']],
+['home','حرق دهون: وزن الجسم وكارديو','حرق',1,['bwA','hiA','bwB']],['home','حرق دهون: وزن الجسم وكارديو','حرق',2,['bwA','hiA','bwB','liss']],['home','حرق دهون: وزن الجسم وكارديو','حرق',2,['bwA','hiA','bwB','run','bwC']],['home','حرق دهون: وزن الجسم وكارديو','حرق',3,['bwA','hiA','bwB','hiB','bwC','liss']],
+['home','دمبل جسم كامل','دمبل',1,['dFA','dFB','dFA']],['home','دمبل جسم كامل','دمبل',2,['dFA','dFB','dFA']],['home','دمبل جسم كامل','دمبل',2,['dFA','dFB','dFA','dFB']],
+['home','دمبل علوي وسفلي','دمبل',1,['dUA','dLA','dUB','dLB']],['home','دمبل علوي وسفلي','دمبل',2,['dUA','dLA','dUB','dLB']],['home','دمبل علوي وسفلي','دمبل',3,['dUA','dLA','dUB','dLB']],
+['home','دمبل دفع وسحب وأرجل','دمبل',2,['dPu','dPl','dLg']],['home','دمبل دفع وسحب وأرجل','دمبل',3,['dPu','dPl','dLg','dPu','dPl','dLg']],['home','دمبل وبطن','دمبل',2,['dUA','dLA','core','dUB','dLB']],
+['home','بار البيت: قوة 5×5','بار',1,['b5A','b5B','b5A']],['home','بار البيت: قوة 5×5','بار',2,['b5A','b5B','b5A']],['home','بار البيت: علوي وسفلي','بار',2,['bU','bL','bU','bL']],['home','بار البيت: علوي وسفلي','بار',3,['bU','bL','bU','bL']],
+['home','كيتل بيل','كيتل بيل',1,['kbA','kbB','kbA']],['home','كيتل بيل','كيتل بيل',2,['kbA','kbB','kbA','kbB']],['home','مطاط مقاومة','مطاط',1,['bnA','liss','bnA']],['home','مطاط مقاومة','مطاط',2,['bnA','core','bnA','hiA']],
+['home','إطالة ومرونة','إطالة',1,['stA','stB','stA']],['home','إطالة ومرونة','إطالة',1,['stA','stB','stA','stB','stA']],['home','إطالة ومرونة يومية','إطالة',1,['stA','stB','stA','stB','stA','stB']],
+['home','تركيز على البطن','بطن',2,['core','hiA','core']],['home','بداية من الصفر: مشي ووزن الجسم','مبتدئ',1,['liss','bwA','liss']],['home','بداية من الصفر: مشي ووزن الجسم','مبتدئ',1,['liss','bwA','liss','bwB','liss']],
+['home','دمبل مع إطالة','دمبل',2,['dFA','stA','dFB','stB']],['home','رمضان خفيف','خفيف',1,['bwA','stA','bwB']],
+['gym','دفع وسحب وأرجل (PPL)','ضخامة',1,['puA','plA','lgA','puB','plB','lgB']],['gym','دفع وسحب وأرجل (PPL)','ضخامة',2,['puA','plA','lgA','puB','plB','lgB']],['gym','دفع وسحب وأرجل (PPL)','ضخامة',3,['puA','plA','lgA','puB','plB','lgB']],
+['gym','دفع وسحب وأرجل (3 أيام)','ضخامة',1,['puA','plA','lgA']],['gym','دفع وسحب وأرجل (3 أيام)','ضخامة',2,['puA','plA','lgA']],
+['gym','علوي وسفلي','قوة وضخامة',1,['uA','lA','uB','lB']],['gym','علوي وسفلي','قوة وضخامة',2,['uA','lA','uB','lB']],['gym','علوي وسفلي','قوة وضخامة',3,['uA','lA','uB','lB']],['gym','علوي وسفلي + جسم كامل','قوة وضخامة',2,['uA','lA','uB','lB','fC']],['gym','علوي وسفلي (6 أيام)','قوة وضخامة',3,['uA','lA','uB','lB','uA','lA']],
+['gym','جسم كامل','عام',1,['fA','fB','fC']],['gym','جسم كامل','عام',2,['fA','fB','fC']],['gym','جسم كامل','عام',3,['fA','fB','fC']],['gym','جسم كامل (4 أيام)','عام',2,['fA','fB','fC','fA']],['gym','جسم كامل (5 أيام)','عام',2,['fA','fB','fC','fA','fB']],
+['gym','عضلة لكل يوم (Bro Split)','ضخامة',2,['ch','bk','lgC','sh','ar']],['gym','عضلة لكل يوم (Bro Split)','ضخامة',3,['ch','bk','lgC','sh','ar']],['gym','عضلة لكل يوم (6 أيام)','ضخامة',3,['ch','bk','lgC','sh','ar','lgA']],
+['gym','قوة 5×5','قوة',1,['s5A','s5B','s5A']],['gym','قوة 5×5','قوة',2,['s5A','s5B','s5A']],
+['gym','قوة وضخامة (Powerbuilding)','قوة',2,['pwU','pwL','hyU','hyL']],['gym','قوة وضخامة (Powerbuilding)','قوة',3,['pwU','pwL','hyU','hyL']],
+['gym','ضخامة علوي وسفلي','ضخامة',2,['hyU','hyL','hyU','hyL']],['gym','ضخامة علوي وسفلي','ضخامة',3,['hyU','hyL','hyU','hyL']],
+['gym','أرداف وأرجل','أرداف',1,['gl','uB','gl','uA']],['gym','أرداف وأرجل','أرداف',2,['gl','uB','lgB','uA']],
+['gym','تخصص ذراعين','ذراعان',2,['uA','ar','lA','uB','ar']],['gym','أكتاف عريضة (V-taper)','أكتاف',2,['sh','bk','lgC','sh','ch']],
+['gym','أجهزة للمبتدئ','مبتدئ',1,['mA','mB','mA']],['gym','أجهزة للمبتدئ','مبتدئ',1,['mA','mB','mA','mB']],
+['gym','دائري لحرق الدهون','حرق',1,['ci','co','ci']],['gym','دائري لحرق الدهون','حرق',2,['ci','co','ci','fB']],['gym','دائري لحرق الدهون','حرق',3,['ci','co','fA','ci','co']],
+['gym','أداء رياضي','رياضي',2,['at','uA','at','lB']],['gym','أداء رياضي','رياضي',3,['at','uA','at','lB']],
+['gym','قوة ولياقة (6 أيام)','متقدم',3,['puA','plA','lgA','co','uB','lB']],['gym','صدر وظهر','ضخامة',2,['ch','bk','lgC','uB']],['gym','تركيز على الأرجل','أرجل',2,['lgA','uA','lgB','gl']],
+['gym','دفع وسحب وأرجل + كارديو','ضخامة',2,['puA','plA','lgA','co','uB']],['gym','دائري سريع 45 دقيقة','عام',2,['fA','ci','fB']]];
+const SPROGS=SPDEF.map((d,i)=>({id:(d[0]==='home'?'h':'g')+(i+1),pl:d[0],n:d[1],ty:d[2],lv:d[3],days:d[4].map(k=>({n:SPB[k][0],ex:SPB[k][1].map(([id,s,r])=>[id,Math.max(1,s+(s>1?d[3]-2:0)),r])}))}));
+
+/* ===== الرياضة: أدوات أولاً، ثم تمرين اليوم من برنامجك، ثم البرامج، ثم كل التمارين ===== */
+const WDN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const WDDEF={3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[6,0,1,2,3,4]};
+function SPST(){G.sp=Object.assign({pid:'zw',wd:null},G.sp||{});return G.sp}
+function allProgs(){return SPROGS.concat(G.myProgs||[])}
+const progById=id=>allProgs().find(p=>p.id===id);
+const exName=id=>{const e=EXDB[id];return e?e.ar:id};
+function exVideo(id){const f=EXFIG[id];if(f&&JV[f])return[JV[f][0],JV[f][1]];const e=EXDB[id];return['https://www.youtube.com/@BuffDudes/search?query='+encodeURIComponent(e?e.en:id),'Buff Dudes']}
+/* اليوم في البرنامج المثبّت */
+function spToday(){const s=SPST(),p=progById(s.pid);if(!p)return null;const wd=s.wd||WDDEF[Math.min(6,Math.max(3,p.days.length))]||[0,2,4],dw=D.getDay(),i=wd.indexOf(dw);
+  if(i<0){let k=1;while(k<8&&wd.indexOf((dw+k)%7)<0)k++;return{p,rest:true,next:WDN[(dw+k)%7],nextDay:p.days[wd.indexOf((dw+k)%7)%p.days.length]}}
+  return{p,rest:false,di:i%p.days.length,day:p.days[i%p.days.length]}}
+/* سجل جلسة اليوم */
+function SS(){S.sp=Object.assign({ex:{},free:[],t0:null,done:false},S.sp||{});return S.sp}
+
+/* ========== الأدوات: ساعة إيقاف، مؤقّت، جولات، عدّاد ========== */
+const TL=Object.assign({tab:'sw',sw:{run:false,t0:0,acc:0,laps:[]},tm:{run:false,end:0,left:90,dur:90},iv:{run:false,work:40,rest:20,rounds:8,t0:0,ph:'work',r:1,done:false},cnt:0},ls.get('yawmi:tools',{}));
+const saveTL=()=>ls.set('yawmi:tools',TL);
+const mmss=ms=>{ms=Math.max(0,ms);const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+function swNow(){const w=TL.sw;return w.acc+(w.run?Date.now()-w.t0:0)}
+function ivState(){const v=TL.iv;if(!v.run)return v;const cyc=(v.work+v.rest)*1000,el=Date.now()-v.t0,r=Math.floor(el/cyc)+1;if(r>v.rounds)return Object.assign({},v,{ph:'end',r:v.rounds,left:0});const inC=el%cyc,ph=inC<v.work*1000?'work':'rest';return Object.assign({},v,{ph,r,left:ph==='work'?v.work*1000-inC:cyc-inC})}
+let lastPh='',tmFired=false;
+function toolsTick(){const box=$('#spTools');if(!box||!box.isConnected)return;const d=box.querySelector('.tdig');if(!d)return;
+  if(TL.tab==='sw')d.textContent=mmss(swNow());
+  else if(TL.tab==='tm'){const left=TL.tm.run?TL.tm.end-Date.now():TL.tm.left*1000;d.textContent=mmss(Math.ceil(Math.max(0,left)/1000)*1000);
+    if(TL.tm.run&&left<=0&&!tmFired){tmFired=true;TL.tm.run=false;TL.tm.left=TL.tm.dur;saveTL();try{chime('');navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}toast('انتهى الوقت');drawTools()}}
+  else if(TL.tab==='iv'){const s=ivState();d.textContent=s.run?mmss(Math.ceil(s.left/1000)*1000):mmss(TL.iv.work*1000);const ph=box.querySelector('.tph');if(ph)ph.textContent=s.run?(s.ph==='end'?'انتهت الجولات':(s.ph==='work'?'تمرين':'راحة')+' · الجولة '+s.r+' من '+s.rounds):'جاهز';
+    box.classList.toggle('rest',s.run&&s.ph==='rest');if(s.run&&s.ph!==lastPh){if(lastPh)try{chime(s.ph==='work'?'':'pre');navigator.vibrate&&navigator.vibrate(200)}catch(e){}lastPh=s.ph}if(s.run&&s.ph==='end'){TL.iv.run=false;saveTL();lastPh='';toast('أحسنت، خلصت الجولات');drawTools()}}}
+setInterval(toolsTick,200);
+function drawTools(){const box=$('#spTools');if(!box)return;const t=TL.tab;
+  const tabs=[['sw','ساعة إيقاف','clock'],['tm','مؤقّت','timer'],['iv','جولات','activity'],['ct','عدّاد','plus']].map(([k,n,i])=>`<button type="button" data-tt="${k}" class="${t===k?'on':''}">${I(i)}<span>${n}</span></button>`).join('');
+  let body='';
+  if(t==='sw'){const w=TL.sw;body=`<div class="tdig">${mmss(swNow())}</div><div class="tbtns"><button type="button" class="tbig${w.run?' pause':''}" data-tw="${w.run?'pause':'start'}">${w.run?'إيقاف مؤقت':'ابدأ'}</button><button type="button" class="tsec" data-tw="lap" ${w.run?'':'disabled'}>لفّة</button><button type="button" class="tsec" data-tw="reset">تصفير</button></div>${w.laps.length?`<ol class="laps">${w.laps.slice(-5).map((l,i)=>`<li><span>لفّة ${w.laps.length-Math.min(5,w.laps.length)+i+1}</span><b>${mmss(l)}</b></li>`).join('')}</ol>`:''}`}
+  else if(t==='tm'){const m=TL.tm;body=`<div class="tdig">${mmss((m.run?Math.max(0,m.end-Date.now()):m.left*1000))}</div><div class="tpre">${[30,45,60,90,120,180,300].map(s=>`<button type="button" data-tp="${s}" class="${m.dur===s?'on':''}">${s<60?s+' ث':s/60+' د'}</button>`).join('')}</div><div class="tbtns"><button type="button" class="tbig${m.run?' pause':''}" data-tm="${m.run?'pause':'start'}">${m.run?'إيقاف مؤقت':'ابدأ'}</button><button type="button" class="tsec" data-tm="+30">+30 ث</button><button type="button" class="tsec" data-tm="reset">تصفير</button></div>`}
+  else if(t==='iv'){const v=TL.iv,f=(k,n,step,mn)=>`<label><span>${n}</span><span class="stp"><button type="button" data-iv="${k}" data-d="${-step}">−</button><b>${v[k]}${k==='rounds'?'':' ث'}</b><button type="button" data-iv="${k}" data-d="${step}">+</button></span></label>`;
+    body=`<div class="tph">جاهز</div><div class="tdig">${mmss(v.work*1000)}</div>${v.run?'':`<div class="ivset">${f('work','تمرين',5)}${f('rest','راحة',5)}${f('rounds','جولات',1)}</div>`}<div class="tbtns"><button type="button" class="tbig${v.run?' pause':''}" data-ivr="${v.run?'stop':'start'}">${v.run?'أوقف':'ابدأ الجولات'}</button></div>`}
+  else{body=`<div class="tdig cnt">${TL.cnt}</div><p class="tnote">عدّاد للمجموعات أو الجولات أو العدّات</p><div class="tbtns"><button type="button" class="tbig" data-ct="1">+1</button><button type="button" class="tsec" data-ct="-1">−1</button><button type="button" class="tsec" data-ct="0">تصفير</button></div>`}
+  box.innerHTML=`<div class="ttabs">${tabs}</div><div class="tbody">${body}</div>`;toolsTick()}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#spTools'))return;
+  const tt=t.closest('[data-tt]');if(tt){TL.tab=tt.dataset.tt;saveTL();drawTools();return}
+  const w=t.closest('[data-tw]');if(w){const s=TL.sw,a=w.dataset.tw;if(a==='start'){s.run=true;s.t0=Date.now()}else if(a==='pause'){s.acc=swNow();s.run=false}else if(a==='lap'){s.laps.push(swNow())}else{s.run=false;s.acc=0;s.laps=[]}saveTL();drawTools();return}
+  const tp=t.closest('[data-tp]');if(tp){TL.tm.dur=TL.tm.left=+tp.dataset.tp;TL.tm.run=false;saveTL();drawTools();return}
+  const tm=t.closest('[data-tm]');if(tm){const m=TL.tm,a=tm.dataset.tm;if(a==='start'){m.end=Date.now()+m.left*1000;m.run=true;tmFired=false}else if(a==='pause'){m.left=Math.ceil(Math.max(0,m.end-Date.now())/1000);m.run=false}else if(a==='+30'){if(m.run)m.end+=30000;else m.left+=30}else{m.run=false;m.left=m.dur}saveTL();drawTools();return}
+  const iv=t.closest('[data-iv]');if(iv){const v=TL.iv,k=iv.dataset.iv;v[k]=Math.max(k==='rounds'?1:5,Math.min(k==='rounds'?50:600,v[k]+(+iv.dataset.d)));saveTL();drawTools();return}
+  const ir=t.closest('[data-ivr]');if(ir){const v=TL.iv;if(ir.dataset.ivr==='start'){v.run=true;v.t0=Date.now();lastPh=''}else v.run=false;saveTL();drawTools();return}
+  const ct=t.closest('[data-ct]');if(ct){const d=+ct.dataset.ct;TL.cnt=d===0?0:Math.max(0,TL.cnt+d);saveTL();try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}drawTools()}});
+/* بدء مؤقت الراحة من أي مكان */
+function startRest(sec){TL.tab='tm';TL.tm.dur=TL.tm.left=sec;TL.tm.end=Date.now()+sec*1000;TL.tm.run=true;tmFired=false;saveTL();drawTools()}
+
+/* ========== تمرين اليوم من برنامجك ========== */
+function drawToday(){const box=$('#spToday');if(!box)return;const s=SPST(),st=spToday(),ss=SS();
+  const v=$('#v-gym');if(v)v.classList.toggle('spx',s.pid!=='zw');
+  if(s.pid==='zw'){box.innerHTML=`<div class="spact"><span>برنامجك: برنامج زوّادة الأساسي</span><button type="button" class="fmore" data-gp2="prog">غيّره</button></div>${freeList()}`;return}
+  if(!st){box.innerHTML='';return}
+  const pin=`<div class="spact"><span>${I('pushpin')} ${esc(st.p.n)} · ${LVN[st.p.lv]||''}</span><button type="button" class="fmore" data-gp2="prog">غيّره</button></div>`;
+  if(st.rest){box.innerHTML=pin+`<div class="sprest">${I('moon')}<div><b>اليوم راحة</b><span>تمرينك الجاي يوم ${st.next}: ${esc(st.nextDay.n)}. امشِ شوي وتمدد.</span></div></div>${freeList()}`;return}
+  const rows=st.day.ex.map(([id,sets,reps],k)=>{const e=EXDB[id]||{ar:id,en:''},lg=(ss.ex[id]||[]),dn=lg.filter(x=>x&&x.d).length;
+    return`<div class="spx-ex${ss.open===id?' open':''}" data-se="${id}"><button type="button" class="spx-h" data-seo="${id}"><span class="n">${k+1}</span><span class="t"><b>${esc(e.ar)}</b><small>${esc(e.en)} · ${sets} × ${esc(String(reps))}</small></span><span class="c${dn>=sets?' ok':''}">${dn>=sets?I('check'):dn+'/'+sets}</span></button>
+    <div class="spx-b">${Array.from({length:sets},(_,i)=>{const x=lg[i]||{};return`<div class="spset"><span>${i+1}</span><input type="number" inputmode="decimal" placeholder="كغ" value="${x.k??''}" data-sk="${id}:${i}:k" aria-label="الوزن"><input type="number" inputmode="numeric" placeholder="${/\d/.test(reps)?String(reps).match(/\d+/)[0]:'عدّات'}" value="${x.r??''}" data-sk="${id}:${i}:r" aria-label="العدّات"><button type="button" class="spck${x.d?' on':''}" data-sd="${id}:${i}" aria-label="أنهيت المجموعة">${I('check')}</button></div>`}).join('')}
+    <a class="pill sm" href="${exVideo(id)[0]}" target="_blank" rel="noopener">${I('play')} شرح بالفيديو · ${exVideo(id)[1]}</a></div></div>`}).join('');
+  const tot=st.day.ex.reduce((a,x)=>a+x[1],0),dn=st.day.ex.reduce((a,[id,s])=>a+Math.min(s,(ss.ex[id]||[]).filter(x=>x&&x.d).length),0);
+  box.innerHTML=pin+`<div class="sptd"><div class="sptd-h"><small>${WDN[D.getDay()]} · ${esc(st.p.n)}</small><h3>${esc(st.day.n)}</h3><span>${st.day.ex.length} تمارين · ${tot} مجموعة</span><div class="xpbar"><i style="width:${tot?dn/tot*100:0}%"></i></div></div>${rows}</div>${freeList()}`}
+function freeList(){const ss=SS();if(!ss.free.length)return`<button type="button" class="spfree" data-gp2="lib">${I('plus')} سجّل تمرين حر من المكتبة</button>`;
+  return`<div class="spfl"><h4>تمارين أضفتها اليوم</h4>${ss.free.map((f,i)=>`<div class="spfi"><b>${esc(exName(f.id))}</b><span>${f.sets} مجموعات${f.k?' · '+f.k+' كغ':''}${f.r?' × '+f.r:''}</span><button type="button" class="mdel" data-frd="${i}" aria-label="احذف">${I('plus')}</button></div>`).join('')}<button type="button" class="spfree" data-gp2="lib">${I('plus')} أضف تمرين</button></div>`}
+document.addEventListener('click',e=>{const t=e.target;
+  const g2=t.closest('[data-gp2]');if(g2){setGymPane(g2.dataset.gp2);window.scrollTo({top:0,behavior:'smooth'});return}
+  const o=t.closest('[data-seo]');if(o){const ss=SS();ss.open=ss.open===o.dataset.seo?null:o.dataset.seo;drawToday();return}
+  const sd=t.closest('[data-sd]');if(sd){const[id,i]=sd.dataset.sd.split(':'),ss=SS();ss.ex[id]=ss.ex[id]||[];const x=ss.ex[id][+i]=ss.ex[id][+i]||{};x.d=!x.d;if(!ss.t0)ss.t0=Date.now();save();drawToday();if(x.d){startRest(90);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}return}
+  const fr=t.closest('[data-frd]');if(fr){SS().free.splice(+fr.dataset.frd,1);save();drawToday();return}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sk;if(!k)return;const[id,i,f]=k.split(':'),ss=SS();ss.ex[id]=ss.ex[id]||[];const x=ss.ex[id][+i]=ss.ex[id][+i]||{};x[f]=e.target.value===''?null:+e.target.value;if(!ss.t0)ss.t0=Date.now();save()});
+
+/* ========== البرامج: 40 بيت، 40 جيم، وبرامجي ========== */
+let PTAB='home',PDAYS=0;
+function drawProgs(){const box=$('#spProgs');if(!box)return;const s=SPST();
+  const list=PTAB==='mine'?(G.myProgs||[]):SPROGS.filter(p=>p.pl===PTAB&&(!PDAYS||p.days.length===PDAYS));
+  box.innerHTML=`<div class="sph"><h3>البرامج</h3><button type="button" class="pill pri" data-sheet="spbuild">${I('pencil')} صمّم برنامجك</button></div>
+  <div class="seg sptabs"><button type="button" data-pt="home" class="${PTAB==='home'?'on':''}">البيت (40)</button><button type="button" data-pt="gym" class="${PTAB==='gym'?'on':''}">الجيم (40)</button><button type="button" data-pt="mine" class="${PTAB==='mine'?'on':''}">برامجي (${(G.myProgs||[]).length})</button></div>
+  ${PTAB==='mine'?'':`<div class="fcats spdays">${[0,3,4,5,6].map(d=>`<button type="button" data-pd="${d}" class="${PDAYS===d?'on':''}"><span>${d?d+' أيام':'كل الأيام'}</span></button>`).join('')}</div>`}
+  ${s.pid!=='zw'?'':`<div class="spcur">${I('pushpin')} المثبّت الآن: برنامج زوّادة الأساسي (4 أيام)</div>`}
+  <div class="spgrid">${list.map(p=>`<button type="button" class="spcard${s.pid===p.id?' on':''}" data-sheet="spp:${p.id}"><span class="spt">${esc(p.ty||'مخصص')}</span><b>${esc(p.n)}</b><span class="spm">${p.days.length} أيام · ${LVN[p.lv]||'مخصص'}</span><span class="spd">${p.days.map(d=>esc(d.n)).slice(0,4).join(' · ')}${p.days.length>4?'…':''}</span>${s.pid===p.id?`<i class="spon">${I('pushpin')} مثبّت</i>`:''}</button>`).join('')||'<p class="note">ما عندك برامج بعد. اضغط «صمّم برنامجك».</p>'}</div>`}
+document.addEventListener('click',e=>{const t=e.target;const pt=t.closest('[data-pt]');if(pt){PTAB=pt.dataset.pt;drawProgs();return}const pd=t.closest('[data-pd]');if(pd){PDAYS=+pd.dataset.pd;drawProgs();return}});
+/* ورقة البرنامج */
+function drawProgSheet(B,id){const p=progById(id);if(!p){closeSheet();return}const s=SPST(),on=s.pid===id,n=p.days.length,wd=(on&&s.wd)||WDDEF[Math.min(6,Math.max(3,n))]||[0,2,4];
+  $('#shT').textContent=p.n;
+  B.innerHTML=`<p class="note">${esc(p.ty||'برنامج مخصص')} · ${n} أيام في الأسبوع · ${LVN[p.lv]||'مخصص'}${p.pl==='home'?' · في البيت':p.pl==='gym'?' · في الجيم':''}</p>
+  <h4>أيام التمرين (اختر ${n})</h4><div class="spwd">${WDN.map((d,i)=>`<button type="button" data-wd="${i}" class="${wd.includes(i)?'on':''}">${d}</button>`).join('')}</div>
+  ${p.days.map((d,k)=>`<div class="sppd"><h4>اليوم ${k+1}: ${esc(d.n)}</h4><ol>${d.ex.map(([x,st,r])=>`<li><b>${esc(exName(x))}</b><small>${esc((EXDB[x]||{}).en||'')}</small><span>${st} × ${esc(String(r))}</span></li>`).join('')}</ol></div>`).join('')}
+  <div class="chips sppbtn"><button type="button" class="pill pri big" data-pin="${id}">${I('pushpin')} ${on?'محدّث: احفظ الأيام':'ثبّت هذا البرنامج'}</button>${on?`<button type="button" class="pill" data-pin="zw">ارجع لبرنامج زوّادة</button>`:''}${String(id)[0]==='u'?`<button type="button" class="pill" data-sheet="spbuild:${id}">${I('pencil')} عدّل</button><button type="button" class="pill" data-pdel="${id}">احذف</button>`:''}</div>`;
+  B.dataset.wdsel=JSON.stringify(wd)}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#shB'))return;
+  const w=t.closest('button[data-wd]');if(w){const B=$('#shB');let wd=JSON.parse(B.dataset.wdsel||'[]');const i=+w.dataset.wd;wd=wd.includes(i)?wd.filter(x=>x!==i):wd.concat(i).sort((a,b)=>a-b);B.dataset.wdsel=JSON.stringify(wd);w.classList.toggle('on');return}
+  const pn=t.closest('[data-pin]');if(pn){const id=pn.dataset.pin,s=SPST();if(id==='zw'){s.pid='zw';s.wd=null}else{const p=progById(id),wd=JSON.parse($('#shB').dataset.wdsel||'[]');if(wd.length<1){toast('اختر أيام التمرين');return}s.pid=id;s.wd=wd;if(wd.length!==p.days.length)toast('رح نوزّع '+p.days.length+' أيام البرنامج على '+wd.length+' أيام بالترتيب')}
+    saveG();closeSheet();drawToday();drawProgs();setGymPane('today');celebrate(id==='zw'?'رجعنا لبرنامج زوّادة':'ثبّتنا برنامجك، شوفه بتمرين اليوم');return}
+  const pdl=t.closest('[data-pdel]');if(pdl){G.myProgs=(G.myProgs||[]).filter(p=>p.id!==pdl.dataset.pdel);if(SPST().pid===pdl.dataset.pdel)SPST().pid='zw';saveG();closeSheet();drawProgs();drawToday();return}},true);
+
+/* ========== صمّم برنامجك ========== */
+let BLD=null,BLDQ='',BLDD=0;
+function drawBuild(B,id){if(!BLD||BLD._for!==id){const p=id&&progById(id);BLD=p?JSON.parse(JSON.stringify(p)):{id:'u'+Date.now().toString(36),n:'برنامجي',pl:'custom',ty:'مخصص',lv:0,days:[{n:'اليوم 1',ex:[]},{n:'اليوم 2',ex:[]},{n:'اليوم 3',ex:[]}]};BLD._for=id;BLDD=0}
+  $('#shT').textContent=id?'عدّل برنامجك':'صمّم برنامجك';const d=BLD.days[BLDD],q=norm(BLDQ);
+  const res=q?Object.values(EXDB).filter(e=>norm(e.ar+' '+e.en+' '+EXCAT[e.cat]+' '+EXMUS[e.m]).includes(q)).slice(0,30):[];
+  B.innerHTML=`<div class="row"><label for="bldN">اسم البرنامج</label><input id="bldN" class="in" value="${esc(BLD.n)}"></div>
+  <h4>كم يوم بالأسبوع؟</h4><div class="seg spnd">${[2,3,4,5,6,7].map(n=>`<button type="button" data-bn="${n}" class="${BLD.days.length===n?'on':''}">${n}</button>`).join('')}</div>
+  <div class="fcats bldd">${BLD.days.map((x,i)=>`<button type="button" data-bd="${i}" class="${BLDD===i?'on':''}"><span>${esc(x.n)} (${x.ex.length})</span></button>`).join('')}</div>
+  <div class="row"><label for="bldDn">اسم اليوم</label><input id="bldDn" class="in" value="${esc(d.n)}"></div>
+  <ol class="bldl">${d.ex.map(([x,s,r],i)=>`<li><b>${esc(exName(x))}</b><span class="stp"><button type="button" data-bs="${i}" data-d="-1">−</button><b>${s}</b><button type="button" data-bs="${i}" data-d="1">+</button></span><input class="in" value="${esc(String(r))}" data-br="${i}" aria-label="العدّات"><button type="button" class="mdel" data-bx="${i}" aria-label="احذف">${I('plus')}</button></li>`).join('')||'<li class="note">ما في تمارين بهاليوم. ابحث وأضف من تحت.</li>'}</ol>
+  <input class="in" id="bldQ" placeholder="ابحث تمرين: squat، ضغط، دمبل، صدر…" value="${esc(BLDQ)}" style="width:100%">
+  <div class="bldr">${res.map(e=>`<button type="button" data-ba="${e.id}"><b>${esc(e.ar)}</b><small>${esc(e.en)} · ${EXCAT[e.cat]}</small>${I('plus')}</button>`).join('')}</div>
+  <button type="button" class="pill pri big" id="bldSave" style="width:100%;margin-top:12px">${I('check')} احفظ البرنامج</button>`}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#shB')||!BLD)return;const d=BLD.days[BLDD];
+  const bn=t.closest('[data-bn]');if(bn){const n=+bn.dataset.bn;while(BLD.days.length<n)BLD.days.push({n:'اليوم '+(BLD.days.length+1),ex:[]});BLD.days.length=n;BLDD=Math.min(BLDD,n-1);drawSheet();return}
+  const bd=t.closest('[data-bd]');if(bd){BLDD=+bd.dataset.bd;drawSheet();return}
+  const ba=t.closest('[data-ba]');if(ba){d.ex.push([ba.dataset.ba,3,'10']);toast('أضفنا '+exName(ba.dataset.ba));drawSheet();return}
+  const bs=t.closest('[data-bs]');if(bs){const x=d.ex[+bs.dataset.bs];x[1]=Math.max(1,Math.min(10,x[1]+(+bs.dataset.d)));drawSheet();return}
+  const bx=t.closest('[data-bx]');if(bx){d.ex.splice(+bx.dataset.bx,1);drawSheet();return}
+  if(t.closest('#bldSave')){if(!BLD.days.some(x=>x.ex.length)){toast('أضف تمرين واحد على الأقل');return}const p=JSON.parse(JSON.stringify(BLD));delete p._for;G.myProgs=(G.myProgs||[]).filter(x=>x.id!==p.id).concat(p);saveG();BLD=null;PTAB='mine';closeSheet();drawProgs();celebrate('حفظنا برنامجك');setTimeout(()=>openSheet('spp:'+p.id),400)}},true);
+document.addEventListener('input',e=>{if(!BLD)return;const id=e.target.id;if(id==='bldN')BLD.n=e.target.value;else if(id==='bldDn')BLD.days[BLDD].n=e.target.value;else if(e.target.dataset.br!=null)BLD.days[BLDD].ex[+e.target.dataset.br][2]=e.target.value;
+  else if(id==='bldQ'){BLDQ=e.target.value;clearTimeout(drawBuild._t);drawBuild._t=setTimeout(()=>{const c=e.target.selectionStart;drawSheet();const n=$('#bldQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}},200)}});
+
+/* ========== كل التمارين ========== */
+let XC='all',XQ='';
+function drawExAll(){const box=$('#spAll');if(!box)return;const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||norm(e.ar+' '+e.en+' '+EXMUS[e.m]+' '+EXCAT[e.cat]).includes(q)));
+  box.innerHTML=`<div class="sph"><h3>كل التمارين <small>${Object.keys(EXDB).length} تمرين</small></h3></div>
+  <input class="in" id="xQ" placeholder="ابحث بالعربي أو English: squat، صدر، دمبل…" value="${esc(XQ)}" style="width:100%">
+  <div class="fcats">${[['all','الكل'],...Object.entries(EXCAT),...Object.entries(EXMUS).filter(([k])=>!['cardio','mob','full'].includes(k))].map(([k,n])=>`<button type="button" data-xc="${k}" class="${XC===k?'on':''}"><span>${n}</span></button>`).join('')}</div>
+  <div class="xlist">${L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small>${esc(e.en)}</small></span><span class="xm">${EXCAT[e.cat]} · ${EXMUS[e.m]}</span></button>`).join('')||'<p class="note">لا نتائج.</p>'}</div>`}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-xc]');if(x){XC=x.dataset.xc;drawExAll()}});
+document.addEventListener('input',e=>{if(e.target.id==='xQ'){XQ=e.target.value;clearTimeout(drawExAll._t);drawExAll._t=setTimeout(()=>{const c=e.target.selectionStart;drawExAll();const n=$('#xQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}},200)}});
+function drawExSheet(B,id){const e=EXDB[id];if(!e){closeSheet();return}$('#shT').textContent=e.ar;const f=EXFIG[id]&&EXL[EXFIG[id]],v=exVideo(id);
+  B.innerHTML=`<p class="xen">${esc(e.en)}</p><p class="note">${EXCAT[e.cat]} · ${EXMUS[e.m]}</p>${f?`<div class="bigfig">${figure(f,true,true)}</div>`:''}
+  ${f&&f.tips?`<ol class="steps">${f.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${f.err?`<p class="note"><b>خطأ شائع:</b> ${esc(f.err)}</p>`:''}`:''}
+  <a class="pill pri big" href="${v[0]}" target="_blank" rel="noopener" style="width:100%;justify-content:center">${I('play')} شاهد الشرح بالفيديو · ${v[1]}</a>
+  <h4>سجّله لتمرين اليوم</h4><div class="xlog"><label>مجموعات<input type="number" id="xlS" value="3" min="1" inputmode="numeric"></label><label>وزن (كغ)<input type="number" id="xlK" inputmode="decimal" placeholder="اختياري"></label><label>عدّات<input type="number" id="xlR" inputmode="numeric" placeholder="10"></label></div>
+  <button type="button" class="pill big" id="xlAdd" data-x="${id}" style="width:100%">${I('plus')} أضف لتمرين اليوم</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#xlAdd');if(!b)return;const ss=SS();ss.free.push({id:b.dataset.x,sets:+($('#xlS')||{}).value||3,k:+($('#xlK')||{}).value||null,r:+($('#xlR')||{}).value||null});if(!ss.t0)ss.t0=Date.now();save();closeSheet();setGymPane('today');drawToday();toast('أضفناه لتمرين اليوم')},true);
+
+/* ========== الأوراق ========== */
+{const ds=drawSheet;drawSheet=function(){if(SH&&String(SH).startsWith('spp:')){drawProgSheet($('#shB'),SH.slice(4));return}if(SH&&String(SH).startsWith('spx:')){drawExSheet($('#shB'),SH.slice(4));return}
+  if(SH==='spbuild'||(SH&&String(SH).startsWith('spbuild:'))){drawBuild($('#shB'),SH.includes(':')?SH.split(':')[1]:null);return}if(SH==='spdone'){drawDone($('#shB'));return}ds()}}
+
+/* ========== تركيب الصفحة ========== */
+function sportMount(){const v=$('#v-gym');if(!v||$('#spTools'))return;const grid=v.querySelector('.grid2');
+  const top=document.createElement('div');top.className='sptop';top.dataset.pane='today';top.innerHTML=`<div class="glass card sptools" id="spTools"></div><div id="spToday"></div><button type="button" class="spfin" id="spFin">${I('trophy')} خلصت تمارين اليوم · اعرض النتيجة</button>`;grid.before(top);
+  const pr=document.createElement('div');pr.className='glass card';pr.id='spProgs';pr.dataset.pane='prog';grid.before(pr);
+  const al=document.createElement('div');al.className='glass card';al.id='spAll';al.dataset.pane='lib';grid.before(al);
+  ['#gHero'].forEach(s=>{const x=$(s);if(x)x.dataset.legacy='1'});['gPlace','gEx'].forEach(i=>{const x=$('#'+i);const c=x&&x.closest('.glass.card');if(c)c.dataset.legacy='1'});
+  const lc=$('#lib');const lcc=lc&&lc.closest('.glass.card');if(lcc)lcc.dataset.pane='none';
+  drawTools();drawToday();drawProgs();drawExAll()}
+{const g0=go;go=function(v){g0(v);if(v==='gym'||v==='health'){sportMount();drawToday()}}}
+setTimeout(()=>{try{sportMount()}catch(e){}},700);
+/* ========== نهاية التمرين: بطاقة نتيجة فخمة للمشاركة ========== */
+function workoutSummary(){const ss=SS(),s=SPST(),rows=[];let sets=0,vol=0;
+  const add=(id,arr)=>{const d=(arr||[]).filter(x=>x&&x.d);if(!d.length)return;let best=null;d.forEach(x=>{sets++;if(x.k&&x.r)vol+=x.k*x.r;if(!best||(x.k||0)*(x.r||0)>(best.k||0)*(best.r||0))best=x});rows.push({n:exName(id),en:(EXDB[id]||{}).en||'',sets:d.length,best})};
+  if(s.pid==='zw'){try{dayEx(GV||S.wt).forEach(e=>{const d=(S.w[e.id]||[]).filter(x=>x&&x.d);if(!d.length)return;let best=null;d.forEach(x=>{sets++;if(x.k&&x.r)vol+=x.k*x.r;if(!best||(x.k||0)*(x.r||0)>(best.k||0)*(best.r||0))best=x});rows.push({n:e.ar,en:e.en,sets:d.length,best})})}catch(e){}}
+  else Object.keys(ss.ex).forEach(id=>add(id,ss.ex[id]));
+  ss.free.forEach(f=>{sets+=f.sets;if(f.k&&f.r)vol+=f.k*f.r*f.sets;rows.push({n:exName(f.id),en:(EXDB[f.id]||{}).en||'',sets:f.sets,best:{k:f.k,r:f.r}})});
+  const dur=ss.t0?Math.max(1,Math.round(((ss.t1||Date.now())-ss.t0)/6e4)):Math.round(swNow()/6e4);
+  const st=spToday(),title=s.pid==='zw'?(()=>{try{return'تمرين '+prog().find(p=>p.id===(GV||S.wt)).n}catch(e){return'تمرين اليوم'}})():st&&!st.rest?st.day.n:'تمرين حر';
+  return{rows,sets,vol:Math.round(vol),dur,title,prog:s.pid==='zw'?'برنامج زوّادة':(progById(s.pid)||{}).n||''}}
+async function drawCard(sm){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');try{await document.fonts.load('800 60px Alx');await document.fonts.load('500 30px Alx')}catch(e){}
+  const F=(w,s)=>`${w} ${s}px Alx, Alexandria, sans-serif`;x.fillStyle='#18181b';x.fillRect(0,0,W,H);
+  /* شبكة خاتم خفيفة */
+  x.save();x.strokeStyle='rgba(255,255,255,.045)';x.lineWidth=2;for(let gy=-40;gy<H+80;gy+=120)for(let gx=-40;gx<W+80;gx+=120){x.beginPath();x.moveTo(gx,gy-42);x.lineTo(gx+42,gy);x.lineTo(gx,gy+42);x.lineTo(gx-42,gy);x.closePath();x.stroke();x.strokeRect(gx-30,gy-30,60,60)}x.restore();
+  const g=x.createRadialGradient(W*.8,120,40,W*.8,120,700);g.addColorStop(0,'rgba(212,164,92,.22)');g.addColorStop(1,'rgba(212,164,92,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.direction='rtl';x.textAlign='right';x.fillStyle='#d4a45c';x.font=F(700,30);x.fillText(dname(D,{weekday:'long',day:'numeric',month:'long'}),W-80,130);
+  x.fillStyle='#fff';x.font=F(800,78);x.fillText(sm.title,W-80,225);x.fillStyle='rgba(255,255,255,.55)';x.font=F(500,32);x.fillText(sm.prog,W-80,280);
+  const stats=[[sm.dur+' د','المدة'],[String(sm.sets),'مجموعة'],[sm.vol?sm.vol.toLocaleString('en')+' كغ':'—','الحجم الكلي'],[String(sm.rows.length),'تمرين']];
+  stats.forEach((s,i)=>{const bw=(W-160-3*20)/4,bx=W-80-(i+1)*bw-i*20,by=330;x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.roundRect(bx,by,bw,150,28);x.fill();x.strokeStyle='rgba(255,255,255,.10)';x.stroke();
+    x.textAlign='center';x.fillStyle='#fff';x.font=F(800,46);x.fillText(s[0],bx+bw/2,by+78);x.fillStyle='rgba(255,255,255,.55)';x.font=F(500,26);x.fillText(s[1],bx+bw/2,by+122)});
+  x.textAlign='right';let y=560;sm.rows.slice(0,8).forEach((r,i)=>{x.fillStyle=i%2?'rgba(255,255,255,.03)':'rgba(255,255,255,.06)';x.beginPath();x.roundRect(80,y-50,W-160,86,22);x.fill();
+    x.fillStyle='#fff';x.font=F(700,34);x.fillText(r.n,W-110,y);x.fillStyle='rgba(255,255,255,.45)';x.font=F(500,22);x.textAlign='right';x.fillText(r.en,W-110,y+28);
+    x.textAlign='left';x.fillStyle='#d4a45c';x.font=F(700,30);x.fillText(r.sets+' × '+(r.best&&r.best.k?r.best.k+' كغ':'')+(r.best&&r.best.r?' × '+r.best.r:''),110,y+8);x.textAlign='right';y+=100});
+  if(sm.rows.length>8){x.fillStyle='rgba(255,255,255,.5)';x.font=F(500,26);x.fillText('و'+(sm.rows.length-8)+' تمارين أخرى',W-110,y);}
+  x.fillStyle='rgba(255,255,255,.08)';x.fillRect(80,H-150,W-160,2);x.fillStyle='#fff';x.font=F(800,52);x.fillText('زوّادة',W-80,H-70);
+  let si=0;try{si=streakInfo().n}catch(e){}x.textAlign='left';x.fillStyle='rgba(255,255,255,.6)';x.font=F(500,28);x.fillText(si?'سلسلة '+si+' يوم':'كل يوم خطوة',80,H-80);
+  return c}
+async function drawDone(B){$('#shT').textContent='نتيجة تمرين اليوم';const sm=workoutSummary();
+  if(!sm.rows.length){B.innerHTML='<p class="note">ما سجّلت أي مجموعة اليوم بعد. علّم المجموعات ✓ أو أضف تمرين حر، وبعدها اعرض النتيجة.</p>';return}
+  B.innerHTML='<p class="note">جاري تجهيز البطاقة…</p>';const c=await drawCard(sm);const url=c.toDataURL('image/png');
+  B.innerHTML=`<img src="${url}" class="spcardimg" alt="نتيجة التمرين"><div class="chips spshare"><button type="button" class="pill pri big" id="spShare">${I('share')} شارك</button><button type="button" class="pill big" id="spSave">${I('download')} احفظ الصورة</button></div>`;
+  $('#spShare').onclick=()=>c.toBlob(async b=>{const f=new File([b],'تمرين-زوادة.png',{type:'image/png'}),txt=`${sm.title} · ${sm.dur} د · ${sm.sets} مجموعة${sm.vol?' · '+sm.vol+' كغ':''}\nمن زوّادة`;try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}try{await saveFile('تمرين-زوادة.png',b);toast('حفظنا الصورة')}catch(e){}},'image/png');
+  $('#spSave').onclick=()=>c.toBlob(b=>{try{saveFile('تمرين-زوادة.png',b);toast('حفظنا الصورة')}catch(e){}},'image/png')}
+document.addEventListener('click',e=>{if(!e.target.closest('#spFin'))return;const ss=SS();ss.t1=Date.now();ss.done=true;save();openSheet('spdone');try{celebrate('عاش! خلصت تمرين اليوم')}catch(_){}});
 
 /* ===== الرئيسية 9: أقسام منفصلة بدل صفحة طويلة =====
    نظرة: الصلاة والملخص وخطوتك التالية · جدولي: الجدول والعدّادات والدفتر · المساعد: التخطيط مع الذكاء الاصطناعي */
