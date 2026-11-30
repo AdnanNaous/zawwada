@@ -1,0 +1,98 @@
+/* ===== الغلاف 2: بلا شريط علوي ===== */
+header.top{display:none!important}
+main.wrap{padding-top:calc(var(--sp3) + env(safe-area-inset-top))!important}
+
+/* زر الرئيسية = شعار زوّادة (جوال) */
+.tabbar>button[data-tab=today]>svg,.tabbar>button[data-tab=today]>.ii{display:none}
+.tabbar>button[data-tab=today]{width:96px!important;height:54px!important;margin-top:-20px!important;border-radius:19px!important;font-size:inherit!important;line-height:normal!important;
+  background:color-mix(in srgb,var(--bg1) 70%,var(--s3))!important;border:1px solid var(--hair2)!important;box-shadow:0 0 0 5px var(--bg),0 10px 26px rgba(0,0,0,.28)!important}
+.tabbar>button[data-tab=today][aria-selected=true]{background:color-mix(in srgb,var(--brand) 16%,var(--panel))!important;border-color:color-mix(in srgb,var(--brand) 40%,transparent)!important}
+.tabbar>button[data-tab=today] .hlogo{display:block;font-size:24px;line-height:1.15;padding-bottom:2px;font-weight:800;letter-spacing:0;
+  background:var(--logo-pat) center/.42em .42em repeat,var(--logo-ink,var(--t2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:.62;transition:opacity .2s,transform .35s var(--rise)}
+.tabbar>button[data-tab=today][aria-selected=true] .hlogo{opacity:1;transform:scale(1.06)}
+.tabbar>button[data-tab=today] .hday{position:absolute;top:2px;inset-inline-start:50%;translate:50% 0;font:600 9.5px/1 var(--font);font-style:normal;color:var(--brand);background:var(--brand-soft);padding:2px 6px;border-radius:99px;white-space:nowrap}
+html.pc-ltr .tabbar>button[data-tab=today] .hday{translate:-50% 0}
+.tabbar>button[data-tab=today]{-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
+
+/* نافذة اختيار اليوم */
+.daypop{position:fixed;z-index:60;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));translate:-50% 12px;width:min(360px,calc(100% - 32px));
+  display:grid;gap:10px;padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--hair2);box-shadow:var(--e3,0 18px 50px rgba(0,0,0,.35));
+  opacity:0;pointer-events:none;transition:opacity .22s,translate .32s var(--rise)}
+.daypop.on{opacity:1;pointer-events:auto;translate:-50% 0}
+.daypop .daynav{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.daypop .daynav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font-size:20px;cursor:pointer}
+.daypop .daynav label{flex:1;display:grid;place-items:center;position:relative;min-height:44px;border-radius:14px;background:var(--s2);font-weight:600;cursor:pointer}
+.daypop .daynav input[type=date]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.daypop .dpx{min-height:40px;border-radius:12px;border:0;background:var(--brand-soft);color:var(--brand);font:600 14px var(--font);cursor:pointer}
+
+/* ===== الشريط الجانبي (كمبيوتر) ===== */
+#sbar,#sbOpen{display:none}
+@media (min-width:1024px){
+  .tabbar{display:none!important}
+  :root{--side:252px}
+  html.sb-mini{--side:76px}
+  html.sb-hidden{--side:0px}
+  main.wrap{margin-inline-start:var(--side)!important;transition:margin .32s var(--rise)}
+  html.pc-ltr main.wrap{margin-left:var(--side)!important;margin-right:0!important}
+  main.wrap{padding-top:var(--sp6,28px)!important}
+  #sbar{display:flex;flex-direction:column;gap:6px;position:fixed;z-index:30;top:0;bottom:0;inset-inline-start:0;width:var(--side);padding:18px 12px 14px;
+    background:color-mix(in srgb,var(--bg1) 90%,#000);border-inline-end:1px solid var(--hair);overflow:hidden auto;scrollbar-width:thin;
+    transition:width .32s var(--rise),translate .32s var(--rise),padding .32s var(--rise)}
+  html.pc-ltr #sbar{left:0;right:auto;border-inline-end:0;border-right:1px solid var(--hair)}
+  html.sb-hidden #sbar{translate:100% 0;pointer-events:none}
+  html.pc-ltr.sb-hidden #sbar{translate:-100% 0}
+  #sbar .sbtop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 8px 10px;min-height:52px}
+  #sbar .sbl{font-size:34px;line-height:1.1;white-space:nowrap}
+  #sbar .sbm{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:var(--t3);cursor:pointer;transition:background .15s,color .15s,rotate .3s var(--rise)}
+  #sbar .sbm:hover{background:var(--s2);color:var(--t1)}
+  #sbar .sbm svg{width:18px;height:18px;rotate:180deg}
+  html.pc-ltr #sbar .sbm svg{rotate:0deg}
+  #sbar .sbday{padding:0 2px 8px;border-bottom:1px solid var(--hair);margin-bottom:6px}
+  #sbar .daynav{display:flex!important;align-items:center;gap:6px}
+  #sbar .daynav button{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font-size:17px;cursor:pointer}
+  #sbar .daynav button:hover{background:var(--s2);color:var(--t1)}
+  #sbar .daynav label{flex:1;min-width:0;position:relative;display:grid;place-items:center;min-height:34px;border-radius:10px;background:var(--s1);font-size:13.5px;font-weight:600;color:var(--t1);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sbar .daynav input[type=date]{position:absolute;inset:0;opacity:0;cursor:pointer}
+  #sbar .sbnav{display:grid;gap:2px;align-content:start}
+  #sbar .sbi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--t2);font:500 15px var(--font);text-align:start;cursor:pointer;white-space:nowrap;position:relative;transition:background .15s,color .15s}
+  #sbar .sbi svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+  #sbar .sbi:hover{background:var(--s2);color:var(--t1)}
+  #sbar .sbi.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  #sbar .sbi.on::before{content:"";position:absolute;inset-inline-start:-12px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--brand)}
+  #sbar .sbfoot{margin-top:auto;display:grid;gap:2px;padding-top:8px;border-top:1px solid var(--hair)}
+  #sbar .sbfoot .sbi{min-height:38px;font-size:13.5px;color:var(--t3)}
+  /* مصغّرة */
+  html.sb-mini #sbar{padding-inline:10px}
+  html.sb-mini #sbar .sbtop{flex-direction:column;padding:2px 0 8px}
+  html.sb-mini #sbar .sbl{font-size:15px}
+  html.sb-mini #sbar .sbm svg{rotate:0deg}
+  html.pc-ltr.sb-mini #sbar .sbm svg{rotate:180deg}
+  html.sb-mini #sbar .sbday{display:none}
+  html.sb-mini #sbar .sbi{justify-content:center;padding:0}
+  html.sb-mini #sbar .sbi span{display:none}
+  html.sb-mini #sbar .sbi.on::before{inset-inline-start:-10px}
+  /* زر الإظهار */
+  #sbOpen{display:grid;place-items:center;position:fixed;z-index:31;top:14px;inset-inline-start:14px;width:42px;height:42px;border-radius:13px;border:1px solid var(--hair2);background:var(--panel);color:var(--t2);box-shadow:var(--e2);cursor:pointer;
+    opacity:0;pointer-events:none;scale:.8;transition:opacity .2s,scale .3s var(--rise)}
+  html.pc-ltr #sbOpen{left:14px;right:auto}
+  #sbOpen svg{width:20px;height:20px}
+  html.sb-hidden #sbOpen{opacity:1;pointer-events:auto;scale:1}
+  .daypop{display:none}
+}
+/* ورقة التخصيص */
+.sbmodes{display:flex;gap:6px;margin:10px 0 14px}
+.sbmodes button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font:600 13.5px var(--font);cursor:pointer}
+.sbmodes button.on{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+ol.sbcfg{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+ol.sbcfg li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--s1);border:1px solid var(--hair)}
+ol.sbcfg li.off{opacity:.55}
+ol.sbcfg .sbci{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--s2);color:var(--t2)}
+ol.sbcfg .sbci svg{width:18px;height:18px}
+ol.sbcfg b{flex:1;font-weight:600;font-size:14.5px}
+ol.sbcfg li>button:not(.pill){width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:var(--t3);cursor:pointer}
+ol.sbcfg li>button:not(.pill):hover:not(:disabled){background:var(--s2);color:var(--t1)}
+ol.sbcfg li>button:disabled{opacity:.25;cursor:default}
+ol.sbcfg li>button svg{width:17px;height:17px}
+ol.sbcfg .sbdn svg{rotate:180deg}
+ol.sbcfg .tgl{min-width:64px}

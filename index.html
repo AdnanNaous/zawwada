@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HcyerxTYLCIShPomQxgAMd9h20gq2DFxxxdquaZCFdU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SOuiiJjgAFAUyH3ihjdhjyngT8dOr/xLfdRRPbdkYn4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2829,6 +2829,104 @@ html.dark{--logo-ink:#f2f2f4;--logo-pat:url("data:image/svg+xml,%3Csvg xmlns='ht
 .spcardimg{width:100%;max-width:420px;display:block;margin:0 auto 12px;border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
 .spshare{justify-content:center}
 @media (min-width:1024px){.sptop{max-width:1120px;display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}.sptop .sptools{grid-row:span 2;position:sticky;top:80px}.spfin{grid-column:2}#spProgs,#spAll{max-width:1120px;margin-inline:auto}}
+/* ===== الغلاف 2: بلا شريط علوي ===== */
+header.top{display:none!important}
+main.wrap{padding-top:calc(var(--sp3) + env(safe-area-inset-top))!important}
+
+/* زر الرئيسية = شعار زوّادة (جوال) */
+.tabbar>button[data-tab=today]>svg,.tabbar>button[data-tab=today]>.ii{display:none}
+.tabbar>button[data-tab=today]{width:96px!important;height:54px!important;margin-top:-20px!important;border-radius:19px!important;font-size:inherit!important;line-height:normal!important;
+  background:color-mix(in srgb,var(--bg1) 70%,var(--s3))!important;border:1px solid var(--hair2)!important;box-shadow:0 0 0 5px var(--bg),0 10px 26px rgba(0,0,0,.28)!important}
+.tabbar>button[data-tab=today][aria-selected=true]{background:color-mix(in srgb,var(--brand) 16%,var(--panel))!important;border-color:color-mix(in srgb,var(--brand) 40%,transparent)!important}
+.tabbar>button[data-tab=today] .hlogo{display:block;font-size:24px;line-height:1.15;padding-bottom:2px;font-weight:800;letter-spacing:0;
+  background:var(--logo-pat) center/.42em .42em repeat,var(--logo-ink,var(--t2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:.62;transition:opacity .2s,transform .35s var(--rise)}
+.tabbar>button[data-tab=today][aria-selected=true] .hlogo{opacity:1;transform:scale(1.06)}
+.tabbar>button[data-tab=today] .hday{position:absolute;top:2px;inset-inline-start:50%;translate:50% 0;font:600 9.5px/1 var(--font);font-style:normal;color:var(--brand);background:var(--brand-soft);padding:2px 6px;border-radius:99px;white-space:nowrap}
+html.pc-ltr .tabbar>button[data-tab=today] .hday{translate:-50% 0}
+.tabbar>button[data-tab=today]{-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
+
+/* نافذة اختيار اليوم */
+.daypop{position:fixed;z-index:60;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));translate:-50% 12px;width:min(360px,calc(100% - 32px));
+  display:grid;gap:10px;padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--hair2);box-shadow:var(--e3,0 18px 50px rgba(0,0,0,.35));
+  opacity:0;pointer-events:none;transition:opacity .22s,translate .32s var(--rise)}
+.daypop.on{opacity:1;pointer-events:auto;translate:-50% 0}
+.daypop .daynav{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.daypop .daynav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font-size:20px;cursor:pointer}
+.daypop .daynav label{flex:1;display:grid;place-items:center;position:relative;min-height:44px;border-radius:14px;background:var(--s2);font-weight:600;cursor:pointer}
+.daypop .daynav input[type=date]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.daypop .dpx{min-height:40px;border-radius:12px;border:0;background:var(--brand-soft);color:var(--brand);font:600 14px var(--font);cursor:pointer}
+
+/* ===== الشريط الجانبي (كمبيوتر) ===== */
+#sbar,#sbOpen{display:none}
+@media (min-width:1024px){
+  .tabbar{display:none!important}
+  :root{--side:252px}
+  html.sb-mini{--side:76px}
+  html.sb-hidden{--side:0px}
+  main.wrap{margin-inline-start:var(--side)!important;transition:margin .32s var(--rise)}
+  html.pc-ltr main.wrap{margin-left:var(--side)!important;margin-right:0!important}
+  main.wrap{padding-top:var(--sp6,28px)!important}
+  #sbar{display:flex;flex-direction:column;gap:6px;position:fixed;z-index:30;top:0;bottom:0;inset-inline-start:0;width:var(--side);padding:18px 12px 14px;
+    background:color-mix(in srgb,var(--bg1) 90%,#000);border-inline-end:1px solid var(--hair);overflow:hidden auto;scrollbar-width:thin;
+    transition:width .32s var(--rise),translate .32s var(--rise),padding .32s var(--rise)}
+  html.pc-ltr #sbar{left:0;right:auto;border-inline-end:0;border-right:1px solid var(--hair)}
+  html.sb-hidden #sbar{translate:100% 0;pointer-events:none}
+  html.pc-ltr.sb-hidden #sbar{translate:-100% 0}
+  #sbar .sbtop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 8px 10px;min-height:52px}
+  #sbar .sbl{font-size:34px;line-height:1.1;white-space:nowrap}
+  #sbar .sbm{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:var(--t3);cursor:pointer;transition:background .15s,color .15s,rotate .3s var(--rise)}
+  #sbar .sbm:hover{background:var(--s2);color:var(--t1)}
+  #sbar .sbm svg{width:18px;height:18px;rotate:180deg}
+  html.pc-ltr #sbar .sbm svg{rotate:0deg}
+  #sbar .sbday{padding:0 2px 8px;border-bottom:1px solid var(--hair);margin-bottom:6px}
+  #sbar .daynav{display:flex!important;align-items:center;gap:6px}
+  #sbar .daynav button{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font-size:17px;cursor:pointer}
+  #sbar .daynav button:hover{background:var(--s2);color:var(--t1)}
+  #sbar .daynav label{flex:1;min-width:0;position:relative;display:grid;place-items:center;min-height:34px;border-radius:10px;background:var(--s1);font-size:13.5px;font-weight:600;color:var(--t1);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sbar .daynav input[type=date]{position:absolute;inset:0;opacity:0;cursor:pointer}
+  #sbar .sbnav{display:grid;gap:2px;align-content:start}
+  #sbar .sbi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--t2);font:500 15px var(--font);text-align:start;cursor:pointer;white-space:nowrap;position:relative;transition:background .15s,color .15s}
+  #sbar .sbi svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+  #sbar .sbi:hover{background:var(--s2);color:var(--t1)}
+  #sbar .sbi.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  #sbar .sbi.on::before{content:"";position:absolute;inset-inline-start:-12px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--brand)}
+  #sbar .sbfoot{margin-top:auto;display:grid;gap:2px;padding-top:8px;border-top:1px solid var(--hair)}
+  #sbar .sbfoot .sbi{min-height:38px;font-size:13.5px;color:var(--t3)}
+  /* مصغّرة */
+  html.sb-mini #sbar{padding-inline:10px}
+  html.sb-mini #sbar .sbtop{flex-direction:column;padding:2px 0 8px}
+  html.sb-mini #sbar .sbl{font-size:15px}
+  html.sb-mini #sbar .sbm svg{rotate:0deg}
+  html.pc-ltr.sb-mini #sbar .sbm svg{rotate:180deg}
+  html.sb-mini #sbar .sbday{display:none}
+  html.sb-mini #sbar .sbi{justify-content:center;padding:0}
+  html.sb-mini #sbar .sbi span{display:none}
+  html.sb-mini #sbar .sbi.on::before{inset-inline-start:-10px}
+  /* زر الإظهار */
+  #sbOpen{display:grid;place-items:center;position:fixed;z-index:31;top:14px;inset-inline-start:14px;width:42px;height:42px;border-radius:13px;border:1px solid var(--hair2);background:var(--panel);color:var(--t2);box-shadow:var(--e2);cursor:pointer;
+    opacity:0;pointer-events:none;scale:.8;transition:opacity .2s,scale .3s var(--rise)}
+  html.pc-ltr #sbOpen{left:14px;right:auto}
+  #sbOpen svg{width:20px;height:20px}
+  html.sb-hidden #sbOpen{opacity:1;pointer-events:auto;scale:1}
+  .daypop{display:none}
+}
+/* ورقة التخصيص */
+.sbmodes{display:flex;gap:6px;margin:10px 0 14px}
+.sbmodes button{flex:1;min-height:40px;border-radius:12px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font:600 13.5px var(--font);cursor:pointer}
+.sbmodes button.on{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+ol.sbcfg{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+ol.sbcfg li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--s1);border:1px solid var(--hair)}
+ol.sbcfg li.off{opacity:.55}
+ol.sbcfg .sbci{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--s2);color:var(--t2)}
+ol.sbcfg .sbci svg{width:18px;height:18px}
+ol.sbcfg b{flex:1;font-weight:600;font-size:14.5px}
+ol.sbcfg li>button:not(.pill){width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:0;background:transparent;color:var(--t3);cursor:pointer}
+ol.sbcfg li>button:not(.pill):hover:not(:disabled){background:var(--s2);color:var(--t1)}
+ol.sbcfg li>button:disabled{opacity:.25;cursor:default}
+ol.sbcfg li>button svg{width:17px;height:17px}
+ol.sbcfg .sbdn svg{rotate:180deg}
+ol.sbcfg .tgl{min-width:64px}
 </style>
 </head>
 <body>
@@ -6975,6 +7073,63 @@ function drawKeys(B){$('#shT').textContent='اختصارات لوحة المفا
 document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p]');if(!b)return;const p=b.dataset.p;
   if(typeof VK!=='undefined'&&VK===todayKey()&&P[p]!=null&&nowM()<P[p]&&!(S.done||[]).includes(p)){e.preventDefault();e.stopImmediatePropagation();
     const d=P[p]-nowM();toast('ما دخل وقت '+PN[p]+' بعد · باقي '+(d>=60?Math.floor(d/60)+' س '+(d%60?d%60+' د':''):d+' د'))}},true);
+
+/* ===== الغلاف 2: بلا شريط علوي. الجوال: زر الرئيسية هو الشعار (ضغطتان = بحث، ضغطة مطوّلة = اختيار اليوم).
+   الكمبيوتر: شريط جانبي كنظام تشغيل، فيه الشعار واليوم، ويخصّصه المستخدم أو يصغّره أو يخفيه. ===== */
+const DESKQ=matchMedia('(min-width:1024px)');
+/* زر الرئيسية = شعار زوّادة */
+{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb&&!hb.querySelector('.hlogo')){hb.insertAdjacentHTML('beforeend','<b class="hlogo" aria-hidden="true">زوّادة</b>');hb.setAttribute('aria-label','الرئيسية · اضغط مرتين للبحث، واضغط مطوّلاً لاختيار اليوم')}}
+/* شريط اليوم: نافذة صغيرة فوق زر الرئيسية (جوال) أو داخل الشريط الجانبي (كمبيوتر) */
+const DAYNAV=document.querySelector('.top .daynav');
+const dayPop=document.createElement('div');dayPop.className='daypop';dayPop.id='dayPop';dayPop.setAttribute('role','dialog');dayPop.setAttribute('aria-label','اختر اليوم');
+dayPop.innerHTML='<div class="dpin"></div><button type="button" class="dpx" data-dpt>اليوم</button>';document.body.appendChild(dayPop);
+function placeDayNav(){if(!DAYNAV)return;const tgt=DESKQ.matches?$('#sbDay'):dayPop.querySelector('.dpin');if(tgt&&DAYNAV.parentElement!==tgt)tgt.appendChild(DAYNAV)}
+const closeDayPop=()=>dayPop.classList.remove('on');
+document.addEventListener('click',e=>{if(e.target.closest('[data-dpt]')){try{VK=todayKey();load();renderAll()}catch(_){}closeDayPop();return}if(dayPop.classList.contains('on')&&!e.target.closest('#dayPop,.tabbar>button[data-tab=today]'))closeDayPop()});
+/* مؤشّر على زر الرئيسية لما تكون على يوم غير اليوم */
+function dayMark(){const hb=document.querySelector('.tabbar>button[data-tab=today]');if(!hb)return;const off=typeof VK!=='undefined'&&VK!==todayKey();hb.classList.toggle('offday',off);let t=hb.querySelector('.hday');if(off){if(!t){t=document.createElement('i');t.className='hday';hb.appendChild(t)}t.textContent=dname(fromKey(VK),{day:'numeric',month:'short'})}else if(t)t.remove()}
+setInterval(dayMark,1500);
+/* ضغطتان = بحث، ضغطة مطوّلة = اليوم */
+{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){let last=0,lpT=0,lp=false;
+  hb.addEventListener('pointerdown',()=>{lp=false;clearTimeout(lpT);lpT=setTimeout(()=>{lp=true;placeDayNav();dayPop.classList.add('on');try{navigator.vibrate&&navigator.vibrate(20)}catch(_){}},480)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>hb.addEventListener(ev,()=>clearTimeout(lpT)));
+  hb.addEventListener('click',e=>{if(lp){e.preventDefault();e.stopImmediatePropagation();lp=false;return}const n=Date.now();if(n-last<320){e.preventDefault();e.stopImmediatePropagation();last=0;try{cmdOpen()}catch(_){}return}last=n},true);
+  hb.addEventListener('contextmenu',e=>e.preventDefault())}}
+
+/* ===== الشريط الجانبي للكمبيوتر ===== */
+const SBALL={today:['الرئيسية','home',()=>go('today')],health:['الصحة','activity',()=>go('health')],life:['الحياة','moon',()=>go('life')],stats:['الإنجازات','trophy',()=>go('stats')],more:['المزيد','more',()=>go('more')],
+  fatla:['فتلة','sparkles',()=>go('fatla')],mushaf:['المصحف','quran',()=>go('mushaf')],hisn:['حصن المسلم','beads',()=>go('hisn')],notes:['ملاحظاتي','note',()=>go('notes')],wiki:['الموسوعة','book',()=>go('wiki')],guide:['الدليل','compass',()=>go('guide')],links:['روابط مهمة','link',()=>go('links')],
+  search:['البحث','search',()=>{try{cmdOpen()}catch(_){}}],settings:['الإعدادات','settings',()=>openSheet('settings')],notif:['الإشعارات','bell',()=>openSheet('alarms')]};
+const SBDEF=[['today',1],['health',1],['life',1],['stats',1],['fatla',1],['mushaf',1],['more',1],['hisn',0],['notes',0],['wiki',0],['guide',0],['links',0],['search',1],['notif',0],['settings',1]];
+function SBC(){const u=UI();let c=u.sbi;if(!Array.isArray(c))c=SBDEF.map(x=>x.slice());for(const[k]of SBDEF)if(!c.some(x=>x[0]===k))c.push([k,0]);c=c.filter(x=>SBALL[x[0]]);u.sbi=c;if(!['full','mini','hidden'].includes(u.sbm))u.sbm='full';return u}
+function applySbMode(){const u=SBC(),r=document.documentElement;r.classList.toggle('sb-mini',u.sbm==='mini');r.classList.toggle('sb-hidden',u.sbm==='hidden')}
+function renderSb(){let a=$('#sbar');if(!a){a=document.createElement('aside');a.id='sbar';a.setAttribute('aria-label','القائمة');document.body.appendChild(a);
+    const op=document.createElement('button');op.type='button';op.id='sbOpen';op.setAttribute('aria-label','أظهر القائمة');op.innerHTML=I('list');document.body.appendChild(op)}
+  const u=SBC(),cur=((document.querySelector('.view.on')||{}).id||'v-today').slice(2),tab=TABOF[cur]||cur;
+  const items=u.sbi.filter(x=>x[1]).map(([k])=>{const[n,ic]=SBALL[k],on=k===cur||k===tab||(k==='health'&&(cur==='gym'||cur==='food'));return`<button type="button" class="sbi${on?' on':''}" data-sbk="${k}" title="${n}">${I(ic)}<span>${n}</span></button>`});
+  a.innerHTML=`<div class="sbtop"><span class="zlogo sbl" role="img" aria-label="زوّادة"><b>زوّادة</b></span><button type="button" class="sbm" data-sbmode aria-label="صغّر أو كبّر القائمة" title="صغّر القائمة">${I('chev')}</button></div>
+  <div id="sbDay" class="sbday"></div><nav class="sbnav">${items.join('')}</nav>
+  <div class="sbfoot"><button type="button" class="sbi" data-sheet="sbcfg" title="خصّص القائمة">${I('pencil')}<span>خصّص القائمة</span></button><button type="button" class="sbi" data-sbhide title="أخفِ القائمة">${I('phoneoff')}<span>أخفِ القائمة</span></button></div>`;
+  placeDayNav()}
+document.addEventListener('click',e=>{const t=e.target;
+  const k=t.closest('#sbar [data-sbk]');if(k){SBALL[k.dataset.sbk][2]();setTimeout(renderSb,60);return}
+  if(t.closest('[data-sbmode]')){const u=SBC();u.sbm=u.sbm==='mini'?'full':'mini';saveG();applySbMode();return}
+  if(t.closest('[data-sbhide]')){SBC().sbm='hidden';saveG();applySbMode();toast('أظهرها من الزر الصغير في الزاوية');return}
+  if(t.closest('#sbOpen')){SBC().sbm='full';saveG();applySbMode();return}});
+/* تخصيص القائمة */
+function drawSbCfg(B){$('#shT').textContent='خصّص القائمة الجانبية';const u=SBC();
+  B.innerHTML=`<p class="note">اختر ما يظهر في القائمة ورتّبه كما تحب. التغيير فوري.</p><div class="seg sbmodes">${[['full','كاملة'],['mini','أيقونات فقط'],['hidden','مخفية']].map(([m,n])=>`<button type="button" data-sbm="${m}" class="${u.sbm===m?'on':''}">${n}</button>`).join('')}</div>
+  <ol class="sbcfg">${u.sbi.map(([k,v],i)=>`<li class="${v?'':'off'}"><span class="sbci">${I(SBALL[k][1])}</span><b>${SBALL[k][0]}</b><button type="button" data-sbu="${i}" aria-label="لفوق" ${i?'':'disabled'}>${I('arrowup')}</button><button type="button" class="sbdn" data-sbd="${i}" aria-label="لتحت" ${i<u.sbi.length-1?'':'disabled'}>${I('arrowup')}</button><button type="button" class="pill sm tgl${v?' pri':''}" data-sbt="${i}" aria-pressed="${!!v}">${v?'ظاهر':'مخفي'}</button></li>`).join('')}</ol>
+  <button type="button" class="pill" data-sbreset>ارجع للترتيب الأصلي</button>`}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#shB')||SH!=='sbcfg')return;const u=SBC();
+  const m=t.closest('[data-sbm]');if(m){u.sbm=m.dataset.sbm;saveG();applySbMode();drawSheet();return}
+  const up=t.closest('[data-sbu]'),dn=t.closest('[data-sbd]'),tg=t.closest('[data-sbt]');
+  if(up){const i=+up.dataset.sbu;[u.sbi[i-1],u.sbi[i]]=[u.sbi[i],u.sbi[i-1]]}else if(dn){const i=+dn.dataset.sbd;[u.sbi[i+1],u.sbi[i]]=[u.sbi[i],u.sbi[i+1]]}else if(tg){const i=+tg.dataset.sbt;u.sbi[i][1]=u.sbi[i][1]?0:1}else if(t.closest('[data-sbreset]')){u.sbi=SBDEF.map(x=>x.slice());u.sbm='full'}else return;
+  saveG();applySbMode();renderSb();drawSheet()},true);
+{const ds=drawSheet;drawSheet=function(){if(SH==='sbcfg'){drawSbCfg($('#shB'));return}ds()}}
+{const g0=go;go=function(v){g0(v);if(DESKQ.matches)renderSb()}}
+DESKQ.addEventListener('change',()=>{renderSb();placeDayNav()});
+applySbMode();renderSb();placeDayNav();
 
 }
 </script>
