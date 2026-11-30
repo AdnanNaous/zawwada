@@ -94,3 +94,10 @@ button,.pill,a.pill{min-height:40px}
 body{font-size:16px;line-height:1.7}
 .nxt b,.ring b,.clk b,.bars .n,.set input,.prs small,.hubt small,#mclk{font-variant-numeric:tabular-nums}
 .card>h3{font-size:13px!important}
+/* انبثاق الشعار */
+#splash::before{content:"";position:absolute;width:70vmin;height:40vmin;border-radius:50%;background:radial-gradient(closest-side,rgba(233,190,120,.38),rgba(160,100,50,.14) 60%,transparent);filter:blur(30px);animation:bloom 1.6s cubic-bezier(.16,1,.3,1) both}
+#splash img.wordi{width:240px;height:240px;animation:emerge 1.3s cubic-bezier(.16,1,.3,1) both!important}
+@keyframes emerge{0%{opacity:0;transform:scale(.86) translateY(14px);filter:blur(14px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes bloom{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+#splash b{display:none}
+.brand i.wordi{filter:drop-shadow(0 0 8px rgba(233,190,120,.35))}
