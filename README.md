@@ -49,12 +49,13 @@
 **GitHub Pages:** من إعدادات الريبو ← Pages ← Source: «Deploy from a branch» ← الفرع `main` والمجلد `/ (root)` ← Save. بعد دقيقة بيطلعلك رابط متل `adnannaous.github.io/zawwada`.
 
 ## للمطورين
-الكود بمجلد `src/`. البناء بـ Python:
+الكود بمجلد `src/`. البناء بأمر واحد يكتب `index.html` و`sw.js` و`manifest.webmanifest` في جذر الريبو:
 ```
-cd src
-python3 build.py        # نسخة Claude
-python3 dist_build.py   # النسخة المستقلة (PWA)
+python3 src/build.py
 ```
+- `src/icons.js`: كل أيقونات التطبيق (خطية موحّدة). `I('اسم')` ترجع SVG، و`<i class="ii ii-اسم"></i>` أيقونة CSS تتولّد تلقائياً عند البناء.
+- `src/health.js`: صفحات الصحة (اليوم، البرنامج، المكتبة، الجسم).
+- `src/ds/80-v8.css`: طبقة الإصلاح الأخيرة.
 
 ## الصانع
 صنعها **عدنان نعوس (VC351)**. كل روابطي: [linktr.ee/VC351](https://linktr.ee/VC351)

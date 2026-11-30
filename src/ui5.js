@@ -9,7 +9,7 @@ ai:'<path d="M12 3l1.8 4.9L19 9.7l-4.9 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path
 book:'<path d="M4 5c3-1.5 5.5-1.5 8 0v15c-2.5-1.5-5-1.5-8 0zM12 5c2.5-1.5 5-1.5 8 0v15c-3-1.5-5.5-1.5-8 0z"/>',beads:'<circle cx="12" cy="10" r="6.5" stroke-dasharray=".1 3.3" stroke-width="2.6"/><path d="M12 16.5V21M10 21h4"/>',note:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
 flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-5.5.5-8z"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',spark:'<path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M5 19l2.8-2.8M16.2 7.8 19 5"/>',
 lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',chev:'<path d="m15 6-6 6 6 6"/>'};
-const svgI=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||''}</svg>`;
+const svgI=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||ICONS[k]||''}</svg>`;
 
 /* ===== قائمة «المزيد» مرتّبة بمجموعات ===== */
 Object.assign(LI,{bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.5 20a1.7 1.7 0 0 0 3 0"/>',pin:'<path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',badge:'<rect x="4" y="6" width="14" height="14" rx="4"/><circle cx="18" cy="6" r="3"/>',vib:'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',finger:'<path d="M12 11v4M8.5 8.5a5 5 0 0 1 7 0M6 12a6 6 0 0 1 .5-2.5M18 12c0 3-1 5-2.5 7M9 19c1-2 1.5-4 1.5-6.5a1.5 1.5 0 0 1 3 0"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>'});
@@ -120,20 +120,30 @@ function prayerICS(days){const pad=n=>String(n).padStart(2,'0'),now=new Date(),L
   const stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   for(let d=0;d<days;d++){const D=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d),P=prayers(D);
     for(const k of PK){const m=P[k]-TZ*60,u=new Date(Date.UTC(D.getFullYear(),D.getMonth(),D.getDate(),0,0)+m*60000),f=x=>x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+'T'+pad(x.getUTCHours())+pad(x.getUTCMinutes())+'00Z',e=new Date(u.getTime()+15*60000);
-      L.push('BEGIN:VEVENT','UID:zw-'+k+'-'+f(u)+'@zawwada','DTSTAMP:'+stamp,'DTSTART:'+f(u),'DTEND:'+f(e),'SUMMARY:🕌 '+PN[k],'DESCRIPTION:حان وقت صلاة '+PN[k]+' · زوّادة','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:صلاة '+PN[k],'TRIGGER:PT0M','END:VALARM','END:VEVENT')}}
+      L.push('BEGIN:VEVENT','UID:zw-'+k+'-'+f(u)+'@zawwada','DTSTAMP:'+stamp,'DTSTART:'+f(u),'DTEND:'+f(e),'SUMMARY:صلاة '+PN[k],'DESCRIPTION:حان وقت صلاة '+PN[k]+' · زوّادة','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:صلاة '+PN[k],'TRIGGER:PT0M','END:VALARM','END:VEVENT')}}
   L.push('END:VCALENDAR');return L.join('\r\n')}
 async function exportICS(){const txt=prayerICS(30),name='اوقات الصلاة '+todayKey()+'.ics',f=new File([txt],name,{type:'text/calendar'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'أوقات الصلاة'});return}}catch(e){if(e&&e.name==='AbortError')return}
   await saveFile(name,new Blob([txt],{type:'text/calendar'}));toast('افتح الملف ليُضاف إلى التقويم')}
-{const PIC={'🔔':'bell','📍':'pin','💾':'save','📷':'camera','🔆':'sun','🔴':'badge','📳':'vib','📁':'folder','📅':'cal','🔒':'lock','👆':'finger','🔐':'key'};
+{
   const dp=drawPerms;drawPerms=function(B){dp(B);
-  const ics=zEl('div','prm',`<i>📅</i><div><b>تنبيه الصلاة والتطبيق مغلق</b><small>أضف أوقات الصلاة لـ30 يوماً إلى تقويم جوالك، فتصلك التنبيهات حتى لو كانت زوّادة مغلقة. كرّرها كل شهر.</small></div><span><button class="pill sm pri" id="icsGo">أضف</button></span>`);
+  const ics=zEl('div','prm',`<i><i class="ii ii-cal"></i></i><div><b>تنبيه الصلاة والتطبيق مغلق</b><small>أضف أوقات الصلاة لـ30 يوماً إلى تقويم جوالك، فتصلك التنبيهات حتى لو كانت زوّادة مغلقة. كرّرها كل شهر.</small></div><span><button class="pill sm pri" id="icsGo">أضف</button></span>`);
   const notes=[...B.querySelectorAll(':scope>p.note')],lastN=notes[notes.length-1];if(lastN)lastN.before(ics);else B.appendChild(ics);
   const intro=notes.find(n=>/كل صلاحية/.test(n.textContent));if(intro)intro.before(zEl('h4','','صلاحيات الجهاز'));
-  B.querySelectorAll('.prm>i').forEach(i=>{const k=PIC[i.textContent.trim()];if(k)i.outerHTML=svgI(k)});
+  B.querySelectorAll('.prm>i').forEach(i=>{const c=i.querySelector('.ii'),k=c?(c.className.match(/ii-(\w+)/)||[])[1]:'';if(k)i.outerHTML=svgI(k)});
   B.querySelectorAll('.prm>span>b').forEach(b=>b.removeAttribute('style'));
   const kids=[...B.children];B.innerHTML='';B.appendChild(zCards(kids));zToggles(B)}}
-$('#shB').addEventListener('click',e=>{if(e.target.closest('#icsGo'))exportICS()});
+function drawICS(B){$('#shT').textContent='تنبيه الصلاة والتطبيق مغلق';
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua);
+  const step=(n,t)=>`<li><b>${n}</b><span>${t}</span></li>`;
+  const how=ios?[step(1,'اضغط «نزّل ملف التقويم».'),step(2,'اختر «إضافة الكل» في التقويم.')]
+    :and?[step(1,'اضغط «نزّل ملف التقويم».'),step(2,'افتح الملف من الإشعار أو من «التنزيلات».'),step(3,'اختر <b>تقويم سامسونج</b> أو أي تقويم يقبل الاستيراد.'),step('!','تطبيق <b>Google Calendar</b> على الجوال لا يفتح هذه الملفات. استوردها مرة واحدة من الكمبيوتر: calendar.google.com ← الإعدادات ← استيراد وتصدير، وستظهر في جوالك تلقائياً.')]
+    :[step(1,'اضغط «نزّل ملف التقويم».'),step(2,'افتحه بـ Outlook أو تقويم Apple، أو استورده في calendar.google.com ← الإعدادات ← استيراد وتصدير.')];
+  B.innerHTML=`<div class="ics-h">${I('calcheck')}<p>المتصفح لا يسمح لأي موقع بإرسال تنبيهات وهو مغلق. الحل: نضيف أوقات الصلاة لـ30 يوماً إلى تقويم جوالك، فيرنّ التقويم نفسه عند كل صلاة.</p></div>
+  <ol class="ics-steps">${how.join('')}</ol>
+  <button class="pill pri big" id="icsDl" style="width:100%">${I('download')} نزّل ملف التقويم</button>
+  <p class="note">الأوقات محسوبة لموقعك الحالي: ${esc(locName())}. كرّرها أول كل شهر.</p>`}
+$('#shB').addEventListener('click',e=>{if(e.target.closest('#icsGo')){openSheet('ics');return}if(e.target.closest('#icsDl'))exportICS()});
 
 /* ===== رسومات التمارين: تتحرك بس لما تكون ظاهرة (أداء) ===== */
 {const io=new IntersectionObserver(es=>{for(const e of es){const s=e.target;try{e.isIntersecting?s.unpauseAnimations():s.pauseAnimations()}catch(x){}}},{rootMargin:'80px'});

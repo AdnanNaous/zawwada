@@ -1,0 +1,47 @@
+/* ===== الصحة 8: صفحات واضحة بدل صفحة طويلة واحدة =====
+   اليوم: تمرين اليوم وتمارينه كبطاقات تنفتح عند الضغط
+   البرنامج: خطتك ومرحلتك وحجم العمل لكل عضلة والبرنامج الكامل
+   المكتبة: كل التمارين
+   الجسم: الخطوات والوزن والخصر */
+const GPANES=[['today','اليوم','dumbbell'],['prog','البرنامج','cal'],['lib','المكتبة','book'],['body','الجسم','activity']];
+const EXOPEN=new Set();
+function gymPane(){const p=UI().gp;return GPANES.some(x=>x[0]===p)?p:'today'}
+function setGymPane(p){UI().gp=p;try{saveG()}catch(e){}const v=$('#v-gym');if(v)v.dataset.pane=p;
+  document.querySelectorAll('#gPanes [data-gp]').forEach(b=>{const on=b.dataset.gp===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  if(p==='lib'){const q=$('#libQ');if(q&&DESK_OS.matches)setTimeout(()=>q.focus(),50)}}
+{const v=$('#v-gym');if(v){
+  const card=id=>{const el=$('#'+id);return el?el.closest('.glass.card'):null};
+  const mark=(el,p)=>{if(el)el.dataset.pane=p};
+  mark($('#gHero'),'today');mark(card('gPlace'),'today');mark(card('gEx'),'today');
+  mark(card('gPlan'),'prog');mark(card('gVol'),'prog');mark(card('gProg'),'prog');
+  mark(card('lib'),'lib');mark(card('stepIn'),'body');
+  /* المرحلة تنتقل إلى البرنامج، ويبقى في اليوم اختيار البيت أو الجيم فقط */
+  const ph=$('#gPhase'),pc=card('gPlan');if(ph&&pc){const c=document.createElement('div');c.className='glass card';c.dataset.pane='prog';c.innerHTML='<h3>مرحلتك</h3>';c.appendChild(ph);pc.before(c)}
+  const pl=$('#gPlace');if(pl)pl.style.margin='0';
+  const nav=document.createElement('div');nav.className='gpanes';nav.id='gPanes';nav.setAttribute('role','tablist');
+  nav.innerHTML=GPANES.map(([k,n,i])=>`<button type="button" role="tab" data-gp="${k}">${I(i)}<span>${n}</span></button>`).join('');
+  v.querySelector('.grid2').before(nav);v.dataset.pane=gymPane();setGymPane(gymPane())}}
+document.addEventListener('click',e=>{const t=e.target;
+  const gp=t.closest('#gPanes [data-gp]');if(gp){setGymPane(gp.dataset.gp);return}
+  const hd=t.closest('#gEx .exhd');if(hd){const ex=hd.closest('.ex'),id=ex&&ex.dataset.id;if(!id)return;
+    const op=!ex.classList.contains('open');ex.classList.toggle('open',op);hd.setAttribute('aria-expanded',op);op?EXOPEN.add(id):EXOPEN.delete(id);
+    if(op)setTimeout(()=>ex.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}});
+function decorateGym(){const box=$('#gEx');if(!box)return;const list=[...box.querySelectorAll(':scope>.ex')];let firstOpen=null;
+  list.forEach((ex,idx)=>{const fb=ex.querySelector('.figb'),id=fb&&fb.dataset.exv;if(!id||ex.dataset.id)return;ex.dataset.id=id;
+    const e=EXL[id],sets=ex.querySelectorAll('.set .ck').length,done=ex.querySelectorAll('.set .ck.on').length;
+    const info=ex.children[1];if(!info)return;
+    const h4=info.querySelector('h4'),en=info.querySelector('.en'),meta=info.querySelector('.meta');
+    const hd=document.createElement('button');hd.type='button';hd.className='exhd';hd.setAttribute('aria-expanded','false');
+    hd.innerHTML=`<span class="exn">${idx+1}</span><span class="ext"></span><span class="exc${done>=sets&&sets?' ok':''}">${done>=sets&&sets?I('check'):done+'/'+sets}</span>${I('chev','exch')}`;
+    const tx=hd.querySelector('.ext');[h4,en,meta].forEach(x=>{if(x)tx.appendChild(x)});
+    info.prepend(hd);ex.classList.toggle('done',done>=sets&&sets>0);
+    if(EXOPEN.has(id))ex.classList.add('open');else if(firstOpen===null&&done<sets&&!EXOPEN.size)firstOpen=ex});
+  if(firstOpen&&!box.dataset.auto){firstOpen.classList.add('open');EXOPEN.add(firstOpen.dataset.id);box.dataset.auto='1'}
+  list.forEach(ex=>{const hd=ex.querySelector('.exhd');if(hd)hd.setAttribute('aria-expanded',ex.classList.contains('open'))});
+  const gp=$('#gPlan');if(gp&&!gp.innerHTML.trim()){gp.innerHTML='';const n=$('#gPlanN');if(n)n.innerHTML=`<span class="gcta">${I('target')}<span>أدخل وزنك وطولك وهدفك، ونحسب لك السعرات والبروتين والخطوات المناسبة.</span></span><button class="pill pri" id="gPlanGo" style="margin-top:12px">أدخل بياناتي</button>`}
+  const t=$('#gTitle');if(t){const h=t.closest('h3');if(h)h.classList.add('gsel')}}
+{const rg=renderGym;renderGym=function(){rg();try{decorateGym()}catch(e){}}}
+try{decorateGym()}catch(e){}
+/* الأكل: سجل اليوم قبل إضافة وجبة، والأهداف تُفتح من «خطتك» */
+{const lg=$('#fLog'),ad=$('#fSearch');const lc=lg&&lg.closest('.glass.card'),ac=ad&&ad.closest('.glass.card');if(lc&&ac&&ac.compareDocumentPosition(lc)&Node.DOCUMENT_POSITION_FOLLOWING)ac.before(lc)}
+document.addEventListener('click',e=>{const b=e.target.closest('#gPlanGo');if(!b)return;e.stopPropagation();go('food');setTimeout(()=>{const p=$('#fProf');if(p)p.closest('.glass.card').scrollIntoView({behavior:'smooth',block:'start'})},350)},true);

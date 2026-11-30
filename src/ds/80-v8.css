@@ -1,0 +1,125 @@
+/* ===== زوّادة 8: طبقة الإصلاح النهائية ===== */
+
+/* الأيقونات داخل الحاويات القديمة التي كانت تحمل رموزاً تعبيرية */
+.ii{color:inherit}
+.hubt>i .ii,.prm>i .ii,.ntpl i .ii,#ckr i .ii,.fbc i .ii{width:22px;height:22px;vertical-align:middle}
+.menu button>span>.ii,.card>h3>.ii{width:1.15em;height:1.15em;margin-inline-end:8px;opacity:.75;vertical-align:-.2em}
+.mv-hero .ii{width:30px;height:30px}
+.pwi .ii{width:34px;height:34px}
+.locbox .pin .ii{width:30px;height:30px}
+.pill .ii{width:1.05em;height:1.05em;vertical-align:-.18em}
+.prl .ii,h4 .ii{width:1.05em;height:1.05em;vertical-align:-.15em;margin-inline-end:4px}
+.ic{width:1.2em;height:1.2em;flex:none;vertical-align:-.22em}
+
+/* الشريط السفلي على الجوال: أيقونات فقط */
+@media (max-width:1023px){
+  .tabbar>button{min-height:56px;gap:0}
+  .tabbar>button .tlab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tabbar>button:not([data-tab=today]) svg{width:25px;height:25px}
+  .tind{bottom:5px}
+}
+
+/* بطاقة الذكر والتذكير: فوق الشريط السفلي بدل تغطية العنوان */
+#edge{top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;inset-inline:auto;
+  transform:translate(-50%,16px)!important;opacity:0;pointer-events:none;width:max-content;max-width:min(92vw,440px)!important;
+  border-radius:16px!important;border:1px solid var(--hair)!important;padding:10px 12px!important;gap:10px!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .35s var(--spring,ease)!important;z-index:30!important}
+#edge.on{opacity:1;transform:translate(-50%,0)!important;pointer-events:auto}
+#edge>span{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.55;color:var(--t1)}
+#edge>span .ic{width:20px;height:20px;color:var(--t3);flex:none}
+#edge>span em{font-style:normal}
+@media (min-width:1024px){#edge{bottom:24px!important;left:calc(50% + var(--side,240px)/2)!important}}
+
+/* الشعار لا ينكسر أبداً، وزر التثبيت على الجوال أيقونة فقط */
+.brand,.brand .zlogo,.brand .zlogo b{white-space:nowrap;flex:none}
+.top .topin{min-width:0}
+@media (max-width:1023px){
+  #dlTop{padding:0;width:38px;height:38px;min-height:38px;justify-content:center;border-radius:50%;flex:none}
+  #dlTop .dlt{display:none}
+  #dlTop .ii{width:19px;height:19px}
+  .askbar kbd,.gask kbd{display:none}
+}
+@media (pointer:coarse){.askbar kbd,.gask kbd{display:none}}
+
+/* خيط الصلوات: مسار واضح ومؤشر «الآن» بدل الشَّرطة الصغيرة */
+#v-today .prs::before{height:2px;margin-top:-.5px;border-radius:2px;background:var(--hair2);opacity:.9}
+#v-today .prs::after{opacity:.55!important}
+#v-today .prs .prnow{position:absolute;z-index:2;top:20px;inset-inline-start:calc(10% + var(--dp,0) * 1%);width:9px;height:9px;margin-top:-4px;
+  margin-inline-start:-4.5px;border-radius:50%;background:var(--t1);box-shadow:0 0 0 3px var(--bg),0 0 0 6px color-mix(in srgb,var(--t1) 18%,transparent);
+  transition:inset-inline-start 600ms var(--ease);pointer-events:none}
+#v-today .prs .prnow[hidden]{display:none}
+
+/* رسومات التمارين: ألوان واضحة في كل المظاهر (كانت الخطوط بلا لون في الفاتح) */
+.fig .lb{stroke:var(--t2);stroke-linecap:round}
+.fig .far .lb{stroke:var(--t3);opacity:.7}
+.fig .lb.hot{stroke:var(--t1)}
+.fig .far .lb.hot{stroke:var(--t2);opacity:.85}
+.fig .hd,.fig .jt,.fig .hnd,.fig .dbl,.fig .plate{fill:var(--t1)}
+.fig .jt{fill:var(--t2)}
+.fig .hub{fill:var(--bg)}
+.fig .eqp{fill:var(--t3);opacity:.35}
+.fig .ln2{stroke:var(--t3);opacity:.4}
+.fig .cbl{stroke:var(--t3)}
+.fig .shd{fill:var(--t1);opacity:.07}
+.fig .ph{fill:var(--t2)}
+
+/* ورقة التقويم */
+.ics-h{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:var(--r2,14px);background:var(--s1);margin-bottom:14px}
+.ics-h .ic{width:26px;height:26px;color:var(--t2);margin-top:2px}
+.ics-h p{margin:0;color:var(--t2);line-height:1.7;font-size:14px}
+.ics-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.ics-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.7;font-size:14px;color:var(--t1)}
+.ics-steps li>b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--s2);font-size:12px;color:var(--t1)}
+
+/* ===== الصحة: صفحات داخلية + تمارين تنفتح عند الضغط ===== */
+#v-gym>.grid2{display:block;max-width:760px;margin-inline:auto}
+#v-gym>.grid2>div{display:contents}
+#v-gym [data-pane]{display:none!important}
+#v-gym[data-pane=today] [data-pane=today],#v-gym[data-pane=prog] [data-pane=prog],#v-gym[data-pane=lib] [data-pane=lib],#v-gym[data-pane=body] [data-pane=body]{display:block!important}
+#v-gym[data-pane=today] #gHero[data-pane=today]{display:grid!important}
+.gpanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:760px;margin:0 auto var(--sp4,16px);padding:0}
+.gpanes button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:58px;padding:8px 0;border:0;border-radius:14px;background:transparent;color:var(--t3);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.gpanes button .ic{width:22px;height:22px}
+.gpanes button:hover{background:var(--s1);color:var(--t2)}
+.gpanes button.on{background:var(--s2);color:var(--t1)}
+#v-gym .card>h3.gsel{display:none}
+#v-gym .card #gDay{margin-bottom:6px}
+#gNote{font-size:13px;margin:8px 0 4px}
+
+/* بطاقة التمرين مطوية: رسمة صغيرة + اسم + تقدم */
+#gEx .ex{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--hair)}
+#gEx .ex:last-child{border-bottom:0}
+#gEx .ex .figb{width:56px;height:56px;border-radius:14px}
+#gEx .ex>div:nth-child(2)>*:not(.exhd){display:none}
+#gEx .ex .sets{display:none}
+#gEx .ex.open>div:nth-child(2)>*:not(.exhd){display:block}
+#gEx .ex.open>div:nth-child(2)>.chips{display:flex}
+#gEx .ex.open>div:nth-child(2)>.prl{display:inline-flex}
+#gEx .ex.open .sets{display:grid;margin-top:12px}
+#gEx .ex.open .figb{width:96px;height:96px}
+#gEx .ex.open{grid-template-columns:96px minmax(0,1fr)}
+.exhd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:56px;cursor:pointer;border-radius:12px}
+.exhd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exhd .exn{display:none}
+.exhd .ext{flex:1;min-width:0}
+.exhd .ext h4{margin:0;font-size:15px;font-weight:600;color:var(--t1);line-height:1.4;display:block!important}
+.exhd .ext .en{display:none!important}
+.exhd .ext .meta{display:block!important;margin:2px 0 0;font-size:12.5px;color:var(--t3);font-weight:500}
+.ex.open .exhd .ext .en{display:block!important}
+.exhd .exc{flex:none;min-width:38px;height:26px;padding:0 8px;display:grid;place-items:center;border-radius:13px;background:var(--s2);color:var(--t2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.exhd .exc.ok{background:var(--pos);color:var(--bg)}
+.exhd .exc .ic{width:15px;height:15px;stroke-width:2.5}
+.exhd .exch{width:18px;height:18px;color:var(--t3);transform:rotate(-90deg);transition:transform .25s}
+.ex.open .exhd .exch{transform:rotate(90deg)}
+#gEx .ex.done:not(.open) .exhd .ext h4{color:var(--t2)}
+
+/* بطل اليوم: رسمة أكبر وأوضح */
+#gHero .ghfig{background:var(--s1);border-radius:18px}
+@media (min-width:1024px){
+  .gpanes{grid-template-columns:repeat(4,max-content);justify-content:start;gap:6px}
+  .gpanes button{flex-direction:row;min-height:40px;padding:0 16px;font-size:13.5px}
+  .gpanes button .ic{width:18px;height:18px}
+}
+.gcta{display:flex;gap:10px;align-items:flex-start;color:var(--t2);line-height:1.7}
+.gcta .ic{width:22px;height:22px;color:var(--t3);margin-top:2px}
+@media (min-width:1024px){#v-gym>.subnav{max-width:760px;margin-inline:auto}}

@@ -37,7 +37,7 @@ function checkUnlocks(){if(!G.ach)G.ach={};const si=streakInfo();if(si.n>(G.best
   if(!news.length&&!lvUp){if(G.lv!==xi.lv){G.lv=xi.lv;saveG()}return}
   for(const a of news)G.ach[a.id]=Date.now();G.lv=xi.lv;saveG();
   if(news.length)celebrate('إنجاز جديد: '+news.map(a=>a.n).join('، '),news[0]);else celebrate('طلعت ليفل '+xi.lv+' · '+xi.name)}
-function celebrate(msg,a){const box=$('#cele');box.innerHTML=`<div class="cbox glass">${a?medal(Object.assign({},a,{ok:true})):flame(streakInfo().n,48)}<b>${esc(msg)}</b><span>${a?esc(a.d):'كمّل هيك 💪'}</span></div>`;box.classList.add('on');
+function celebrate(msg,a){const box=$('#cele');box.innerHTML=`<div class="cbox glass">${a?medal(Object.assign({},a,{ok:true})):flame(streakInfo().n,48)}<b>${esc(msg)}</b><span>${a?esc(a.d):'كمّل هيك'}</span></div>`;box.classList.add('on');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const cols=['#f2b705','#e8401c','#6b4226','#2f8f6b','#ff8a1a','#f1e2c6'];let h='';for(let i=0;i<46;i++){h+=`<i style="--x:${(Math.random()*2-1)*48}vw;--y:${-(30+Math.random()*55)}vh;--r:${Math.random()*720-360}deg;--d:${.9+Math.random()*.9}s;background:${cols[i%cols.length]};left:50%;top:60%"></i>`}box.insertAdjacentHTML('beforeend','<div class="conf">'+h+'</div>')}
   try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}clearTimeout(celebrating);celebrating=setTimeout(()=>box.classList.remove('on'),3200)}
 function renderBadge(){const si=streakInfo(),xi=xpInfo(),t=tierOf(si.n);

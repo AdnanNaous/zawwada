@@ -40,19 +40,19 @@ $('#shB').addEventListener('click',e=>{const t=e.target,u=UI();let hit=1;
 
 /* ---------- طرف الشاشة: أذكار وتحفيز وتذكير ---------- */
 const EDGE_DHIKR=['سبحان الله وبحمده، سبحان الله العظيم','لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','أستغفر الله وأتوب إليه','اللهم صلِّ وسلّم على نبينا محمد','لا حول ولا قوة إلا بالله','سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر','حسبي الله لا إله إلا هو، عليه توكلت','رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً'];
-const EDGE_MOT=['خطوة صغيرة اليوم أفضل من خطة كبيرة غداً','لا يلزم أن تكون مثالياً، المهم أن تعود','كوب ماء الآن؟ 💧','قم وامشِ دقيقتين ثم عُد','الجوال ينتظر، أما هدفك فلا ينتظر','سلسلتك تكبر 🔥 واصل','ركّز 25 دقيقة فقط، ثم استرح','ما تفعله كل يوم أهم مما تفعله مرة واحدة','نومك المبكر = يوم أقوى غداً','ابدأ بأصغر خطوة من المهمة'];
-function nextPrayerLine(){try{const P=prayers(new Date()),k=ksa(),n=k.h*60+k.mi;for(const p of PK)if(P[p]>n){const d=P[p]-n;return`🕌 ${PN[p]} بعد ${d>=60?Math.floor(d/60)+' س ':''}${d%60} د`}}catch(e){}return null}
+const EDGE_MOT=['خطوة صغيرة اليوم أفضل من خطة كبيرة غداً','لا يلزم أن تكون مثالياً، المهم أن تعود','كوب ماء الآن؟','قم وامشِ دقيقتين ثم عُد','الجوال ينتظر، أما هدفك فلا ينتظر','سلسلتك تكبر واصل','ركّز 25 دقيقة فقط، ثم استرح','ما تفعله كل يوم أهم مما تفعله مرة واحدة','نومك المبكر = يوم أقوى غداً','ابدأ بأصغر خطوة من المهمة'];
+function nextPrayerLine(){try{const P=prayers(new Date()),k=ksa(),n=k.h*60+k.mi;for(const p of PK)if(P[p]>n){const d=P[p]-n;return`${PN[p]} بعد ${d>=60?Math.floor(d/60)+' س ':''}${d%60} د`}}catch(e){}return null}
 let edgeI=0,edgeT=0,edgeLast=0;
-function edgeMsg(){edgeI++;const np=nextPrayerLine();if(edgeI%3===0&&np)return np;return edgeI%3===1?'📿 '+EDGE_DHIKR[Math.floor(Math.random()*EDGE_DHIKR.length)]:'✨ '+EDGE_MOT[Math.floor(Math.random()*EDGE_MOT.length)]}
+let EDGE_K='sparkles';function edgeMsg(){edgeI++;const np=nextPrayerLine();if(edgeI%3===0&&np){EDGE_K='mosque';return np}EDGE_K=edgeI%3===1?'beads':'sparkles';return edgeI%3===1?''+EDGE_DHIKR[Math.floor(Math.random()*EDGE_DHIKR.length)]:''+EDGE_MOT[Math.floor(Math.random()*EDGE_MOT.length)]}
 function edgeTick(now){let el=$('#edge');if(!el){el=document.createElement('div');el.id='edge';el.setAttribute('role','status');el.innerHTML='<span></span><button aria-label="إغلاق">×</button>';document.body.appendChild(el);
   el.querySelector('button').onclick=e=>{e.stopPropagation();el.classList.remove('on')};el.onclick=()=>el.classList.remove('on')}
   if(!UI().edge||document.hidden||SH){el.classList.remove('on');return}
-  el.querySelector('span').textContent=edgeMsg();el.classList.add('on');clearTimeout(edgeT);edgeT=setTimeout(()=>el.classList.remove('on'),9000)}
-setTimeout(()=>edgeTick(),12000);setInterval(()=>edgeTick(),75000);
-setInterval(()=>{if(UI().edgeN&&document.hidden&&Date.now()-edgeLast>2*3600e3&&typeof sysNotify==='function'){edgeLast=Date.now();try{if('Notification' in window&&Notification.permission==='granted')new Notification('زوّادة',{body:edgeMsg().replace(/^\S+ /,''),icon:'icon-192.png',silent:true})}catch(e){}}},60000);
+  const m=edgeMsg();el.querySelector('span').innerHTML=I(EDGE_K)+'<em>'+esc(m)+'</em>';el.classList.add('on');clearTimeout(edgeT);edgeT=setTimeout(()=>el.classList.remove('on'),7000)}
+setTimeout(()=>edgeTick(),20000);setInterval(()=>edgeTick(),600000);
+setInterval(()=>{if(UI().edgeN&&document.hidden&&Date.now()-edgeLast>2*3600e3&&typeof sysNotify==='function'){edgeLast=Date.now();try{if('Notification' in window&&Notification.permission==='granted')new Notification('زوّادة',{body:edgeMsg(),icon:'icon-192.png',silent:true})}catch(e){}}},60000);
 
 /* ---------- وين تحفظ نسختك ---------- */
-const DESTS=[['drive','Google Drive','🟢'],['wa','واتساب','💬'],['tg','تيليجرام','✈️'],['dl','على الجهاز','📱'],['icloud','iCloud Drive','☁️'],['onedrive','OneDrive','🔷'],['dropbox','Dropbox','📦'],['gmail','Gmail (بريدك)','✉️'],['dir','مجلد في الكمبيوتر','📁'],['outlook','Outlook','📧'],['signal','Signal','🔵'],['discord','Discord','🎮'],['mega','MEGA','🔴'],['box','Box','🗃️'],['samsung','Samsung Cloud','🌀'],['copy','نسخ كنص','📋']];
+const DESTS=[['drive','Google Drive','<i class="ii ii-cloud"></i>'],['wa','واتساب','<i class="ii ii-chat"></i>'],['tg','تيليجرام','<i class="ii ii-send"></i>'],['dl','على الجهاز','<i class="ii ii-phone"></i>'],['icloud','iCloud Drive','<i class="ii ii-cloud"></i>'],['onedrive','OneDrive','<i class="ii ii-cloud"></i>'],['dropbox','Dropbox','<i class="ii ii-archive"></i>'],['gmail','Gmail (بريدك)','<i class="ii ii-mail"></i>'],['dir','مجلد في الكمبيوتر','<i class="ii ii-folder"></i>'],['outlook','Outlook','<i class="ii ii-mail"></i>'],['signal','Signal','<i class="ii ii-chat"></i>'],['discord','Discord','<i class="ii ii-chat"></i>'],['mega','MEGA','<i class="ii ii-badge"></i>'],['box','Box','<i class="ii ii-archive"></i>'],['samsung','Samsung Cloud','<i class="ii ii-cloud"></i>'],['copy','نسخ كنص','<i class="ii ii-copy"></i>']];
 function destGrid(){const last=G.dest,L=DESTS.filter(d=>d[0]!=='dir'||CANDIR).slice().sort((a,b)=>(b[0]===last)-(a[0]===last));
   return`<h4 style="margin:12px 0 6px">أين تريد حفظ نسختك؟</h4><div class="dests">${L.map(d=>`<button data-dest="${d[0]}"${d[0]===last?' class="on"':''}><i>${d[2]}</i>${d[1]}</button>`).join('')}</div><p class="note" style="margin:4px 0 0">اختر المكان من قائمة المشاركة في جوالك، وسيظهر اختيارك أولاً في المرة القادمة.</p>`}
 async function saveTo(k){G.dest=k;saveG();const nm=(DESTS.find(d=>d[0]===k)||[,''])[1];
@@ -67,28 +67,28 @@ applyUI();
 
 /* ---------- ملاحظاتك للمطوّر ---------- */
 const FB_TO=()=>atob('bW9jLmtvb2x0dW9Ac3VvYU4ubmFuZEE=').split('').reverse().join('');
-const FB_CATS=[['bug','🐞','مشكلة أو خطأ'],['idea','💡','اقتراح'],['q','❓','سؤال'],['thx','🤍','شكر']];
+const FB_CATS=[['bug','<i class="ii ii-bug"></i>','مشكلة أو خطأ'],['idea','<i class="ii ii-bulb"></i>','اقتراح'],['q','<i class="ii ii-help"></i>','سؤال'],['thx','<i class="ii ii-heart"></i>','شكر']];
 const FB_AREAS=['الصلاة والأذكار','الرياضة','الأكل','السجل','الحفظ والنسخ','المظهر','أخرى'];
 const FB_MAX=400,FB_PH=2,FB_WEEK=2,FB_H=[8,23];
 let FBD={c:'',a:'',t:'',ph:[]};
 function fbLog(){return ls.get('yawmi:fb',[]).filter(t=>Date.now()-t<7*864e5)}
-function fbBlock(){const k=ksa();if(k.h<FB_H[0]||k.h>=FB_H[1])return`تُستقبل الرسائل من ${FB_H[0]} صباحاً حتى ${FB_H[1]-12} مساءً (بتوقيت السعودية). عُد لاحقاً 🌙`;
-  const l=fbLog();if(l.length>=FB_WEEK){const d=Math.ceil((Math.min(...l)+7*864e5-Date.now())/864e5);return`أرسلت رسالتين هذا الأسبوع، شكراً لك 🤍 يمكنك الإرسال مجدداً بعد ${d} ${d===1?'يوم':'أيام'}.`}
-  if(l.length&&Date.now()-Math.max(...l)<3600e3)return'انتظر ساعة بين كل رسالة وأخرى 🙏';return''}
+function fbBlock(){const k=ksa();if(k.h<FB_H[0]||k.h>=FB_H[1])return`تُستقبل الرسائل من ${FB_H[0]} صباحاً حتى ${FB_H[1]-12} مساءً (بتوقيت السعودية). عُد لاحقاً`;
+  const l=fbLog();if(l.length>=FB_WEEK){const d=Math.ceil((Math.min(...l)+7*864e5-Date.now())/864e5);return`أرسلت رسالتين هذا الأسبوع، شكراً لك يمكنك الإرسال مجدداً بعد ${d} ${d===1?'يوم':'أيام'}.`}
+  if(l.length&&Date.now()-Math.max(...l)<3600e3)return'انتظر ساعة بين كل رسالة وأخرى';return''}
 function drawFb(B){$('#shT').textContent='أرسل لنا ملاحظتك';const bl=fbBlock();
-  if(bl){B.innerHTML=`<div class="onbh"><div style="font-size:48px">⏳</div><p>${bl}</p></div>`;return}
+  if(bl){B.innerHTML=`<div class="onbh"><div style="font-size:48px"><i class="ii ii-timer"></i></div><p>${bl}</p></div>`;return}
   B.innerHTML=`<p class="note" style="margin-top:0">واجهتك مشكلة أو لديك فكرة؟ اختر، وستجهّز زوّادة الرسالة لك. (${FB_WEEK} رسائل أسبوعياً كحد أقصى)</p>
   <h4 style="margin:8px 0 6px">نوع الرسالة</h4><div class="dests" style="grid-template-columns:repeat(4,1fr)">${FB_CATS.map(c=>`<button data-fbc="${c[0]}"${FBD.c===c[0]?' class="on"':''}><i>${c[1]}</i>${c[2]}</button>`).join('')}</div>
   <h4 style="margin:12px 0 6px">أين؟</h4><div class="chips">${FB_AREAS.map((a,i)=>`<button class="pill sm${FBD.a===a?' pri':''}" data-fba="${i}">${a}</button>`).join('')}</div>
   <h4 style="margin:12px 0 6px">أخبرنا باختصار <small class="note" id="fbN">${FBD.t.length}/${FB_MAX}</small></h4><textarea id="fbT" maxlength="${FB_MAX}" placeholder="ماذا حدث بالضبط؟ أو ما فكرتك؟">${esc(FBD.t)}</textarea>
   <div class="row"><span>صور (حتى ${FB_PH})${FBD.ph.length?' · '+FBD.ph.length+' ✓':''}</span><label class="pill sm" style="cursor:pointer">${FBD.ph.length?'تغيير':'أضف صورة'}<input type="file" id="fbP" accept="image/*" multiple class="hide"></label></div>
   ${FBD.ph.length?`<div class="chips">${FBD.ph.map(f=>`<img src="${URL.createObjectURL(f)}" style="width:64px;height:64px;object-fit:cover;border-radius:12px">`).join('')}</div>`:''}
-  <button class="pill pri big" id="fbGo" style="width:100%;margin-top:12px">جهّز الرسالة ✉️</button>
+  <button class="pill pri big" id="fbGo" style="width:100%;margin-top:12px">جهّز الرسالة</button>
   <p class="note">سيُفتح تطبيق البريد والرسالة جاهزة، فقط اضغط «إرسال». نضيف معلومات جهازك ونسخة زوّادة تلقائياً لنتمكن من إصلاح المشكلة، ولا نرسل أي شيء من بياناتك.</p>`}
 function fbBody(){const c=FB_CATS.find(x=>x[0]===FBD.c);return{sub:`[زوّادة ${VERSION}] ${c[2]} · ${FBD.a||'عام'}`,
   body:`نوع الرسالة: ${c[2]}\nالقسم: ${FBD.a||'عام'}\n\n${FBD.t.trim()||'(دون تفاصيل)'}\n\n———\nنسخة زوّادة: ${VERSION}\nالجهاز: ${navigator.userAgent.slice(0,140)}\nالشاشة: ${screen.width}×${screen.height}\nتطبيق مثبّت: ${STANDALONE&&matchMedia('(display-mode: standalone)').matches?'نعم':'لا'}`}}
 async function fbSend(){if(!FBD.c){toast('اختر نوع الرسالة');return}if(FBD.c!=='thx'&&FBD.t.trim().length<10){toast('أخبرنا بتفاصيل أكثر (10 أحرف على الأقل)');return}
-  const b=fbBody(),to=FB_TO(),done=()=>{const l=fbLog();l.push(Date.now());ls.set('yawmi:fb',l);FBD={c:'',a:'',t:'',ph:[]};closeSheet();celebrate('شكراً لك 🤍 رسالتك تصنع فرقاً')};
+  const b=fbBody(),to=FB_TO(),done=()=>{const l=fbLog();l.push(Date.now());ls.set('yawmi:fb',l);FBD={c:'',a:'',t:'',ph:[]};closeSheet();celebrate('شكراً لك رسالتك تصنع فرقاً')};
   if(FBD.ph.length&&navigator.canShare&&navigator.canShare({files:FBD.ph})){try{await navigator.clipboard.writeText(to)}catch(e){}
     toast('انسخ عنوان البريد، ثم اختر تطبيق البريد والصقه في خانة «إلى»');try{await navigator.share({files:FBD.ph,title:b.sub,text:b.sub+'\n\n'+b.body});done()}catch(e){if(!e||e.name!=='AbortError')location.href=`mailto:${to}?subject=${encodeURIComponent(b.sub)}&body=${encodeURIComponent(b.body)}`}return}
   if(FBD.ph.length){for(const[i,f]of FBD.ph.entries())await saveFile('صورة-'+(i+1)+'-'+f.name,f);toast('تم تنزيل الصور، أرفقها بالرسالة')}
@@ -107,14 +107,14 @@ async function refreshPerms(){P_ST.notif='Notification' in window?Notification.p
 function drawPerms(B){$('#shT').textContent='صلاحيات زوّادة';const s=P_ST,ok='<b style="color:var(--ok)">مفعّلة ✓</b>',mb=v=>(v/1048576).toFixed(1)+' ميغابايت';
   const row=(ic,t,d,st,btn)=>`<div class="prm"><i>${ic}</i><div><b>${t}</b><small>${d}</small></div><span>${st?ok:btn}</span></div>`;
   B.innerHTML=`<p class="note" style="margin-top:0">كل صلاحية تجعل زوّادة أقوى، وتبقى جميعها على جهازك.</p>
-  ${row('🔔','الإشعارات','تنبيهات الصلاة، والمنبّهات، والتذكيرات',s.notif==='granted',s.notif==='no'?'<small>غير مدعومة</small>':s.notif==='denied'?'<small>مغلقة من إعدادات الجهاز</small>':'<button class="pill sm pri" id="pmN">تفعيل</button>')}
-  ${row('📍','الموقع','لأوقات الصلاة الدقيقة',s.geo==='granted'||!!(G.loc&&G.loc.lat!=null),'<button class="pill sm pri" id="oGeo">تفعيل</button>')}
-  ${row('💾','الحفظ الدائم','يمنع الجهاز من حذف بياناتك عند امتلاء الذاكرة'+(s.used!=null?` · المستخدم ${mb(s.used)}`:''),s.persist===true,s.persist===null?'<small>غير مدعوم</small>':'<button class="pill sm pri" id="pmS">تفعيل</button>')}
-  ${row('📷','الكاميرا','لتصوير وجباتك. تُطلب تلقائياً عند أول تصوير',false,'<small>عند الاستخدام</small>')}
-  ${row('🔆','إبقاء الشاشة مضاءة','لا تنطفئ الشاشة أثناء التمرين المباشر','wakeLock' in navigator&&UI().wake!==false,'wakeLock' in navigator?'<button class="pill sm" id="pmW">تفعيل</button>':'<small>غير مدعوم</small>')}
-  ${row('🔴','عدّاد على الأيقونة','عدد الصلوات المتبقية اليوم على أيقونة زوّادة',!!(navigator.setAppBadge&&UI().badge),navigator.setAppBadge?'<button class="pill sm" id="pmB">تفعيل</button>':'<small>بعد التثبيت</small>')}
-  ${row('📳','الاهتزاز','اهتزاز خفيف مع الأزرار والمؤقت','vibrate' in navigator,'<small>غير مدعوم</small>')}
-  ${CANDIR?row('📁','مجلد الحفظ في الكمبيوتر','نسخة تلقائية يومياً في المجلد الذي تختاره',!!G.dirName,'<button class="pill sm" id="pickDir">اختيار</button>'):''}
+  ${row('<i class="ii ii-bell"></i>','الإشعارات','تنبيهات الصلاة، والمنبّهات، والتذكيرات',s.notif==='granted',s.notif==='no'?'<small>غير مدعومة</small>':s.notif==='denied'?'<small>مغلقة من إعدادات الجهاز</small>':'<button class="pill sm pri" id="pmN">تفعيل</button>')}
+  ${row('<i class="ii ii-pin"></i>','الموقع','لأوقات الصلاة الدقيقة',s.geo==='granted'||!!(G.loc&&G.loc.lat!=null),'<button class="pill sm pri" id="oGeo">تفعيل</button>')}
+  ${row('<i class="ii ii-save"></i>','الحفظ الدائم','يمنع الجهاز من حذف بياناتك عند امتلاء الذاكرة'+(s.used!=null?` · المستخدم ${mb(s.used)}`:''),s.persist===true,s.persist===null?'<small>غير مدعوم</small>':'<button class="pill sm pri" id="pmS">تفعيل</button>')}
+  ${row('<i class="ii ii-camera"></i>','الكاميرا','لتصوير وجباتك. تُطلب تلقائياً عند أول تصوير',false,'<small>عند الاستخدام</small>')}
+  ${row('<i class="ii ii-sun"></i>','إبقاء الشاشة مضاءة','لا تنطفئ الشاشة أثناء التمرين المباشر','wakeLock' in navigator&&UI().wake!==false,'wakeLock' in navigator?'<button class="pill sm" id="pmW">تفعيل</button>':'<small>غير مدعوم</small>')}
+  ${row('<i class="ii ii-badge"></i>','عدّاد على الأيقونة','عدد الصلوات المتبقية اليوم على أيقونة زوّادة',!!(navigator.setAppBadge&&UI().badge),navigator.setAppBadge?'<button class="pill sm" id="pmB">تفعيل</button>':'<small>بعد التثبيت</small>')}
+  ${row('<i class="ii ii-vib"></i>','الاهتزاز','اهتزاز خفيف مع الأزرار والمؤقت','vibrate' in navigator,'<small>غير مدعوم</small>')}
+  ${CANDIR?row('<i class="ii ii-folder"></i>','مجلد الحفظ في الكمبيوتر','نسخة تلقائية يومياً في المجلد الذي تختاره',!!G.dirName,'<button class="pill sm" id="pickDir">اختيار</button>'):''}
   <p class="note">إذا كانت الصلاحية «مغلقة»: فعّلها من إعدادات المتصفح أو الجوال ← المواقع ← زوّادة.</p>`}
 $('#shB').addEventListener('click',async e=>{if(SH!=='perms')return;const id=(e.target.closest('button[id]')||{}).id;
   if(id==='pmN'){await Notification.requestPermission();refreshPerms()}

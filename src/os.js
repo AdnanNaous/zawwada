@@ -37,10 +37,10 @@ let SKY3=null; /* removed: 3D sky (kept the name so older calls stay safe) */
 
 /* ---------- نقل البيانات بين الجوال والكمبيوتر ---------- */
 function drawMove(B){$('#shT').textContent='النقل بين أجهزتك';
-  B.innerHTML=`<div class="mv-hero"><span>📱</span><i></i><span>💻</span></div>
+  B.innerHTML=`<div class="mv-hero"><span><i class="ii ii-phone"></i></span><i></i><span><i class="ii ii-laptop"></i></span></div>
   <p class="note" style="text-align:center;margin-top:0">زوّادة نفسها على الجوال والكمبيوتر. انقل ملفاً واحداً وتُدمج كل بياناتك: يُعتمد الأحدث لكل يوم، ولا يُحذف شيء.</p>
-  <button class="hubt wide" id="mvSend"><i>📤</i><b>أرسل من هذا الجهاز</b><small>اختر «واتساب ← مراسلة نفسك» أو «تيليجرام ← الرسائل المحفوظة» أو AirDrop أو Nearby Share أو Drive</small></button>
-  <label class="hubt wide" style="cursor:pointer"><i>📥</i><b>استقبل على هذا الجهاز</b><small>افتح الملف الذي أرسلته واختره من هنا. وعلى الكمبيوتر يمكنك أيضاً سحبه وإفلاته فوق زوّادة</small><input type="file" id="mvIn" accept="application/json,.json" class="hide"></label>
+  <button class="hubt wide" id="mvSend"><i><i class="ii ii-upload"></i></i><b>أرسل من هذا الجهاز</b><small>اختر «واتساب ← مراسلة نفسك» أو «تيليجرام ← الرسائل المحفوظة» أو AirDrop أو Nearby Share أو Drive</small></button>
+  <label class="hubt wide" style="cursor:pointer"><i><i class="ii ii-inbox"></i></i><b>استقبل على هذا الجهاز</b><small>افتح الملف الذي أرسلته واختره من هنا. وعلى الكمبيوتر يمكنك أيضاً سحبه وإفلاته فوق زوّادة</small><input type="file" id="mvIn" accept="application/json,.json" class="hide"></label>
   <ol class="mv-steps"><li>على الجهاز الأول: «أرسل من هذا الجهاز».</li><li>على الجهاز الثاني: نزّل الملف من واتساب أو تيليجرام.</li><li>في زوّادة على الجهاز الثاني: «استقبل على هذا الجهاز». تم ✓</li></ol>`}
 async function mergeFile(f){if(!f)return;if(f.size>30e6){toast('حجم الملف كبير جداً');return}const n=await importAny(await f.text(),!G.onb);if(n===-2)return;if(n<0){toast(n===-3?'كلمة المرور غير صحيحة':'هذا الملف ليس نسخة من زوّادة');return}
   if(!G.onb){G.onb=1;saveG()}closeSheet();applyLoc();load();renderAll();celebrate('تم دمج بياناتك ✓ ('+n+' يوم)')}
