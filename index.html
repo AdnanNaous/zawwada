@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SOuiiJjgAFAUyH3ihjdhjyngT8dOr/xLfdRRPbdkYn4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PSxsFGmaH7BUX2Vmc2+xX1+Cr1DbFjWC6hZh1zQoroQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -106,6 +106,7 @@
 .ii-target{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%225%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221%22/%3E%3C/svg%3E")}
 .ii-timer{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2213.5%22 r=%227.5%22/%3E%3Cpath d=%22M12 10v3.5M9.5 2.5h5%22/%3E%3C/svg%3E")}
 .ii-list{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01%22/%3E%3C/svg%3E")}
+.ii-undo{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 14 4 9l5-5%22/%3E%3Cpath d=%22M4 9h10.5a5.5 5.5 0 0 1 0 11H11%22/%3E%3C/svg%3E")}
 .ii-swap{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7%22/%3E%3C/svg%3E")}
 .ii-chev{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m15 6-6 6 6 6%22/%3E%3C/svg%3E")}
 .ii-dot{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.6%22 fill=%22%23000%22/%3E%3C/svg%3E")}
@@ -2927,6 +2928,31 @@ ol.sbcfg li>button:disabled{opacity:.25;cursor:default}
 ol.sbcfg li>button svg{width:17px;height:17px}
 ol.sbcfg .sbdn svg{rotate:180deg}
 ol.sbcfg .tgl{min-width:64px}
+
+/* ===== الماء بالعبوات ===== */
+.wtop{display:grid;gap:8px;margin:4px 0 16px}
+.wbig{display:flex;align-items:baseline;gap:8px}
+.wbig b{font-size:40px;font-weight:700;color:var(--c-water);font-variant-numeric:tabular-nums;line-height:1}
+.wbig span{color:var(--t3);font-size:14px}
+.wbar{height:10px;border-radius:99px;background:var(--s2);overflow:hidden}
+.wbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--c-water) 70%,#fff),var(--c-water));transition:width .6s var(--rise)}
+.wcon{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wcon button{display:grid;justify-items:center;gap:2px;padding:12px 6px 10px;border-radius:18px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);cursor:pointer;transition:background .15s,transform .2s var(--rise),border-color .15s}
+.wcon button:hover{background:var(--s2);border-color:color-mix(in srgb,var(--c-water) 35%,transparent)}
+.wcon button:active{transform:scale(.95)}
+.wcon svg{width:40px;height:66px;color:var(--c-water)}
+.wcon svg rect{fill:none;stroke:currentColor;stroke-width:1.6}
+.wcon svg rect.wf{fill:currentColor;stroke:none;opacity:.32}
+.wcon b{font-size:13.5px;font-weight:600}
+.wcon small{font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums}
+.wcon button.pop svg rect.wf{animation:wpop .5s var(--rise)}
+@keyframes wpop{0%{opacity:.32}40%{opacity:.85}100%{opacity:.32}}
+.wrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.wrow .pill svg{width:16px;height:16px}
+.wcus{display:flex;gap:6px;flex:1;min-width:200px;justify-content:flex-end}
+.wcus input{flex:1;min-width:0;max-width:180px;min-height:40px;border-radius:12px;border:1px solid var(--hair2);background:var(--s1);color:var(--t1);padding:0 12px;font:inherit}
+@media (min-width:700px){.wcon{grid-template-columns:repeat(6,1fr)}}
+#fList .empty{grid-column:1/-1;margin:6px 0;color:var(--t3);font-size:14px}
 </style>
 </head>
 <body>
@@ -2998,7 +3024,7 @@ ol.sbcfg .tgl{min-width:64px}
     <div class="glass card"><h3>أكل اليوم</h3><div class="fring"><div id="fRing"></div><div class="bars" id="fTot"></div></div><p class="note" id="fHint"></p>
       <div class="phs hide" id="fPh"></div><label class="scan"><input type="file" id="fCam" accept="image/*" capture="environment" class="hide"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg><span><b>صوّر وجبتك</b><small>احفظها في السجل، أو حلّلها بأداة الذكاء الاصطناعي التي تفضّلها</small></span></label></div>
     <div class="glass card"><h3>أضف وجبة</h3>
-      <input class="in" id="fSearch" placeholder="ابحث: بيض، كبسة، تونة..." style="width:100%;margin-bottom:8px">
+      <input class="in" id="fSearch" type="search" placeholder="ابحث: بيض، كبسة، فراخ، قهوة، بروتين…" autocomplete="off" style="width:100%;margin-bottom:8px">
       <div class="foods" id="fList"></div>
       <h3 style="font-size:15px;margin:14px 0 8px">أو أدخلها يدوياً</h3>
       <div class="addf"><input id="fn" placeholder="اسم الوجبة"><input id="fk" type="number" inputmode="numeric" placeholder="سعرات"><input id="fp" type="number" inputmode="decimal" placeholder="بروتين غ"></div><div class="addf" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px"><input id="fc" type="number" inputmode="decimal" placeholder="كربوهيدرات غ (اختياري)"><input id="ff" type="number" inputmode="decimal" placeholder="دهون غ (اختياري)"></div>
@@ -3684,6 +3710,7 @@ activity:'<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',
 target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
 timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5M9.5 2.5h5"/>',
 list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
 swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
 chev:'<path d="m15 6-6 6 6 6"/>',
 dot:'<circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
@@ -4911,7 +4938,7 @@ function renderFood(){const t=foodTot(),T0=targets();
   $('#fRing').innerHTML=bigRing(T0?t.k/T0.kcal:0,t.k>(T0?T0.kcal*1.05:1e9)?'#b4532f':'#7a4b2a',`<b style="font-size:24px">${T0?Math.max(0,T0.kcal-t.k):t.k}</b><small>${T0?'سعرة متبقية':'سعرة'}</small>`);$('#fTot').innerHTML=bar(t.p,T0&&T0.prot,'بروتين',' غ')+bar(t.c,T0&&T0.carb,'كربوهيدرات',' غ')+bar(t.f,T0&&T0.fat,'دهون',' غ');
   $('#fHint').textContent=T0?(t.p<T0.prot?'تبقّى لك '+(T0.prot-t.p)+' غ بروتين و'+Math.max(0,T0.kcal-t.k)+' سعرة.':'حققت هدف البروتين اليوم'):'';
   const mine=(G.myFoods||[]).map((f,i)=>[f.n,'وجباتي',f.k,f.p,'m'+i]);
-  $('#fList').innerHTML=mine.concat(FOOD.map((f,i)=>[f[0],f[1],f[2],f[3],i,f[6]||'hw'])).filter(f=>(!fq||f[0].includes(fq))&&(!UI().cuis||UI().cuis==='all'||f[5]===UI().cuis||typeof f[4]==='string')).map(f=>`<button data-fi="${f[4]}"><b>${esc(f[0])}</b><span>${esc(f[1])} · ${f[2]} سعرة · ${f[3]} غ بروتين</span></button>`).join('');
+  $('#fList').innerHTML=mine.concat(FOOD.map((f,i)=>[f[0],f[1],f[2],f[3],i,f[6]||'hw'])).filter(f=>fq?fMatch(f[0]+' '+f[1],fq):(!UI().cuis||UI().cuis==='all'||f[5]===UI().cuis||typeof f[4]==='string')).sort((a,b)=>fq?fRank(b[0],fq)-fRank(a[0],fq):0).map(f=>`<button data-fi="${f[4]}"><b>${esc(f[0])}</b><span>${esc(f[1])} · ${f[2]} سعرة · ${f[3]} غ بروتين</span></button>`).join('')||(fq?'<p class="empty">ما لقينا «'+esc(fq)+'». جرّب كلمة أقصر، أو أدخلها يدوياً تحت.</p>':'');
   $('#fPh').innerHTML=(S.photos||[]).map((x,i)=>`<img src="${x.img}" alt="وجبة ${i+1}">`).join('');$('#fPh').classList.toggle('hide',!(S.photos||[]).length);
   $('#fLog').innerHTML=S.food.map((f,j)=>`<li><div class="t"><span>${esc(f.n)} × ${f.q}</span><span><button class="pill sm" data-fd="${j}" data-dq="-0.5">−</button> <button class="pill sm" data-fd="${j}" data-dq="0.5">+</button></span></div><span class="s">${Math.round(f.k*f.q)} سعرة · ${Math.round(f.p*f.q*10)/10} غ بروتين</span></li>`).join('')||'<li class="empty">لم تسجّل شيئاً بعد.</li>';
   const p=G.prof;$('#fProf').innerHTML=`<div class="row"><label for="pw">الوزن (كغ)</label><input id="pw" type="number" inputmode="decimal" value="${p.w??''}" style="width:90px"></div><div class="row"><label for="ph">الطول (سم)</label><input id="ph" type="number" value="${p.h??''}" style="width:90px"></div><div class="row"><label for="pa">العمر</label><input id="pa" type="number" value="${p.a??''}" style="width:90px"></div><div class="row"><label for="pact">النشاط</label><select id="pact">${[[1.2,'خامل أغلب الوقت'],[1.375,'خفيف + حديد'],[1.55,'متوسط'],[1.725,'عالي']].map(o=>`<option value="${o[0]}"${+p.act===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div><div class="row"><label for="pg">الهدف</label><select id="pg">${['تنشيف وبناء عضل','ثبات','زيادة عضل'].map((o,i)=>`<option value="${i}"${+p.g===i?' selected':''}>${o}</option>`).join('')}</select></div>${T0?`<p class="note">حرقك اليومي حوالي ${T0.tdee} سعرة (معادلة Mifflin-St Jeor). البروتين 1.6 غ لكل كيلو، وقد وجدت الأبحاث أن الزيادة بعده لا تُحدث فرقاً كبيراً في العضل. وزّعه على 3-4 وجبات. وإذا لم يتغير وزنك خلال 3 أسابيع، فعدّل السعرات بمقدار 200.</p>`:''}`}
@@ -5977,6 +6004,65 @@ const FEAT=[['https://syrian.zone/','المساحة السورية','خدمات 
 {const dg=drawGame;drawGame=function(){dg();const b=$('#shB');if(!b)return;b.innerHTML=b.innerHTML.replace(/يوم مولّع/g,'يوماً متتالياً').replace('اليوم مولّع ✓ زاد على الستريك.','أكملت يومك ✓ وزادت سلسلتك.').replace('اليوم لسا مو مولّع. خلّص الخمس صلوات (بوقتها أو قضاء) و40% من يومك لحتى يزيد الستريك.','لم يكتمل يومك بعد. أكمل الصلوات الخمس (في وقتها أو قضاءً) و40% من يومك لتزيد السلسلة.').replace(/باقي (\d+) يوم وبتصير النار/,'بعد $1 أيام تصبح النار').replace(/ليفل/g,'المستوى').replace(/لليفل الجاي/g,'للمستوى التالي');$('#shT').textContent='السلسلة والأوسمة'}}
 
 try{const v0=cur();putSub(v0);$$('.tabbar>button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===(TABOF[v0]||'today')));renderGreet();if(v0==='stats')renderProg()}catch(e){}
+
+/* ===== التغذية: أكلات وسناكات إضافية، بحث أذكى، وتسجيل الماء بالعبوات =====
+   القيم تقريبية لحصة معتادة [الاسم، الحصة، سعرات، بروتين، كربوهيدرات، دهون، الفئة]، مأخوذة من جداول USDA FoodData Central
+   وملصقات المنتجات الشائعة، وتختلف حسب الطبخ والماركة والكمية. */
+CUIS.push(['sn','سناكات ومشروبات'],['fr','فواكه وخضار'],['fit','رياضي وبروتين'],['ff','وجبات سريعة']);
+FOOD.push(
+['مكسرات مشكّلة','حفنة 30 غ',175,5,7,15,'sn'],['لوز','23 حبة (28 غ)',165,6,6,14,'sn'],['كاجو','حفنة 28 غ',157,5,9,12,'sn'],['فستق حلبي','حفنة 30 غ',170,6,8,14,'sn'],
+['بزر (لب) محمّص','30 غ',160,8.5,4,14,'sn'],['قضامة (حمص محمّص)','30 غ',120,7,19,2,'sn'],['فشار بدون زبدة','3 أكواب',95,3,19,1,'sn'],['فشار سينما بالزبدة (تقديري)','علبة وسط',600,9,60,36,'sn'],
+['بسكويت شاي','4 حبات',120,2,20,4,'sn'],['بسكويت محشي شوكولا','3 حبات (34 غ)',160,1,25,7,'sn'],['كب كيك','حبة',230,3,32,10,'sn'],['كرواسون سادة','حبة متوسطة',230,5,26,12,'sn'],
+['كرواسون شوكولا','حبة',300,5,32,17,'sn'],['دونات مسكّرة','حبة',260,3,31,14,'sn'],['آيس كريم','كرة 70 غ',140,2.5,16,7.5,'sn'],['لوح جرانولا','قطعة',120,2,20,4,'sn'],
+['شيبس كيس كبير','كيس 85 غ',450,5,45,28,'sn'],['شوكولا بالحليب','لوح 100 غ',535,8,59,30,'sn'],['ويفر بالشوكولا','قطعة 42 غ',210,3,26,11,'sn'],['تمر محشي لوز','3 حبات',90,1.5,19,2,'sn'],
+['زبيب','ربع كوب',120,1,32,0,'sn'],['تين مجفف','3 حبات',105,1.4,27,0.4,'sn'],['مشمش مجفف','6 حبات',50,0.7,13,0.1,'sn'],['عصير برتقال طبيعي','كوب 250 مل',112,1.7,26,0.5,'sn'],
+['عصير معلّب محلّى','علبة 250 مل',120,0,30,0,'sn'],['مشروب طاقة','علبة 250 مل',110,0,28,0,'sn'],['مشروب غازي دايت','علبة',0,0,0,0,'sn'],['قهوة سادة / أمريكانو','كوب',5,0.3,1,0,'sn'],
+['لاتيه بالحليب','كوب وسط 350 مل',190,10,15,10,'sn'],['كابتشينو','كوب وسط',140,9,14,5,'sn'],['موكا بالكريمة','كوب وسط',370,13,43,15,'sn'],['قهوة مثلّجة محلّاة','كوب وسط',380,5,55,15,'sn'],
+['حليب بالشوكولا','كوب',210,8,26,8,'sn'],['سحلب','كوب',250,8,40,7,'sn'],['عصير قصب (تقديري)','كوب',180,0,45,0,'sn'],['ميلك شيك (تقديري)','كوب وسط',530,12,80,18,'sn'],['سموذي فواكه','كوب 350 مل',230,3,54,1,'sn'],
+['برتقالة','حبة',62,1.2,15,0.2,'fr'],['عنب','كوب',104,1.1,27,0.2,'fr'],['بطيخ','كوب مكعبات',46,0.9,11.5,0.2,'fr'],['شمّام','كوب',54,1.3,13,0.3,'fr'],['مانجا','كوب',99,1.4,25,0.6,'fr'],
+['فراولة','كوب',49,1,12,0.5,'fr'],['كيوي','حبة',42,0.8,10,0.4,'fr'],['رمان','نص حبة',117,2.4,26,1.7,'fr'],['إجاص','حبة',101,0.6,27,0.2,'fr'],['خوخ / دراق','حبة',59,1.4,14,0.4,'fr'],
+['أفوكادو','نص حبة',160,2,8.5,14.7,'fr'],['خيار','حبة متوسطة',45,2,11,0.3,'fr'],['طماطم / بندورة','حبة',22,1.1,4.8,0.2,'fr'],['جزر','حبة',25,0.6,6,0.1,'fr'],['بطاطا مسلوقة','حبة متوسطة',160,4.3,37,0.2,'fr'],
+['بطاطا حلوة مشوية','حبة متوسطة',103,2.3,24,0.2,'fr'],['بطاطا مقلية','صحن وسط',365,4,48,17,'fr'],['ذرة مسلوقة','كوز',90,3.3,19,1.4,'fr'],['بروكلي','كوب',31,2.5,6,0.3,'fr'],['سبانخ مطبوخة','كوب',41,5.3,6.8,0.5,'fr'],
+['واي بروتين','سكوب 30 غ',120,24,3,1.5,'fit'],['كازين','سكوب 33 غ',120,24,3,1,'fit'],['بياض بيض','3 حبات',51,10.8,0.7,0.2,'fit'],['بيض مسلوق','حبتين',155,12.6,1.1,10.6,'fit'],
+['صدر ديك رومي شرائح','100 غ',104,17,4,1.7,'fit'],['سلمون مشوي','150 غ',310,33,0,19,'fit'],['سمك أبيض مشوي (هامور / بلطي)','150 غ',192,39,0,4,'fit'],['روبيان مسلوق','100 غ',99,24,0.2,0.3,'fit'],
+['لحم مفروم قليل الدهن','100 غ مطبوخ',218,27,0,11.5,'fit'],['ستيك سيرلوين','200 غ مطبوخ',488,58,0,26,'fit'],['كوتيج تشيز','نص كوب',110,12.5,4,5,'fit'],['حليب خالي الدسم','كوب',83,8,12,0.2,'fit'],
+['شوفان بالحليب والموز','صحن',405,14,66,11,'fit'],['رز بني','كوب مطبوخ',218,4.5,46,1.6,'fit'],['معكرونة قمح كامل','كوب مطبوخ',174,7.5,37,0.8,'fit'],['خبز أسمر','شريحة',80,4,14,1,'fit'],
+['توست أبيض','شريحة',75,2.6,14,1,'fit'],['زبدة لوز','ملعقة كبيرة',98,3.4,3,9,'fit'],['سلطة تونة (تقديري)','صحن',300,25,8,18,'fit'],['بروتين بار','قطعة 60 غ',220,20,22,8,'fit'],
+['بيتزا مارغريتا','شريحة كبيرة',285,12,36,10,'ff'],['بيتزا بيبروني','شريحة كبيرة',310,13,35,13,'ff'],['ساندويش دجاج كرسبي (تقديري)','ساندويش',600,28,55,30,'ff'],['ناجتس دجاج','6 قطع',250,14,15,15,'ff'],
+['هوت دوغ','ساندويش',290,10,24,17,'ff'],['راب دجاج مشوي (تقديري)','ساندويش',450,28,45,16,'ff'],['سوشي (كاليفورنيا رول)','8 قطع',300,12,50,5,'ff'],['نودلز سريعة التحضير','كيس 85 غ',380,8,52,15,'ff'],
+['برجر لحم دبل (تقديري)','ساندويش',750,40,45,42,'ff'],['ساندويش جبنة وتركي','ساندويش',350,20,35,13,'ff'],
+['بليلة حمص','كوب',270,14.5,45,4.2,'sa'],['كبدة غنم مقلية (تقديري)','صحن 150 غ',330,35,6,18,'sa'],['هريس (تقديري)','صحن',400,24,50,11,'sa'],
+['جبنة شيدر','شريحة 28 غ',113,7,0.4,9.3,'hw'],['جبنة مثلثات','قطعة',45,2,1,3.5,'hw'],['زبدة','ملعقة صغيرة',34,0,0,3.8,'hw'],['زيت زيتون','ملعقة كبيرة',119,0,0,13.5,'hw'],
+['سكر','ملعقة صغيرة',16,0,4,0,'hw'],['كورن فليكس بالحليب','صحن',250,10,36,8,'hw']);
+
+/* بحث أذكى: يتجاهل التشكيل والهمزات والتاء المربوطة و«ال»، ويفهم المرادفات المحلية */
+const FSYN=[['دجاج','فراخ','جاج','chicken'],['رز','ارز','تمن','عيش','rice'],['لبن','زبادي','روب'],['بطاطا','بطاطس','بطاطه'],['طماطم','بندوره','قوطه'],['قهوه','كوفي','coffee'],['شوكولا','شوكولاته','شوكلت','شوكلاته','شكولاته','شوكلا','chocolate'],
+  ['ساندويش','سندويش','سندويشه','ساندويتش'],['مشروب غازي','بيبسي','كوكا','بيبس','pepsi','cola'],['خبز','عيش','صمون'],['لحمه','لحم','meat'],['بيض','بيضه','egg'],['سمك','سمكه','fish'],['حلو','حلويات','حلا'],['عصير','juice'],
+  ['بروتين','protein','واي'],['شاي','tea'],['حليب','milk'],['موز','banana'],['جبنه','جبن','cheese'],['فول','foul'],['تونه','tuna'],['شاورما','shawarma'],['برجر','برغر','burger'],['بيتزا','pizza'],['فواكه','فاكهه','fruit']];
+function fNorm(s){return String(s||'').toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
+const FSYNN=FSYN.map(g=>g.map(fNorm));
+function fAlts(t){const out=new Set([t]);if(t.length>3&&t.startsWith('ال'))out.add(t.slice(2));for(const g of FSYNN)if(g.some(w=>w===t||(t.length>2&&w.startsWith(t))||(w.length>3&&t.startsWith(w))))g.forEach(w=>out.add(w));return[...out]}
+function fMatch(hay,q){const h=fNorm(hay),toks=fNorm(q).split(' ').filter(Boolean);return toks.every(t=>fAlts(t).some(a=>h.includes(a)))}
+function fRank(name,q){const n=fNorm(name),qq=fNorm(q);return n===qq?3:n.startsWith(qq)?2:n.split(' ').some(w=>w.startsWith(qq))?1:0}
+
+/* الماء: عبوات جاهزة بضغطة */
+const WCON=[[150,'فنجان','كاسة صغيرة',22],[250,'كاسة','كوب عادي',30],[330,'قنينة صغيرة','علبة 330',36],[500,'قنينة','نص لتر',44],[1000,'قنينة كبيرة','لتر',54],[1500,'قنينة عائلية','لتر ونص',62]];
+function wGlyph(h,ml){const w=ml<300?26:ml<600?22:ml<1200?26:30,x=(40-w)/2,y=64-h,neck=ml>=330;
+  return`<svg viewBox="0 0 40 66" aria-hidden="true">${neck?`<rect x="${20-w*.18}" y="${y-6}" width="${w*.36}" height="7" rx="2"/>`:''}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${neck?7:4}" class="wb"/><rect x="${x+2}" y="${y+h*.35}" width="${w-4}" height="${h*.65-2}" rx="${neck?5:3}" class="wf"/></svg>`}
+function drawWaterSheet(B){const T1=targets()||{water:2500},ml=S.c.waterMl||0,pc=Math.min(1,ml/T1.water),lg=S.c.wlog||[];$('#shT').textContent='الماء';
+  B.innerHTML=`<div class="wtop"><div class="wbig"><b>${(ml/1000).toFixed(2)}</b><span>من ${(T1.water/1000).toFixed(1)} لتر</span></div><div class="wbar"><i style="width:${pc*100}%"></i></div><small class="note">${pc>=1?'وصلت هدفك اليوم، الله يعطيك العافية':'باقي '+Math.max(0,T1.water-ml)+' مل · الهدف حسب وزنك (35 مل لكل كيلو تقريباً)'}</small></div>
+  <div class="wcon">${WCON.map(([v,n,s,h])=>`<button type="button" data-wc="${v}" aria-label="أضف ${n} ${v} مل">${wGlyph(h,v)}<b>${n}</b><small>${v>=1000?(v/1000)+' لتر':v+' مل'}</small></button>`).join('')}</div>
+  <div class="wrow"><button type="button" class="pill" data-wundo ${lg.length?'':'disabled'}>${I('undo')} تراجع${lg.length?' عن '+lg[lg.length-1]+' مل':''}</button><span class="wcus"><input id="wCus" type="number" inputmode="numeric" min="10" max="3000" placeholder="كمية أخرى (مل)" aria-label="كمية أخرى بالمل"><button type="button" class="pill pri" data-wcus>أضف</button></span></div>
+  <p class="note">زِد على هدفك في الأيام الحارة وأيام التمرين. الشاي والقهوة تُحسب جزئياً، لكن الماء أفضل.</p>`}
+function addWater(v){v=Math.round(+v);if(!v)return;S.c.waterMl=Math.max(0,(S.c.waterMl||0)+v);if(v>0){(S.c.wlog=S.c.wlog||[]).push(v);if(S.c.wlog.length>40)S.c.wlog.shift()}save();
+  const T1=targets()||{water:2500};if(v>0&&S.c.waterMl>=T1.water&&S.c.waterMl-v<T1.water)try{celebrate&&celebrate('وصلت هدف الماء')}catch(_){}
+  if(SH==='water')drawSheet();try{renderToday()}catch(_){}toast(v>0?'+'+v+' مل':'تم التراجع')}
+document.addEventListener('click',e=>{const t=e.target;if(SH!=='water'||!t.closest('#shB'))return;
+  const c=t.closest('[data-wc]');if(c){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');addWater(c.dataset.wc);e.stopPropagation();return}
+  if(t.closest('[data-wundo]')){const lg=S.c.wlog||[];if(lg.length)addWater(-lg.pop());e.stopPropagation();return}
+  if(t.closest('[data-wcus]')){const i=$('#wCus'),v=+i.value;if(v>0&&v<=3000)addWater(v);else toast('اكتب كمية بين 10 و3000 مل');e.stopPropagation()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='wCus'){const v=+e.target.value;if(v>0&&v<=3000)addWater(v)}});
+{const ds=drawSheet;drawSheet=function(){if(SH==='water'){drawWaterSheet($('#shB'));return}ds()}}
 
 /* ===== الصحة 8: صفحات واضحة بدل صفحة طويلة واحدة =====
    اليوم: تمرين اليوم وتمارينه كبطاقات تنفتح عند الضغط
