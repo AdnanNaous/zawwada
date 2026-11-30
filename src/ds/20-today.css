@@ -1,0 +1,298 @@
+/* =========================================================
+   20-today: شاشة «اليوم» + نافذة النار والإنجازات
+   أقسام مسطّحة، فواصل شعرية، ألوان قليلة، رموز التصميم فقط.
+   ========================================================= */
+
+/* ---------- أساسيات المنطقة ---------- */
+#v-today [hidden]{display:none!important}
+#v-today .glass.card,#v-today .tl li,#v-today .trk>*{animation:none}
+#v-today.view.enter>*{animation:enter var(--d3) var(--ease) both}
+#v-today.view.enter>*:nth-child(2){animation-delay:30ms}
+#v-today.view.enter>*:nth-child(3){animation-delay:60ms}
+#v-today.view.enter>*:nth-child(n+4){animation-delay:90ms}
+#v-today button:active{filter:none}
+
+/* =========================================================
+   1) البطل: شرائح + تاريخ + عدّاد + حلقة + خط الصلوات
+   ========================================================= */
+#v-today .hero{position:relative;margin:0;padding:var(--sp4) 0 var(--sp6);overflow:visible;background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;box-shadow:none}
+#v-today .hero::before,#v-today .hero::after{content:none}
+#v-today .sadu{display:none}
+
+/* صف الشرائح */
+#v-today .gbar{display:flex;align-items:center;justify-content:flex-start;gap:var(--sp2);padding:0;margin:0;flex-wrap:nowrap;min-width:0}
+#v-today .gbar>button{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px;height:32px;min-height:0;padding:0 var(--sp3);border:0;border-radius:var(--rf);background:var(--s1);color:var(--t1);box-shadow:none;font-size:var(--fs-sm);line-height:1;cursor:pointer;white-space:nowrap;overflow:hidden;transition:background var(--d1) var(--ease),transform var(--d1) var(--ease)}
+#v-today .gbar>button:hover{background:var(--s2)}
+#v-today .gbar>button:active{transform:scale(.96)}
+/* هامش لمس 44px دون تكبير الشكل */
+#v-today .gbar{padding-block:6px;margin-block:-6px}
+#v-today .fire{padding-inline:10px 12px}
+#v-today .fire .flame{width:14px;height:18px;flex:none}
+#v-today .fire.dim .flame{filter:saturate(.2);opacity:.7}
+#v-today .fire b,#v-today .lvl b{font-size:var(--fs-sm);font-weight:600;font-variant-numeric:tabular-nums;display:inline}
+#v-today .lvl small{font-size:var(--fs-xs);color:var(--t3);font-weight:500}
+#v-today .lvl{order:1}
+#v-today .lvl i{position:absolute;z-index:-1;inset-block:0;inset-inline-start:0;height:auto;border-radius:0;background:var(--accent-soft)}
+#v-today .lvl i::after{content:none}
+#v-today .clk{order:2;margin-inline-start:auto;display:flex;align-items:center;min-height:32px;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap}
+#v-today .clk b{font-size:var(--fs-sm);font-weight:500;color:var(--t2)}
+#v-today .clk small{display:none}
+
+/* التاريخ والعدّاد والحلقة */
+#v-today .heroin{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp4);padding:0;margin-top:var(--sp6)}
+#v-today .hdate{font-size:var(--fs-sm);color:var(--t3);line-height:1.5}
+#v-today .nxt{margin-top:var(--sp4)}
+#v-today .nxt span{display:block;font-size:var(--fs-md);color:var(--t2);font-weight:500;line-height:1.4}
+#v-today .nxt b{display:block;margin:var(--sp1) 0;font-size:calc(var(--fs-2xl) * 1.6);font-weight:400;line-height:1.1;letter-spacing:-.02em;color:var(--t1);font-variant-numeric:tabular-nums;white-space:nowrap}
+#v-today .nxt b:empty{display:none}
+#v-today #nxA{font-size:var(--fs-sm);color:var(--t3);font-weight:400;font-variant-numeric:tabular-nums}
+#v-today .ring{position:relative;width:88px;height:88px;flex:none}
+#v-today .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#v-today .ring .t{fill:none;stroke:var(--s2);stroke-width:5}
+#v-today .ring .v{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset var(--d3) var(--ease)}
+#v-today .ring>div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.15}
+#v-today .ring b{display:block;font-size:var(--fs-lg);font-weight:600;font-variant-numeric:tabular-nums;color:var(--t1)}
+#v-today .ring small{display:block;font-size:11px;color:var(--t3)}
+
+/* خط الصلوات الخمس */
+#v-today .prs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;margin-top:var(--sp6)}
+#v-today .prs::before{content:"";position:absolute;top:20px;inset-inline:10%;height:1px;background:var(--hair2)}
+#v-today .prs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;min-height:var(--tap);padding:15px 0 var(--sp2);border:0;border-radius:var(--r2);background:none;box-shadow:none;color:var(--t2);text-align:center;cursor:pointer;transition:background var(--d1) var(--ease)}
+#v-today .prs button::before{content:"";width:10px;height:10px;margin-bottom:var(--sp2);border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--hair2),0 0 0 4px var(--bg);transition:background var(--d2) var(--ease),box-shadow var(--d2) var(--ease),transform var(--d2) var(--ease)}
+#v-today .prs button:hover{background:var(--s1)}
+#v-today .prs button:hover::before{box-shadow:inset 0 0 0 1.5px var(--hair2),0 0 0 4px var(--s1)}
+#v-today .prs button:active{transform:none}
+#v-today .prs button:active::before{transform:scale(.8)}
+#v-today .prs b{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--t2);line-height:1.4;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#v-today .prs small{display:block;font-size:var(--fs-xs);color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap;opacity:1}
+#v-today .prs button.on{background:none;color:var(--t1);border:0}
+#v-today .prs button.on::before{background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+#v-today .prs button.on:hover{background:var(--s1)}
+#v-today .prs button.on:hover::before{box-shadow:0 0 0 4px var(--s1)}
+#v-today .prs button.on b{color:var(--t1)}
+#v-today .prs button.on small{color:var(--t3)}
+#v-today .prs button.nx{box-shadow:none}
+#v-today .prs button.nx::before{background:var(--bg);box-shadow:inset 0 0 0 2px var(--accent),0 0 0 4px var(--bg)}
+#v-today .prs button.nx b{color:var(--t1)}
+#v-today .prs button.nx small{color:var(--accent);font-weight:600}
+#v-today .prs button.on.nx::before{background:var(--accent)}
+
+/* شريط البحث: كمبيوتر فقط */
+#v-today .askbar{display:none}
+
+/* =========================================================
+   2) المربعات الرئيسية والثانوية
+   ========================================================= */
+#v-today #hub{display:block}
+#v-today #hub .hubm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp4) var(--sp2)}
+#v-today #hub .hubt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:0;min-height:0;padding:var(--sp2) var(--sp1) var(--sp3);margin:0;border:0;border-radius:var(--r3);background:none;box-shadow:none;overflow:visible;text-align:center;color:var(--t1);cursor:pointer;transform:none;transition:background var(--d1) var(--ease)}
+#v-today #hub .hubt::before,#v-today #hub .hubt::after,#v-today #hub .hubx::before,#v-today #hub .hubx::after{content:none}
+#v-today #hub .hubt:hover{background:var(--s1)}
+#v-today #hub .hubt:active,#v-today #hub .hubx:active{transform:none}
+#v-today #hub .hubt:active .hi,#v-today #hub .hubx:active .hi{transform:scale(.92)}
+#v-today #hub .hi{position:relative;display:grid;place-items:center;width:56px;height:56px;margin:0 0 var(--sp2);border-radius:50%;background:none;filter:none;transition:transform var(--d2) var(--ease)}
+#v-today #hub .hi .hr{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+#v-today #hub .hi .hr circle{fill:none;stroke:var(--hair);stroke-width:1.6}
+#v-today #hub .hi .hr .hv{stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset var(--d3) var(--ease)}
+#v-today #hub .hi .hv.z{stroke-opacity:0}
+#v-today #hub .hi>svg:not(.hr){width:22px;height:22px;fill:none;stroke:var(--t2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#v-today #hub .hubt b{display:block;max-width:100%;font-size:var(--fs-sm);font-weight:600;line-height:1.4;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-today #hub .hubt small{display:block;max-width:100%;font-size:var(--fs-xs);line-height:1.4;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* صف الأيقونات الثانوية */
+#v-today #hub .hubs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(52px,1fr);gap:0;margin:var(--sp4) 0 0;padding:var(--sp4) 0 0;border-top:1px solid var(--hair);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#v-today #hub .hubs::-webkit-scrollbar{display:none}
+#v-today #hub .hubx{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;min-height:var(--tap);padding:var(--sp1) 0 var(--sp2);margin:0;border:0;border-radius:var(--r2);background:none;box-shadow:none;color:var(--t2);text-align:center;cursor:pointer;transition:background var(--d1) var(--ease)}
+#v-today #hub .hubx:hover{background:var(--s1)}
+#v-today #hub .hubx .hi.sm{width:40px;height:40px;margin:0;background:var(--s1)}
+#v-today #hub .hubx:hover .hi.sm{background:var(--s2)}
+#v-today #hub .hubx .hi.sm>svg{width:19px;height:19px}
+#v-today #hub .hubx>span:last-child{display:block;min-width:0;max-width:100%}
+#v-today #hub .hubx b{display:block;max-width:100%;font-size:var(--fs-xs);font-weight:500;line-height:1.4;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-today #hub .hubx small{display:none}
+.view.enter #hub .hubt,.view.enter #hub .hubx{animation:enter var(--d3) var(--ease) both;animation-delay:calc(var(--i,0) * 18ms)}
+html.fx-lite .view.enter #hub .hubt,html.fx-lite .view.enter #hub .hubx{animation:none}
+
+/* =========================================================
+   3) الخطوة التالية
+   ========================================================= */
+#v-today .now::before{content:"الخطوة التالية";display:block;margin:0 0 var(--sp2);font-size:var(--fs-sm);font-weight:600;color:var(--t2);letter-spacing:.01em}
+#v-today .now .act{display:flex;align-items:center;gap:var(--sp2);flex-wrap:nowrap;min-height:56px}
+#v-today .now .act>div{flex:1;min-width:0}
+#v-today .now .act b{display:block;font-size:var(--fs-lg);font-weight:600;line-height:1.4;color:var(--t1)}
+#v-today .now .act span{display:block;font-size:var(--fs-sm);color:var(--t3);line-height:1.5}
+#v-today .now .act .pill{flex:none}
+#v-today .now .act .ck{margin-inline-start:calc(-1 * var(--sp2))}
+#v-today .now .chips{gap:var(--sp2);margin-top:var(--sp3)}
+#v-today .now .chips .pill{background:var(--s1);color:var(--t2);font-weight:500}
+#v-today .now .chips .pill:hover{background:var(--s2);color:var(--t1)}
+#v-today .sug{list-style:none;margin:var(--sp4) 0 0;padding:0;border-top:1px solid var(--hair)}
+#v-today .sug:empty{display:none}
+#v-today .sug li{padding:var(--sp3) 0;border-bottom:1px solid var(--hair);font-size:var(--fs-sm);line-height:1.7;color:var(--t2)}
+#v-today .sug li:last-child{border-bottom:0;padding-bottom:0}
+#v-today .sug b{color:var(--t1);font-weight:600}
+#v-today .pill.sm{min-height:36px}
+
+/* زر الإنجاز الدائري (هامش لمس 44px) */
+#v-today .ck{position:relative;flex:none;display:grid;place-items:center;width:var(--tap);height:var(--tap);padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer;transition:none}
+#v-today .ck::before{content:"";position:absolute;inset:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--hair2);transition:background var(--d2) var(--ease),box-shadow var(--d2) var(--ease),transform var(--d2) var(--ease)}
+#v-today .ck:hover::before{box-shadow:inset 0 0 0 1.5px var(--accent)}
+#v-today .ck:active{transform:none}
+#v-today .ck:active::before{transform:scale(.88)}
+#v-today .ck.on{background:none;border:0}
+#v-today .ck.on::before{background:var(--accent);box-shadow:none}
+#v-today .ck.on::after{content:"";position:relative;width:9px;height:5px;border:2px solid var(--on-accent);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+#v-today .ck.pop::before{animation:ckPop var(--d3) var(--ease)}
+#v-today .ck.pop{animation:none}
+@keyframes ckPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+
+/* =========================================================
+   4) المتابعات (ماء، قرآن، خطوات، ألعاب)
+   ========================================================= */
+#v-today .trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:var(--sp5) 0;border-bottom:1px solid var(--hair)}
+#v-today .trk>*{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:0;padding:0 var(--sp1);margin:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:center;color:var(--t1);font:inherit;transform:none}
+#v-today .trk>*+*{border-inline-start:1px solid var(--hair)}
+#v-today .trk small{display:block;order:-1;font-size:var(--fs-xs);color:var(--t3);font-weight:500;line-height:1.4}
+#v-today .trk b{display:block;font-size:var(--fs-xl);font-weight:500;line-height:1.3;color:var(--t1);font-variant-numeric:tabular-nums;white-space:nowrap}
+#v-today .trk b small{display:inline!important;order:0;font-size:var(--fs-xs);color:var(--t3);font-weight:400}
+#v-today .trk .trb{cursor:pointer;border-radius:0;transition:background var(--d1) var(--ease)}
+#v-today .trk .trb:hover .mring circle:first-child{stroke:var(--s3)}
+#v-today .trk .trb:active{transform:none}
+#v-today .trk .mring{order:3;width:28px;height:28px;margin:var(--sp1) 0 0;transform:rotate(-90deg)}
+#v-today .trk .mring circle{stroke-width:3.5}
+#v-today .trk .mring circle:first-child{stroke:var(--s2)}
+#v-today .trk .mring circle+circle{stroke:var(--accent);transform:none}
+#v-today .trk .bt{order:3;display:flex;justify-content:center;gap:var(--sp1);margin:var(--sp1) 0 0}
+#v-today .trk .bt button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--s1);color:var(--t2);font-size:var(--fs-lg);line-height:1;box-shadow:none;cursor:pointer;transition:background var(--d1) var(--ease),transform var(--d1) var(--ease)}
+#v-today .trk .bt button:hover{background:var(--s2);color:var(--t1)}
+#v-today .trk .bt button:active{transform:scale(.92)}
+
+/* =========================================================
+   5) جدول اليوم
+   ========================================================= */
+#v-today .warn{margin:0 0 var(--sp3);padding:var(--sp1) var(--sp3);border:0;border-inline-start:2px solid var(--warn);border-radius:0;background:none;font-size:var(--fs-sm);line-height:1.65;color:var(--t2)}
+#v-today #warns:empty{display:none}
+#v-today .tl{list-style:none;margin:0;padding:0}
+#v-today .tl li{display:grid;grid-template-columns:72px minmax(0,1fr) var(--tap);gap:var(--sp3);align-items:center;min-height:56px;padding:var(--sp1) 0;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;cursor:pointer;transform:none;transition:background var(--d1) var(--ease)}
+#v-today .tl li:last-child{border-bottom:0}
+#v-today .tl li:hover{background:linear-gradient(var(--s1),var(--s1)) no-repeat}
+#v-today .tl li:active{transform:none;background:var(--s1);border-radius:0}
+#v-today .tl .tm{display:flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:500;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+#v-today .tl .tt{font-size:var(--fs-md);font-weight:500;color:var(--t1);line-height:1.5}
+#v-today .tl .ts{font-size:var(--fs-xs);color:var(--t3);font-variant-numeric:tabular-nums;line-height:1.5}
+#v-today .tl li.done .tt{opacity:1;color:var(--t3);text-decoration:line-through;text-decoration-color:var(--hair2);text-decoration-thickness:1px}
+#v-today .tl li.cur{background:none;border-radius:0}
+#v-today .tl li.cur .tm{color:var(--accent);font-weight:600}
+#v-today .tl li.cur .tm::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+#v-today .tl li.cur .tt{font-weight:600}
+#v-today .tag{display:inline-block;margin-inline-start:var(--sp2);padding:0 var(--sp2);border-radius:var(--rf);background:var(--s2);color:var(--t2);font-size:11px;font-weight:600;line-height:20px;vertical-align:1px}
+#v-today .tag.d{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+
+/* =========================================================
+   6) المساعد والدفتر
+   ========================================================= */
+#v-today .aiout{margin:var(--sp2) 0 var(--sp3);padding:var(--sp3) var(--sp4);border-radius:var(--r2);background:var(--s1);font-size:var(--fs-sm);line-height:1.75;color:var(--t1)}
+#v-today #aiDay .chips{margin-top:var(--sp2)}
+#v-today #aiChips .pill{background:var(--s1);color:var(--t2);font-weight:500}
+#v-today #aiChips .pill:hover{background:var(--s2);color:var(--t1)}
+#v-today #aiQ{margin-top:var(--sp3)}
+
+/* =========================================================
+   الشاشات الصغيرة جداً
+   ========================================================= */
+@media(max-width:359px){
+  #v-today .nxt b{font-size:calc(var(--fs-2xl) * 1.35)}
+  #v-today .ring{width:76px;height:76px}
+  #v-today .ring b{font-size:var(--fs-md)}
+  #v-today .prs b{font-size:var(--fs-xs)}
+  #v-today .prs small{font-size:11px}
+  #v-today #hub .hubm{gap:var(--sp3) var(--sp1)}
+  #v-today .trk{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--sp5)}
+  #v-today .trk>:nth-child(3){border-inline-start:0}
+  #v-today .tl li{grid-template-columns:64px minmax(0,1fr) var(--tap);gap:var(--sp2)}
+  #v-today .gbar>button{padding-inline:10px}
+  #v-today #hub .hubs{grid-auto-columns:minmax(46px,1fr)}
+  #v-today #hub .hubx b{font-size:11px}
+  #v-today #hub .hubx .hi.sm{width:36px;height:36px}
+}
+
+/* =========================================================
+   جوال عريض / تابلت
+   ========================================================= */
+@media(min-width:600px){
+  #v-today #hub .hubm{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #v-today .ring{width:104px;height:104px}
+  #v-today .ring b{font-size:var(--fs-xl)}
+  #v-today .nxt b{font-size:calc(var(--fs-2xl) * 1.85)}
+}
+
+/* =========================================================
+   الكمبيوتر
+   ========================================================= */
+@media(min-width:1024px){
+  #v-today .hero{padding:var(--sp6) 0 var(--sp7)}
+  #v-today .heroin{margin-top:var(--sp7);grid-template-columns:auto auto;justify-content:space-between;gap:var(--sp8)}
+  #v-today .clk{display:none}
+  #v-today .nxt b{font-size:calc(var(--fs-2xl) * 2.1)}
+  #v-today .ring{width:120px;height:120px}
+  #v-today .ring .t,#v-today .ring .v{stroke-width:4}
+  #v-today .ring b{font-size:var(--fs-2xl);font-weight:500}
+  #v-today .ring small{font-size:var(--fs-xs)}
+  #v-today .prs{margin-top:var(--sp7)}
+  #v-today .askbar{display:flex;align-items:center;gap:var(--sp3);width:100%;min-height:52px;margin:var(--sp6) 0 0;padding:0 var(--sp5);border:1px solid var(--hair);border-radius:var(--rf);background:var(--s1);box-shadow:none;color:var(--t3);font:inherit;font-size:var(--fs-md);text-align:start;cursor:text;transition:border-color var(--d2) var(--ease),background var(--d2) var(--ease)}
+  #v-today .askbar:hover{border-color:var(--hair2);background:var(--s2)}
+  #v-today .askbar:active{transform:none}
+  #v-today .askbar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  #v-today .askbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #v-today .askbar kbd{flex:none;padding:3px var(--sp2);border:1px solid var(--hair);border-radius:calc(var(--r1) / 2);background:none;font:500 var(--fs-xs)/1.2 var(--font);color:var(--t3);direction:ltr}
+  #v-today #hub .hubm{gap:var(--sp2)}
+  #v-today #hub .hubt{padding:var(--sp3) var(--sp1) var(--sp4)}
+  #v-today #hub .hi{width:60px;height:60px}
+  #v-today #hub .hubs{grid-auto-columns:minmax(72px,1fr)}
+  #v-today .grid2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 var(--sp8)}
+  #v-today .grid2>div:last-child{position:sticky;top:calc(56px + var(--sp4))}
+  #v-today .grid2>div:last-child>.card:first-child,#v-today .grid2>div:first-child>.card:first-child{padding-top:var(--sp6)}
+}
+
+/* =========================================================
+   نافذة النار والإنجازات (sheet: game)
+   ========================================================= */
+#shB .gamehero{display:flex;align-items:center;gap:var(--sp5);margin:var(--sp2) 0 var(--sp5);padding:0}
+#shB .gamehero>div:last-child{min-width:0}
+#shB .bigfire{flex:none;display:grid;place-items:center;width:72px;height:88px;filter:none}
+#shB .bigfire .flame{width:64px;height:84px}
+#shB .gamehero b{display:block;font-size:calc(var(--fs-2xl) * 1.6)!important;font-weight:400;line-height:1.05!important;letter-spacing:-.02em;color:var(--t1);font-variant-numeric:tabular-nums}
+#shB .gamehero span{display:block;margin-top:var(--sp1);font-size:var(--fs-md);color:var(--t2)!important;line-height:1.5}
+#shB .gamehero .note{margin-top:2px;font-size:var(--fs-sm);color:var(--t3)!important}
+#shB:has(>.gamehero)>.warn{margin:0 0 var(--sp2);padding:var(--sp3) var(--sp4);border:0!important;border-radius:var(--r2);background:var(--s1)!important;font-size:var(--fs-sm);line-height:1.75;color:var(--t2)}
+#shB:has(>.gamehero)>h4{margin:var(--sp6) 0 var(--sp3)!important;padding-top:var(--sp5);border-top:1px solid var(--hair);font-size:var(--fs-sm);font-weight:600;color:var(--t2)}
+#shB .xpbar{height:6px;border-radius:var(--rf);background:var(--s2);overflow:hidden}
+#shB .xpbar i{display:block;height:100%;border-radius:var(--rf);background:var(--accent);transition:width var(--d3) var(--ease)}
+#shB .xpbar i::after{content:none;animation:none}
+#shB .xpbar.sm{height:3px;margin:var(--sp2) var(--sp2) 2px}
+#shB:has(>.gamehero)>.note{margin-top:var(--sp3)}
+#shB .tiersrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:var(--sp5) 0 0;padding:0}
+#shB .tiersrow>div{display:flex;flex-direction:column;align-items:center;gap:var(--sp1);opacity:.35;transition:opacity var(--d2) var(--ease)}
+#shB .tiersrow>div.on{opacity:1}
+#shB .tiersrow .flame{width:18px;height:24px}
+#shB .tiersrow small{font-size:var(--fs-xs);color:var(--t3);font-variant-numeric:tabular-nums}
+#shB .tiersrow>div.on small{color:var(--t1);font-weight:600}
+#shB .achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:var(--sp2) var(--sp1)}
+#shB .ach{display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--sp3) var(--sp1);border:0;border-radius:var(--r2);background:none;box-shadow:none;text-align:center;opacity:1;animation:none}
+#shB .ach svg{width:40px;height:40px;margin-bottom:var(--sp1);filter:none}
+#shB .ach:not(.ok) svg{opacity:.55}
+#shB .ach.ok svg{filter:none}
+#shB .ach b{display:block;margin:0;font-size:var(--fs-sm);font-weight:600;color:var(--t1);line-height:1.4}
+#shB .ach:not(.ok) b{color:var(--t2)}
+#shB .ach small{display:block;font-size:11px;color:var(--t3);line-height:1.45}
+#shB .ach .xpbar.sm{width:calc(100% - var(--sp4));margin:auto auto 2px;flex:none}
+#shB .ach>small:not(:last-child){margin-bottom:var(--sp2)}
+#shB .ach .xpbar+small{font-variant-numeric:tabular-nums}
+#v-today .prs button.nx:hover::before{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 4px var(--s1)}
+
+/* نافذة الاحتفال بالإنجاز (game.js) */
+.cele .cbox{display:flex;flex-direction:column;align-items:center;gap:var(--sp1);max-width:min(86vw,360px);padding:var(--sp6) var(--sp7);border:1px solid var(--hair);border-radius:var(--r4);background:var(--panel);box-shadow:var(--e3);text-align:center;animation:celeIn var(--d3) var(--ease) both}
+.cele .cbox svg{width:48px;height:auto;margin-bottom:var(--sp2);animation:none}
+.cele .cbox b{font-size:var(--fs-lg);font-weight:600;color:var(--t1);line-height:1.4}
+.cele .cbox span{font-size:var(--fs-sm);color:var(--t3)}
+@keyframes celeIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}

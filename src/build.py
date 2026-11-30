@@ -1,6 +1,7 @@
 import re
-css=open('style.css').read()+open('premium.css').read()+open('os.css').read()+open('flat.css').read()+open('ui5.css').read();g=open('guide.html').read();body=open('body.html').read().replace('<!--GUIDE-->',g)
-js='\n'.join(open(f).read() for f in ['prayer.js','surah.js','hisn.js','workout.js','T.js','food.js','wiki1.js','wiki2.js','game.js','app.js','extra.js','notes.js','os.js','security.js','ui5.js']).replace('</script','<\\/script')
+import glob
+css=''.join(open(f).read() for f in sorted(glob.glob('ds/*.css')));g=open('guide.html').read();body=open('body.html').read().replace('<!--GUIDE-->',g)
+js='\n'.join(open(f).read() for f in ['prayer.js','surah.js','hisn.js','workout.js','T.js','food.js','wiki1.js','wiki2.js','game.js','app.js','extra.js','notes.js','os.js','security.js','ui5.js','home.js']).replace('</script','<\\/script')
 html='''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>

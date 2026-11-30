@@ -11,8 +11,8 @@
   "fullscreen",
   "standalone"
  ],
- "background_color": "#fbf7f0",
- "theme_color": "#fbf7f0",
+ "background_color": "#212121",
+ "theme_color": "#212121",
  "icons": [
   {
    "src": "word-48.png",

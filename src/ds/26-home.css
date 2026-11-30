@@ -1,0 +1,41 @@
+/* Home: greeting + ask bar + suggestions, then the day as a calm list. */
+#v-today .greet{padding:var(--sp6) 0 var(--sp5)}
+#v-today .greet h1{margin:0;font-size:clamp(26px,7vw,34px);font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--t1)}
+#v-today .greet p{margin:var(--sp1) 0 0;font-size:var(--fs-sm);color:var(--t3)}
+#v-today .greet .gask{margin-top:var(--sp5)}
+#v-today .greet .askbar{display:flex!important;align-items:center;gap:var(--sp3);width:100%;min-height:52px;margin:0;padding:0 var(--sp5);border:1px solid var(--hair2);border-radius:var(--r4);background:var(--s1);color:var(--t3);font:inherit;font-size:var(--fs-md);text-align:start;cursor:text;transition:border-color var(--d1) var(--ease),background var(--d1) var(--ease)}
+#v-today .greet .askbar:hover{background:var(--s2)}
+#v-today .greet .askbar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#v-today .greet .askbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-today .greet .askbar kbd{flex:none;padding:3px var(--sp2);border:1px solid var(--hair);border-radius:6px;font:500 var(--fs-xs)/1.2 var(--font);color:var(--t3);direction:ltr}
+@media (pointer:coarse){#v-today .greet .askbar kbd{display:none}}
+#v-today .gsug{display:flex;gap:var(--sp2);margin-top:var(--sp3);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#v-today .gsug::-webkit-scrollbar{display:none}
+#v-today .gsug .pill{flex:none;min-height:36px;padding:0 var(--sp4);border:1px solid var(--hair2);border-radius:var(--rf);background:transparent;color:var(--t2);font-size:var(--fs-sm);font-weight:500;box-shadow:none}
+#v-today .gsug .pill:hover{background:var(--s1);color:var(--t1)}
+
+/* the date now lives in the greeting; next-prayer panel stays */
+#v-today .hero .hdate{display:none}
+#v-today .hero .nxt{margin-top:0}
+#v-today .hero{padding-top:var(--sp2)}
+#v-today #quick,#v-today #trk{display:none!important}
+
+/* «يومك»: rows instead of bubbles */
+#v-today #hub .hubm{grid-template-columns:minmax(0,1fr);gap:0}
+#v-today #hub .hubt{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:0 var(--sp3);min-height:60px;padding:var(--sp2) var(--sp2);border-radius:var(--r2);text-align:start}
+#v-today #hub .hubt .hi{width:44px;height:44px;margin:0}
+#v-today #hub .hubt .hi>svg:not(.hr){width:20px;height:20px}
+#v-today #hub .hubt b{font-size:var(--fs-md);font-weight:500}
+#v-today #hub .hubt small{font-size:var(--fs-sm);color:var(--t3)}
+#v-today #hub .hubt+.hubt{position:relative}
+#v-today #hub .hubt+.hubt::before{content:""!important;position:absolute;top:0;inset-inline:calc(44px + var(--sp5)) var(--sp2);height:1px;background:var(--hair)}
+@media (min-width:1024px){
+  #v-today .greet{padding:var(--sp8) 0 var(--sp6);max-width:680px}
+  #v-today #hub .hubm{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--sp5)}
+  #v-today #hub .hubt:nth-child(2)::before{content:none!important}
+}
+.tabbar:has([data-tab=today][aria-selected=true]) .tind{opacity:0}
+@media (min-width:1024px){
+  #v-today .greet{margin-inline:auto;text-align:center;max-width:640px;padding-top:calc(var(--sp8) + var(--sp4))}
+  #v-today .gsug{justify-content:center;flex-wrap:wrap;overflow:visible}
+}

@@ -1,0 +1,40 @@
+/* Signature: neutral white/grey like AI apps; one faint Damascene star band under the prayer line. */
+:root{--inlay:linear-gradient(var(--t1),var(--t1))}
+
+#v-today .nxt b{background:var(--inlay);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:500}
+#v-today .hero{border-bottom:0;padding-bottom:var(--sp2)}
+#v-today .hero::after{content:"";display:block;position:static;height:18px;margin-top:var(--sp5);
+  background:var(--brass);opacity:.18;
+  -webkit-mask:var(--orn-lat) center/18px 18px repeat-x;mask:var(--orn-lat) center/18px 18px repeat-x}
+html.dark #v-today .hero::after{opacity:.16}
+html.no-orn #v-today .hero::after{content:none}
+html.no-orn #v-today .hero{border-bottom:1px solid var(--hair);padding-bottom:var(--sp6)}
+
+/* the next-prayer dot on the timeline gets the brass ring */
+#v-today .hero .on::before,#v-today .tl .on .dot{border-color:var(--brass)}
+
+/* in-app wordmark: plain ink, same as the icon */
+.zlogo{background:var(--inlay);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+
+/* food: the photo row is a quiet row, not a loud banner */
+#v-food .scan{background:var(--s1)!important;color:var(--t1)!important;border:1px solid var(--hair)}
+#v-food .scan svg{color:var(--brass)}
+#v-food .scan:hover{background:var(--s2)!important}
+
+/* mobile tab bar: «اليوم» sits in the middle as the main button */
+@media (max-width:1023px){
+  .tabbar{overflow:visible}
+  .tabbar>button[data-tab=gym]{order:1}
+  .tabbar>button[data-tab=food]{order:2}
+  .tabbar>button[data-tab=today]{order:3}
+  .tabbar>button[data-tab=stats]{order:4}
+  .tabbar>button[data-tab=more]{order:5}
+  .tabbar>button[data-tab=today]{justify-self:center;align-self:center;width:58px;height:58px;min-height:0;margin-top:-26px;padding:0;gap:0;border-radius:50%;
+    background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 5px var(--bg),var(--e2);transition:transform var(--d2) var(--spring),background var(--d2) var(--ease)}
+  .tabbar>button[data-tab=today] svg{width:26px;height:26px;stroke-width:2}
+  .tabbar>button[data-tab=today]{font-size:0;line-height:0}
+  .tabbar>button[data-tab=today]::after{content:none!important}
+  .tabbar>button[data-tab=today][aria-selected=true]{color:var(--on-accent)}
+  .tabbar>button[data-tab=today][aria-selected=true] svg{fill:currentColor;transform:none}
+  .tabbar>button[data-tab=today]:active{transform:scale(.92)}
+}
