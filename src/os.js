@@ -21,12 +21,6 @@ function osSync(v){const m=$('main');if(m)m.dataset.title='زوّادة — '+(V
 {const go1=go;go=function(v){if(!DESK_OS.matches){go1(v);osSync(v);return}const prev=(document.querySelector('.view.on')||{}).id;go1(v);osSync(v);if(DESK_OS.matches&&prev!=='v-'+v){const m=$('main');m.classList.remove('winIn');void m.offsetWidth;m.classList.add('winIn');const d=document.querySelector(`.tabbar>button[data-tab="${v}"],.dockx[data-dv="${v}"]`);if(d){d.classList.remove('bounce');void d.offsetWidth;d.classList.add('bounce')}}}}
 osSync((document.querySelector('.view.on')||{id:'v-today'}).id.slice(2));
 
-/* ---------- سما فيها نجوم ومذنّبات ---------- */
-if(DESK_OS.matches&&!RM){const sky=document.createElement('div');sky.id='sky';document.body.prepend(sky);
-  for(let i=0;i<70;i++){const s=document.createElement('i');s.className='twk';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--t:${3+Math.random()*5}s;--dl:${-Math.random()*6}s;--o:${.3+Math.random()*.6}`;if(Math.random()<.15){s.style.width=s.style.height='3px'}sky.appendChild(s)}
-  const comet=()=>{if(document.hidden||RM)return;const c=document.createElement('i');c.className='comet';const big=innerWidth>900;
-    c.style.cssText=`top:${Math.random()*45}%;left:${30+Math.random()*80}%;--a:${140+Math.random()*30}deg;--len:${(big?160:90)+Math.random()*(big?200:90)}px;--dist:${(big?700:380)+Math.random()*500}px;--d:${1.6+Math.random()*1.6}s`;sky.appendChild(c);setTimeout(()=>c.remove(),3500)};
-  setTimeout(comet,2500);setInterval(()=>{if(Math.random()<.75)comet()},5200)}
 
 /* ---------- ميلان البطاقات وضو الماوس (كمبيوتر) ---------- */
 if(DESK_OS.matches&&!RM){
