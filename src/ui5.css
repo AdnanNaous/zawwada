@@ -1,0 +1,96 @@
+
+/* ============ زوّادة 6: أداء، تنظيم، وضوح ============ */
+/* أداء: ضبابية بس بمكانين، وبلا ضبابية فوق الصفحة لما تنفتح نافذة */
+html.dark .glass,html.dark .hubt,html.dark .hubx,html.dark .nc,html.dark .tpls button,html.dark .lk,html.dark .sw button,html.dark .dests button,.ck-box,#cmdk{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.sheet.on{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(0,0,0,.45)!important}
+@media(pointer:coarse){.top,.tabbar{-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}#cmdk{background:rgba(0,0,0,.55)!important}}
+html.fx-lite .view.enter>*{animation:fadeUp .32s ease-out both!important;animation-delay:0s!important}
+html.fx-lite .view.enter .hubt,html.fx-lite .view.enter .hubx,html.fx-lite .view.enter .prs button,html.fx-lite .view.enter .hero,html.fx-lite .view.enter .hi .hv{animation:none!important}
+html.fx-lite .sheet.on>.glass{animation:sheetUp .28s cubic-bezier(.2,.8,.2,1) both!important}
+html.fx-lite .sheet.on>.glass>*{animation:none!important}
+html.fx-lite .hero .prs button.nx::after{animation:none}
+html.fx-off *,html.fx-off *::before,html.fx-off *::after{animation:none!important;transition:none!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+
+/* الشعار: الكلمة بدل المربع */
+.brand i.wordi{width:68px!important;height:38px!important;border-radius:0!important;box-shadow:none!important}
+#splash img.wordi{width:220px;height:220px;border-radius:0;box-shadow:none}
+@media(min-width:1024px) and (pointer:fine){.tabbar::before{width:58px!important;height:40px!important;border-radius:0!important;background-size:contain!important;background-repeat:no-repeat!important}}
+
+/* الورقة السفلية: لون واحد متناسق */
+.sheet>.glass{background:var(--glass2)!important}
+.sheet .sh-h,.sheet>.glass>.t,.sheet>.glass>header{background:transparent!important}
+
+/* الرئيسية: أهدى */
+@media(max-width:1023px){#v-today .askbar{display:none}#quick{display:none}}
+.hubs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px!important;overflow:visible!important;padding:6px 0 2px!important}
+.hubx{flex-direction:column;align-items:center!important;gap:4px!important;padding:8px 2px!important;background:transparent!important;border-radius:14px!important;text-align:center}
+.hubx:hover{background:var(--chipb)!important}
+.hubx .hi.sm{width:40px!important;height:40px!important;border-radius:50%!important;background:var(--chipb)!important}
+.hubx b{font-size:11.5px!important;font-weight:600}.hubx small{display:none!important}
+@media(min-width:600px){.hubs{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
+.hi .hv.z{stroke-opacity:0}
+.now .act b{font-size:16px}
+
+/* روابط واضحة إنها بتنضغط */
+.pill.yt,a.pill.yt{background:#d93025!important;color:#fff!important;border:0!important}
+.pill.yt:hover{background:#b3261e!important}
+a.pill:not(.yt):not(.pri){color:var(--pri)!important;border:1px solid color-mix(in srgb,var(--pri) 35%,transparent)!important;background:transparent!important}
+.lk{position:relative;padding-inline-end:32px!important}
+.lk::after{content:"↗";position:absolute;inset-inline-end:12px;top:12px;font-size:15px;color:var(--pri);opacity:.8}
+.lk b{color:var(--ink)}
+
+/* الأكل والتمرين: مسطّح ومتناسق */
+.foods button,.foods li>button,#fList button.open{background:var(--chipb)!important;border:0!important;box-shadow:none!important}
+.scan,label.scan,.fscan{background:var(--pri)!important;color:var(--bg1)!important;box-shadow:none!important;border:0!important}
+html:not(.dark) .scan,html:not(.dark) label.scan{color:#fff!important}
+.ex{border-radius:18px!important}
+.set input{text-align:center}
+
+/* قائمة «المزيد» بمجموعات */
+.menu5{background:transparent!important;border:0!important;padding:0!important}
+.mgh{font-size:12.5px;font-weight:600;color:var(--mut);margin:18px 6px 6px}
+.mgb{background:var(--chipb);border-radius:18px;overflow:hidden}
+.menu5 button{display:grid!important;grid-template-columns:28px 1fr 18px;align-items:center;gap:10px;min-height:54px;padding:0 14px!important;border-bottom:1px solid var(--hair)!important;text-align:start;color:var(--ink)}
+.menu5 .mgb>button:last-child{border-bottom:0!important}
+.menu5 button>span:first-of-type{display:flex;flex-direction:column;gap:1px;font-size:15px;font-weight:600}
+.menu5 button small{font-size:12.5px;font-weight:400;color:var(--mut)}
+.menu5 button small::before{content:none}
+.li{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.menu5 button>.li:first-child{color:var(--pri)}
+.menu5 button>span:last-child .li,.menu5 button>.li:last-child{width:16px;height:16px;color:var(--mut)}
+
+/* الإعدادات متل iOS */
+.sgcard{background:var(--chipb);border-radius:18px;overflow:hidden}
+.sgcard.sgp{padding:4px 14px}
+.sgcard.sgp>.row:last-child,.sgcard.sgp>*:last-child{border-bottom:0}
+.sgh .sgcard>button{display:grid;grid-template-columns:30px 1fr 16px;align-items:center;gap:12px;width:100%;min-height:62px;padding:0 14px;border:0;border-bottom:1px solid var(--hair);background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.sgh .sgcard>button:last-child{border-bottom:0}
+.sgh .sgcard>button:hover{background:var(--chiph)}
+.sgh .sgcard>button>.li:first-child{width:22px;height:22px;color:var(--pri)}
+.sgh .sgcard>button>.li:last-child{width:15px;height:15px;color:var(--mut)}
+.sgh b{display:block;font-size:15.5px;font-weight:600}.sgh small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.sgfoot{text-align:center;margin-top:14px}
+.sgback{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--pri);font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:4px 0;margin:-4px 0 4px}
+.sgback .li{width:18px;height:18px;transform:scaleX(-1)}
+.sgt{font-size:22px!important;font-weight:800!important;color:var(--ink)!important;margin:2px 0 12px!important;letter-spacing:-.01em}
+.sgs .row{min-height:52px;border-bottom:1px solid var(--hair);padding:6px 0}
+.sgs h4{font-size:12.5px;color:var(--mut);font-weight:600;margin:14px 0 6px!important}
+.sgs .uip h4:first-child{margin-top:8px!important}
+
+/* تخصيص الرئيسية */
+.hord{list-style:none;margin:8px 0 0;padding:0;background:var(--chipb);border-radius:18px;overflow:hidden}
+.hord li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px;min-height:50px;padding:0 12px;border-bottom:1px solid var(--hair)}
+.hord li:last-child{border-bottom:0}.hord li.off b{color:var(--mut);text-decoration:line-through}
+.hord .hn{color:var(--pri);font-size:12px}.hord .hb{display:flex;gap:4px}
+.hord button{min-width:34px;height:34px;border-radius:10px;border:0;background:var(--chiph);color:var(--ink);font:inherit;cursor:pointer}
+.hord button:disabled{opacity:.3}.hord .eye{padding:0 10px;font-size:12.5px}
+
+/* أحجام اللمس */
+button,.pill,a.pill{min-height:40px}
+.pill.sm{min-height:36px}
+/* سلّم الخطوط */
+body{font-size:16px;line-height:1.7}
+.nxt b,.ring b,.clk b,.bars .n,.set input,.prs small,.hubt small,#mclk{font-variant-numeric:tabular-nums}
+.card>h3{font-size:13px!important}

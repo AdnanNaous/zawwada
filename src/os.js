@@ -5,9 +5,9 @@ const DESK_OS=matchMedia('(min-width:1024px) and (pointer:fine)');
   const mb=document.createElement('nav');mb.className='mbar';mb.innerHTML=[['today','اليوم'],['gym','الرياضة'],['food','الأكل'],['stats','السجل'],['notes','ملاحظاتي'],['wiki','الموسوعة'],['more','المزيد']].map(x=>`<button data-mv="${x[0]}">${x[1]}</button>`).join('');b.after(mb);
   mb.addEventListener('click',e=>{const x=e.target.closest('[data-mv]');if(x)go(x.dataset.mv)});
   const mc=document.createElement('div');mc.className='mclk';mc.id='mclk';$('#cmdB').before(mc)}
-function tickClock(){const d=new Date();let h,m;try{h=new Intl.DateTimeFormat('ar',{hour:'numeric',minute:'2-digit',hour12:true}).format(d);m=new Intl.DateTimeFormat('ar',{weekday:'long',day:'numeric',month:'long'}).format(d)}catch(e){h=d.toLocaleTimeString();m=d.toDateString()}
+function tickClock(){const d=new Date();let h,m;try{h=new Intl.DateTimeFormat('ar-u-nu-'+NUL(),{hour:'numeric',minute:'2-digit',hour12:true}).format(d);m=new Intl.DateTimeFormat('ar-u-nu-'+NUL(),{weekday:'long',day:'numeric',month:'long'}).format(d)}catch(e){h=d.toLocaleTimeString();m=d.toDateString()}
   const c=$('#clk');if(c)c.innerHTML=`<b>${h}</b><small>${m}</small>`;const mc=$('#mclk');if(mc)mc.innerHTML=`<small>${m}</small><span>${h}</span>`}
-tickClock();setInterval(tickClock,1000);
+let _lastClk='';const _tk=tickClock;tickClock=function(){const d=new Date(),k=d.getHours()+':'+d.getMinutes();if(k===_lastClk)return;_lastClk=k;_tk()};tickClock();setInterval(tickClock,5000);
 
 /* ---------- الدوك وشريط القوائم ---------- */
 const TABC={today:'#c98a3c',gym:'#c2563a',food:'#5f8a3f',stats:'#3f6fb5',more:'#7a6a5a'};
@@ -17,11 +17,11 @@ document.querySelectorAll('.tabbar>button[data-tab]').forEach(b=>{b.dataset.tip=
   .forEach(([v,t,c,p])=>{const b=document.createElement('button');b.className='dockx';b.dataset.dv=v;b.dataset.tip=t;b.style.setProperty('--dc',c);b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${p}</svg><span>${t}</span>`;b.onclick=()=>go(v);tb.appendChild(b)})}
 const VT={today:'اليوم',gym:'الرياضة',food:'الأكل',stats:'السجل',more:'المزيد',hisn:'حصن المسلم',notes:'ملاحظاتي',guide:'الدليل',links:'روابط مهمة',wiki:'الموسوعة'};
 function osSync(v){const m=$('main');if(m)m.dataset.title='زوّادة — '+(VT[v]||'');document.querySelectorAll('.mbar [data-mv]').forEach(b=>b.classList.toggle('on',b.dataset.mv===v));document.querySelectorAll('.dockx').forEach(b=>b.classList.toggle('on',b.dataset.dv===v))}
-{const go1=go;go=function(v){const prev=(document.querySelector('.view.on')||{}).id;go1(v);osSync(v);if(DESK_OS.matches&&prev!=='v-'+v){const m=$('main');m.classList.remove('winIn');void m.offsetWidth;m.classList.add('winIn');const d=document.querySelector(`.tabbar>button[data-tab="${v}"],.dockx[data-dv="${v}"]`);if(d){d.classList.remove('bounce');void d.offsetWidth;d.classList.add('bounce')}}}}
+{const go1=go;go=function(v){if(!DESK_OS.matches){go1(v);osSync(v);return}const prev=(document.querySelector('.view.on')||{}).id;go1(v);osSync(v);if(DESK_OS.matches&&prev!=='v-'+v){const m=$('main');m.classList.remove('winIn');void m.offsetWidth;m.classList.add('winIn');const d=document.querySelector(`.tabbar>button[data-tab="${v}"],.dockx[data-dv="${v}"]`);if(d){d.classList.remove('bounce');void d.offsetWidth;d.classList.add('bounce')}}}}
 osSync((document.querySelector('.view.on')||{id:'v-today'}).id.slice(2));
 
 /* ---------- سما فيها نجوم ومذنّبات ---------- */
-{const sky=document.createElement('div');sky.id='sky';document.body.prepend(sky);
+if(DESK_OS.matches&&!RM){const sky=document.createElement('div');sky.id='sky';document.body.prepend(sky);
   for(let i=0;i<70;i++){const s=document.createElement('i');s.className='twk';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--t:${3+Math.random()*5}s;--dl:${-Math.random()*6}s;--o:${.3+Math.random()*.6}`;if(Math.random()<.15){s.style.width=s.style.height='3px'}sky.appendChild(s)}
   const comet=()=>{if(document.hidden||RM)return;const c=document.createElement('i');c.className='comet';const big=innerWidth>900;
     c.style.cssText=`top:${Math.random()*45}%;left:${30+Math.random()*80}%;--a:${140+Math.random()*30}deg;--len:${(big?160:90)+Math.random()*(big?200:90)}px;--dist:${(big?700:380)+Math.random()*500}px;--d:${1.6+Math.random()*1.6}s`;sky.appendChild(c);setTimeout(()=>c.remove(),3500)};
@@ -35,12 +35,12 @@ if(DESK_OS.matches&&!RM){
     el.style.setProperty('--rx',((.5-py)*k).toFixed(2)+'deg');el.style.setProperty('--ry',((px-.5)*k).toFixed(2)+'deg');el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%')},{passive:true})}
 
 /* شريط اسأل متل Perplexity */
-{const h=document.querySelector('#v-today .hero');if(h){const a=document.createElement('button');a.className='askbar';a.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>دوّر بكل زوّادة...</span><kbd>Ctrl K</kbd>';a.onclick=cmdOpen;h.after(a)}}
+{const h=document.querySelector('#v-today .hero');if(h){const a=document.createElement('button');a.className='askbar';a.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>ابحث في زوّادة...</span><kbd>Ctrl K</kbd>';a.onclick=cmdOpen;h.after(a)}}
 
 /* ---------- سما ثلاثية الأبعاد (three.js) ---------- */
 const THREE_SRC='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 let SKY3=null;
-async function sky3d(){if(RM||SKY3||!document.documentElement.classList.contains('dark'))return;const t=document.createElement('canvas');if(!(t.getContext('webgl')||t.getContext('experimental-webgl')))return;
+async function sky3d(){if(!DESK_OS.matches||UI().fx===false||RM||SKY3||!document.documentElement.classList.contains('dark'))return;const t=document.createElement('canvas');if(!(t.getContext('webgl')||t.getContext('experimental-webgl')))return;
   try{await loadLib(THREE_SRC)}catch(e){return}if(!window.THREE)return;
   const mob=innerWidth<900||matchMedia('(pointer:coarse)').matches,R=new THREE.WebGLRenderer({canvas:t,alpha:true,antialias:!mob,powerPreference:'low-power'});
   R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.5));t.id='sky3';document.body.prepend(t);
@@ -74,14 +74,14 @@ new MutationObserver(()=>{const d=document.documentElement.classList.contains('d
 setTimeout(sky3d,1400);
 
 /* ---------- نقل البيانات بين الجوال والكمبيوتر ---------- */
-function drawMove(B){$('#shT').textContent='انقل بين أجهزتك';
+function drawMove(B){$('#shT').textContent='النقل بين أجهزتك';
   B.innerHTML=`<div class="mv-hero"><span>📱</span><i></i><span>💻</span></div>
-  <p class="note" style="text-align:center;margin-top:0">نفس زوّادة على الجوال والكمبيوتر. انقل ملف واحد، وكل شي بيندمج: كل يوم بياخد الأحدث، وما بينمسح شي.</p>
-  <button class="hubt wide" id="mvSend"><i>📤</i><b>ابعت من هالجهاز</b><small>اختار «واتساب ← رسالة لحالك» أو «تيليجرام ← الرسائل المحفوظة» أو AirDrop أو Nearby Share أو Drive</small></button>
-  <label class="hubt wide" style="cursor:pointer"><i>📥</i><b>استقبل على هالجهاز</b><small>افتح الملف اللي بعتّه، ونقّيه من هون. على الكمبيوتر فيك كمان تسحبه وتفلته فوق زوّادة</small><input type="file" id="mvIn" accept="application/json,.json" class="hide"></label>
-  <ol class="mv-steps"><li>على الجهاز الأول: «ابعت من هالجهاز».</li><li>على الجهاز التاني: نزّل الملف من واتساب أو تيليجرام.</li><li>بزوّادة على الجهاز التاني: «استقبل على هالجهاز». خلص ✓</li></ol>`}
-async function mergeFile(f){if(!f)return;if(f.size>30e6){toast('الملف كبير كتير');return}const n=await importAny(await f.text(),!G.onb);if(n===-2)return;if(n<0){toast(n===-3?'كلمة السر غلط':'هاد الملف مو نسخة زوّادة');return}
-  if(!G.onb){G.onb=1;saveG()}closeSheet();applyLoc();load();renderAll();celebrate('اندمجت بياناتك ✓ ('+n+' يوم)')}
+  <p class="note" style="text-align:center;margin-top:0">زوّادة نفسها على الجوال والكمبيوتر. انقل ملفاً واحداً وتُدمج كل بياناتك: يُعتمد الأحدث لكل يوم، ولا يُحذف شيء.</p>
+  <button class="hubt wide" id="mvSend"><i>📤</i><b>أرسل من هذا الجهاز</b><small>اختر «واتساب ← مراسلة نفسك» أو «تيليجرام ← الرسائل المحفوظة» أو AirDrop أو Nearby Share أو Drive</small></button>
+  <label class="hubt wide" style="cursor:pointer"><i>📥</i><b>استقبل على هذا الجهاز</b><small>افتح الملف الذي أرسلته واختره من هنا. وعلى الكمبيوتر يمكنك أيضاً سحبه وإفلاته فوق زوّادة</small><input type="file" id="mvIn" accept="application/json,.json" class="hide"></label>
+  <ol class="mv-steps"><li>على الجهاز الأول: «أرسل من هذا الجهاز».</li><li>على الجهاز الثاني: نزّل الملف من واتساب أو تيليجرام.</li><li>في زوّادة على الجهاز الثاني: «استقبل على هذا الجهاز». تم ✓</li></ol>`}
+async function mergeFile(f){if(!f)return;if(f.size>30e6){toast('حجم الملف كبير جداً');return}const n=await importAny(await f.text(),!G.onb);if(n===-2)return;if(n<0){toast(n===-3?'كلمة المرور غير صحيحة':'هذا الملف ليس نسخة من زوّادة');return}
+  if(!G.onb){G.onb=1;saveG()}closeSheet();applyLoc();load();renderAll();celebrate('تم دمج بياناتك ✓ ('+n+' يوم)')}
 $('#shB').addEventListener('click',e=>{if(SH!=='move')return;if(e.target.closest('#mvSend'))shareBackup()});
 $('#shB').addEventListener('change',e=>{if(e.target.id==='mvIn'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';mergeFile(f)}});
 /* سحب وإفلات الملف على الكمبيوتر */

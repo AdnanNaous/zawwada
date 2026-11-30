@@ -3,15 +3,15 @@
 
 <header class="top"><div class="wrap topin">
   <div class="brand"><i></i><span>زوّادة</span></div>
-  <div class="daynav"><button id="prev" aria-label="اليوم اللي قبل">›</button><label id="dlab"><span id="dayTitle">اليوم</span><input type="date" id="dpick" aria-label="اختار يوم"></label><button id="next" aria-label="اليوم اللي بعد">‹</button></div>
-  <span class="saved" id="saved">✓ انحفظ</span><button class="pill sm pcdl" id="dlTop">⬇ نزّل التطبيق</button><button class="icon" data-sheet="work" aria-label="شغلي"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></button><button class="icon" data-sheet="alarms" aria-label="المنبّهات"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button><button class="icon" id="fs" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="icon" id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <div class="daynav"><button id="prev" aria-label="اليوم السابق">›</button><label id="dlab"><span id="dayTitle">اليوم</span><input type="date" id="dpick" aria-label="اختر يوماً"></label><button id="next" aria-label="اليوم التالي">‹</button></div>
+  <span class="saved" id="saved">✓ تم الحفظ</span><button class="pill sm pcdl" id="dlTop">⬇ ثبّت التطبيق</button><button class="icon" data-sheet="work" aria-label="عملي"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></button><button class="icon" data-sheet="alarms" aria-label="المنبّهات"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button><button class="icon" id="fs" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="icon" id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></header>
 
 <main class="wrap">
 <!-- TODAY -->
 <section class="view on" id="v-today">
   <div class="glass hero"><div class="sadu"></div>
-    <div class="gbar"><button class="fire" id="fire" data-sheet="game" aria-label="الستريك والإنجازات"></button><button class="lvl" id="lvl" data-sheet="game" aria-label="الليفل"></button></div>
+    <div class="gbar"><button class="fire" id="fire" data-sheet="game" aria-label="سلسلة الالتزام والإنجازات"></button><button class="lvl" id="lvl" data-sheet="game" aria-label="المستوى"></button></div>
     <div class="heroin"><div><div class="hdate" id="hdate"></div><div class="nxt"><span id="nxN"></span><b id="nxL"></b><span id="nxA"></span></div></div>
     <div class="ring"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" id="ringV" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><div><span><b id="ringP">0%</b><small>من يومك</small></span></div></div></div>
     <div class="prs" id="prs"></div>
@@ -25,8 +25,8 @@
   </div>
   <div>
     <div class="glass card" id="aiDay"><h3>المساعد <small id="aiDayS"></small></h3><div id="aiDayB"></div>
-      <div id="aiAsk" class="hide"><div class="chips" id="aiChips"><button class="pill sm" data-q="رتّبلي باقي يومي من هلق بشكل واقعي">رتّبلي باقي يومي</button><button class="pill sm" data-q="شو آكل هلق من أكل البيت لحتى أوصل لهدف البروتين؟">شو آكل هلق؟</button><button class="pill sm" data-q="تعبان وما إلي خلق، شو أقل شي لازم أعمله اليوم لحتى ما يروح يومي؟">تعبان، شو أقل شي؟</button><button class="pill sm" data-q="اعطيني خطة مذاكرة للساعتين الجايين">خطة مذاكرة لساعتين</button></div><textarea id="aiQ" placeholder="اسألني عن يومك: نمت متأخر وتعبان شو أعمل؟ اقترحلي شي لساعة فاضية..."></textarea><div class="chips"><button class="pill pri" id="aiGo">اسأل</button><button class="pill" id="aiWeek">حلّل أسبوعي</button></div><div id="aiOut" class="aiout hide"></div></div></div>
-    <div class="glass card"><h3>دفتر اليوم <small id="jS"></small></h3><p class="note" style="margin:0 0 10px">خطتك، وشو نجحت فيه، وشو ما زبط، وتقييم يومك.</p><button class="pill pri" data-sheet="journal">افتح الدفتر</button></div>
+      <div id="aiAsk" class="hide"><div class="chips" id="aiChips"><button class="pill sm" data-q="رتّبلي باقي يومي من هلق بشكل واقعي">رتّب بقية يومي</button><button class="pill sm" data-q="شو آكل هلق من أكل البيت لحتى أوصل لهدف البروتين؟">ماذا آكل الآن؟</button><button class="pill sm" data-q="تعبان وما إلي خلق، شو أقل شي لازم أعمله اليوم لحتى ما يروح يومي؟">متعب؟ ما الحد الأدنى؟</button><button class="pill sm" data-q="اعطيني خطة مذاكرة للساعتين الجايين">خطة مذاكرة لساعتين</button></div><textarea id="aiQ" placeholder="اسألني عن يومك: نمت متأخراً وأنا متعب، ماذا أفعل؟ اقترح شيئاً لساعة فراغ..."></textarea><div class="chips"><button class="pill pri" id="aiGo">اسأل</button><button class="pill" id="aiWeek">حلّل أسبوعي</button></div><div id="aiOut" class="aiout hide"></div></div></div>
+    <div class="glass card"><h3>دفتر اليوم <small id="jS"></small></h3><p class="note" style="margin:0 0 10px">خطتك، وما أنجزته، وما لم ينجح، وتقييم يومك.</p><button class="pill pri" data-sheet="journal">افتح الدفتر</button></div>
   </div>
   </div>
 </section>
@@ -50,11 +50,11 @@
       <div class="row"><label for="stepIn">خطواتي اليوم</label><input id="stepIn" type="number" inputmode="numeric" min="0" style="width:120px" placeholder="من الجوال"></div>
       <div class="row"><label for="bwIn">وزني (كغ)</label><input id="bwIn" type="number" inputmode="decimal" step="0.1" style="width:120px"></div>
       <div class="row"><label for="waistIn">محيط الخصر (سم)</label><input id="waistIn" type="number" inputmode="decimal" step="0.5" style="width:120px"></div>
-      <p class="note">الخطوات خدها من تطبيق الصحة بجوالك (Apple Health أو Google Fit). الوزن والخصر مرة بالأسبوع الصبح قبل الأكل كفاية.</p>
+      <p class="note">انقل الخطوات من تطبيق الصحة في جوالك (Apple Health أو Google Fit). ويكفي قياس الوزن والخصر مرة أسبوعياً صباحاً قبل الأكل.</p>
       <div id="gCharts"></div></div>
-    <div class="glass card"><h3>مجموعات هالأسبوع لكل عضلة <small>الهدف 10+</small></h3><div class="bars" id="gVol"></div></div>
+    <div class="glass card"><h3>مجموعات هذا الأسبوع لكل عضلة <small>الهدف 10+</small></h3><div class="bars" id="gVol"></div></div>
     <div class="glass card"><h3>البرنامج الكامل</h3><div id="gProg"></div></div>
-    <div class="glass card"><h3>مكتبة التمارين <small id="libN"></small></h3><input class="in" id="libQ" placeholder="دوّر: سكوات، صدر، كيبل..." style="width:100%"><div class="chips" id="libF"></div><div class="lib" id="lib"></div></div>
+    <div class="glass card"><h3>مكتبة التمارين <small id="libN"></small></h3><input class="in" id="libQ" placeholder="ابحث: سكوات، صدر، كيبل..." style="width:100%"><div class="chips" id="libF"></div><div class="lib" id="lib"></div></div>
   </div>
   </div>
 </section>
@@ -64,18 +64,18 @@
   <div class="grid2">
   <div>
     <div class="glass card"><h3>أكل اليوم</h3><div class="fring"><div id="fRing"></div><div class="bars" id="fTot"></div></div><p class="note" id="fHint"></p>
-      <div class="phs hide" id="fPh"></div><label class="scan"><input type="file" id="fCam" accept="image/*" capture="environment" class="hide"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg><span><b>صوّر أكلك</b><small>احفظها بالسجل، أو حلّلها بالذكاء الاصطناعي اللي بتحبه</small></span></label></div>
-    <div class="glass card"><h3>زيد أكلة</h3>
-      <input class="in" id="fSearch" placeholder="دوّر: بيض، كبسة، تونة..." style="width:100%;margin-bottom:8px">
+      <div class="phs hide" id="fPh"></div><label class="scan"><input type="file" id="fCam" accept="image/*" capture="environment" class="hide"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg><span><b>صوّر وجبتك</b><small>احفظها في السجل، أو حلّلها بأداة الذكاء الاصطناعي التي تفضّلها</small></span></label></div>
+    <div class="glass card"><h3>أضف وجبة</h3>
+      <input class="in" id="fSearch" placeholder="ابحث: بيض، كبسة، تونة..." style="width:100%;margin-bottom:8px">
       <div class="foods" id="fList"></div>
-      <h3 style="font-size:15px;margin:14px 0 8px">أو اكتبها بإيدك</h3>
-      <div class="addf"><input id="fn" placeholder="اسم الأكلة"><input id="fk" type="number" inputmode="numeric" placeholder="سعرات"><input id="fp" type="number" inputmode="decimal" placeholder="بروتين غ"></div><div class="addf" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px"><input id="fc" type="number" inputmode="decimal" placeholder="كربوهيدرات غ (اختياري)"><input id="ff" type="number" inputmode="decimal" placeholder="دهون غ (اختياري)"></div>
-      <div class="chips"><button class="pill pri" id="fAdd">ضيف</button><button class="pill" id="fAI">قدّرلي السعرات</button><label class="pill" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fSave"> احفظها بأكلاتي</label></div>
-      <p class="note">إذا ما بتعرف السعرات، اكتب اسم الأكلة وكميتها (مثلاً: صحن كبسة دجاج متوسط) واضغط «قدّرلي».</p>
+      <h3 style="font-size:15px;margin:14px 0 8px">أو أدخلها يدوياً</h3>
+      <div class="addf"><input id="fn" placeholder="اسم الوجبة"><input id="fk" type="number" inputmode="numeric" placeholder="سعرات"><input id="fp" type="number" inputmode="decimal" placeholder="بروتين غ"></div><div class="addf" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px"><input id="fc" type="number" inputmode="decimal" placeholder="كربوهيدرات غ (اختياري)"><input id="ff" type="number" inputmode="decimal" placeholder="دهون غ (اختياري)"></div>
+      <div class="chips"><button class="pill pri" id="fAdd">أضف</button><button class="pill" id="fAI">قدّر السعرات</button><label class="pill" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fSave"> احفظها في وجباتي</label></div>
+      <p class="note">إذا لم تعرف السعرات، اكتب اسم الوجبة وكميتها (مثلاً: صحن كبسة دجاج متوسط) ثم اضغط «قدّر السعرات».</p>
     </div>
   </div>
   <div>
-    <div class="glass card"><h3>اللي أكلته</h3><ol class="lst" id="fLog"></ol></div>
+    <div class="glass card"><h3>ما أكلته اليوم</h3><ol class="lst" id="fLog"></ol></div>
     <div class="glass card"><h3>أهدافك</h3><div id="fProf"></div></div>
   </div>
   </div>
@@ -87,30 +87,30 @@
     <div class="tiles" id="sTiles" style="margin-top:12px"></div></div>
   <div class="grid2"><div id="sCharts"></div>
   <div>
-    <div class="glass card"><h3>تحليل الأسبوع <small id="wkS"></small></h3><div id="wkAI" class="aiout">لسا ما في تحليل.</div><div class="chips"><button class="pill" id="wkGo">حلّل هلق</button></div></div>
+    <div class="glass card"><h3>تحليل الأسبوع <small id="wkS"></small></h3><div id="wkAI" class="aiout">لا يوجد تحليل بعد.</div><div class="chips"><button class="pill" id="wkGo">حلّل الآن</button></div></div>
     <div class="glass card"><h3>تقارير وتصدير</h3>
       <div class="chips" style="flex-wrap:wrap"><button class="pill pri" id="pdf">تقرير PDF</button><button class="pill" id="csv">ملف Excel (CSV)</button><button class="pill" id="json">نسخة احتياطية (JSON)</button><button class="pill" id="copyAI">انسخ لأي ذكاء اصطناعي</button></div>
-      <p class="note">التقرير بيطلع للفترة اللي مختارها فوق (أسبوع، شهر، أو سنة). «انسخ لأي ذكاء اصطناعي» بينسخلك بياناتك مع طلب تحليل، فبتقدر تلصقه بـ ChatGPT أو Gemini أو أي واحد.</p></div>
-    <div class="glass card"><h3>كل الأيام <small>اضغط على أي يوم لتعدّل عليه</small></h3><ol class="lst" id="hist"></ol></div>
+      <p class="note">يصدر التقرير للفترة المختارة في الأعلى (أسبوع، شهر، أو سنة). وزر «انسخ لأي ذكاء اصطناعي» ينسخ بياناتك مع طلب تحليل، لتلصقها في ChatGPT أو Gemini أو غيرهما.</p></div>
+    <div class="glass card"><h3>كل الأيام <small>اضغط على أي يوم لتعديله</small></h3><ol class="lst" id="hist"></ol></div>
   </div></div>
 </section>
 
 <!-- MORE -->
 <section class="view" id="v-more">
   <div class="glass card menu">
-    <button data-go="hisn"><span>حصن المسلم <small>· الكتاب كامل مع عداد</small></span><span>‹</span></button>
+    <button data-go="hisn"><span>حصن المسلم <small>· الكتاب كاملاً مع عدّاد</small></span><span>‹</span></button>
     <button data-go="notes"><span>ملاحظاتي <small>· مع بحث ذكي</small></span><span>‹</span></button>
-    <button data-go="wiki"><span>📚 الموسوعة <small>· علوم ومعرفة من مصادر عالمية بالعربي</small></span><span>‹</span></button>
+    <button data-go="wiki"><span>📚 الموسوعة <small>· علوم ومعارف من مصادر عالمية بالعربية</small></span><span>‹</span></button>
     <button data-go="guide"><span>الدليل <small>· كيف تعيش يومك، وجداول علمية</small></span><span>‹</span></button>
-    <button data-sheet="game"><span>النار والإنجازات <small>· الستريك والليفل</small></span><span>‹</span></button>
+    <button data-sheet="game"><span>النار والإنجازات <small>· سلسلة الالتزام والمستوى</small></span><span>‹</span></button>
     <button data-sheet="settings"><span>الإعدادات</span><span>‹</span></button>
-    <button data-sheet="install"><span>نزّل زوّادة كتطبيق على جوالك</span><span>‹</span></button>
+    <button data-sheet="install"><span>ثبّت زوّادة كتطبيق على جوالك</span><span>‹</span></button>
     <button id="deskInst" class="hide"><span>ثبّت زوّادة كتطبيق على الكمبيوتر</span><span>‹</span></button>
-    <button data-go="links"><span>روابط مهمة <small>· المساحة السورية، جَرد، شغل ودراسة</small></span><span>‹</span></button>
-    <button data-sheet="move"><span>📲 انقل بين الجوال والكمبيوتر <small>· ملف واحد وبيندمج كل شي</small></span><span>‹</span></button>
+    <button data-go="links"><span>روابط مهمة <small>· المساحة السورية، جَرد، عمل ودراسة</small></span><span>‹</span></button>
+    <button data-sheet="move"><span>📲 النقل بين الجوال والكمبيوتر <small>· ملف واحد يدمج كل بياناتك</small></span><span>‹</span></button>
     <button data-sheet="perms"><span>🔐 صلاحيات زوّادة <small>· إشعارات، موقع، حفظ دائم</small></span><span>‹</span></button>
-    <button data-sheet="fb"><span>💌 ابعتلنا ملاحظتك <small>· مشكلة، اقتراح، سؤال</small></span><span>‹</span></button>
-    <button data-sheet="news"><span>الجديد بزوّادة</span><span>‹</span></button>
+    <button data-sheet="fb"><span>💌 أرسل لنا ملاحظتك <small>· مشكلة، اقتراح، سؤال</small></span><span>‹</span></button>
+    <button data-sheet="news"><span>الجديد في زوّادة</span><span>‹</span></button>
   </div>
   <a data-nonum class="madeby" href="https://linktr.ee/VC351" target="_blank" rel="noopener">صنع بحب ❤ عدنان نعوس · <b>VC351</b></a>
   <p class="note" id="sync" style="text-align:center"></p>
@@ -118,18 +118,18 @@
 
 <section class="view" id="v-hisn">
   <div class="glass card"><h3>حصن المسلم <small>132 باب · سعيد بن وهف القحطاني</small></h3>
-  <input class="in" id="hSearch" placeholder="دوّر: الهم، السفر، المطر، الاستخارة..." style="width:100%;margin-bottom:8px">
+  <input class="in" id="hSearch" placeholder="ابحث: الهم، السفر، المطر، الاستخارة..." style="width:100%;margin-bottom:8px">
   <ol class="lst" id="hList"></ol></div>
 </section>
 
 <section class="view" id="v-notes">
-  <div class="glass card"><h3>ملاحظة جديدة</h3><textarea id="ntext" placeholder="فكرة، شي تعلمته، هدف..."></textarea><div class="chips"><button class="pill pri" id="nadd">احفظ</button></div></div>
-  <div class="glass card"><h3>دوّر أو اسأل</h3><input class="in" id="nsearch" placeholder="اكتب كلمة، أو وصف: الفكرة اللي كتبتها عن مشروع البرمجة..." style="width:100%"><div class="chips"><button class="pill" id="nAsk">اسأل ملاحظاتي بالذكاء</button></div><div id="nOut" class="aiout hide"></div></div>
+  <div class="glass card"><h3>ملاحظة جديدة</h3><textarea id="ntext" placeholder="فكرة، شيء تعلّمته، هدف..."></textarea><div class="chips"><button class="pill pri" id="nadd">احفظ</button></div></div>
+  <div class="glass card"><h3>ابحث أو اسأل</h3><input class="in" id="nsearch" placeholder="اكتب كلمة أو وصفاً: الفكرة التي كتبتها عن مشروع البرمجة..." style="width:100%"><div class="chips"><button class="pill" id="nAsk">اسأل الذكاء عن ملاحظاتي</button></div><div id="nOut" class="aiout hide"></div></div>
   <div class="glass card"><ol class="lst" id="nlist"></ol></div>
 </section>
 
 
-<section class="view" id="v-wiki"><div class="glass card"><h3>📚 موسوعة زوّادة <small id="wkN"></small></h3><p class="note" style="margin-top:0">معرفة علمية ثابتة وأفكار علماء وكتّاب معروفين، ملخصة بالعربي بكلامنا مع ذكر المصدر.</p><input class="in" id="wq" placeholder="دوّر: نوم، بروتين، Git، سيرة ذاتية، فائدة مركبة..." style="width:100%"><div class="chips" id="wcats" style="margin-top:8px"></div></div><div id="wlist"></div></section>
+<section class="view" id="v-wiki"><div class="glass card"><h3>📚 موسوعة زوّادة <small id="wkN"></small></h3><p class="note" style="margin-top:0">معرفة علمية راسخة وأفكار علماء وكتّاب معروفين، ملخّصة بالعربية بأسلوب بسيط مع ذكر المصدر.</p><input class="in" id="wq" placeholder="ابحث: نوم، بروتين، Git، سيرة ذاتية، فائدة مركّبة..." style="width:100%"><div class="chips" id="wcats" style="margin-top:8px"></div></div><div id="wlist"></div></section>
 <section class="view" id="v-links">
   <div class="glass card"><h3>🇸🇾 المساحة السورية <small>syrian.zone</small></h3>
   <p class="note" style="margin-top:0">منصة سورية مفتوحة المصدر: خدمات يومية، وخرائط، ومؤسسات الدولة، وأدوات للمجتمع.</p>
@@ -148,7 +148,7 @@
   <a class="lk" href="https://answers.syrian.zone" target="_blank" rel="noopener"><b>أجوبة سوريا</b><small>أسئلة وأجوبة</small></a>
   </div></div>
   <div class="glass card"><h3>📜 جَرد <small>jard.chat</small></h3>
-  <p class="note" style="margin-top:0">بحث بالعربي بكل القرارات والمراسيم والتعاميم السورية الرسمية من قنوات الحكومة، وكل جواب مربوط بالمنشور الأصلي.</p>
+  <p class="note" style="margin-top:0">بحث بالعربية في جميع القرارات والمراسيم والتعاميم السورية الرسمية من قنوات الحكومة، وكل إجابة مرتبطة بالمنشور الأصلي.</p>
   <div class="lks">
   <a class="lk" href="https://jard.chat/" target="_blank" rel="noopener"><b>جَرد</b><small>اسأل عن أي قرار رسمي</small></a>
   <a class="lk" href="https://news.jard.chat" target="_blank" rel="noopener"><b>أخبار سوريا</b><small>آخر الأخبار</small></a>
@@ -167,17 +167,17 @@
   <a class="lk" href="https://www.gutenberg.org/" target="_blank" rel="noopener"><b>Project Gutenberg</b><small>كتب كلاسيكية مجانية</small></a>
   <a class="lk" href="https://openstax.org/" target="_blank" rel="noopener"><b>OpenStax</b><small>كتب جامعية مجانية (علوم ورياضيات)</small></a>
   <a class="lk" href="https://automatetheboringstuff.com/" target="_blank" rel="noopener"><b>Automate the Boring Stuff</b><small>بايثون للمبتدئين، مجاني</small></a>
-  <a class="lk" href="https://greenteapress.com/" target="_blank" rel="noopener"><b>Think Python وغيره</b><small>كتب برمجة وإحصاء مجانية</small></a>
+  <a class="lk" href="https://greenteapress.com/" target="_blank" rel="noopener"><b>Think Python وغيره</b><small>كتب مجانية في البرمجة والإحصاء</small></a>
   <a class="lk" href="https://git-scm.com/book" target="_blank" rel="noopener"><b>Pro Git</b><small>كتاب Git الرسمي</small></a>
   <a class="lk" href="https://d2l.ai/" target="_blank" rel="noopener"><b>Dive into Deep Learning</b><small>التعلم العميق بالكود</small></a>
   </div></div>
   <div class="glass card"><h3>🤖 تعلّم الذكاء الاصطناعي <small>مجاني</small></h3><div class="lks">
   <a class="lk" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener"><b>Google ML Crash Course</b><small>أساسيات تعلم الآلة من Google</small></a>
-  <a class="lk" href="https://course.fast.ai/" target="_blank" rel="noopener"><b>fast.ai</b><small>تعلم عميق عملي من أول درس</small></a>
+  <a class="lk" href="https://course.fast.ai/" target="_blank" rel="noopener"><b>fast.ai</b><small>تعلّم عميق عملي من الدرس الأول</small></a>
   <a class="lk" href="https://huggingface.co/learn" target="_blank" rel="noopener"><b>Hugging Face Learn</b><small>نماذج اللغة والـ Agents</small></a>
-  <a class="lk" href="https://www.kaggle.com/learn" target="_blank" rel="noopener"><b>Kaggle Learn</b><small>دروس قصيرة بايثون وبيانات</small></a>
-  <a class="lk" href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noopener"><b>DeepLearning.AI</b><small>كورسات قصيرة (Andrew Ng)</small></a>
-  <a class="lk" href="https://cs50.harvard.edu/ai/" target="_blank" rel="noopener"><b>CS50 AI</b><small>كورس هارفارد للذكاء الاصطناعي</small></a>
+  <a class="lk" href="https://www.kaggle.com/learn" target="_blank" rel="noopener"><b>Kaggle Learn</b><small>دروس قصيرة في بايثون والبيانات</small></a>
+  <a class="lk" href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noopener"><b>DeepLearning.AI</b><small>دورات قصيرة (Andrew Ng)</small></a>
+  <a class="lk" href="https://cs50.harvard.edu/ai/" target="_blank" rel="noopener"><b>CS50 AI</b><small>دورة هارفارد للذكاء الاصطناعي</small></a>
   <a class="lk" href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener"><b>كتابة الأوامر (Prompting)</b><small>دليل Anthropic الرسمي</small></a>
   </div></div>
   <div class="glass card"><h3>🎥 قنوات عربية <small>كلهم رجال</small></h3><div class="lks">
@@ -193,13 +193,13 @@
   <a class="lk" href="https://www.youtube.com/results?search_query=Andrej+Karpathy+Zero+to+Hero" target="_blank" rel="noopener"><b>▶ Andrej Karpathy</b><small>بناء نماذج اللغة من الصفر</small></a>
   <a class="lk" href="https://www.youtube.com/results?search_query=Corey+Schafer+Python" target="_blank" rel="noopener"><b>▶ Corey Schafer</b><small>بايثون خطوة بخطوة</small></a>
   <a class="lk" href="https://www.youtube.com/results?search_query=sentdex+python" target="_blank" rel="noopener"><b>▶ sentdex</b><small>بايثون وذكاء اصطناعي</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Fireship" target="_blank" rel="noopener"><b>▶ Fireship</b><small>تقنية بـ100 ثانية</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Fireship" target="_blank" rel="noopener"><b>▶ Fireship</b><small>تقنية في 100 ثانية</small></a>
   <a class="lk" href="https://www.youtube.com/results?search_query=Veritasium" target="_blank" rel="noopener"><b>▶ Veritasium</b><small>فيزياء وعلوم</small></a>
   <a class="lk" href="https://www.youtube.com/results?search_query=Ali+Abdaal+productivity" target="_blank" rel="noopener"><b>▶ Ali Abdaal</b><small>إنتاجية ودراسة</small></a>
   <a class="lk" href="https://www.youtube.com/results?search_query=Thomas+Frank+study+tips" target="_blank" rel="noopener"><b>▶ Thomas Frank</b><small>طرق دراسة وتنظيم</small></a>
   <a class="lk" href="https://www.youtube.com/results?search_query=Jeff+Nippard" target="_blank" rel="noopener"><b>▶ Jeff Nippard</b><small>تمرين مبني على العلم</small></a>
   </div></div>
-  <div class="glass card"><h3>💼 للشغل <small>بالسعودية</small></h3><div class="lks">
+  <div class="glass card"><h3>💼 للعمل <small>بالسعودية</small></h3><div class="lks">
   <a class="lk" href="https://jadarat.sa/" target="_blank" rel="noopener"><b>جدارات</b><small>منصة التوظيف الوطنية</small></a>
   <a class="lk" href="https://www.qiwa.sa/" target="_blank" rel="noopener"><b>قوى</b><small>عقود العمل والخدمات</small></a>
   <a class="lk" href="https://doroob.sa/" target="_blank" rel="noopener"><b>دروب</b><small>دورات مجانية بشهادات</small></a>
@@ -209,14 +209,14 @@
   <a class="lk" href="https://www.freecodecamp.org/" target="_blank" rel="noopener"><b>freeCodeCamp</b><small>برمجة من الصفر</small></a>
   <a class="lk" href="https://www.khanacademy.org/" target="_blank" rel="noopener"><b>Khan Academy</b><small>رياضيات وعلوم</small></a>
   <a class="lk" href="https://scholar.google.com/" target="_blank" rel="noopener"><b>Google Scholar</b><small>أبحاث ومراجع</small></a>
-  <a class="lk" href="https://www.coursera.org/" target="_blank" rel="noopener"><b>Coursera</b><small>كورسات جامعات (في مجاني)</small></a>
+  <a class="lk" href="https://www.coursera.org/" target="_blank" rel="noopener"><b>Coursera</b><small>دورات جامعية (بعضها مجاني)</small></a>
   </div></div>
   <div class="glass card credit" data-nonum><div class="bigfire" style="margin:0 auto 6px;width:56px">⭐</div><h3 style="text-align:center">صانع زوّادة</h3>
   <p style="text-align:center;margin:0">عدنان نعوس <b>VC351</b><br><small class="note">طالب علوم حاسب</small></p>
   <div class="chips" style="justify-content:center;margin-top:10px"><a class="pill pri" href="https://linktr.ee/VC351" target="_blank" rel="noopener">كل روابطي · Linktree</a><a class="pill" href="https://github.com/AdnanNaous" target="_blank" rel="noopener">GitHub</a><a class="pill" href="https://adnannaous.vercel.app/" target="_blank" rel="noopener">موقعي</a></div>
-  <p class="note" style="text-align:center">إذا فادتك زوّادة، ادعيلي وشاركها مع صاحبك 🤍</p></div>
+  <p class="note" style="text-align:center">إذا أفادتك زوّادة، فلا تنسني من دعائك وشاركها مع أصدقائك 🤍</p></div>
 </section>
-<section class="view" id="v-guide"><div class="glass card"><h3>دوّر بالدليل <small id="gqN"></small></h3><input class="in" id="gq" placeholder="نوم، بروتين، مقابلة شغل، خشوع، إنجليزي..." style="width:100%"></div><!--GUIDE--></section>
+<section class="view" id="v-guide"><div class="glass card"><h3>ابحث في الدليل <small id="gqN"></small></h3><input class="in" id="gq" placeholder="نوم، بروتين، مقابلة عمل، خشوع، إنجليزي..." style="width:100%"></div><!--GUIDE--></section>
 </main>
 
 <nav class="tabbar glass" role="tablist">
@@ -227,10 +227,10 @@
   <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>المزيد</button>
 </nav>
 
-<div class="timer glass hide" id="timer"><span>راحة</span><b id="tmV">1:30</b><button class="pill sm" id="tmAdd">+30</button><button class="pill sm" id="tmX">خلص</button></div>
+<div class="timer glass hide" id="timer"><span>راحة</span><b id="tmV">1:30</b><button class="pill sm" id="tmAdd">+30</button><button class="pill sm" id="tmX">تم</button></div>
 <div class="toast glass" id="toast" role="status"></div>
 <div class="alert glass" id="alert" role="alert"></div>
 <div class="fadeT" aria-hidden="true"></div><div class="fadeB" aria-hidden="true"></div>
 <div class="cele" id="cele" role="status" aria-live="polite"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="glass"><div class="grab"></div><div class="shd"><h3 id="shT"></h3><button class="pill" id="shX">سكّر</button></div><div id="shB"></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="glass"><div class="grab"></div><div class="shd"><h3 id="shT"></h3><button class="pill" id="shX">إغلاق</button></div><div id="shB"></div></div></div>
 <div id="rep" aria-hidden="true"></div>

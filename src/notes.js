@@ -11,23 +11,23 @@ function md(txt,id,max){const L=(txt||'').split('\n').slice(0,max||9999);let h='
     if(m=l.match(/^(#{1,3})\s+(.*)/)){h+=`<h${m[1].length+2} class="mh">${mdInline(m[2])}</h${m[1].length+2}>`;return}
     if(m=l.match(/^>\s?(.*)/)){h+=`<blockquote>${mdInline(m[1])}</blockquote>`;return}
     if(l.trim()==='---'){h+='<hr>';return}h+=l.trim()?`<p>${mdInline(l)}</p>`:''});close();return h}
-const NTPL=[['📅','ملاحظة يومية',()=>`# ${dname(new Date(),{weekday:'long',day:'numeric',month:'long'})}\n## أهم 3 شغلات\n- [ ] \n- [ ] \n- [ ] \n## شو تعلمت اليوم\n\n#يومي`],['✅','قائمة مهام',()=>'# مهام\n- [ ] \n- [ ] \n- [ ] \n#مهام'],['💡','فكرة مشروع',()=>'# فكرة: \n## المشكلة\n\n## الحل\n\n## الخطوة الجاية\n- [ ] \n#أفكار'],['📚','ملخص درس',()=>'# درس: \n## الأفكار الأساسية\n- \n## أسئلة اختبر حالي فيها\n- [ ] \n#دراسة'],['🤝','اجتماع أو مقابلة',()=>`# اجتماع ${dname(new Date(),{day:'numeric',month:'short'})}\n## مين حضر\n\n## شو اتفقنا\n- \n## المطلوب مني\n- [ ] \n#شغل`]];
+const NTPL=[['📅','ملاحظة يومية',()=>`# ${dname(new Date(),{weekday:'long',day:'numeric',month:'long'})}\n## أهم 3 مهام\n- [ ] \n- [ ] \n- [ ] \n## ماذا تعلّمت اليوم\n\n#يومي`],['✅','قائمة مهام',()=>'# مهام\n- [ ] \n- [ ] \n- [ ] \n#مهام'],['💡','فكرة مشروع',()=>'# فكرة: \n## المشكلة\n\n## الحل\n\n## الخطوة التالية\n- [ ] \n#أفكار'],['📚','ملخص درس',()=>'# درس: \n## الأفكار الأساسية\n- \n## أسئلة لاختبار نفسي\n- [ ] \n#دراسة'],['🤝','اجتماع أو مقابلة',()=>`# اجتماع ${dname(new Date(),{day:'numeric',month:'short'})}\n## الحضور\n\n## ما اتفقنا عليه\n- \n## المطلوب مني\n- [ ] \n#شغل`]];
 function newNote(txt){const n={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),txt:txt||''};NOTES.items=NOTES.items||[];NOTES.items.push(n);saveNotes();NED=n.id;openSheet('note');return n}
 renderNotes=function(){if(SH!=='note'&&(NOTES.items||[]).some(n=>!n.txt.trim())){NOTES.items=NOTES.items.filter(n=>n.txt.trim());saveNotes()}const words=norm(nq).split(/\s+/).filter(w=>w.length>1),all=NOTES.items||[];
   const tags={};all.forEach(n=>nTags(n).forEach(t=>tags[t]=(tags[t]||0)+1));
   const items=all.filter(n=>!NTAG||nTags(n).includes(NTAG)).map(n=>{const t=norm(n.txt);return[n,words.length?words.filter(w=>t.includes(w)).length:1]}).filter(x=>x[1]>0).sort((a,b)=>(!!b[0].pin-!!a[0].pin)||b[1]-a[1]||(b[0].u||b[0].t)-(a[0].u||a[0].t)).map(x=>x[0]);
   const tg=Object.keys(tags);const bar=$('#ntags');if(bar)bar.innerHTML=tg.length?`<button class="pill sm${!NTAG?' pri':''}" data-ntag="">الكل</button>`+tg.sort((a,b)=>tags[b]-tags[a]).map(t=>`<button class="pill sm${NTAG===t?' pri':''}" data-ntag="${esc(t)}">#${esc(t)} <small>${tags[t]}</small></button>`).join(''):'';
   $('#nlist').innerHTML=items.map(n=>{const ck=(n.txt.match(/^- \[( |x)\]/gm)||[]),dn=ck.filter(c=>c.includes('x')).length;
-    return`<li class="nc${n.pin?' pin':''}" data-n="${esc(n.id)}"><div class="nh"><b>${n.pin?'📌 ':''}${esc(nTitle(n))}</b><span class="s">${dname(new Date(n.u||n.t),{day:'numeric',month:'short'})}</span></div><div class="nb">${md(n.txt.split('\n').slice(1).join('\n'),n.id,6)}</div>${ck.length?`<div class="nprog"><i style="width:${Math.round(dn/ck.length*100)}%"></i></div>`:''}</li>`}).join('')||`<li class="empty">${NTAG||nq?'ما لقيت شي.':'ما في ملاحظات لسا. ابدأ بقالب من فوق ✨'}</li>`}
+    return`<li class="nc${n.pin?' pin':''}" data-n="${esc(n.id)}"><div class="nh"><b>${n.pin?'📌 ':''}${esc(nTitle(n))}</b><span class="s">${dname(new Date(n.u||n.t),{day:'numeric',month:'short'})}</span></div><div class="nb">${md(n.txt.split('\n').slice(1).join('\n'),n.id,6)}</div>${ck.length?`<div class="nprog"><i style="width:${Math.round(dn/ck.length*100)}%"></i></div>`:''}</li>`}).join('')||`<li class="empty">${NTAG||nq?'لا توجد نتائج.':'لا توجد ملاحظات بعد. ابدأ بقالب من الأعلى ✨'}</li>`}
 function toggleCk(id,i){const n=(NOTES.items||[]).find(x=>x.id===id);if(!n)return;const L=n.txt.split('\n');L[i]=L[i].replace(/^- \[( |x)\]/,(m,c)=>c==='x'?'- [ ]':'- [x]');n.txt=L.join('\n');n.u=Date.now();saveNotes();if(navigator.vibrate)navigator.vibrate(8)}
 function drawNote(B){const n=(NOTES.items||[]).find(x=>x.id===NED);if(!n){closeSheet();return}$('#shT').textContent=n.pin?'📌 ملاحظة':'ملاحظة';
   const back=(NOTES.items||[]).filter(x=>x.id!==n.id&&nLinks(x).includes(nTitle(n).trim()));
   B.innerHTML=`<div class="ntool">${[['# ','عنوان'],['**','عريض'],['- ','نقطة'],['- [ ] ','مهمة'],['[[]]','رابط لملاحظة'],['#','وسم']].map((b,i)=>`<button class="pill sm" data-mi="${i}">${b[1]}</button>`).join('')}</div>
-  <textarea id="ned" class="ned" placeholder="اكتب... أول سطر هو العنوان. استخدم [[اسم ملاحظة]] لتربط، و#وسم لتصنّف، و- [ ] لمهمة.">${esc(n.txt)}</textarea>
+  <textarea id="ned" class="ned" placeholder="اكتب... السطر الأول هو العنوان. استخدم [[اسم ملاحظة]] للربط، و#وسم للتصنيف، و- [ ] للمهام.">${esc(n.txt)}</textarea>
   <div class="nprev" id="nprev">${md(n.txt,n.id)}</div>
   ${back.length?`<h4 style="margin:14px 0 6px">🔗 مذكورة بـ</h4><div class="chips">${back.map(x=>`<button class="pill sm" data-wl="${esc(nTitle(x))}">${esc(nTitle(x))}</button>`).join('')}</div>`:''}
-  <div class="chips" style="margin-top:14px"><button class="pill sm" id="nPin">${n.pin?'شيل التثبيت':'📌 ثبّت فوق'}</button><button class="pill sm" id="nMd">⬇ Markdown</button><button class="pill sm" id="nDel">حذف</button></div>
-  <p class="note">بينحفظ لحاله وإنت عم تكتب.</p>`}
+  <div class="chips" style="margin-top:14px"><button class="pill sm" id="nPin">${n.pin?'إلغاء التثبيت':'📌 تثبيت في الأعلى'}</button><button class="pill sm" id="nMd">⬇ Markdown</button><button class="pill sm" id="nDel">حذف</button></div>
+  <p class="note">يُحفظ تلقائياً أثناء الكتابة.</p>`}
 function openWl(t){const n=nByTitle(t)||newNote('# '+t+'\n');NED=n.id;if(SH!=='note')openSheet('note');else drawSheet()}
 function mdFile(name,txt){saveFile(name.replace(/[\\/:*?"<>|]/g,'')+'.md',new Blob([txt],{type:'text/markdown'}))}
 $('#shB').addEventListener('input',e=>{if(e.target.id!=='ned')return;const n=(NOTES.items||[]).find(x=>x.id===NED);if(!n)return;n.txt=e.target.value;n.u=Date.now();clearTimeout(nedT);nedT=setTimeout(()=>{saveNotes();const p=$('#nprev');if(p)p.innerHTML=md(n.txt,n.id);renderNotes()},500)});
@@ -39,13 +39,13 @@ $('#shB').addEventListener('click',e=>{if(SH!=='note')return;const t=e.target,n=
   const wl=t.closest('[data-wl]');if(wl){saveNotes();openWl(wl.dataset.wl);return}
   const id=(t.closest('button[id]')||{}).id;if(id==='nPin'){n.pin=!n.pin;n.u=Date.now();saveNotes();drawSheet();renderNotes()}
   if(id==='nMd')mdFile(nTitle(n),n.txt);
-  if(id==='nDel'){const b=$('#nDel');if(b.textContent!=='متأكد؟'){b.textContent='متأكد؟';return}NOTES.items=NOTES.items.filter(x=>x.id!==n.id);saveNotes();closeSheet();renderNotes()}});
+  if(id==='nDel'){const b=$('#nDel');if(b.textContent!=='هل أنت متأكد؟'){b.textContent='هل أنت متأكد؟';return}NOTES.items=NOTES.items.filter(x=>x.id!==n.id);saveNotes();closeSheet();renderNotes()}});
 /* واجهة الملاحظات: قوالب ووسوم وتصدير */
-{const v=$('#v-notes');v.innerHTML=`<div class="glass card"><h3>ملاحظاتي <small>بأسلوب Notion و Obsidian</small></h3><div class="tpls">${NTPL.map((x,i)=>`<button data-tpl="${i}"><i>${x[0]}</i>${x[1]}</button>`).join('')}<button data-tpl="-1"><i>✏️</i>فاضية</button></div>
-  <input class="in" id="nsearch" placeholder="دوّر بكل ملاحظاتك..." style="width:100%;margin-top:12px"><div class="chips" id="ntags" style="margin-top:8px"></div></div>
-  <ol class="lst nl" id="nlist"></ol><div class="chips" style="justify-content:center;margin:6px 0 20px"><button class="pill sm" id="nAll">⬇ صدّر الكل Markdown (لـ Obsidian)</button></div>`;
+{const v=$('#v-notes');v.innerHTML=`<div class="glass card"><h3>ملاحظاتي <small>بأسلوب Notion و Obsidian</small></h3><div class="tpls">${NTPL.map((x,i)=>`<button data-tpl="${i}"><i>${x[0]}</i>${x[1]}</button>`).join('')}<button data-tpl="-1"><i>✏️</i>فارغة</button></div>
+  <input class="in" id="nsearch" placeholder="ابحث في كل ملاحظاتك..." style="width:100%;margin-top:12px"><div class="chips" id="ntags" style="margin-top:8px"></div></div>
+  <ol class="lst nl" id="nlist"></ol><div class="chips" style="justify-content:center;margin:6px 0 20px"><button class="pill sm" id="nAll">⬇ صدّر الكل بصيغة Markdown (لـ Obsidian)</button></div>`;
   v.addEventListener('click',e=>{const tp=e.target.closest('[data-tpl]');if(tp){const i=+tp.dataset.tpl;newNote(i<0?'':NTPL[i][2]());return}const nt=e.target.closest('[data-ntag]');if(nt){NTAG=nt.dataset.ntag;renderNotes();return}
-    if(e.target.closest('#nAll')){const all=(NOTES.items||[]).map(n=>n.txt).join('\n\n---\n\n');mdFile('ملاحظات زوادة '+todayKey(),all||'')}});
+    if(e.target.closest('#nAll')){const all=(NOTES.items||[]).map(n=>n.txt).join('\n\n---\n\n');mdFile('ملاحظات زوّادة '+todayKey(),all||'')}});
   $('#nsearch').addEventListener('input',e=>{nq=e.target.value.trim();renderNotes()});renderNotes()}
 
 $('#nlist').addEventListener('click',e=>{const t=e.target;const ck=t.closest('[data-ck]');if(ck){e.stopPropagation();const[id,i]=ck.dataset.ck.split(':');toggleCk(id,+i);renderNotes();return}
@@ -53,7 +53,7 @@ $('#nlist').addEventListener('click',e=>{const t=e.target;const ck=t.closest('[d
   const li=t.closest('li[data-n]');if(li&&!t.closest('[data-del]')){NED=li.dataset.n;openSheet('note')}},true);
 /* ---------- بحث شامل متل Spotlight (Ctrl+K) ---------- */
 const PAGES=[['today','اليوم','🏠'],['gym','الرياضة','🏋️'],['food','الأكل','🍽️'],['stats','السجل والإحصائيات','📊'],['hisn','حصن المسلم','📿'],['notes','ملاحظاتي','🗒️'],['guide','دليل الحياة','🧭'],['wiki','الموسوعة','📚'],['links','روابط مهمة','🔗'],['more','المزيد','⋯']];
-const ACTS=[['settings','الإعدادات','⚙️'],['water','سجّل مي','💧'],['steps','سجّل خطوات','👣'],['journal','دفتر اليوم','📝'],['alarms','المنبّهات','⏰'],['work','شغلي','💼'],['game','النار والإنجازات','🔥'],['perms','صلاحيات زوّادة','🔐'],['fb','ابعتلنا ملاحظتك','💌'],['news','الجديد بزوّادة','✨']];
+const ACTS=[['settings','الإعدادات','⚙️'],['water','سجّل الماء','💧'],['steps','سجّل خطوات','👣'],['journal','دفتر اليوم','📝'],['alarms','المنبّهات','⏰'],['work','عملي','💼'],['game','النار والإنجازات','🔥'],['perms','صلاحيات زوّادة','🔐'],['fb','أرسل لنا ملاحظتك','💌'],['news','الجديد في زوّادة','✨']];
 function cmdIndex(){const R=[];PAGES.forEach(p=>R.push({k:'صفحة',t:p[1],i:p[2],f:()=>go(p[0])}));ACTS.forEach(a=>R.push({k:'إجراء',t:a[1],i:a[2],f:()=>openSheet(a[0])}));
   R.push({k:'إجراء',t:'ملاحظة جديدة',i:'➕',f:()=>{go('notes');newNote('')}});
   (NOTES.items||[]).forEach(n=>R.push({k:'ملاحظة',t:nTitle(n),s:n.txt.slice(0,80),i:'🗒️',f:()=>{NED=n.id;openSheet('note')}}));
@@ -63,14 +63,14 @@ function cmdIndex(){const R=[];PAGES.forEach(p=>R.push({k:'صفحة',t:p[1],i:p[
   Object.values(EXL).forEach(e=>R.push({k:'تمرين',t:e.ar,s:e.en,i:'🏋️',f:()=>openSheet('ex:'+e.id)}));
   FOOD.forEach(f=>R.push({k:'أكل',t:f[0],s:f[2]+' سعرة',i:'🍽️',f:()=>{go('food');setTimeout(()=>{const i=$('#fSearch');if(i){i.value=f[0];i.dispatchEvent(new Event('input'))}},300)}}));return R}
 let CMD=null,CI=0,CR=[];
-function cmdOpen(){if(SH)closeSheet();let o=$('#cmdk');if(!o){o=document.createElement('div');o.id='cmdk';o.innerHTML=`<div class="ck-box"><div class="ck-in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="ckq" placeholder="دوّر بكل زوّادة: ملاحظة، تمرين، ذكر، أكلة، مقالة..." autocomplete="off"><kbd>Esc</kbd></div><ul id="ckr"></ul></div>`;document.body.appendChild(o);
+function cmdOpen(){if(SH)closeSheet();let o=$('#cmdk');if(!o){o=document.createElement('div');o.id='cmdk';o.innerHTML=`<div class="ck-box"><div class="ck-in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="ckq" placeholder="ابحث في زوّادة: ملاحظة، تمرين، ذكر، وجبة، مقالة..." autocomplete="off"><kbd>Esc</kbd></div><ul id="ckr"></ul></div>`;document.body.appendChild(o);
   o.addEventListener('click',e=>{if(e.target===o){cmdClose();return}const li=e.target.closest('[data-ci]');if(li)cmdRun(+li.dataset.ci)});
   $('#ckq').addEventListener('input',cmdFilter);$('#ckq').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){CI=Math.min(CR.length-1,CI+1);cmdDraw();e.preventDefault()}else if(e.key==='ArrowUp'){CI=Math.max(0,CI-1);cmdDraw();e.preventDefault()}else if(e.key==='Enter')cmdRun(CI);else if(e.key==='Escape')cmdClose()})}
   CMD=cmdIndex();$('#ckq').value='';o.classList.add('on');cmdFilter();setTimeout(()=>$('#ckq').focus(),60)}
 function cmdClose(){const o=$('#cmdk');if(o)o.classList.remove('on')}
 function cmdFilter(){const q=norm($('#ckq').value.trim()),W=q.split(/\s+/).filter(Boolean);CI=0;
   CR=!W.length?CMD.filter(r=>r.k==='صفحة'||r.k==='إجراء').slice(0,12):CMD.map(r=>{const h=norm(r.t+' '+(r.s||'')+' '+r.k);let sc=0;for(const w of W){if(!h.includes(w))return null;sc+=norm(r.t).startsWith(w)?3:norm(r.t).includes(w)?2:1}return[r,sc]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0]);cmdDraw()}
-function cmdDraw(){$('#ckr').innerHTML=CR.map((r,i)=>`<li data-ci="${i}" class="${i===CI?'on':''}"><i>${r.i}</i><span><b>${esc(r.t)}</b>${r.s?`<small>${esc(r.s)}</small>`:''}</span><em>${r.k}</em></li>`).join('')||'<li class="empty">ما لقيت شي</li>';const a=$('#ckr li.on');if(a)a.scrollIntoView({block:'nearest'})}
+function cmdDraw(){$('#ckr').innerHTML=CR.map((r,i)=>`<li data-ci="${i}" class="${i===CI?'on':''}"><i>${r.i}</i><span><b>${esc(r.t)}</b>${r.s?`<small>${esc(r.s)}</small>`:''}</span><em>${r.k}</em></li>`).join('')||'<li class="empty">لا توجد نتائج</li>';const a=$('#ckr li.on');if(a)a.scrollIntoView({block:'nearest'})}
 function cmdRun(i){const r=CR[i];if(!r)return;cmdClose();r.f()}
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdOpen()}if(e.key==='Escape')cmdClose()});
 {const b=document.createElement('button');b.className='icon';b.id='cmdB';b.setAttribute('aria-label','بحث شامل');b.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';b.onclick=cmdOpen;$('#gear').before(b)}
