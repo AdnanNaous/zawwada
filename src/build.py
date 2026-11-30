@@ -14,7 +14,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 JS_ORDER = ['icons.js', 'prayer.js', 'surah.js', 'hisn.js', 'workout.js', 'T.js', 'food.js', 'wiki1.js', 'wiki2.js',
             'game.js', 'app.js', 'extra.js', 'notes.js', 'os.js', 'security.js', 'ui5.js', 'home.js', 'system.js',
-            'health.js', 'fixes.js']
+            'health.js', 'year.js', 'feed.js', 'fixes.js']
 
 
 def rd(name):
@@ -55,7 +55,7 @@ def build():
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="زوّادة">
-<meta name="theme-color" content="#1f1e1c">
+<meta name="theme-color" content="#2a2927">
 <title>زوّادة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="word-48.png" sizes="48x48"><link rel="icon" href="word-192.png" sizes="192x192">
@@ -80,7 +80,7 @@ def build():
     manifest = {
         "name": "زوّادة", "short_name": "زوّادة", "description": "صلاتك، أذكارك، تمرينك، أكلك، ودراستك بمكان واحد",
         "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone",
-        "display_override": ["fullscreen", "standalone"], "background_color": "#1f1e1c", "theme_color": "#1f1e1c",
+        "display_override": ["fullscreen", "standalone"], "background_color": "#2a2927", "theme_color": "#2a2927",
         "icons": [{"src": "word-%d.png" % s, "sizes": "%dx%d" % (s, s), "type": "image/png", "purpose": "any"} for s in (48, 96, 144, 192, 512)]
         + [{"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
         "categories": ["lifestyle", "health", "productivity"],

@@ -1,8 +1,8 @@
 /* ---------- الشكل: ألوان، خط، أرقام، حجم ---------- */
 /* هويتان فقط: «جوز» داكن و«صدف» فاتح، مستوحاتان من الموزاييك الدمشقي (خشب الجوز، الصدف، النحاس) */
 const THEMES={
-  dark:['داكن',{'--bg1':'#1f1e1c','--bg2':'#171614','--ink':'#ebe8e1','--mut':'#9c978d','--pri':'#ebe8e1','--pri2':'#ffffff','--acc':'#d4a259','--ok':'#5fb98a'},1],
-  light:['فاتح',{'--bg1':'#f1eee7','--bg2':'#e9e5dc','--ink':'#24221e','--mut':'#6f6a60','--pri':'#24221e','--pri2':'#3d3a34','--acc':'#a8641f','--ok':'#2b7a52'},0]};
+  dark:['داكن',{'--bg1':'#2a2927','--bg2':'#232220','--ink':'#e8e4dc','--mut':'#a29d93','--pri':'#e8e4dc','--pri2':'#ffffff','--acc':'#d9a75e','--ok':'#68bf93'},1],
+  light:['فاتح',{'--bg1':'#e9e5dc','--bg2':'#e1dcd2','--ink':'#2d2a25','--mut':'#706a60','--pri':'#2d2a25','--pri2':'#45413a','--acc':'#a8641f','--ok':'#2b7a52'},0]};
 const THMAP=t=>({comet:'dark',layl:'dark',kawni:'dark',fahmi:'dark',sahra:'dark',dark:'dark'})[t]||(t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):(t==='light'||!t?'light':'light'));
 const FONTS={alx:['Alexandria','Alexandria:wght@400;500;600;700']};
 const SIZES={sm:['صغير',.92],md:['عادي',1],lg:['كبير',1.1]};

@@ -120,14 +120,37 @@ gym:[
 const PHASES=[[1,4,'أساس','احتفظ بـ3 تكرارات في الاحتياط، وركّز على الأداء الصحيح.'],[5,8,'بناء','احتفظ بتكرارين في الاحتياط، وزِد الوزن عند بلوغ الحد الأعلى للتكرارات.'],[9,11,'دفع','احتفظ بتكرار واحد في الاحتياط. هنا تحطّم أرقامك القياسية.'],[12,12,'تخفيف','نصف عدد المجموعات بالوزن نفسه ليتعافى جسمك، وفي الأسبوع القادم تبدأ دورة جديدة أقوى.']];
 const MSEG={chest:['n-p'],back:['n-p'],shoulders:['n-eL','n-eR'],arms:['eL-wL','eR-wR','n-eL'],legs:['p-kL','kL-fL','p-kR','kR-fR'],glutes:['p-kL','p-kR'],core:['n-p']};
 const PHASE={a:'البداية',b:'النهاية'};
+/* إطارات الحركة: نختار المفصل الأثبت جذراً، ثم نستوفي زاوية كل عظمة وطولها */
+const BONES=[['h','n'],['n','eL'],['eL','wL'],['n','eR'],['eR','wR'],['n','p'],['p','kL'],['kL','fL'],['p','kR'],['kR','fR']];
+function figFrames(A,B){
+  const ks=Object.keys(A),mv=k=>Math.hypot(A[k][0]-B[k][0],A[k][1]-B[k][1]);
+  const root=['fL','p','n','wL','fR'].reduce((a,k)=>mv(k)<mv(a)?k:a,'fL');
+  const adj={};BONES.forEach(([a,b])=>{(adj[a]=adj[a]||[]).push(b);(adj[b]=adj[b]||[]).push(a)});
+  const ord=[];const seen={[root]:1};const qu=[root];while(qu.length){const x=qu.shift();for(const y of adj[x]||[])if(!seen[y]){seen[y]=1;ord.push([x,y]);qu.push(y)}}
+  const ang=(P,a,b)=>Math.atan2(P[b][1]-P[a][1],P[b][0]-P[a][0]),len=(P,a,b)=>Math.hypot(P[b][0]-P[a][0],P[b][1]-P[a][1]);
+  const pose=t=>{const P={};P[root]=[A[root][0]+(B[root][0]-A[root][0])*t,A[root][1]+(B[root][1]-A[root][1])*t];
+    for(const[a,b]of ord){let a0=ang(A,a,b),a1=ang(B,a,b),d=a1-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+      const th=a0+d*t,L=len(A,a,b)+(len(B,a,b)-len(A,a,b))*t;P[b]=[P[a][0]+Math.cos(th)*L,P[a][1]+Math.sin(th)*L]}
+    for(const k of ks)if(!P[k])P[k]=[A[k][0]+(B[k][0]-A[k][0])*t,A[k][1]+(B[k][1]-A[k][1])*t];return P};
+  /* الإيقاع: ثبات، صعود بتحكّم، ثبات قصير، نزول أبطأ، ثبات */
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,f=[],kt=[];
+  const seg=(t0,t1,from,to,n)=>{for(let i=0;i<=n;i++){if(i===0&&kt.length&&Math.abs(kt[kt.length-1]-t0)<1e-6)continue;const u=i/n;kt.push(t0+(t1-t0)*u);f.push(pose(from+(to-from)*ease(u)))}};
+  seg(0,.1,0,0,1);seg(.1,.42,0,1,14);seg(.42,.52,1,1,1);seg(.52,.92,1,0,16);seg(.92,1,0,0,1);
+  return{f,kt:kt.map(x=>+x.toFixed(4)).join(';')}}
 function figure(e,anim,big){
   const fill=o=>{const r=Object.assign({},o);for(const[x,y]of[['eR','eL'],['wR','wL'],['kR','kL'],['fR','fL']])if(!r[x])r[x]=r[y].slice();return r};
-  const A=fill(e.a),B=fill(e.b),dur='3.2s',kt='0;.28;.42;.92;1',hot=MSEG[e.m]||[];
-  const vals=(k,i)=>`${A[k][i]};${B[k][i]};${B[k][i]};${A[k][i]};${A[k][i]}`;
-  const an=(attr,k,i)=>anim?`<animate attributeName="${attr}" values="${vals(k,i)}" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/>`:'';
+  const A=fill(e.a),B=fill(e.b),dur='4s',hot=MSEG[e.m]||[];
+  /* حركة واقعية: نحرّك الزوايا لا النقاط، فتبقى أطوال العظام ثابتة وتتحرك المفاصل بأقواس طبيعية */
+  const FR=figFrames(A,B),KT=FR.kt;
+  const vals=(k,i)=>FR.f.map(f=>f[k][i].toFixed(1)).join(';');
+  const an=(attr,k,i)=>anim?`<animate attributeName="${attr}" values="${vals(k,i)}" keyTimes="${KT}" dur="${dur}" repeatCount="indefinite"/>`:'';
   const seg=(p,q,w,cls)=>`<line class="${cls}${hot.includes(p+'-'+q)?' hot':''}" stroke-width="${w}" x1="${A[p][0]}" y1="${A[p][1]}" x2="${A[q][0]}" y2="${A[q][1]}">${an('x1',p,0)}${an('y1',p,1)}${an('x2',q,0)}${an('y2',q,1)}</line>`;
   const dot=(k,r,cls)=>`<circle class="${cls}" cx="${A[k][0]}" cy="${A[k][1]}" r="${r}">${an('cx',k,0)}${an('cy',k,1)}</circle>`;
-  const foot=(k)=>{const x=A[k][0],y=A[k][1],bx=B[k][0],by=B[k][1];return`<line class="lb ft" stroke-width="3.6" x1="${x}" y1="${y}" x2="${x+6}" y2="${y}">${anim?`<animate attributeName="x1" values="${x};${bx};${bx};${x};${x}" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="y1" values="${y};${by};${by};${y};${y}" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="x2" values="${x+6};${bx+6};${bx+6};${x+6};${x+6}" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="y2" values="${y};${by};${by};${y};${y}" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/>`:''}</line>`};
+  /* القدم: قصيرة باتجاه الأصابع، تتبع الكاحل */
+  const dir=Math.sign(((A.kL[0]-A.p[0])+(B.kL[0]-B.p[0]))||1);
+  const foot=k=>{const fx=f=>(f[k][0]+dir*7).toFixed(1);return`<line class="lb ft" stroke-width="4.6" x1="${A[k][0]}" y1="${A[k][1]}" x2="${(A[k][0]+dir*7).toFixed(1)}" y2="${A[k][1]}">${an('x1',k,0)}${an('y1',k,1)}${anim?`<animate attributeName="x2" values="${FR.f.map(fx).join(';')}" keyTimes="${KT}" dur="${dur}" repeatCount="indefinite"/>`:''}${an('y2',k,1)}</line>`};
+  /* الرقبة: بين الرأس والكتف */
+  const neck=()=>{const mk=f=>[(f.h[0]*.4+f.n[0]*.6),(f.h[1]*.4+f.n[1]*.6)];const a=mk(A);return`<line class="lb" stroke-width="5" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${A.n[0]}" y2="${A.n[1]}">${anim?['x1','y1'].map((at,i)=>`<animate attributeName="${at}" values="${FR.f.map(f=>mk(f)[i].toFixed(1)).join(';')}" keyTimes="${KT}" dur="${dur}" repeatCount="indefinite"/>`).join(''):''}${an('x2','n',0)}${an('y2','n',1)}</line>`};
   let eq='';const q=e.eq||[];
   if(q.includes('bench'))eq+='<rect class="eqp" x="22" y="60" width="72" height="6" rx="2"/><rect class="eqp" x="30" y="66" width="4" height="26"/><rect class="eqp" x="82" y="66" width="4" height="26"/>';
   if(q.includes('incline'))eq+='<path class="eqp" d="M36 44 L72 68 L94 68 L94 72 L70 72 L33 47z"/><rect class="eqp" x="70" y="72" width="4" height="20"/>';
@@ -152,7 +175,6 @@ function figure(e,anim,big){
   if(q.includes('stackL'))eq+='<rect class="eqp" x="22" y="-10" width="12" height="102" rx="2"/>';
   let cable='';if(e.cbl){const hk=e.cbl[2]||'wL';cable=`<line class="cbl" x1="${e.cbl[0]}" y1="${e.cbl[1]}" x2="${A[hk][0]}" y2="${A[hk][1]}">${an('x2',hk,0)}${an('y2',hk,1)}</line><circle class="eqp" cx="${e.cbl[0]}" cy="${e.cbl[1]}" r="3"/>`}
   const hand=k=>q.includes('bb')?dot(k,7.5,'plate')+dot(k,2.2,'hub'):q.includes('db')||q.includes('db1')?dot(k,4.2,'dbl'):dot(k,2.6,'hnd');
-  const lab=big&&anim?`<text class="ph" x="60" y="-14" text-anchor="middle">${'تحكّم ↓'}<animate attributeName="opacity" values="0;0;0;1;0" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/></text><text class="ph" x="60" y="-14" text-anchor="middle">${'ادفع ↑'}<animate attributeName="opacity" values="1;0;0;0;1" keyTimes="${kt}" dur="${dur}" repeatCount="indefinite"/></text>`:'';
   return`<svg viewBox="0 -24 120 120" class="fig${big?' big':''}" aria-hidden="true"><ellipse class="shd" cx="60" cy="93" rx="40" ry="3"/>${eq}${cable}
-  <g class="far">${seg('p','kR',8,'lb')}${seg('kR','fR',6,'lb')}${foot('fR')}${seg('n','eR',6.4,'lb')}${seg('eR','wR',5,'lb')}</g>
-  ${seg('n','p',12,'lb torso')}${seg('p','kL',8.5,'lb')}${seg('kL','fL',6.2,'lb')}${foot('fL')}${seg('n','eL',6.6,'lb')}${seg('eL','wL',5.2,'lb')}${dot('n',3.4,'jt')}${dot('p',4.2,'jt')}${dot('h',6.6,'hd')}${hand('wL')}${q.includes('db')&&!q.includes('db1')?hand('wR'):''}${lab}</svg>`}
+  <g class="far">${seg('p','kR',9,'lb')}${seg('kR','fR',6.8,'lb')}${foot('fR')}${seg('n','eR',7,'lb')}${seg('eR','wR',5.4,'lb')}</g>
+  ${seg('n','p',15,'lb torso')}${neck()}${seg('p','kL',10,'lb')}${seg('kL','fL',7.4,'lb')}${foot('fL')}${seg('n','eL',7.4,'lb')}${seg('eL','wL',5.8,'lb')}${dot('h',7.4,'hd')}${hand('wL')}${q.includes('db')&&!q.includes('db1')?hand('wR'):''}</svg>`}

@@ -203,3 +203,152 @@ html:not(.dark) body{background:var(--bg1)}
   html.pc-ltr .tabbar .dsite small{text-align:left}
   .tabbar .dsite .dsx{width:16px;height:16px;color:var(--t3);transform:rotate(45deg)}
 }
+.sheet .grab{background:none!important;border-radius:0}
+/* الإشعار الصغير: في المنتصف دائماً ولا يخرج عن الشاشة */
+.toast{left:16px!important;right:16px!important;transform:none!important;margin:0 auto!important;width:fit-content!important;max-width:min(440px,calc(100vw - 32px))!important;text-align:center;line-height:1.6;border-radius:18px!important}
+@keyframes toast8{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+.toast.on{animation:toast8 .34s var(--rise) both!important}
+
+/* ===== التصفّح ===== */
+.feed{max-width:640px;margin:36px auto 24px;padding:0}
+.feed .fhd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 14px;padding-top:20px;border-top:1px solid var(--hair)}
+.feed .fhd h2{margin:0;font-size:22px;font-weight:700;color:var(--t1)}
+.feed .fhd p{margin:4px 0 0;font-size:13px;color:var(--t3);line-height:1.6}
+.feed .fseg{flex:none;padding:3px;border-radius:12px;background:var(--s2)}
+.feed .fseg button{min-height:32px;padding:0 12px;font-size:13px}
+.feedl{display:grid;gap:12px}
+.fpost{padding:16px 18px 10px;border-radius:20px;background:var(--s1);border:1px solid var(--hair);animation:enter8 .45s var(--rise) both}
+.fpost header{display:flex;align-items:center;gap:8px;color:var(--t3);font-size:12.5px;font-weight:600;min-width:0}
+.fpost header .ic{width:17px;height:17px}
+.fpost header small{margin-inline-start:auto;font-weight:500;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.fpost .fb{margin:10px 0 6px;font-size:16px;line-height:1.85;color:var(--t1);white-space:pre-line}
+.fpost .fb.qr{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:21px;line-height:2.15;text-align:center;padding:4px 6px}
+.fpost .qn{font-size:.8em;color:var(--t3)}
+.fpost.k-dhikr .fb{font-family:"Noto Naskh Arabic",serif;font-size:18px;line-height:2}
+.fpost .fn{margin:0;font-size:12.5px;color:var(--t3)}
+.fpost cite{display:block;font-style:normal;font-size:12px;color:var(--t3);margin-top:2px;line-height:1.6}
+.fpost cite a{color:inherit}
+.fpost footer{display:flex;align-items:center;gap:2px;margin:8px -8px 0;border-top:1px solid var(--hair);padding-top:4px}
+.fpost .fbtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--t3);cursor:pointer;transition:background .2s,color .2s,transform .2s var(--rise)}
+.fpost .fbtn .ic{width:20px;height:20px}
+.fpost .fbtn:hover{background:var(--s2);color:var(--t1)}
+.fpost .fbtn:active{transform:scale(.88)}
+.fpost .fbtn.on{color:var(--neg)}
+.fpost .fbtn.on .ic{fill:currentColor}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.fpost .fbtn.pop{animation:heartPop .4s var(--rise)}
+.fpost .fmore{all:unset;margin-inline-start:auto;padding:0 12px;height:32px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--t2);cursor:pointer}
+.fpost .fmore:hover{background:var(--s2)}
+.fempty{text-align:center;padding:30px 0}
+.feeds{height:1px}
+
+/* ===== ألوان هادئة لكل مجال (بدل الأبيض والأسود فقط) ===== */
+:root{--c-pray:#4f8a6b;--c-dhikr:#7f68ad;--c-quran:#2f7f86;--c-sport:#c4673d;--c-food:#868a2c;--c-water:#3b7cb3;--c-steps:#b07f26;--c-study:#5568b8;--c-ach:#b98d25;--c-health:#33907f;--c-note:#8a6a4a}
+html.dark{--c-pray:#7cb596;--c-dhikr:#a892d2;--c-quran:#62b2b8;--c-sport:#e28d66;--c-food:#b6ba5e;--c-water:#6da7da;--c-steps:#d7a650;--c-study:#8c9be0;--c-ach:#e2bc5c;--c-health:#62bfad;--c-note:#c49c75}
+#hub [data-hub=prs]{--dc:var(--c-pray)}#hub [data-hub=adh]{--dc:var(--c-dhikr)}#hub [data-hub=wird]{--dc:var(--c-quran)}#hub [data-hub=gym]{--dc:var(--c-sport)}
+#hub [data-hub=food]{--dc:var(--c-food)}#hub [data-hub=water]{--dc:var(--c-water)}#hub [data-hub=steps]{--dc:var(--c-steps)}#hub [data-hub=study]{--dc:var(--c-study)}
+#hub [data-hub=journal],#hub [data-hub=notes]{--dc:var(--c-note)}#hub [data-hub=alarms]{--dc:var(--c-ach)}#hub [data-hub=work]{--dc:var(--c-study)}
+#hub [data-hub] .hi{background:color-mix(in srgb,var(--dc,var(--t2)) 13%,transparent)!important;border-color:transparent!important}
+#hub [data-hub] .hi>svg:not(.hr){color:var(--dc,var(--t1))!important;stroke:var(--dc,var(--t1))!important}
+#hub [data-hub] .hi .hr circle:first-child{stroke:color-mix(in srgb,var(--dc,var(--t2)) 22%,transparent)!important}
+#hub [data-hub] .hi .hv{stroke:var(--dc,var(--t1))!important}
+/* الشريط السفلي والجانبي: لون القسم المختار */
+.tabbar>button[data-tab=health][aria-selected=true]{color:var(--c-health)!important}
+.tabbar>button[data-tab=life][aria-selected=true]{color:var(--c-dhikr)!important}
+.tabbar>button[data-tab=stats][aria-selected=true]{color:var(--c-ach)!important}
+.tabbar>button[data-tab=health] svg,.tabbar>button[data-tab=life] svg,.tabbar>button[data-tab=stats] svg{transition:color .25s}
+/* الإنجازات: ذهبي */
+#v-stats .xpbar i,#v-stats .bars .m i,#v-stats .ach .m i{background:var(--c-ach)!important}
+#v-stats svg [fill="#e8401c"],#v-stats .bigfire{color:var(--c-ach)}
+/* الصحة: البرتقالي الترابي للرياضة */
+.gpanes button.on{background:color-mix(in srgb,var(--c-sport) 15%,transparent)!important;color:var(--c-sport)!important}
+#gHero .gogo,#liveGo{background:var(--c-sport)!important;color:#fff!important;border-color:transparent!important}
+#gHero .xpbar i,#gEx .exhd .exc.ok{background:var(--c-sport)!important}
+.fig .lb.hot{stroke:var(--c-sport)!important}
+.fig .far .lb.hot{stroke:color-mix(in srgb,var(--c-sport) 70%,var(--t3))!important}
+#v-food .ring .v,#fRing .v{stroke:var(--c-food)!important}
+/* الحياة: أيقونات الصفوف ملوّنة بهدوء */
+.lrow .lic{color:var(--c-dhikr);background:color-mix(in srgb,var(--c-dhikr) 12%,transparent)!important}
+/* التصفّح: لون لكل نوع */
+.fpost.k-q{--fc:var(--c-quran)}.fpost.k-dhikr{--fc:var(--c-dhikr)}.fpost.k-fact{--fc:var(--c-study)}.fpost.k-tip{--fc:var(--c-health)}
+.fpost.k-ex{--fc:var(--c-sport)}.fpost.k-food{--fc:var(--c-food)}.fpost.k-mot{--fc:var(--c-ach)}
+.fpost header{color:var(--fc,var(--t3))}
+.fpost{border-inline-start:3px solid color-mix(in srgb,var(--fc,var(--hair)) 55%,transparent)}
+
+/* الشريط الجانبي: الأقسام الخمسة فقط */
+@media (min-width:1024px){.tabbar .dockx,.tabbar .dsep{display:none!important}.tabbar::after{opacity:.07!important}}
+/* بطاقتا المواقع في أعلى «المزيد» */
+.msites{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.msite{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:18px;background:var(--s1);border:1px solid var(--hair);color:var(--t1);text-decoration:none;position:relative;transition:transform .25s var(--rise),background-color .2s}
+.msite:active{transform:scale(.97)}
+@media (hover:hover){.msite:hover{background:var(--s2);transform:translateY(-2px)}}
+.msite>i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;font-style:normal;font-weight:700;font-size:20px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#3e7a5c,#24513b);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -6px rgba(0,0,0,.45)}
+.msite:nth-child(2)>i{background:linear-gradient(145deg,#8a5a2b,#5a3a1a)}
+.msite>i::after{content:"";position:absolute;inset:0;background:#fff;opacity:.12;-webkit-mask:var(--orn-rose) center/58px no-repeat;mask:var(--orn-rose) center/58px no-repeat}
+.msite span{display:flex;flex-direction:column;gap:2px;line-height:1.45}
+.msite b{font-size:15.5px;font-weight:700}
+.msite small{font-size:12px;color:var(--t2)}
+.msite em{font-style:normal;font-size:11.5px;color:var(--t3);direction:ltr}
+.msite .dsx{position:absolute;top:14px;left:14px;width:16px;height:16px;color:var(--t3);transform:rotate(45deg)}
+html.pc-ltr .msite .dsx{left:auto;right:14px}
+
+/* مدخل فتلة في «المزيد» */
+.mfatla{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:16px;margin:0 0 18px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c-quran) 16%,var(--s1)),color-mix(in srgb,var(--c-dhikr) 14%,var(--s1)));border:1px solid var(--hair);transition:transform .25s var(--rise)}
+.mfatla:active{transform:scale(.98)}
+.mfatla .mfi{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--bg1);color:var(--c-quran);flex:none}
+.mfatla .mfi .ic{width:22px;height:22px}
+.mfatla>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px;line-height:1.5}
+.mfatla b{font-size:17px;font-weight:700;color:var(--t1)}
+.mfatla small{font-size:12.5px;color:var(--t2)}
+.mfatla .mfc{width:18px;height:18px;color:var(--t3)}
+/* صفحة فتلة */
+#v-fatla .fatla{max-width:640px;margin:0 auto}
+#v-fatla .fhd{border-top:0;padding-top:0;align-items:center}
+#v-fatla .fhd h2{font-size:28px}
+.fcnt{flex:none;font-size:12.5px;font-weight:600;color:var(--c-quran);background:color-mix(in srgb,var(--c-quran) 12%,transparent);padding:6px 12px;border-radius:999px}
+.fcats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px 6px;scroll-snap-type:x proximity}
+.fcats::-webkit-scrollbar{display:none}
+.fcats button{all:unset;flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--s1);border:1px solid var(--hair);color:var(--t2);font-size:13.5px;font-weight:600;cursor:pointer;scroll-snap-align:start;transition:background .2s,color .2s,transform .2s var(--rise)}
+.fcats button .ic{width:16px;height:16px}
+.fcats button:active{transform:scale(.95)}
+.fcats button.on{background:var(--t1);color:var(--bg1);border-color:transparent}
+.fq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:12.5px;color:var(--t3)}
+.fbreak{border-inline-start-color:color-mix(in srgb,var(--c-health) 60%,transparent)!important;background:color-mix(in srgb,var(--c-health) 8%,var(--s1))!important}
+.fbreak header{color:var(--c-health)}
+.fbreak footer{justify-content:flex-start}
+
+/* ===== خطة السنة ===== */
+#ycardH{margin:16px 0}
+.ycard{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%;padding:16px 18px;border-radius:20px;cursor:pointer;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c-health) 14%,var(--s1)),var(--s1) 70%);border:1px solid var(--hair);transition:transform .25s var(--rise)}
+.ycard:active{transform:scale(.985)}
+.ycard::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:140px;height:140px;background:var(--c-health);opacity:.08;-webkit-mask:var(--orn-rose) center/contain no-repeat;mask:var(--orn-rose) center/contain no-repeat}
+.ycard .yw{font-size:12px;font-weight:700;color:var(--c-health)}
+.ycard b{font-size:18px;font-weight:700;color:var(--t1)}
+.ycard .yd{font-size:14px;color:var(--t2);line-height:1.7}
+.ycard .ys{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--t3);margin-top:4px}
+.ycard .ys .ic{width:16px;height:16px}.ycard .ych{transform:none;margin-inline-start:auto}
+.ynow{padding:16px;border-radius:18px;background:color-mix(in srgb,var(--c-health) 10%,var(--s1));margin-bottom:14px}
+.ynow small{font-size:12px;font-weight:700;color:var(--c-health)}
+.ynow h3{margin:4px 0 8px;font-size:20px}
+.ynow p{margin:0 0 6px;line-height:1.75;color:var(--t2);font-size:14.5px}
+.ynow p b{color:var(--t1)}
+.ynow cite{font-style:normal;font-size:12px;color:var(--t3)}
+.ystats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:16px}
+.ystats>div{padding:12px;border-radius:14px;background:var(--s1);display:flex;flex-direction:column;gap:2px}
+.ystats b{font-size:20px;font-variant-numeric:tabular-nums}
+.ystats span{font-size:12px;color:var(--t3);line-height:1.5}
+.yqh{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px;font-size:15px}
+.yqh small{font-size:12px;color:var(--t3);font-weight:500}
+.ylist{margin:0;padding-inline-start:26px;display:grid;gap:4px}
+.ylist li{padding:8px 10px;border-radius:12px;line-height:1.6}
+.ylist li::marker{color:var(--t3);font-size:12px;font-variant-numeric:tabular-nums}
+.ylist li b{display:block;font-size:14.5px}
+.ylist li span{display:block;font-size:13px;color:var(--t2)}
+.ylist li small{display:block;font-size:11.5px;color:var(--t3)}
+.ylist li.past{opacity:.55}
+.ylist li.on{background:color-mix(in srgb,var(--c-health) 13%,transparent)}
+.ylist li.on::marker{color:var(--c-health);font-weight:700}
+html:not(.dark) .zlogo img{filter:brightness(.78) saturate(1.15) drop-shadow(0 1px 0 rgba(255,255,255,.4))}

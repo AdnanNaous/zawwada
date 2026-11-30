@@ -46,8 +46,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SH&&!document.querySelector(
   el.addEventListener('touchend',()=>{el.style.transition='';if(Math.abs(dx)>80){el.classList.remove('on')}el.style.transform='';el.style.opacity=''});return true};
  if(!fix()){const t=setInterval(()=>{if(fix())clearInterval(t)},3000)}}
 
-/* الكمبيوتر: المساحة السورية وجَرد كروابط رئيسية في الشريط الجانبي */
-{const tb=$('.tabbar');if(tb&&!tb.querySelector('.dsites')){const w=document.createElement('div');w.className='dsites';
-  w.innerHTML=`<span class="dsl">مواقع تستخدمها كل يوم</span>`+[['https://syrian.zone/','المساحة السورية','syrian.zone','س'],['https://jard.chat/','جَرد','jard.chat','ج']]
-    .map(([u,n,d,m])=>`<a class="dsite" href="${u}" target="_blank" rel="noopener"><i>${m}</i><span><b>${n}</b><small>${d}</small></span>${I('upload','dsx')}</a>`).join('');
-  tb.appendChild(w)}}
+/* المساحة السورية وجَرد: بطاقتان بارزتان في أعلى «المزيد» (للجوال والكمبيوتر) */
+{const mv=$('#v-more');if(mv&&!mv.querySelector('.msites')){const w=document.createElement('div');w.className='msites';
+  w.innerHTML=[['https://syrian.zone/','المساحة السورية','syrian.zone','س','خدمات يومية، معابر، عملات، ودليل الدولة'],['https://jard.chat/','جَرد','jard.chat','ج','ابحث بالعربية في القرارات والمراسيم الرسمية']]
+    .map(([u,n,d,m,t])=>`<a class="msite" href="${u}" target="_blank" rel="noopener"><i>${m}</i><span><b>${n}</b><small>${t}</small><em>${d}</em></span>${I('upload','dsx')}</a>`).join('');
+  mv.prepend(w);
+  const f=document.createElement('button');f.type='button';f.className='mfatla';f.dataset.go='fatla';
+  f.innerHTML=`<span class="mfi">${I('sparkles')}</span><span><b>فتلة</b><small>تصفّح مفيد لا ينتهي: قرآن بالترتيب، وذكر، وعلم للصحة والحياة</small></span>${I('chev','mfc')}`;w.after(f)}}
+/* البدء: زر «تخطّى» يصبح «التالي» عند كتابة الاسم */
+document.addEventListener('input',e=>{if(e.target.id==='oName'){const b=$('#oNext');if(b)b.textContent=e.target.value.trim()?'التالي':'تخطّى'}});
