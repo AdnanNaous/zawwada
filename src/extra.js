@@ -1,8 +1,8 @@
 /* ---------- الشكل: ألوان، خط، أرقام، حجم ---------- */
 /* هويتان فقط: «جوز» داكن و«صدف» فاتح، مستوحاتان من الموزاييك الدمشقي (خشب الجوز، الصدف، النحاس) */
 const THEMES={
-  dark:['داكن',{'--bg1':'#212121','--bg2':'#171717','--ink':'#ececec','--mut':'#9b9b9b','--pri':'#ececec','--pri2':'#ffffff','--acc':'#e2a14a','--ok':'#5bb987'},1],
-  light:['فاتح',{'--bg1':'#ffffff','--bg2':'#f9f9f9','--ink':'#0d0d0d','--mut':'#6b6b6b','--pri':'#0d0d0d','--pri2':'#3a3a3a','--acc':'#c2620c','--ok':'#1f8a56'},0]};
+  dark:['داكن',{'--bg1':'#1f1e1c','--bg2':'#171614','--ink':'#ebe8e1','--mut':'#9c978d','--pri':'#ebe8e1','--pri2':'#ffffff','--acc':'#d4a259','--ok':'#5fb98a'},1],
+  light:['فاتح',{'--bg1':'#f1eee7','--bg2':'#e9e5dc','--ink':'#24221e','--mut':'#6f6a60','--pri':'#24221e','--pri2':'#3d3a34','--acc':'#a8641f','--ok':'#2b7a52'},0]};
 const THMAP=t=>({comet:'dark',layl:'dark',kawni:'dark',fahmi:'dark',sahra:'dark',dark:'dark'})[t]||(t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):(t==='light'||!t?'light':'light'));
 const FONTS={alx:['Alexandria','Alexandria:wght@400;500;600;700']};
 const SIZES={sm:['صغير',.92],md:['عادي',1],lg:['كبير',1.1]};
@@ -44,8 +44,8 @@ const EDGE_MOT=['خطوة صغيرة اليوم أفضل من خطة كبيرة 
 function nextPrayerLine(){try{const P=prayers(new Date()),k=ksa(),n=k.h*60+k.mi;for(const p of PK)if(P[p]>n){const d=P[p]-n;return`${PN[p]} بعد ${d>=60?Math.floor(d/60)+' س ':''}${d%60} د`}}catch(e){}return null}
 let edgeI=0,edgeT=0,edgeLast=0;
 let EDGE_K='sparkles';function edgeMsg(){edgeI++;const np=nextPrayerLine();if(edgeI%3===0&&np){EDGE_K='mosque';return np}EDGE_K=edgeI%3===1?'beads':'sparkles';return edgeI%3===1?''+EDGE_DHIKR[Math.floor(Math.random()*EDGE_DHIKR.length)]:''+EDGE_MOT[Math.floor(Math.random()*EDGE_MOT.length)]}
-function edgeTick(now){let el=$('#edge');if(!el){el=document.createElement('div');el.id='edge';el.setAttribute('role','status');el.innerHTML='<span></span><button aria-label="إغلاق">×</button>';document.body.appendChild(el);
-  el.querySelector('button').onclick=e=>{e.stopPropagation();el.classList.remove('on')};el.onclick=()=>el.classList.remove('on')}
+function edgeTick(now){let el=$('#edge');if(!el){el=document.createElement('div');el.id='edge';el.setAttribute('role','status');el.innerHTML='<span></span>';document.body.appendChild(el);
+  el.onclick=()=>el.classList.remove('on')}
   if(!UI().edge||document.hidden||SH){el.classList.remove('on');return}
   const m=edgeMsg();el.querySelector('span').innerHTML=I(EDGE_K)+'<em>'+esc(m)+'</em>';el.classList.add('on');clearTimeout(edgeT);edgeT=setTimeout(()=>el.classList.remove('on'),7000)}
 setTimeout(()=>edgeTick(),20000);setInterval(()=>edgeTick(),600000);

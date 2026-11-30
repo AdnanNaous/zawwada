@@ -55,7 +55,7 @@ def build():
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="زوّادة">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#1f1e1c">
 <title>زوّادة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="word-48.png" sizes="48x48"><link rel="icon" href="word-192.png" sizes="192x192">
@@ -80,7 +80,7 @@ def build():
     manifest = {
         "name": "زوّادة", "short_name": "زوّادة", "description": "صلاتك، أذكارك، تمرينك، أكلك، ودراستك بمكان واحد",
         "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone",
-        "display_override": ["fullscreen", "standalone"], "background_color": "#212121", "theme_color": "#212121",
+        "display_override": ["fullscreen", "standalone"], "background_color": "#1f1e1c", "theme_color": "#1f1e1c",
         "icons": [{"src": "word-%d.png" % s, "sizes": "%dx%d" % (s, s), "type": "image/png", "purpose": "any"} for s in (48, 96, 144, 192, 512)]
         + [{"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
         "categories": ["lifestyle", "health", "productivity"],
@@ -94,7 +94,7 @@ def build():
 
     ver = hashlib.md5(html.encode()).hexdigest()[:8]
     sw = r'''const V='zw-%s';
-const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','word-192.png','word-512.png'];
+const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','word-192.png','word-512.png','logo-word.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

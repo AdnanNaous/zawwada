@@ -73,7 +73,7 @@ $('#shB').addEventListener('click',e=>{if(SH!=='settings')return;const s=e.targe
   const fx=e.target.closest('[data-fx]');if(fx){UI().fx=fx.dataset.fx;saveG();applyFx();drawSheet()}},true);
 
 /* ===== مستوى الحركة: كاملة / خفيفة / بدون ===== */
-function fxLevel(){const u=UI();return u.fx2||(u.fx2=matchMedia('(pointer:coarse)').matches?'lite':'full')}
+function fxLevel(){const u=UI();if(!u.fx&&u.fx2==='lite'&&!u.fx8){u.fx2='full';u.fx8=1}return u.fx2||(u.fx2=matchMedia('(prefers-reduced-motion: reduce)').matches?'lite':'full')}
 function applyFx(){const u=UI();if(u.fx&&['full','lite','off'].includes(u.fx))u.fx2=u.fx;const l=fxLevel(),r=document.documentElement;r.classList.toggle('fx-lite',l==='lite');r.classList.toggle('fx-off',l==='off');if(l!=='full'&&typeof SKY3!=='undefined'&&SKY3)SKY3.stop()}
 applyFx();
 function pcDir(){return UI().pcdir||'ltr'}
@@ -119,7 +119,7 @@ renderToday();
 function prayerICS(days){const pad=n=>String(n).padStart(2,'0'),now=new Date(),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zawwada//AR','CALSCALE:GREGORIAN','X-WR-CALNAME:أوقات الصلاة · زوّادة'];
   const stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   for(let d=0;d<days;d++){const D=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d),P=prayers(D);
-    for(const k of PK){const m=P[k]-TZ*60,u=new Date(Date.UTC(D.getFullYear(),D.getMonth(),D.getDate(),0,0)+m*60000),f=x=>x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+'T'+pad(x.getUTCHours())+pad(x.getUTCMinutes())+'00Z',e=new Date(u.getTime()+15*60000);
+    for(const k of PK){const m=P[k]-(TZN?tzOff(TZN,D):TZ)*60,u=new Date(Date.UTC(D.getFullYear(),D.getMonth(),D.getDate(),0,0)+m*60000),f=x=>x.getUTCFullYear()+pad(x.getUTCMonth()+1)+pad(x.getUTCDate())+'T'+pad(x.getUTCHours())+pad(x.getUTCMinutes())+'00Z',e=new Date(u.getTime()+15*60000);
       L.push('BEGIN:VEVENT','UID:zw-'+k+'-'+f(u)+'@zawwada','DTSTAMP:'+stamp,'DTSTART:'+f(u),'DTEND:'+f(e),'SUMMARY:صلاة '+PN[k],'DESCRIPTION:حان وقت صلاة '+PN[k]+' · زوّادة','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:صلاة '+PN[k],'TRIGGER:PT0M','END:VALARM','END:VEVENT')}}
   L.push('END:VCALENDAR');return L.join('\r\n')}
 async function exportICS(){const txt=prayerICS(30),name='اوقات الصلاة '+todayKey()+'.ics',f=new File([txt],name,{type:'text/calendar'});
@@ -152,7 +152,7 @@ $('#shB').addEventListener('click',e=>{if(e.target.closest('#icsGo')){openSheet(
 
 /* ===== الشعار كنص حيّ حاد بأي دقة (بدل الصور) ===== */
 {const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@700&display=swap';document.head.appendChild(l)}
-const zlogo=(c='')=>`<span class="zlogo ${c}" aria-label="زوّادة"><b>زوّادة</b></span>`;
+const zlogo=(c='')=>`<span class="zlogo ${c}" role="img" aria-label="زوّادة"><img src="logo-word.png" alt="" draggable="false"></span>`;
 function swapLogos(){
   const bi=document.querySelector('.brand i');if(bi&&!bi.dataset.z){bi.dataset.z=1;bi.style.display='none';bi.insertAdjacentHTML('afterend',zlogo('sm'))}
   const sp=document.querySelector('#splash img');if(sp)sp.outerHTML=zlogo('xl');

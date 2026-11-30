@@ -20,7 +20,7 @@
 }
 
 /* بطاقة الذكر والتذكير: فوق الشريط السفلي بدل تغطية العنوان */
-#edge{top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;inset-inline:auto;
+#edge{top:auto!important;bottom:calc(128px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;inset-inline:auto;
   transform:translate(-50%,16px)!important;opacity:0;pointer-events:none;width:max-content;max-width:min(92vw,440px)!important;
   border-radius:16px!important;border:1px solid var(--hair)!important;padding:10px 12px!important;gap:10px!important;
   box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .35s var(--spring,ease)!important;z-index:30!important}
@@ -123,3 +123,83 @@
 .gcta{display:flex;gap:10px;align-items:flex-start;color:var(--t2);line-height:1.7}
 .gcta .ic{width:22px;height:22px;color:var(--t3);margin-top:2px}
 @media (min-width:1024px){#v-gym>.subnav{max-width:760px;margin-inline:auto}}
+
+/* الشعار: نفس رسمة أيقونة التطبيق تماماً */
+.zlogo{line-height:0!important}
+.zlogo img{display:block;height:1.3em;width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.zlogo b{display:none!important}
+html.dark .zlogo img{filter:drop-shadow(0 0 .5px rgba(0,0,0,.4))}
+
+/* العدّاد الكبير: حرف «س» كان ينقصّ من الأسفل */
+#v-today .nxt b{line-height:1.4!important;padding-block:.04em .14em;margin-block:0}
+
+/* ===== الهوية: هدوء واجهات الذكاء الاصطناعي + زخرفة دمشقية ===== */
+:root{--orn-band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M20 2.5 27.5 10 20 17.5 12.5 10z'/%3E%3Cpath d='M14.7 4.7h10.6v10.6H14.7z'/%3E%3Ccircle cx='20' cy='10' r='2.2'/%3E%3Cpath d='M27.5 10h5.5M7 10h5.5'/%3E%3Cpath d='M33 10l3.5-3.5L40 10l-3.5 3.5zM0 10l3.5-3.5L7 10l-3.5 3.5z'/%3E%3C/g%3E%3C/svg%3E");--orn-rose:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23000' stroke-width='3'%3E%3Cpath d='M60 14 106 60 60 106 14 60z'/%3E%3Cpath d='M27.5 27.5h65v65h-65z'/%3E%3Ccircle cx='60' cy='60' r='15'/%3E%3C/g%3E%3C/svg%3E")}
+.orn-band{height:20px!important;opacity:.16!important;-webkit-mask:var(--orn-band) center/40px 20px repeat-x!important;mask:var(--orn-band) center/40px 20px repeat-x!important}
+/* الفاتح: ورق دافئ، والبطاقات أفتح قليلاً من الخلفية */
+html:not(.dark){--s1:color-mix(in srgb,#fff 42%,var(--bg1));--s2:color-mix(in srgb,var(--ink) 6%,var(--bg1));--s3:color-mix(in srgb,var(--ink) 10%,var(--bg1));--panel:color-mix(in srgb,#fff 50%,var(--bg1));--hair:color-mix(in srgb,var(--ink) 9%,transparent);--hair2:color-mix(in srgb,var(--ink) 14%,transparent);--t2:color-mix(in srgb,var(--ink) 74%,var(--bg1));--t3:color-mix(in srgb,var(--ink) 52%,var(--bg1))}
+html:not(.dark) body{background:var(--bg1)}
+
+/* ===== الأوراق: بلا زر إغلاق، شريط سحب واضح، دخول وخروج ناعم ===== */
+#shX{display:none!important}
+.sheet .grab{display:block!important;width:100%;height:22px;margin:-4px 0 2px;position:relative;cursor:grab;touch-action:none}
+.sheet .grab::before{content:"";position:absolute;left:50%;top:9px;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:var(--t3);opacity:.45;transition:opacity .2s,width .2s}
+.sheet .grab:hover::before{opacity:.8;width:52px;margin-left:-26px}
+.sheet>.glass{will-change:transform}
+.sheet.on>.glass{animation:shUp .42s cubic-bezier(.2,1,.3,1) both}
+.sheet.on{animation:shFade .25s ease both}
+.sheet.closing{animation:shFadeOut .25s ease both}
+@keyframes shUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes shFade{from{background-color:transparent}}
+@keyframes shFadeOut{to{background-color:transparent}}
+@media (min-width:720px){.sheet.on>.glass{animation:shPop .3s cubic-bezier(.2,1,.3,1) both}@keyframes shPop{from{transform:translateY(18px) scale(.98);opacity:0}}}
+.sheet .glass:focus{outline:none}
+#edge{cursor:pointer}
+
+/* ===== الحركة والتفاعل ===== */
+:root{--rise:cubic-bezier(.16,1,.3,1)}
+@keyframes enter8{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.view.enter>*,#v-today.view.enter>*{animation:enter8 .46s var(--rise) both!important}
+.view.enter>*:nth-child(2){animation-delay:40ms!important}
+.view.enter>*:nth-child(3){animation-delay:80ms!important}
+.view.enter>*:nth-child(4){animation-delay:120ms!important}
+.view.enter>*:nth-child(n+5){animation-delay:160ms!important}
+/* عناصر القوائم تدخل متتابعة */
+.view.enter .lrow,.view.enter #gEx>.ex,.view.enter .lib>*{animation:enter8 .42s var(--rise) both}
+.view.enter .lrow:nth-child(2),.view.enter #gEx>.ex:nth-child(2){animation-delay:50ms}
+.view.enter .lrow:nth-child(3),.view.enter #gEx>.ex:nth-child(3){animation-delay:90ms}
+.view.enter .lrow:nth-child(n+4),.view.enter #gEx>.ex:nth-child(n+4){animation-delay:130ms}
+/* ضغطة محسوسة على كل ما يُضغط */
+.pill,.lrow,.hubt,.exhd,.gpanes button,.seg button,.menu button,.prs button,.tap,.libi,.chips>button,#hub button,.zc button{transition:transform .18s var(--rise),background-color .2s,color .2s,box-shadow .2s}
+.pill:active,.lrow:active,.hubt:active,.gpanes button:active,.seg button:active,.menu button:active,.chips>button:active,#hub button:active,.zc button:active,.libi:active{transform:scale(.965)}
+.exhd:active{transform:scale(.985)}
+/* الشريط السفلي: الأيقونة المختارة تقفز قليلاً */
+@keyframes tabPop{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tabbar>button[aria-selected=true]:not([data-tab=today]) svg{animation:tabPop .42s var(--rise)}
+.tind{transition:left .45s var(--rise),right .45s var(--rise),opacity .2s!important}
+/* بطاقات الكمبيوتر ترتفع قليلاً تحت الفأرة */
+@media (hover:hover) and (pointer:fine){
+  .glass.card,.libi,.hubt{transition:transform .25s var(--rise),box-shadow .25s,background-color .2s}
+  .libi:hover,.hubt:hover{transform:translateY(-2px)}
+}
+/* شريط التقدّم يمتلئ بحركة */
+.xpbar i,.bars .m i,#prs::after{transition:width .8s var(--rise)!important}
+@media (prefers-reduced-motion:reduce){.view.enter>*,.view.enter .lrow,.view.enter #gEx>.ex{animation:none!important}.tabbar svg{animation:none!important}}
+
+/* روابط المواقع في الشريط الجانبي (الكمبيوتر فقط) */
+.tabbar .dsites{display:none}
+@media (min-width:1024px){
+  .tabbar .dsites{display:grid;gap:8px;margin:14px 4px 0;order:50}
+  .tabbar .dsl{font-size:11.5px;font-weight:600;color:var(--t3);padding:0 8px 2px}
+  .tabbar .dsite{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--s1);border:1px solid var(--hair);color:var(--t1);text-decoration:none;
+    transition:transform .25s var(--rise),background-color .2s,border-color .2s}
+  .tabbar .dsite:hover{background:var(--s2);border-color:var(--hair2);transform:translateY(-1px)}
+  .tabbar .dsite>i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;font-style:normal;font-weight:700;font-size:17px;
+    background:var(--t1);color:var(--bg1);position:relative;overflow:hidden}
+  .tabbar .dsite>i::after{content:"";position:absolute;inset:0;background:var(--bg1);opacity:.14;-webkit-mask:var(--orn-rose) center/52px no-repeat;mask:var(--orn-rose) center/52px no-repeat}
+  .tabbar .dsite span{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.3}
+  .tabbar .dsite b{font-size:14px;font-weight:600}
+  .tabbar .dsite small{font-size:11.5px;color:var(--t3);direction:ltr;text-align:right}
+  html.pc-ltr .tabbar .dsite small{text-align:left}
+  .tabbar .dsite .dsx{width:16px;height:16px;color:var(--t3);transform:rotate(45deg)}
+}
