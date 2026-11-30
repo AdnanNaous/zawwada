@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TWbUQIpWdms3H4NVowh8OxaTeWJnTv1WbrSW5Odhe4E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zlPFNrK0GqLPF9Thvmtd78N+mrm3hgt5keDVF9SjpJU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2270,10 +2270,10 @@ html.dark .subnav>button.on{background:var(--s3)}
 @media (min-width:1024px){#v-gym>.subnav{max-width:760px;margin-inline:auto}}
 
 /* الشعار: نفس رسمة أيقونة التطبيق تماماً */
-.zlogo{line-height:0!important}
-.zlogo img{display:block;height:1.3em;width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
-.zlogo b{display:none!important}
-html.dark .zlogo img{filter:drop-shadow(0 0 .5px rgba(0,0,0,.4))}
+
+
+
+
 
 /* العدّاد الكبير: حرف «س» كان ينقصّ من الأسفل */
 #v-today .nxt b{line-height:1.4!important;padding-block:.04em .14em;margin-block:0}
@@ -2496,7 +2496,7 @@ html.pc-ltr .msite .dsx{left:auto;right:14px}
 .ylist li.past{opacity:.55}
 .ylist li.on{background:color-mix(in srgb,var(--c-health) 13%,transparent)}
 .ylist li.on::marker{color:var(--c-health);font-weight:700}
-html:not(.dark) .zlogo img{filter:brightness(.78) saturate(1.15) drop-shadow(0 1px 0 rgba(255,255,255,.4))}
+html:not(.dark) 
 
 /* ===== المصحف ===== */
 .mshf{max-width:760px;margin:0 auto}
@@ -2695,7 +2695,7 @@ html.dark{--brand:#d4a45c}
 .view>.gpanes,.view>.hpanes{border-bottom:0}
 .view.on{animation:none}
 /* الشعار في الأعلى أكبر وأوضح */
-.top .brand .zlogo img,.top .zlogo img{height:1.45em!important}
+
 /* ============ الكمبيوتر: أثقل وأوسع وأوضح ============ */
 @media (min-width:1024px){
   html{font-size:16.5px}
@@ -2733,6 +2733,14 @@ html.dark{--brand:#d4a45c}
 .aion{color:var(--brand)!important}
 #v-today .hubm{gap:12px!important}
 @media (min-width:1024px){#v-today .hubm .hubt{min-height:104px!important}}
+
+/* ===== الشعار: الكلمة نفسها بزخرفة خاتم ثماني داخل الحروف، بلا ذهبي ===== */
+:root{--logo-ink:#2d2a25;--logo-pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='rgba%28255,255,255,.30%29' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M20 8 32 20 20 32 8 20z'/%3E%3Cpath d='M11.5 11.5h17v17h-17z'/%3E%3Cpath d='M0 0 11.5 11.5M40 0 28.5 11.5M0 40 11.5 28.5M40 40 28.5 28.5M20 0v8M20 40v-8M0 20h8M40 20h-8'/%3E%3C/g%3E%3C/svg%3E")}
+html.dark{--logo-ink:#f2f2f4;--logo-pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='rgba%2820,20,24,.26%29' stroke-width='1.1' stroke-linejoin='round'%3E%3Cpath d='M20 8 32 20 20 32 8 20z'/%3E%3Cpath d='M11.5 11.5h17v17h-17z'/%3E%3Cpath d='M0 0 11.5 11.5M40 0 28.5 11.5M0 40 11.5 28.5M40 40 28.5 28.5M20 0v8M20 40v-8M0 20h8M40 20h-8'/%3E%3C/g%3E%3C/svg%3E")}
+.zlogo{line-height:1!important}
+.zlogo b{display:block!important;font-family:Alx,Alexandria,sans-serif;font-weight:800!important;padding:.08em .06em .16em;color:transparent!important;
+  background:var(--logo-pat) center/.42em .42em repeat,var(--logo-ink);-webkit-background-clip:text;background-clip:text;letter-spacing:0}
+.top .zlogo b{font-size:1.18em}
 </style>
 </head>
 <body>
@@ -5674,7 +5682,7 @@ $('#shB').addEventListener('click',e=>{if(e.target.closest('#icsGo')){openSheet(
 
 /* ===== الشعار كنص حيّ حاد بأي دقة (بدل الصور) ===== */
 {const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@700&display=swap';document.head.appendChild(l)}
-const zlogo=(c='')=>`<span class="zlogo ${c}" role="img" aria-label="زوّادة"><img src="logo-word.png" alt="" draggable="false"></span>`;
+const zlogo=(c='')=>`<span class="zlogo ${c}" role="img" aria-label="زوّادة"><b>زوّادة</b></span>`;
 function swapLogos(){
   const bi=document.querySelector('.brand i');if(bi&&!bi.dataset.z){bi.dataset.z=1;bi.style.display='none';bi.insertAdjacentHTML('afterend',zlogo('sm'))}
   const sp=document.querySelector('#splash img');if(sp)sp.outerHTML=zlogo('xl');

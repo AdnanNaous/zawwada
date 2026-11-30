@@ -152,7 +152,7 @@ $('#shB').addEventListener('click',e=>{if(e.target.closest('#icsGo')){openSheet(
 
 /* ===== الشعار كنص حيّ حاد بأي دقة (بدل الصور) ===== */
 {const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@700&display=swap';document.head.appendChild(l)}
-const zlogo=(c='')=>`<span class="zlogo ${c}" role="img" aria-label="زوّادة"><img src="logo-word.png" alt="" draggable="false"></span>`;
+const zlogo=(c='')=>`<span class="zlogo ${c}" role="img" aria-label="زوّادة"><b>زوّادة</b></span>`;
 function swapLogos(){
   const bi=document.querySelector('.brand i');if(bi&&!bi.dataset.z){bi.dataset.z=1;bi.style.display='none';bi.insertAdjacentHTML('afterend',zlogo('sm'))}
   const sp=document.querySelector('#splash img');if(sp)sp.outerHTML=zlogo('xl');
