@@ -87,3 +87,6 @@ addEventListener('keydown',e=>{const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)
   if(k==='?'){e.preventDefault();openSheet('keys');return}
   if(SH)return;const m={f:'F',m:'M',n:'N',s:'S','ف':'F','ة':'M','ى':'N','س':'S'}[k.toLowerCase()];if(m){const x=KEYS.find(z=>z[0]===m);if(x){e.preventDefault();x[2]()}}});
 function drawKeys(B){$('#shT').textContent='اختصارات لوحة المفاتيح';B.innerHTML=`<div class="keys">${KEYS.map(([k,t])=>`<div><kbd>${k}</kbd><span>${t}</span></div>`).join('')}</div><p class="note">تعمل الاختصارات على الكمبيوتر حين لا تكتب في حقل نصي.</p>`}
+
+/* فتلة في الشريط الجانبي للكمبيوتر بعد الأقسام الخمسة */
+{const tb=$('.tabbar');if(tb&&!tb.querySelector('.dfatla')){const b=document.createElement('button');b.type='button';b.className='dfatla';b.dataset.go='fatla';b.innerHTML=I('sparkles')+'<span>فتلة</span>';const more=tb.querySelector('[data-tab=more]');(more||tb.lastChild).after(b)}}

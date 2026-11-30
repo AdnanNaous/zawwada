@@ -1,7 +1,7 @@
 /* ===== الرئيسية 9: أقسام منفصلة بدل صفحة طويلة =====
    نظرة: الصلاة والملخص وخطوتك التالية · جدولي: الجدول والعدّادات والدفتر · المساعد: التخطيط مع الذكاء الاصطناعي */
-const HPANES=[['ov','نظرة','home'],['plan','جدولي','cal'],['ai','المساعد','sparkles']];
-function homePane(){const p=UI().hp;return HPANES.some(x=>x[0]===p)?p:'ov'}
+const HPANES=[['ov','نظرة','home'],['plan','جدولي','cal'],['ai','المساعد','bot'],['fatla','فتلة','sparkles']];
+function homePane(){const p=UI().hp;return HPANES.some(x=>x[0]===p)&&p!=='fatla'?p:'ov'}
 function setHomePane(p){UI().hp=p;try{saveG()}catch(e){}const v=$('#v-today');if(v)v.dataset.hp=p;
   document.querySelectorAll('#hPanes [data-hpn]').forEach(b=>{const on=b.dataset.hpn===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(p==='ov')setTimeout(drawMap,30)}
@@ -13,7 +13,7 @@ function markHome(){const v=$('#v-today');if(!v)return;const mk=(el,p)=>{if(el&&
   if(!$('#hPanes')){const n=document.createElement('div');n.className='gpanes hpanes';n.id='hPanes';n.setAttribute('role','tablist');
     n.innerHTML=HPANES.map(([k,t,i])=>`<button type="button" role="tab" data-hpn="${k}">${I(i)}<span>${t}</span></button>`).join('');const g=$('#greet');if(g)g.after(n);else v.prepend(n)}
   v.dataset.hp=homePane();setHomePane(homePane())}
-document.addEventListener('click',e=>{const b=e.target.closest('#hPanes [data-hpn]');if(b){setHomePane(b.dataset.hpn);window.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('#hPanes [data-hpn]');if(b){if(b.dataset.hpn==='fatla'){go('fatla');return}setHomePane(b.dataset.hpn);window.scrollTo({top:0,behavior:'smooth'})}});
 
 /* ===== لوحة الصلاة: خلفية جغرافية لمنطقتك (حدود وسواحل من Natural Earth، تُرسم على جهازك دون إرسال موقعك لأي جهة) ===== */
 let GEO=null,GEOL=null;
@@ -26,7 +26,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
   loadGeo().then(G0=>{if(!G0)return;const r=hero.getBoundingClientRect(),W=Math.max(1,r.width),H=Math.max(1,r.height),dpr=Math.min(2,devicePixelRatio||1);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-    const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--c-pray').trim()||'#4f8a6b';
+    const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c';
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),span=Math.max(5,W/58);/* عرض المنطقة بالدرجات */
     const sc=W/(span*kx),cx=W*.36,cy=H*.5;/* موقعك على يسار البطاقة بعيداً عن النص */
     const P=(lo,la)=>[cx+(lo-lng)*kx*sc,cy-(la-lat)*sc];

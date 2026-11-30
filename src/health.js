@@ -3,9 +3,9 @@
    البرنامج: خطتك ومرحلتك وحجم العمل لكل عضلة والبرنامج الكامل
    المكتبة: كل التمارين
    الجسم: الخطوات والوزن والخصر */
-const GPANES=[['today','اليوم','dumbbell'],['prog','البرنامج','cal'],['lib','المكتبة','book'],['body','الجسم','activity']];
+const GPANES=[['today','اليوم','dumbbell'],['prog','البرنامج','cal'],['lib','المكتبة','book'],['body','الجسم','activity'],['food','الأكل','utensils']];
 const EXOPEN=new Set();
-function gymPane(){const p=UI().gp;return GPANES.some(x=>x[0]===p)?p:'today'}
+function gymPane(){const p=UI().gp;return GPANES.some(x=>x[0]===p)&&p!=='food'?p:'today'}
 function setGymPane(p){UI().gp=p;try{saveG()}catch(e){}const v=$('#v-gym');if(v)v.dataset.pane=p;
   document.querySelectorAll('#gPanes [data-gp]').forEach(b=>{const on=b.dataset.gp===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(p==='lib'){const q=$('#libQ');if(q&&DESK_OS.matches)setTimeout(()=>q.focus(),50)}}
@@ -22,7 +22,7 @@ function setGymPane(p){UI().gp=p;try{saveG()}catch(e){}const v=$('#v-gym');if(v)
   nav.innerHTML=GPANES.map(([k,n,i])=>`<button type="button" role="tab" data-gp="${k}">${I(i)}<span>${n}</span></button>`).join('');
   v.querySelector('.grid2').before(nav);v.dataset.pane=gymPane();setGymPane(gymPane())}}
 document.addEventListener('click',e=>{const t=e.target;
-  const gp=t.closest('#gPanes [data-gp]');if(gp){setGymPane(gp.dataset.gp);return}
+  const gp=t.closest('#gPanes [data-gp],#fPanes [data-gp]');if(gp){const k=gp.dataset.gp;if(k==='food'){go('food');return}if(!$('#v-gym.on'))go('gym');setGymPane(k);return}
   const hd=t.closest('#gEx .exhd');if(hd){const ex=hd.closest('.ex'),id=ex&&ex.dataset.id;if(!id)return;
     const op=!ex.classList.contains('open');ex.classList.toggle('open',op);hd.setAttribute('aria-expanded',op);op?EXOPEN.add(id):EXOPEN.delete(id);
     if(op)setTimeout(()=>ex.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}});
@@ -58,3 +58,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.gshare');
   try{if(navigator.share){await navigator.share({text:txt});return}}catch(_){return}try{await navigator.clipboard.writeText(txt);toast('تم نسخ التمرين للمشاركة')}catch(_){}});
 {const rg=renderGym;renderGym=function(){rg();try{gymShareBtn()}catch(e){}}}
 try{gymShareBtn()}catch(e){}
+
+/* شريط واحد للصحة في صفحة الأكل أيضاً */
+{const fv=$('#v-food');if(fv&&!$('#fPanes')){const n=document.createElement('div');n.className='gpanes';n.id='fPanes';n.setAttribute('role','tablist');
+  n.innerHTML=GPANES.map(([k,t,i])=>`<button type="button" role="tab" data-gp="${k}" class="${k==='food'?'on':''}" aria-selected="${k==='food'}">${I(i)}<span>${t}</span></button>`).join('');fv.prepend(n)}}

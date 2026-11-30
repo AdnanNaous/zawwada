@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Huf6Ljn43rh+EXbWG38grJ8AJNoK7QaFclFqkyP0mLI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TWbUQIpWdms3H4NVowh8OxaTeWJnTv1WbrSW5Odhe4E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2626,6 +2626,113 @@ html.pc-ltr .exhd .ext .en{text-align:left}
 .bzi[open] summary{border-bottom:1px solid var(--hair)}
 .bzb{padding:12px 16px 16px;line-height:1.95;font-size:15.5px}
 .bzb p{margin:0 0 10px}.bzq{color:var(--t2)}.bza b,.bzq b{color:var(--c-dhikr)}
+/* مخطط الذكاء الاصطناعي */
+.aiplan h3{margin:0 0 10px}
+.aisteps{list-style:none;counter-reset:s;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.aisteps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;line-height:1.6}
+.aisteps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--c-study) 15%,transparent);color:var(--c-study);font-weight:700;font-size:13px}
+.aisteps b{font-size:14.5px}.aisteps span{font-size:13px;color:var(--t3)}
+.aiext{margin-bottom:10px}
+#aiPaste{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);padding:10px 12px;font:inherit;font-size:14px;resize:vertical}
+.aievery{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13.5px;color:var(--t2)}
+.aion{display:flex;align-items:center;gap:6px;color:var(--c-health)!important}
+.fpost.k-med{--fc:#c2504a}.fpost.k-tech{--fc:var(--c-study)}.fpost.k-eng{--fc:var(--c-steps)}.fpost.k-fatwa{--fc:var(--c-dhikr)}
+html.dark .fpost.k-med{--fc:#e07c76}
+.hpanes{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hpanes [data-hpn=fatla]{color:var(--c-quran)}
+.tabbar .dfatla{display:none}
+@media (min-width:1024px){.tabbar .dfatla{display:flex;align-items:center;gap:var(--sp3,12px);width:100%;min-height:42px;padding:0 var(--sp3,12px);border:0;border-radius:var(--r1,10px);background:color-mix(in srgb,var(--c-quran) 12%,transparent);color:var(--c-quran);font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+  .tabbar .dfatla .ic{width:19px;height:19px}#v-fatla.on~* .dfatla{}}
+
+/* ===== الاحتفال والإنجازات: وهج ولمعة ===== */
+#cele.epic{background:radial-gradient(60% 50% at 50% 45%,color-mix(in srgb,var(--c-ach) 30%,transparent),rgba(0,0,0,.55))!important;backdrop-filter:blur(6px)}
+#cele.epic .cbox{position:relative;overflow:hidden;padding:30px 28px 24px!important;border-radius:28px!important;min-width:260px;text-align:center;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c-ach) 22%,var(--bg1)),var(--bg1))!important;border:1px solid color-mix(in srgb,var(--c-ach) 45%,transparent)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 30px 80px -20px color-mix(in srgb,var(--c-ach) 55%,transparent);animation:epicIn .7s cubic-bezier(.2,1.4,.4,1) both}
+#cele.epic .cbox::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);animation:shine 1.6s .4s ease both;pointer-events:none}
+#cele.epic .cbox svg{width:96px!important;height:96px!important;filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--c-ach) 60%,transparent));animation:medalPop .9s .15s cubic-bezier(.2,1.6,.4,1) both}
+#cele.epic .cbox b{font-size:22px!important;display:block;margin-top:10px}
+#cele .ctag{display:inline-block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--c-ach);background:color-mix(in srgb,var(--c-ach) 16%,transparent);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+@keyframes epicIn{from{transform:scale(.6) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes medalPop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+@keyframes shine{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
+/* شارة النار والمستوى: أكبر وأوضح */
+#v-today .fire,#v-today .lvl{min-height:34px!important;padding:0 12px!important;border-radius:999px!important;font-weight:700}
+#v-today .fire{background:color-mix(in srgb,var(--c-ach) 16%,transparent)!important;color:var(--c-ach)!important}
+#v-today .lvl{background:color-mix(in srgb,var(--c-study) 14%,transparent)!important;color:var(--c-study)!important}
+#v-stats .glass:first-child{background:linear-gradient(150deg,color-mix(in srgb,var(--c-ach) 18%,var(--s1)),var(--s1) 70%)!important;border:1px solid color-mix(in srgb,var(--c-ach) 30%,var(--hair))!important}
+#v-stats .glass:first-child svg{filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--c-ach) 50%,transparent))}
+
+/* ============ هوية زوّادة: نحاسي دمشقي + نجمة ثمانية + فصل واضح ============ */
+:root{--brand:#9a6a2c;--brand-soft:color-mix(in srgb,var(--brand) 13%,transparent);--ease8:cubic-bezier(.16,1,.3,1)}
+html.dark{--brand:#d4a45c}
+/* لا حواف خضراء */
+#v-today .glass.hero{background:linear-gradient(165deg,color-mix(in srgb,var(--brand) 9%,var(--s1)),var(--s1) 55%)!important;border:1px solid var(--hair)!important}
+#v-today .glass.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--brand) 60%,transparent),transparent);pointer-events:none}
+#v-today .glass.hero>.ploc{color:var(--brand)!important}
+#v-today .glass.hero .prs button.nx::before{box-shadow:inset 0 0 0 2px var(--brand),0 0 0 4px var(--s1)!important}
+#v-today .glass.hero .prs button.nx small{color:var(--brand)!important}
+#v-today .glass.hero .prs .prnow{background:var(--brand)!important}
+.hpanes button.on,.gpanes button.on,.ftabs button.on{background:var(--brand-soft)!important;color:var(--brand)!important}
+.fcnt{color:var(--brand)!important;background:var(--brand-soft)!important}
+/* صحة: شريط واحد، ونُخفي شريط «الرياضة | الأكل» القديم */
+#v-gym>.subnav,#v-food>.subnav{display:none!important}
+.gpanes{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#fPanes{max-width:760px;margin:0 auto 16px}
+/* التبويبات: مؤشر سفلي نحاسي بدل الكتل */
+.gpanes button{position:relative}
+.gpanes button.on::after{content:"";position:absolute;bottom:4px;left:50%;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--brand)}
+/* عناوين الأقسام بعلامة النجمة الثمانية */
+.glass.card>h3,.sttl,.feed .fhd h2,#v-fatla .fhd h2,.yqh,.aiplan h3{position:relative;padding-inline-start:22px!important}
+.glass.card>h3::before,.sttl::before,.feed .fhd h2::before,#v-fatla .fhd h2::before,.yqh::before,.aiplan h3::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--brand);-webkit-mask:var(--orn-rose) center/contain no-repeat;mask:var(--orn-rose) center/contain no-repeat}
+#v-fatla .fhd h2,.feed .fhd h2{padding-inline-start:30px!important}#v-fatla .fhd h2::before,.feed .fhd h2::before{width:22px;height:22px;margin-top:-11px}
+/* بطاقات بحدود واضحة وزاوية هندسية */
+.glass.card{position:relative;border-radius:22px!important;border:1px solid var(--hair)!important;background:var(--s1)!important;padding:18px!important;margin-bottom:16px!important;overflow:hidden}
+.glass.card::after{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:150px;height:150px;background:var(--brand);opacity:.045;-webkit-mask:var(--orn-rose) center/contain no-repeat;mask:var(--orn-rose) center/contain no-repeat;pointer-events:none}
+#v-today .glass.card:has(#hub)::after{display:none}
+/* فواصل بين الأقسام */
+.view>.gpanes,.view>.hpanes{border-bottom:0}
+.view.on{animation:none}
+/* الشعار في الأعلى أكبر وأوضح */
+.top .brand .zlogo img,.top .zlogo img{height:1.45em!important}
+/* ============ الكمبيوتر: أثقل وأوسع وأوضح ============ */
+@media (min-width:1024px){
+  html{font-size:16.5px}
+  body{font-size:16px}
+  .tabbar{padding:22px 16px!important;background:color-mix(in srgb,var(--bg1) 92%,#000)!important}
+  .tabbar .zlogo.rail{font-size:34px!important;margin-bottom:26px!important}
+  .tabbar>button{min-height:46px!important;font-size:15px!important;border-radius:12px!important}
+  .tabbar>button[aria-selected=true]{background:var(--brand-soft)!important;color:var(--brand)!important}
+  .tabbar>button[aria-selected=true] svg{stroke:var(--brand)!important}
+  .glass.card{padding:24px!important;border-radius:24px!important}
+  .glass.card>h3{font-size:19px!important}
+  #greet h1{font-size:40px!important}
+  .gpanes,.hpanes,.ftabs,#fPanes{max-width:1120px!important}
+  #v-gym>.grid2,.bzbox,#v-fatla .fatla{max-width:1120px!important}
+  #v-gym>.grid2{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+  #v-gym>.grid2>div{display:block!important}
+  #v-gym[data-pane=lib]>.grid2,#v-gym[data-pane=body]>.grid2{grid-template-columns:1fr}
+  .gpanes button{min-height:48px!important;font-size:15px!important}
+  .fpost{padding:20px 24px 12px}
+  .fpost .fb{font-size:17px}
+  .fpost .fb.qr{font-size:24px}
+  #v-fatla .feedl{grid-template-columns:1fr 1fr;align-items:start}
+}
+/* توحيد: لون العلامة في كل ما هو «مختار» */
+.tabbar>button[aria-selected=true]{color:var(--brand)!important}
+.tabbar>button[data-tab][aria-selected=true] svg{stroke:var(--brand)!important}
+.tabbar .dfatla{background:var(--brand-soft)!important;color:var(--brand)!important}
+.hpanes [data-hpn=fatla]{color:var(--brand)!important}
+.ycard{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 12%,var(--s1)),var(--s1) 70%)!important}
+.ycard::after{background:var(--brand)!important}.ycard .yw,.ynow small,.yqh small{color:var(--brand)!important}
+.ynow{background:color-mix(in srgb,var(--brand) 9%,var(--s1))!important}.ylist li.on{background:var(--brand-soft)!important}.ylist li.on::marker{color:var(--brand)!important}
+.mfatla{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--s1)),var(--s1))!important}.mfatla .mfi{color:var(--brand)!important}
+.mhero{background:radial-gradient(120% 120% at 85% 0%,#5a4527 0%,#2e2518 55%,#1d1810 100%)!important}
+.mopen{color:#2e2518!important}
+.aion{color:var(--brand)!important}
+#v-today .hubm{gap:12px!important}
+@media (min-width:1024px){#v-today .hubm .hubt{min-height:104px!important}}
 </style>
 </head>
 <body>
@@ -5681,9 +5788,9 @@ try{const v0=cur();putSub(v0);$$('.tabbar>button[data-tab]').forEach(b=>b.setAtt
    البرنامج: خطتك ومرحلتك وحجم العمل لكل عضلة والبرنامج الكامل
    المكتبة: كل التمارين
    الجسم: الخطوات والوزن والخصر */
-const GPANES=[['today','اليوم','dumbbell'],['prog','البرنامج','cal'],['lib','المكتبة','book'],['body','الجسم','activity']];
+const GPANES=[['today','اليوم','dumbbell'],['prog','البرنامج','cal'],['lib','المكتبة','book'],['body','الجسم','activity'],['food','الأكل','utensils']];
 const EXOPEN=new Set();
-function gymPane(){const p=UI().gp;return GPANES.some(x=>x[0]===p)?p:'today'}
+function gymPane(){const p=UI().gp;return GPANES.some(x=>x[0]===p)&&p!=='food'?p:'today'}
 function setGymPane(p){UI().gp=p;try{saveG()}catch(e){}const v=$('#v-gym');if(v)v.dataset.pane=p;
   document.querySelectorAll('#gPanes [data-gp]').forEach(b=>{const on=b.dataset.gp===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(p==='lib'){const q=$('#libQ');if(q&&DESK_OS.matches)setTimeout(()=>q.focus(),50)}}
@@ -5700,7 +5807,7 @@ function setGymPane(p){UI().gp=p;try{saveG()}catch(e){}const v=$('#v-gym');if(v)
   nav.innerHTML=GPANES.map(([k,n,i])=>`<button type="button" role="tab" data-gp="${k}">${I(i)}<span>${n}</span></button>`).join('');
   v.querySelector('.grid2').before(nav);v.dataset.pane=gymPane();setGymPane(gymPane())}}
 document.addEventListener('click',e=>{const t=e.target;
-  const gp=t.closest('#gPanes [data-gp]');if(gp){setGymPane(gp.dataset.gp);return}
+  const gp=t.closest('#gPanes [data-gp],#fPanes [data-gp]');if(gp){const k=gp.dataset.gp;if(k==='food'){go('food');return}if(!$('#v-gym.on'))go('gym');setGymPane(k);return}
   const hd=t.closest('#gEx .exhd');if(hd){const ex=hd.closest('.ex'),id=ex&&ex.dataset.id;if(!id)return;
     const op=!ex.classList.contains('open');ex.classList.toggle('open',op);hd.setAttribute('aria-expanded',op);op?EXOPEN.add(id):EXOPEN.delete(id);
     if(op)setTimeout(()=>ex.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}});
@@ -5737,10 +5844,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.gshare');
 {const rg=renderGym;renderGym=function(){rg();try{gymShareBtn()}catch(e){}}}
 try{gymShareBtn()}catch(e){}
 
+/* شريط واحد للصحة في صفحة الأكل أيضاً */
+{const fv=$('#v-food');if(fv&&!$('#fPanes')){const n=document.createElement('div');n.className='gpanes';n.id='fPanes';n.setAttribute('role','tablist');
+  n.innerHTML=GPANES.map(([k,t,i])=>`<button type="button" role="tab" data-gp="${k}" class="${k==='food'?'on':''}" aria-selected="${k==='food'}">${I(i)}<span>${t}</span></button>`).join('');fv.prepend(n)}}
+
 /* ===== الرئيسية 9: أقسام منفصلة بدل صفحة طويلة =====
    نظرة: الصلاة والملخص وخطوتك التالية · جدولي: الجدول والعدّادات والدفتر · المساعد: التخطيط مع الذكاء الاصطناعي */
-const HPANES=[['ov','نظرة','home'],['plan','جدولي','cal'],['ai','المساعد','sparkles']];
-function homePane(){const p=UI().hp;return HPANES.some(x=>x[0]===p)?p:'ov'}
+const HPANES=[['ov','نظرة','home'],['plan','جدولي','cal'],['ai','المساعد','bot'],['fatla','فتلة','sparkles']];
+function homePane(){const p=UI().hp;return HPANES.some(x=>x[0]===p)&&p!=='fatla'?p:'ov'}
 function setHomePane(p){UI().hp=p;try{saveG()}catch(e){}const v=$('#v-today');if(v)v.dataset.hp=p;
   document.querySelectorAll('#hPanes [data-hpn]').forEach(b=>{const on=b.dataset.hpn===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(p==='ov')setTimeout(drawMap,30)}
@@ -5752,7 +5863,7 @@ function markHome(){const v=$('#v-today');if(!v)return;const mk=(el,p)=>{if(el&&
   if(!$('#hPanes')){const n=document.createElement('div');n.className='gpanes hpanes';n.id='hPanes';n.setAttribute('role','tablist');
     n.innerHTML=HPANES.map(([k,t,i])=>`<button type="button" role="tab" data-hpn="${k}">${I(i)}<span>${t}</span></button>`).join('');const g=$('#greet');if(g)g.after(n);else v.prepend(n)}
   v.dataset.hp=homePane();setHomePane(homePane())}
-document.addEventListener('click',e=>{const b=e.target.closest('#hPanes [data-hpn]');if(b){setHomePane(b.dataset.hpn);window.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('#hPanes [data-hpn]');if(b){if(b.dataset.hpn==='fatla'){go('fatla');return}setHomePane(b.dataset.hpn);window.scrollTo({top:0,behavior:'smooth'})}});
 
 /* ===== لوحة الصلاة: خلفية جغرافية لمنطقتك (حدود وسواحل من Natural Earth، تُرسم على جهازك دون إرسال موقعك لأي جهة) ===== */
 let GEO=null,GEOL=null;
@@ -5765,7 +5876,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
   loadGeo().then(G0=>{if(!G0)return;const r=hero.getBoundingClientRect(),W=Math.max(1,r.width),H=Math.max(1,r.height),dpr=Math.min(2,devicePixelRatio||1);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-    const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--c-pray').trim()||'#4f8a6b';
+    const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c';
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),span=Math.max(5,W/58);/* عرض المنطقة بالدرجات */
     const sc=W/(span*kx),cx=W*.36,cy=H*.5;/* موقعك على يسار البطاقة بعيداً عن النص */
     const P=(lo,la)=>[cx+(lo-lng)*kx*sc,cy-(la-lat)*sc];
@@ -5812,6 +5923,51 @@ function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const n
 /* الإشعار يعمل في المتصفح أيضاً، لا في التطبيق المثبّت فقط */
 sysNotify=function(body){try{if('Notification' in window&&Notification.permission==='granted'){const o={body,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200],silent:false,requireInteraction:true,tag:'zw-prayer'};
   if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('زوّادة',o));else new Notification('زوّادة',o)}}catch(e){}};
+
+/* ===== خطط يومك مع ذكاء اصطناعي خارجي =====
+   نجهّز لك طلباً فيه أوقات صلاتك ونومك وظروفك، تنسخه للذكاء الاصطناعي الذي تفضّله، تتحاور معه، ثم تلصق الجدول هنا فيُطبَّق.
+   أوقات الصلاة والنوم والوجبات تبقى ثابتة من زوّادة، والذكاء الاصطناعي يرتّب الأوقات الحرة فقط. */
+const FLEX=['study','skill','job','fam','game','gym','walk','nap'];
+function aiPlanActive(){const a=G.aiPlan;return a&&a.items&&a.items.length&&(a.every||a.k===VK)}
+function planPrompt(){const pp=PK.map(p=>PN[p]+' '+fmt(P[p])).join('، ');const role=(typeof ROLES!=='undefined'&&(ROLES.find(r=>r[0]===(G.role||'stu'))||[])[1])||'طالب';
+  const J=G.job&&G.job.on?`دوامي من ${fmt(G.job.s)} إلى ${fmt(G.job.e)}.`:'ما عندي دوام ثابت.';
+  return `أنت مساعد تخطيط. ساعدني أرتّب يومي ${dname(D,{weekday:'long',day:'numeric',month:'long'})} بشكل واقعي.
+معلوماتي: أنا ${role}. أستيقظ ${fmt(S.wake)} وأنام ${fmt(S.sleepT)}. ${J}
+أوقات الصلاة اليوم (ثابتة، لا تضع شيئاً فوقها، واترك 20 دقيقة لكل صلاة): ${pp}.
+اسألني أولاً 3 أسئلة قصيرة عن أهدافي اليوم وطاقتي ومهامي، ثم اقترح الجدول.
+عند الاتفاق، أعطني الجدول النهائي فقط بهذه الصيغة (JSON) دون أي كلام آخر، ولا تضع فيه الصلوات ولا الوجبات ولا النوم:
+{"items":[{"start":"HH:MM","min":50,"title":"اسم المهمة"}]}`}
+function parsePlan(txt){const m=String(txt||'').match(/\{[\s\S]*"items"[\s\S]*\}/);if(!m)return null;let j;try{j=JSON.parse(m[0])}catch(e){return null}
+  if(!j||!Array.isArray(j.items))return null;const out=[];for(const x of j.items.slice(0,30)){const t=toM(String(x.start||x.s||'').trim()),d=Math.max(5,Math.min(600,+x.min||+x.d||0)),n=String(x.title||x.n||'').trim().slice(0,60);if(t==null||!n||!d)continue;out.push({s:t,d,n})}return out.length?out:null}
+/* دمج الخطة مع جدول زوّادة */
+{const b0=build;build=function(){const r=b0();if(!aiPlanActive())return r;const W=S.wake;
+  const it=r.it.filter(x=>!FLEX.includes(x.ty));G.aiPlan.items.forEach((x,i)=>{const ty='ai'+i;T[ty]=[x.n,'خطة','من خطتك مع الذكاء الاصطناعي',['بدأت في الوقت','ركّزت دون مقاطعات','أنهيت ما خططت له']];it.push({id:'ai-'+i+'-'+x.s,ty,s:x.s<W?x.s+1440:x.s,d:x.d})});
+  it.sort((a,b)=>a.s-b.s);return Object.assign({},r,{it})}}
+function plannerCard(){const box=$('#aiDay');if(!box||$('#aiPlanC'))return;const c=document.createElement('div');c.className='glass card aiplan';c.id='aiPlanC';c.dataset.hpane='ai';box.before(c);drawPlanner()}
+function drawPlanner(){const c=$('#aiPlanC');if(!c)return;const on=aiPlanActive();
+  c.innerHTML=`<h3>خطّط يومك مع الذكاء الاصطناعي</h3>
+  <ol class="aisteps"><li><b>انسخ الطلب وافتح الذكاء الاصطناعي</b><span>فيه أوقات صلاتك ونومك، فيسألك عن يومك ويقترح جدولاً.</span></li><li><b>تحاور معه</b><span>عدّل حتى يعجبك، ثم اطلب «الجدول النهائي».</span></li><li><b>الصق الرد هنا</b><span>نرتّب جدولك تلقائياً، والصلوات تبقى في وقتها.</span></li></ol>
+  <div class="chips aiext">${Object.entries(EXT).map(([k,v])=>`<button type="button" class="pill${(G.extAI||'chatgpt')===k?' pri':''}" data-aiext="${k}">${I('copy')} ${v[0]}</button>`).join('')}</div>
+  <textarea id="aiPaste" placeholder="الصق هنا رد الذكاء الاصطناعي (الجدول النهائي)…" rows="4"></textarea>
+  <label class="aievery"><input type="checkbox" id="aiEvery" ${G.aiPlan&&G.aiPlan.every?'checked':''}> طبّقه كل يوم (وليس اليوم فقط)</label>
+  <div class="chips"><button type="button" class="pill pri" id="aiApply">${I('check')} طبّق الجدول</button>${on?`<button type="button" class="pill" id="aiReset">ارجع لجدول زوّادة</button>`:''}</div>
+  ${on?`<p class="note aion">${I('checkc')} خطتك مفعّلة${G.aiPlan.every?' كل يوم':' لليوم'}: ${G.aiPlan.items.length} مهمة. شوفها في «جدولي».</p>`:''}`}
+document.addEventListener('click',async e=>{const t=e.target;
+  const x=t.closest('[data-aiext]');if(x){const k=x.dataset.aiext;G.extAI=k;saveG();const txt=planPrompt();try{await navigator.clipboard.writeText(txt);toast('نسخنا الطلب، الصقه هناك')}catch(_){toast('انسخ الطلب يدوياً')}window.open(EXT[k][1],'_blank','noopener');drawPlanner();return}
+  if(t.closest('#aiApply')){const items=parsePlan(($('#aiPaste')||{}).value);if(!items){toast('ما لقينا جدولاً بصيغة صحيحة. اطلب منه «الجدول النهائي بصيغة JSON»');return}
+    G.aiPlan={k:VK,every:!!($('#aiEvery')||{}).checked,items,at:Date.now()};saveG();try{load();renderAll()}catch(_){}drawPlanner();celebrate('رتّبنا يومك حسب خطتك');try{setHomePane('plan')}catch(_){}return}
+  if(t.closest('#aiReset')){G.aiPlan=null;saveG();try{load();renderAll()}catch(_){}drawPlanner();toast('رجعنا لجدول زوّادة');return}});
+{const rt=renderToday;renderToday=function(){rt();try{plannerCard()}catch(e){}}}
+setTimeout(()=>{try{plannerCard()}catch(e){}},800);
+
+/* ===== احتفال بطابع الألعاب: إنجازات ومستويات بوهج وقصاصات ملوّنة وصوت ===== */
+function confetti(host,n){const cv=document.createElement('canvas');cv.className='confetti';host.appendChild(cv);const W=cv.width=innerWidth*(devicePixelRatio>1?2:1),H=cv.height=innerHeight*(devicePixelRatio>1?2:1);const x=cv.getContext('2d');
+  const cs=getComputedStyle(document.documentElement),cols=['--c-ach','--c-pray','--c-dhikr','--c-quran','--c-sport'].map(v=>cs.getPropertyValue(v).trim()||'#e2bc5c');
+  const P=Array.from({length:n||140},()=>({x:W/2+(Math.random()-.5)*W*.2,y:H*.42,vx:(Math.random()-.5)*W*.018,vy:-Math.random()*H*.022-H*.006,r:(Math.random()*6+4)*(W/innerWidth),c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  let t=0;(function f(){t++;x.clearRect(0,0,W,H);for(const p of P){p.vy+=H*.0006;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-t/150);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}if(t<150)requestAnimationFrame(f);else cv.remove()})()}
+{const c0=celebrate;celebrate=function(msg,a){c0(msg,a);const box=$('#cele');if(!box)return;
+  const big=!!a||/المستوى|ختمت|إنجاز/.test(msg);box.classList.toggle('epic',big);
+  if(big&&fxLevel()!=='off'){const b=box.querySelector('.cbox');if(b&&!b.querySelector('.ctag'))b.insertAdjacentHTML('afterbegin',`<i class="ctag">${a?'إنجاز جديد':'مبروك'}</i>`);confetti(box);try{chime('')}catch(e){}try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}}}}
 
 /* تقسيم صفحات مصحف المدينة (604) والأجزاء والسور كما يعتمدها موقع جامعة الملك سعود quran.ksu.edu.sa (بيانات Tanzil) */
 const MP=[[1, 1], [2, 1], [2, 6], [2, 17], [2, 25], [2, 30], [2, 38], [2, 49], [2, 58], [2, 62], [2, 70], [2, 77], [2, 84], [2, 89], [2, 94], [2, 102], [2, 106], [2, 113], [2, 120], [2, 127], [2, 135], [2, 142], [2, 146], [2, 154], [2, 164], [2, 170], [2, 177], [2, 182], [2, 187], [2, 191], [2, 197], [2, 203], [2, 211], [2, 216], [2, 220], [2, 225], [2, 231], [2, 234], [2, 238], [2, 246], [2, 249], [2, 253], [2, 257], [2, 260], [2, 265], [2, 270], [2, 275], [2, 282], [2, 283], [3, 1], [3, 10], [3, 16], [3, 23], [3, 30], [3, 38], [3, 46], [3, 53], [3, 62], [3, 71], [3, 78], [3, 84], [3, 92], [3, 101], [3, 109], [3, 116], [3, 122], [3, 133], [3, 141], [3, 149], [3, 154], [3, 158], [3, 166], [3, 174], [3, 181], [3, 187], [3, 195], [4, 1], [4, 7], [4, 12], [4, 15], [4, 20], [4, 24], [4, 27], [4, 34], [4, 38], [4, 45], [4, 52], [4, 60], [4, 66], [4, 75], [4, 80], [4, 87], [4, 92], [4, 95], [4, 102], [4, 106], [4, 114], [4, 122], [4, 128], [4, 135], [4, 141], [4, 148], [4, 155], [4, 163], [4, 171], [4, 176], [5, 3], [5, 6], [5, 10], [5, 14], [5, 18], [5, 24], [5, 32], [5, 37], [5, 42], [5, 46], [5, 51], [5, 58], [5, 65], [5, 71], [5, 78], [5, 84], [5, 91], [5, 96], [5, 104], [5, 109], [5, 114], [6, 1], [6, 9], [6, 19], [6, 28], [6, 36], [6, 45], [6, 53], [6, 60], [6, 69], [6, 74], [6, 82], [6, 91], [6, 95], [6, 102], [6, 111], [6, 119], [6, 125], [6, 131], [6, 138], [6, 143], [6, 147], [6, 152], [6, 158], [7, 1], [7, 12], [7, 23], [7, 31], [7, 38], [7, 44], [7, 52], [7, 58], [7, 68], [7, 74], [7, 82], [7, 88], [7, 96], [7, 105], [7, 121], [7, 131], [7, 138], [7, 144], [7, 150], [7, 156], [7, 160], [7, 164], [7, 171], [7, 179], [7, 188], [7, 196], [8, 1], [8, 9], [8, 17], [8, 26], [8, 34], [8, 41], [8, 46], [8, 53], [8, 62], [8, 70], [9, 1], [9, 7], [9, 14], [9, 21], [9, 27], [9, 32], [9, 37], [9, 41], [9, 48], [9, 55], [9, 62], [9, 69], [9, 73], [9, 80], [9, 87], [9, 94], [9, 100], [9, 107], [9, 112], [9, 118], [9, 123], [10, 1], [10, 7], [10, 15], [10, 21], [10, 26], [10, 34], [10, 43], [10, 54], [10, 62], [10, 71], [10, 79], [10, 89], [10, 98], [10, 107], [11, 6], [11, 13], [11, 20], [11, 29], [11, 38], [11, 46], [11, 54], [11, 63], [11, 72], [11, 82], [11, 89], [11, 98], [11, 109], [11, 118], [12, 5], [12, 15], [12, 23], [12, 31], [12, 38], [12, 44], [12, 53], [12, 64], [12, 70], [12, 79], [12, 87], [12, 96], [12, 104], [13, 1], [13, 6], [13, 14], [13, 19], [13, 29], [13, 35], [13, 43], [14, 6], [14, 11], [14, 19], [14, 25], [14, 34], [14, 43], [15, 1], [15, 16], [15, 32], [15, 52], [15, 71], [15, 91], [16, 7], [16, 15], [16, 27], [16, 35], [16, 43], [16, 55], [16, 65], [16, 73], [16, 80], [16, 88], [16, 94], [16, 103], [16, 111], [16, 119], [17, 1], [17, 8], [17, 18], [17, 28], [17, 39], [17, 50], [17, 59], [17, 67], [17, 76], [17, 87], [17, 97], [17, 105], [18, 5], [18, 16], [18, 21], [18, 28], [18, 35], [18, 46], [18, 54], [18, 62], [18, 75], [18, 84], [18, 98], [19, 1], [19, 12], [19, 26], [19, 39], [19, 52], [19, 65], [19, 77], [19, 96], [20, 13], [20, 38], [20, 52], [20, 65], [20, 77], [20, 88], [20, 99], [20, 114], [20, 126], [21, 1], [21, 11], [21, 25], [21, 36], [21, 45], [21, 58], [21, 73], [21, 82], [21, 91], [21, 102], [22, 1], [22, 6], [22, 16], [22, 24], [22, 31], [22, 39], [22, 47], [22, 56], [22, 65], [22, 73], [23, 1], [23, 18], [23, 28], [23, 43], [23, 60], [23, 75], [23, 90], [23, 105], [24, 1], [24, 11], [24, 21], [24, 28], [24, 32], [24, 37], [24, 44], [24, 54], [24, 59], [24, 62], [25, 3], [25, 12], [25, 21], [25, 33], [25, 44], [25, 56], [25, 68], [26, 1], [26, 20], [26, 40], [26, 61], [26, 84], [26, 112], [26, 137], [26, 160], [26, 184], [26, 207], [27, 1], [27, 14], [27, 23], [27, 36], [27, 45], [27, 56], [27, 64], [27, 77], [27, 89], [28, 6], [28, 14], [28, 22], [28, 29], [28, 36], [28, 44], [28, 51], [28, 60], [28, 71], [28, 78], [28, 85], [29, 7], [29, 15], [29, 24], [29, 31], [29, 39], [29, 46], [29, 53], [29, 64], [30, 6], [30, 16], [30, 25], [30, 33], [30, 42], [30, 51], [31, 1], [31, 12], [31, 20], [31, 29], [32, 1], [32, 12], [32, 21], [33, 1], [33, 7], [33, 16], [33, 23], [33, 31], [33, 36], [33, 44], [33, 51], [33, 55], [33, 63], [34, 1], [34, 8], [34, 15], [34, 23], [34, 32], [34, 40], [34, 49], [35, 4], [35, 12], [35, 19], [35, 31], [35, 39], [35, 45], [36, 13], [36, 28], [36, 41], [36, 55], [36, 71], [37, 1], [37, 25], [37, 52], [37, 77], [37, 103], [37, 127], [37, 154], [38, 1], [38, 17], [38, 27], [38, 43], [38, 62], [38, 84], [39, 6], [39, 11], [39, 22], [39, 32], [39, 41], [39, 48], [39, 57], [39, 68], [39, 75], [40, 8], [40, 17], [40, 26], [40, 34], [40, 41], [40, 50], [40, 59], [40, 67], [40, 78], [41, 1], [41, 12], [41, 21], [41, 30], [41, 39], [41, 47], [42, 1], [42, 11], [42, 16], [42, 23], [42, 32], [42, 45], [42, 52], [43, 11], [43, 23], [43, 34], [43, 48], [43, 61], [43, 74], [44, 1], [44, 19], [44, 40], [45, 1], [45, 14], [45, 23], [45, 33], [46, 6], [46, 15], [46, 21], [46, 29], [47, 1], [47, 12], [47, 20], [47, 30], [48, 1], [48, 10], [48, 16], [48, 24], [48, 29], [49, 5], [49, 12], [50, 1], [50, 16], [50, 36], [51, 7], [51, 31], [51, 52], [52, 15], [52, 32], [53, 1], [53, 27], [53, 45], [54, 7], [54, 28], [54, 50], [55, 19], [55, 42], [55, 70], [56, 17], [56, 51], [56, 77], [57, 4], [57, 12], [57, 19], [57, 25], [58, 1], [58, 7], [58, 12], [58, 22], [59, 4], [59, 10], [59, 17], [60, 1], [60, 6], [60, 12], [61, 6], [62, 1], [62, 9], [63, 5], [64, 1], [64, 10], [65, 1], [65, 6], [66, 1], [66, 8], [67, 1], [67, 13], [67, 27], [68, 17], [68, 43], [69, 9], [69, 36], [70, 11], [70, 41], [71, 11], [72, 1], [72, 14], [73, 1], [73, 20], [74, 19], [74, 48], [75, 20], [76, 6], [76, 26], [77, 20], [78, 1], [78, 31], [79, 17], [80, 1], [80, 41], [82, 1], [83, 5], [83, 34], [84, 25], [86, 1], [87, 11], [88, 23], [89, 23], [90, 19], [92, 10], [94, 3], [96, 13], [98, 6], [100, 6], [103, 1], [106, 1], [109, 1], [112, 1]];
@@ -5939,19 +6095,103 @@ function renderYearCard(){const h=$('#v-today');if(!h)return;let c=$('#ycardH');
 {const rt=renderToday;renderToday=function(){rt();try{renderYearCard()}catch(e){}}}
 try{renderYearCard()}catch(e){}
 
+/* ===== محتوى إضافي لفتلة: طب، وتقنية، وهندسة. معلومات راسخة مع مصدرها ===== */
+const FX={
+med:[
+['ضغط الدم الطبيعي','يُعدّ ضغط الدم أقل من 120/80 ملم زئبق طبيعياً لدى البالغين، ويُشخّص الارتفاع عند 130/80 فأكثر حسب الإرشادات الأمريكية.','الكلية الأمريكية لأمراض القلب وجمعية القلب الأمريكية، 2017'],
+['سكر الصائم','قراءة سكر الدم صائماً من 70 إلى 99 ملغ/دسل طبيعية، ومن 100 إلى 125 تعني مقدمات السكري، و126 فأكثر في قياسين تشير إلى السكري.','الجمعية الأمريكية للسكري (ADA)'],
+['علامات الجلطة الدماغية','تذكّر كلمة FAST: ميلان الوجه، وضعف الذراع، وتلعثم الكلام، ثم الوقت: اتصل بالإسعاف فوراً، فكل دقيقة تفرق.','جمعية السكتة الدماغية الأمريكية'],
+['أعراض الجلطة القلبية','ألم أو ضغط في منتصف الصدر قد يمتد للذراع أو الفك، مع ضيق نفس أو تعرّق بارد. عند الشك اتصل بالإسعاف ولا تقُد السيارة بنفسك.','جمعية القلب الأمريكية'],
+['المضادات الحيوية','المضادات الحيوية لا تعالج الزكام والإنفلونزا لأنها عدوى فيروسية، واستعمالها دون حاجة يزيد مقاومة البكتيريا.','منظمة الصحة العالمية'],
+['غسل اليدين','غسل اليدين بالماء والصابون 20 ثانية على الأقل من أبسط الطرق للوقاية من العدوى.','مراكز مكافحة الأمراض الأمريكية (CDC)'],
+['الحروق البسيطة','برّد الحرق البسيط بماء جارٍ فاتر نحو 20 دقيقة، ولا تضع عليه ثلجاً أو معجون أسنان.','الصليب الأحمر البريطاني؛ هيئة الخدمات الصحية البريطانية (NHS)'],
+['نزيف الأنف','اجلس منحنياً للأمام واضغط على الجزء اللين من الأنف 10 إلى 15 دقيقة، ولا تُرجع رأسك للخلف.','هيئة الخدمات الصحية البريطانية (NHS)'],
+['الاختناق عند البالغ','إذا لم يستطع المختنق الكلام أو السعال، فخمس ضربات بين الكتفين ثم خمس ضغطات على البطن (مناورة هيمليك)، وتكرّر مع طلب الإسعاف.','الصليب الأحمر'],
+['فيتامين د','يصنع الجسم فيتامين د عند تعرّض الجلد للشمس، ونقصه شائع حتى في البلدان المشمسة لقلة التعرّض.','المعاهد الوطنية للصحة الأمريكية (NIH)'],
+['الحديد وفقر الدم','نقص الحديد أشيع سبب لفقر الدم في العالم، ويزيد امتصاص الحديد النباتي عند تناوله مع فيتامين C.','منظمة الصحة العالمية؛ NIH'],
+['الملح الخفي','معظم الملح الذي نأكله يأتي من الخبز والأجبان والمعلبات والوجبات الجاهزة، لا من المملحة فقط.','منظمة الصحة العالمية'],
+['التدخين','الإقلاع عن التدخين في أي عمر يفيد، وخطر أمراض القلب ينخفض بوضوح خلال السنة الأولى بعد التوقف.','مراكز مكافحة الأمراض الأمريكية (CDC)'],
+['الجفاف عند الأطفال','علامات الجفاف عند الطفل: قلة البول، وجفاف الفم، والبكاء دون دموع، والخمول. محلول الإماهة الفموي هو العلاج الأول للإسهال.','منظمة الصحة العالمية ويونيسف'],
+['النوم والمناعة','قلة النوم المزمنة تُضعف الاستجابة المناعية، وتقلّل استجابة الجسم للقاحات في الدراسات.','Prather وآخرون، 2012، Sleep (لقاح التهاب الكبد ب)'],
+['ألم أسفل الظهر','معظم حالات ألم أسفل الظهر الحاد تتحسن خلال أسابيع، والحركة الخفيفة أفضل من الراحة التامة في السرير.','الكلية الأمريكية للأطباء، 2017'],
+['صحة الفم والقلب','أمراض اللثة ترتبط بزيادة خطر أمراض القلب، فالعناية بالفم جزء من العناية بالجسم.','جمعية القلب الأمريكية'],
+['السمع','التعرّض المتكرر ولفترات طويلة لأصوات أعلى من 85 ديسيبل (مثل السماعات بأعلى صوت) قد يسبب فقداناً دائماً للسمع.','منظمة الصحة العالمية'],
+['الشمس والجلد','واقي الشمس بعامل حماية 30 فأكثر يقلّل حروق الشمس وخطر بعض سرطانات الجلد عند استعماله بانتظام.','الأكاديمية الأمريكية للأمراض الجلدية'],
+['العين والشاشات','لا يوجد دليل قوي أن الشاشات تتلف العين، لكنها تسبب الإجهاد والجفاف لأننا نرمش أقل أمامها.','الأكاديمية الأمريكية لطب العيون'],
+['قصر النظر عند الأطفال','قضاء وقت أطول في الخارج بضوء النهار يرتبط بانخفاض خطر قصر النظر لدى الأطفال.','مراجعة Xiong وآخرين، 2017، Acta Ophthalmologica'],
+['الكوليسترول','الكوليسترول الضار (LDL) المرتفع لا يسبب أعراضاً، فاكتشافه يكون بتحليل الدم فقط.','جمعية القلب الأمريكية'],
+['السكري من النوع الثاني','خفض الوزن بنحو 5 إلى 7% مع نشاط بدني 150 دقيقة أسبوعياً خفّض خطر الإصابة بالسكري نحو 58% لدى من لديهم مقدمات السكري.','برنامج الوقاية من السكري (DPP)، 2002، NEJM'],
+['المسكنات','تجاوز الجرعة اليومية من الباراسيتامول قد يضر الكبد بشكل خطير، فلا تأخذ منه أكثر مما هو مكتوب على العبوة.','هيئة الغذاء والدواء الأمريكية (FDA)'],
+['الحمى','الحمى بحد ذاتها وسيلة دفاع، والمهم مراقبة الحالة العامة. استشر الطبيب فوراً للرضيع دون 3 أشهر إذا ارتفعت حرارته.','هيئة الخدمات الصحية البريطانية (NHS)'],
+['الإنعاش القلبي','عند الإنعاش اضغط وسط الصدر بعمق نحو 5 سم وبمعدل 100 إلى 120 ضغطة في الدقيقة.','جمعية القلب الأمريكية، 2020'],
+['الصحة النفسية','الاكتئاب حالة طبية شائعة وقابلة للعلاج، وطلب المساعدة من مختص قوة لا ضعف.','منظمة الصحة العالمية'],
+['الألياف والهضم','زيادة الألياف تدريجياً مع شرب الماء تقي من الإمساك، والزيادة المفاجئة قد تسبب الانتفاخ.','هيئة الخدمات الصحية البريطانية (NHS)'],
+['التطعيمات','اللقاحات من أكثر التدخلات الصحية فعالية في التاريخ، وتمنع ملايين الوفيات سنوياً.','منظمة الصحة العالمية'],
+['الكافيين الآمن','حتى 400 ملغ كافيين يومياً (نحو 4 فناجين قهوة) آمن عموماً لمعظم البالغين الأصحاء.','هيئة الغذاء والدواء الأمريكية (FDA)']],
+tech:[
+['كلمة المرور الطويلة','طول كلمة المرور أهم من تعقيدها، وعبارة من عدة كلمات عشوائية أقوى وأسهل حفظاً.','المعهد الوطني للمعايير والتقنية الأمريكي (NIST)، SP 800-63B'],
+['التحقق بخطوتين','تفعيل التحقق بخطوتين يمنع معظم محاولات اختراق الحسابات الآلية حتى لو تسرّبت كلمة المرور.','Google وNYU وUCSD، دراسة 2019'],
+['التصيّد','لا تضغط روابط الرسائل التي تطلب «تحديث بياناتك» بشكل عاجل؛ افتح الموقع بنفسك من المتصفح.','وكالة الأمن السيبراني الأمريكية (CISA)'],
+['النسخ الاحتياطي 3-2-1','احتفظ بثلاث نسخ من بياناتك، على نوعين مختلفين من الوسائط، ونسخة واحدة خارج مكانك.','وكالة الأمن السيبراني الأمريكية (CISA)'],
+['التحديثات','تحديثات النظام والتطبيقات تسد ثغرات أمنية معروفة، فتأخيرها يتركك مكشوفاً.','وكالة الأمن السيبراني الأمريكية (CISA)'],
+['HTTPS','القفل في المتصفح يعني أن الاتصال مشفّر، لكنه لا يضمن أن الموقع نفسه موثوق.','Mozilla؛ Google'],
+['البت والبايت','البايت 8 بتات، والكيلوبايت في أنظمة التخزين غالباً 1000 بايت، وفي الذاكرة 1024 بايت (KiB).','اللجنة الكهروتقنية الدولية (IEC)'],
+['سرعة الإنترنت','سرعة 100 ميغابت في الثانية تعني نحو 12.5 ميغابايت في الثانية، لأن البايت 8 بتات.','تعريف وحدات القياس'],
+['قانون مور','لاحظ غوردون مور عام 1965 أن عدد الترانزستورات في الشريحة يتضاعف بانتظام، ثم حدّد المدة بنحو سنتين عام 1975.','Moore، 1965 و1975'],
+['أول مبرمجة','كتبت آدا لوفليس عام 1843 خوارزمية لآلة بابيج التحليلية، وتُعدّ من أوائل البرامج في التاريخ.','متحف تاريخ الحاسوب'],
+['الخوارزمية','كلمة «خوارزمية» مشتقة من اسم العالم المسلم محمد بن موسى الخوارزمي، صاحب كتاب الجبر.','موسوعة بريتانيكا'],
+['Git','Git نظام لإدارة نسخ الكود أنشأه لينوس تورفالدز عام 2005، ويُستخدم اليوم في أغلب مشاريع البرمجة.','توثيق Git'],
+['التعلم الآلي','نماذج الذكاء الاصطناعي تتعلم أنماطاً من البيانات، لذلك قد تكرر أخطاء أو تحيّزات موجودة في بيانات تدريبها.','NIST، إطار إدارة مخاطر الذكاء الاصطناعي 2023'],
+['هلوسة الذكاء الاصطناعي','قد يكتب الذكاء الاصطناعي معلومات خاطئة بثقة، فتحقّق من المصادر في الأمور المهمة.','OpenAI وAnthropic وGoogle، توثيق النماذج'],
+['البطارية','بطاريات الليثيوم تعيش أطول عندما تبقى غالباً بين 20% و80%، وتتأثر بالحرارة العالية أكثر من الشحن الليلي.','Battery University؛ Apple'],
+['التشفير من الطرف للطرف','في التشفير من طرف لطرف لا يستطيع حتى مزوّد الخدمة قراءة رسائلك، فقط أنت والمستلم.','مؤسسة الحدود الإلكترونية (EFF)'],
+['شبكات الواي فاي العامة','تجنّب الدخول للحسابات الحساسة عبر شبكة عامة مفتوحة دون حماية إضافية مثل VPN موثوق.','وكالة الأمن السيبراني الأمريكية (CISA)'],
+['الترميز الموحّد Unicode','يونيكود هو المعيار الذي يجعل الحروف العربية تظهر صحيحة على كل الأجهزة واللغات.','اتحاد يونيكود'],
+['الرسائل المزعجة','الاحتيال الهاتفي يعتمد على الاستعجال والخوف، والجهات الرسمية لا تطلب رمز التحقق منك أبداً.','هيئة الاتصالات وتقنية المعلومات السعودية؛ CISA'],
+['البرمجة للمبتدئ','أفضل طريقة لتعلّم البرمجة: مشروع صغير حقيقي تبنيه بيدك، لا مشاهدة الدروس فقط.','توصية شائعة مستندة إلى أبحاث التعلّم النشط (Freeman وآخرون، 2014، PNAS)'],
+['التعلّم النشط','في مقررات العلوم والهندسة كان احتمال الرسوب في المحاضرات التقليدية أعلى بنحو 1.5 مرة منه في مقررات التعلّم النشط.','Freeman وآخرون، 2014، PNAS'],
+['الحوسبة السحابية','«السحابة» تعني ببساطة أن بياناتك محفوظة على خوادم شركة في مراكز بيانات، لا داخل جهازك.','NIST، تعريف الحوسبة السحابية SP 800-145'],
+['البريد الاحتيالي','افحص عنوان المرسل الحقيقي لا الاسم الظاهر، فالاسم يمكن تزييفه بسهولة.','وكالة الأمن السيبراني الأمريكية (CISA)'],
+['المتصفح والإضافات','كل إضافة في المتصفح قد ترى صفحاتك، فثبّت القليل الموثوق فقط.','Google Chrome Help؛ Mozilla']],
+eng:[
+['الخرسانة المسلّحة','الخرسانة قوية جداً في الضغط وضعيفة في الشد، لذلك يُضاف لها حديد التسليح لتحمّل الشد.','أساسيات الهندسة الإنشائية'],
+['معامل الأمان','يصمم المهندسون المنشآت لتتحمل أضعاف الأحمال المتوقعة، وهذا ما يسمى معامل الأمان.','أساسيات التصميم الهندسي'],
+['الجسور المعلّقة','في الجسر المعلّق تحمل الكابلات الرئيسية وزن السطح وتنقله إلى الأبراج ثم إلى الأرض.','أساسيات الهندسة الإنشائية'],
+['قانون أوم','الجهد يساوي التيار مضروباً في المقاومة (V = I × R)، وهو أساس فهم أي دائرة كهربائية.','أساسيات الهندسة الكهربائية'],
+['القاطع الكهربائي','القاطع يفصل الدائرة تلقائياً عند زيادة التيار، فيحمي الأسلاك من السخونة والحريق.','أساسيات الهندسة الكهربائية'],
+['قاطع التسرّب الأرضي','قاطع التيار المتبقي (RCD) يفصل الكهرباء خلال جزء من الثانية عند تسرّب التيار، فيحمي من الصعق.','اللجنة الكهروتقنية الدولية (IEC)'],
+['التيار المتردد','الكهرباء في البيوت تيار متردد بتردد 50 هرتز في معظم البلدان العربية، و60 هرتز في السعودية.','معايير الشبكات الكهربائية الوطنية'],
+['الجهد في البيوت','جهد البيوت في معظم البلدان العربية 220 إلى 230 فولت، والسعودية تحوّلت إلى 230 فولت للمباني الجديدة.','الهيئة السعودية للمواصفات (SASO)؛ هيئة تنظيم الكهرباء'],
+['الكفاءة','لا توجد آلة كفاءتها 100%، فجزء من الطاقة يضيع دائماً على شكل حرارة.','القانون الثاني للديناميكا الحرارية'],
+['العزل الحراري','العزل الحراري للجدران والأسطح يقلّل استهلاك المكيّف بشكل واضح في المناخ الحار.','وزارة الطاقة الأمريكية؛ المركز السعودي لكفاءة الطاقة'],
+['ضبط المكيّف','كل درجة ترفعها على منظّم المكيّف صيفاً تخفّض استهلاكه، و24 درجة إعداد مريح وموفّر.','المركز السعودي لكفاءة الطاقة'],
+['الألواح الشمسية','الألواح الشمسية تحوّل ضوء الشمس إلى كهرباء مباشرة، وكفاءة الألواح التجارية الشائعة اليوم نحو 20%.','المختبر الوطني للطاقة المتجددة الأمريكي (NREL)'],
+['العتلة','العتلة تضاعف القوة: كلما طالت ذراعك عن نقطة الارتكاز قلّ الجهد اللازم، وهذا مبدأ أرخميدس.','أساسيات الميكانيكا'],
+['الاحتكاك','الاحتكاك ضروري للمشي والفرملة، لكنه يسبب تآكل الأجزاء المتحركة، لذلك نستخدم الزيوت.','أساسيات الميكانيكا'],
+['ضغط الإطارات','الإطارات قليلة الهواء تزيد استهلاك الوقود وتطيل مسافة التوقف، فافحصها شهرياً.','الإدارة الوطنية لسلامة المرور الأمريكية (NHTSA)'],
+['مسافة الفرملة','مسافة الفرملة تتضاعف تقريباً أربع مرات عند مضاعفة السرعة، لأنها تتناسب مع مربع السرعة، فالسرعة الزائدة قليلاً تفرق كثيراً.','أساسيات الفيزياء؛ قواعد المرور البريطانية (Highway Code)'],
+['حزام الأمان','حزام الأمان يقلّل خطر الوفاة لركاب المقاعد الأمامية بنحو 45% في السيارات.','الإدارة الوطنية لسلامة المرور الأمريكية (NHTSA)'],
+['الهندسة الإسلامية','بنى المعماريون المسلمون القباب والمقرنصات بحسابات هندسية دقيقة، ومن أشهر الأمثلة الجامع الأموي في دمشق.','موسوعة بريتانيكا؛ اليونسكو'],
+['الأقواس','القوس ينقل الوزن إلى جانبيه بالضغط، لذلك صمدت الجسور والقناطر الحجرية آلاف السنين.','أساسيات الهندسة الإنشائية'],
+['التصميم أولاً','في الهندسة يُرسم المخطط ويُحسب قبل التنفيذ، لأن تعديل الورق أرخص بكثير من تعديل البناء.','مبادئ إدارة المشاريع الهندسية'],
+['النمذجة الأولية','بناء نموذج أولي سريع وتجربته يكشف الأخطاء مبكراً، وهي فكرة أساسية في هندسة المنتجات.','مبادئ التصميم الهندسي'],
+['الماء والكهرباء','لا تلمس أجهزة كهربائية بيد مبلولة، فالماء الذي يحوي أملاحاً موصل جيد للكهرباء.','أساسيات السلامة الكهربائية']]};
+
 /* ===== «فتلة»: تصفّح مفيد لا ينتهي =====
    القرآن بالترتيب من حيث توقفت، وأذكار حصن المسلم، ومعلومات الموسوعة بمصادرها، ونصائح الدليل والتمارين والتغذية.
    كل المحتوى من مصادر موثّقة داخل التطبيق، والقرآن من مشروع تنزيل (tanzil.net) بنصه دون أي تعديل. */
 const FEED={pools:null,Q:null,qLoad:null,n:0,seed:0,ptr:{},saved:null,cat:'all',shown:0,t0:0};
 const FEED_SRC_Q='نص القرآن: مشروع تنزيل (tanzil.net) · Creative Commons Attribution 3.0';
-const FCATS=[['all','الكل','sparkles'],['quran','القرآن','quran'],['dhikr','أذكار','beads'],['health','صحة ونوم','activity'],['food','تغذية','utensils'],['fit','تمرين','dumbbell'],['mind','عقل وتعلّم','brain'],['life','حياة وعمل','compass'],['mot','تحفيز','flame'],['saved','المحفوظة','heart']];
+const FCATS=[['all','الكل','sparkles'],['quran','القرآن','quran'],['dhikr','أذكار','beads'],['health','صحة ونوم','activity'],['food','تغذية','utensils'],['fit','تمرين','dumbbell'],['mind','عقل وتعلّم','brain'],['life','حياة وعمل','compass'],['mot','تحفيز','flame'],['faith','فتاوى','book'],['med','طب','aid'],['tech','تقنية','code'],['eng','هندسة','zap'],['saved','المحفوظة','heart']];
 const WTOP={sleep:'health',mind:'health',aid:'health',food:'food',fit:'fit',brain:'mind',habit:'mind',tech:'mind',sci:'mind',money:'life',work:'life'};
 const arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function fSaved(){if(!FEED.saved)FEED.saved=new Set(ls.get('yawmi:fsave',[]));return FEED.saved}
 function fSave(){ls.set('yawmi:fsave',[...fSaved()].slice(-800))}
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296}}
 const _shc={};function shuffled(a,seed,key){const ck=key+'|'+seed;if(_shc[ck])return _shc[ck];const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return _shc[ck]=b}
-function feedPools(){if(FEED.pools)return FEED.pools;const P={dhikr:[],health:[],food:[],fit:[],mind:[],life:[],mot:[]};
+function feedPools(){if(FEED.pools)return FEED.pools;const P={dhikr:[],health:[],food:[],fit:[],mind:[],life:[],mot:[],faith:[],med:[],tech:[],eng:[]};
+  try{[['med','طب','aid'],['tech','تقنية','code'],['eng','هندسة','zap']].forEach(([k,lab,ic])=>FX[k].forEach((x,i)=>P[k].push({id:'x'+k[0]+i,k,lab,ic,t:x[0],b:x[1],s:x[2]})))}catch(e){}
+  try{if(BZ)BZ.forEach(x=>{const a=x.a.length>420?x.a.slice(0,400).replace(/\s\S*$/,'')+'…':x.a;P.faith.push({id:'bz'+x.id,k:'fatwa',lab:'فتوى ابن باز',ic:'book',t:x.t,b:'س: '+x.q+'\n\nج: '+a,s:'موقع سماحة الشيخ ابن باز',url:x.u})})}catch(e){}
   try{HISN.forEach(c=>(c[2]||[]).forEach((d,i)=>{const b=String(d[0]||'').trim();if(b.length>8)P.dhikr.push({id:'h'+c[0]+'.'+i,k:'dhikr',lab:'ذكر',ic:'beads',t:c[1],b,n:d[1]>1?d[1]:0,s:'حصن المسلم',go:'hisn'})}))}catch(e){}
   try{WIKI.forEach((w,wi)=>{const cat=(WCAT[w[0]]||[])[1]||'معلومة',tp=WTOP[w[0]]||'mind';w[3].split('\n').map(x=>x.replace(/^[-•]\s*/,'').trim()).filter(x=>x.length>40).forEach((l,li)=>P[tp].push({id:'w'+wi+'.'+li,k:'fact',lab:cat,ic:'bulb',t:w[1],b:l,s:w[2],go:'wiki'}))})}catch(e){}
   try{document.querySelectorAll('#v-guide details').forEach((d,di)=>{const sm=d.querySelector('summary'),t=sm?sm.textContent.replace(/^[\d٠-٩]+\.\s*/,'').trim():'';d.querySelectorAll('li').forEach((li,i)=>{const b=li.textContent.trim().replace(/\s+/g,' ');if(b.length>30)P.life.push({id:'g'+di+'.'+i,k:'tip',lab:'دليل الحياة',ic:'compass',t,b,go:'guide'})})})}catch(e){}
@@ -5968,13 +6208,15 @@ const qPos=()=>(+ls.get('yawmi:fq',0)||0);
 function nextQ(){const Q=FEED.Q;if(!Q)return null;let i=qPos()%Q.length;const s=Q[i][0],a0=Q[i][1];let b=Q[i][2],a1=a0,j=i+1;
   while(j<Q.length&&Q[j][0]===s&&b.length<140&&j-i<4){b+=' ﴿'+arN(Q[j-1][1])+'﴾ '+Q[j][2];a1=Q[j][1];j++}
   ls.set('yawmi:fq',j%Q.length);fDay('q',j-i);return{id:'q'+i,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[s-1]+' · '+(a1>a0?'الآيات '+arN(a0)+'–'+arN(a1):'الآية '+arN(a0)),b,end:a1,s:FEED_SRC_Q}}
-const FPAT=['quran','mind','dhikr','health','quran','fit','life','food','quran','dhikr','mot','health','life','mind'];
-function feedNext(){const P=feedPools();if(!FEED.seed)FEED.seed=Math.floor(Date.now()/864e5)*7919;
-  const pat=FEED.cat==='all'?FPAT:[FEED.cat];
-  for(let tries=0;tries<pat.length+1;tries++){const k=pat[FEED.n++%pat.length];
+const FW={quran:3,dhikr:2,health:2,mind:2,fit:1.5,life:1.5,food:1,mot:1,faith:1.5,med:1.5,tech:1.5,eng:1};
+const FUSER=(()=>{let v=+ls.get('yawmi:fuser',0);if(!v){v=1+Math.floor(Math.random()*2e9);ls.set('yawmi:fuser',v)}return v})();
+const FPTR=ls.get('yawmi:fptr',{})||{};let FN=+ls.get('yawmi:fn',0)||0;const fSaveP=()=>{ls.set('yawmi:fptr',FPTR);ls.set('yawmi:fn',FN)};
+function feedNext(){const P=feedPools();
+  const pickK=()=>{if(FEED.cat!=='all')return FEED.cat;const r=rng(FUSER+FN*2654435761)();const ks=Object.keys(FW).filter(k=>k==='quran'||(P[k]&&P[k].length));const tot=ks.reduce((a,k)=>a+FW[k],0);let x=r*tot;for(const k of ks){x-=FW[k];if(x<=0)return k}return ks[0]};
+  for(let tries=0;tries<6;tries++){const k=pickK();FN++;
     if(k==='quran'){const q=nextQ();if(q)return q;continue}
-    const pool=P[k];if(!pool||!pool.length)continue;const p=FEED.ptr[k]=(FEED.ptr[k]||0);FEED.ptr[k]++;
-    const round=Math.floor(p/pool.length);return shuffled(pool,FEED.seed+round*31+k.length*101,k)[p%pool.length]}
+    const pool=P[k];if(!pool||!pool.length)continue;const p=FPTR[k]=(FPTR[k]||0);FPTR[k]++;
+    const round=Math.floor(p/pool.length);return shuffled(pool,FUSER+round*7919+k.length*104729,k+pool.length)[p%pool.length]}
   return null}
 /* عدّاد اليوم */
 function fDay(k,n){const d=ls.get('yawmi:fday',{});const t=todayKey();if(d.k!==t){d.k=t;d.n=0;d.q=0}if(k==='q')d.q+=n;else d.n+=n;ls.set('yawmi:fday',d)}
@@ -5984,13 +6226,13 @@ function fCard(x){const sv=fSaved().has(x.id);
   return`<article class="fpost k-${x.k}" data-fid="${x.id}"><header>${I(x.ic)}<span>${esc(x.lab)}</span>${x.t?`<small>${esc(x.t)}</small>`:''}</header>
   <p class="fb${x.k==='q'?' qr':''}">${esc(x.b)}${x.k==='q'?` <span class="qn">﴿${arN(x.end)}﴾</span>`:''}</p>
   ${x.n?`<p class="fn">يُقال ${x.n} مرات</p>`:''}${x.s?`<cite>${x.k==='q'?`نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>`:esc(x.s)}</cite>`:''}
-  <footer><button type="button" class="fbtn${sv?' on':''}" data-fsave aria-label="${sv?'إزالة من المحفوظات':'احفظ'}" aria-pressed="${sv}">${I('heart')}</button><button type="button" class="fbtn" data-fshare aria-label="شارك">${I('share')}</button><button type="button" class="fbtn" data-fcopy aria-label="انسخ">${I('copy')}</button>${x.go?`<button type="button" class="fmore" data-go="${x.go}">المزيد</button>`:''}</footer></article>`}
+  <footer><button type="button" class="fbtn${sv?' on':''}" data-fsave aria-label="${sv?'إزالة من المحفوظات':'احفظ'}" aria-pressed="${sv}">${I('heart')}</button><button type="button" class="fbtn" data-fshare aria-label="شارك">${I('share')}</button><button type="button" class="fbtn" data-fcopy aria-label="انسخ">${I('copy')}</button>${x.url?`<a class="fmore" href="${x.url}" target="_blank" rel="noopener">الفتوى كاملة</a>`:x.go?`<button type="button" class="fmore" data-go="${x.go}">المزيد</button>`:''}</footer></article>`}
 /* استراحة صحية كل 40 منشوراً: ضد التصفّح المؤذي */
 function fBreak(){const m=Math.max(1,Math.round((Date.now()-FEED.t0)/6e4));
   return`<article class="fpost fbreak"><header>${I('clock')}<span>استراحة قصيرة</span></header><p class="fb">صار لك ${m.toLocaleString('ar-u-nu-'+NUL())} دقيقة بالفتلة. قوم اشرب كاسة مي، أو امشِ دقيقتين، أو ارجع لهدفك اليوم. الفتلة باقية.</p><footer><button type="button" class="fmore" data-go="today">ارجع ليومي</button><button type="button" class="fmore" data-fgoon>كمّل</button></footer></article>`}
 const FCACHE={};
 function feedMore(n){const L=$('#fatlaL');if(!L||FEED.cat==='saved')return;let h='';
-  for(let i=0;i<n;i++){const x=feedNext();if(!x)break;FCACHE[x.id]=x;h+=fCard(x);FEED.shown++;if(x.k!=='q')fDay('n',1);if(FEED.shown%40===0)h+=fBreak()}
+  for(let i=0;i<n;i++){const x=feedNext();if(!x)break;FCACHE[x.id]=x;h+=fCard(x);FEED.shown++;if(x.k!=='q')fDay('n',1);if(FEED.shown%40===0)h+=fBreak()}fSaveP();
   L.insertAdjacentHTML('beforeend',h);const c=$('#fatlaC');if(c)c.textContent=fDayTxt()}
 function findPost(id){const P=feedPools();for(const k in P){const x=P[k].find(p=>p.id===id);if(x)return x}
   if(id[0]==='q'&&FEED.Q){const i=+id.slice(1),q=FEED.Q[i];if(q)return{id,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[q[0]-1]+' · الآية '+arN(q[1]),b:q[2],end:q[1],s:FEED_SRC_Q}}return null}
@@ -6000,11 +6242,11 @@ function renderFatla(){const v=$('#v-fatla');if(!v)return;FEED.t0=FEED.t0||Date.
   <div class="fcats" role="tablist">${FCATS.map(([k,n,i])=>`<button type="button" role="tab" data-fcat="${k}" class="${FEED.cat===k?'on':''}" aria-selected="${FEED.cat===k}">${I(i)}<span>${n}</span></button>`).join('')}</div>
   ${FEED.cat==='quran'||FEED.cat==='all'?`<p class="fq" id="fatlaQ"><span>${qWhere()}</span><button type="button" class="fmore" data-fqreset>من البداية</button></p>`:''}
   <div id="fatlaL" class="feedl"></div><div id="fatlaS" class="feeds" aria-hidden="true"></div></div>`;
-  FEED.n=0;FEED.ptr={};FEED.shown=0;
+  FEED.shown=0;
   if(FEED.cat==='saved'){const ids=[...fSaved()].reverse(),L=$('#fatlaL');
     const show=()=>{L.innerHTML=ids.map(id=>FCACHE[id]||findPost(id)).filter(Boolean).map(fCard).join('')||'<p class="note fempty">لم تحفظ شيئاً بعد. اضغط على القلب في أي منشور.</p>'};
     if(ids.some(id=>id[0]==='q'))loadQ().then(show);else show();return}
-  loadQ().then(()=>{const q=$('#fatlaQ span');if(q)q.textContent=qWhere();feedMore(12);fObserve()})}
+  Promise.all([loadQ(),typeof loadBZ==='function'?loadBZ().then(d=>{if(d&&!feedPools().faith.length)FEED.pools=null}):0]).then(()=>{const q=$('#fatlaQ span');if(q)q.textContent=qWhere();feedMore(12);fObserve()})}
 let FIO=null;function fObserve(){const s=$('#fatlaS');if(!s)return;if(FIO)FIO.disconnect();
   FIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&$('#v-fatla.on'))feedMore(8)},{rootMargin:'900px 0px'});FIO.observe(s)}
 /* لمحة في آخر الرئيسية: ثلاثة منشورات اليوم وزر للفتلة */
@@ -6115,6 +6357,9 @@ addEventListener('keydown',e=>{const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)
   if(k==='?'){e.preventDefault();openSheet('keys');return}
   if(SH)return;const m={f:'F',m:'M',n:'N',s:'S','ف':'F','ة':'M','ى':'N','س':'S'}[k.toLowerCase()];if(m){const x=KEYS.find(z=>z[0]===m);if(x){e.preventDefault();x[2]()}}});
 function drawKeys(B){$('#shT').textContent='اختصارات لوحة المفاتيح';B.innerHTML=`<div class="keys">${KEYS.map(([k,t])=>`<div><kbd>${k}</kbd><span>${t}</span></div>`).join('')}</div><p class="note">تعمل الاختصارات على الكمبيوتر حين لا تكتب في حقل نصي.</p>`}
+
+/* فتلة في الشريط الجانبي للكمبيوتر بعد الأقسام الخمسة */
+{const tb=$('.tabbar');if(tb&&!tb.querySelector('.dfatla')){const b=document.createElement('button');b.type='button';b.className='dfatla';b.dataset.go='fatla';b.innerHTML=I('sparkles')+'<span>فتلة</span>';const more=tb.querySelector('[data-tab=more]');(more||tb.lastChild).after(b)}}
 
 }
 </script>

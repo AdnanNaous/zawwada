@@ -3,14 +3,16 @@
    كل المحتوى من مصادر موثّقة داخل التطبيق، والقرآن من مشروع تنزيل (tanzil.net) بنصه دون أي تعديل. */
 const FEED={pools:null,Q:null,qLoad:null,n:0,seed:0,ptr:{},saved:null,cat:'all',shown:0,t0:0};
 const FEED_SRC_Q='نص القرآن: مشروع تنزيل (tanzil.net) · Creative Commons Attribution 3.0';
-const FCATS=[['all','الكل','sparkles'],['quran','القرآن','quran'],['dhikr','أذكار','beads'],['health','صحة ونوم','activity'],['food','تغذية','utensils'],['fit','تمرين','dumbbell'],['mind','عقل وتعلّم','brain'],['life','حياة وعمل','compass'],['mot','تحفيز','flame'],['saved','المحفوظة','heart']];
+const FCATS=[['all','الكل','sparkles'],['quran','القرآن','quran'],['dhikr','أذكار','beads'],['health','صحة ونوم','activity'],['food','تغذية','utensils'],['fit','تمرين','dumbbell'],['mind','عقل وتعلّم','brain'],['life','حياة وعمل','compass'],['mot','تحفيز','flame'],['faith','فتاوى','book'],['med','طب','aid'],['tech','تقنية','code'],['eng','هندسة','zap'],['saved','المحفوظة','heart']];
 const WTOP={sleep:'health',mind:'health',aid:'health',food:'food',fit:'fit',brain:'mind',habit:'mind',tech:'mind',sci:'mind',money:'life',work:'life'};
 const arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function fSaved(){if(!FEED.saved)FEED.saved=new Set(ls.get('yawmi:fsave',[]));return FEED.saved}
 function fSave(){ls.set('yawmi:fsave',[...fSaved()].slice(-800))}
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296}}
 const _shc={};function shuffled(a,seed,key){const ck=key+'|'+seed;if(_shc[ck])return _shc[ck];const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return _shc[ck]=b}
-function feedPools(){if(FEED.pools)return FEED.pools;const P={dhikr:[],health:[],food:[],fit:[],mind:[],life:[],mot:[]};
+function feedPools(){if(FEED.pools)return FEED.pools;const P={dhikr:[],health:[],food:[],fit:[],mind:[],life:[],mot:[],faith:[],med:[],tech:[],eng:[]};
+  try{[['med','طب','aid'],['tech','تقنية','code'],['eng','هندسة','zap']].forEach(([k,lab,ic])=>FX[k].forEach((x,i)=>P[k].push({id:'x'+k[0]+i,k,lab,ic,t:x[0],b:x[1],s:x[2]})))}catch(e){}
+  try{if(BZ)BZ.forEach(x=>{const a=x.a.length>420?x.a.slice(0,400).replace(/\s\S*$/,'')+'…':x.a;P.faith.push({id:'bz'+x.id,k:'fatwa',lab:'فتوى ابن باز',ic:'book',t:x.t,b:'س: '+x.q+'\n\nج: '+a,s:'موقع سماحة الشيخ ابن باز',url:x.u})})}catch(e){}
   try{HISN.forEach(c=>(c[2]||[]).forEach((d,i)=>{const b=String(d[0]||'').trim();if(b.length>8)P.dhikr.push({id:'h'+c[0]+'.'+i,k:'dhikr',lab:'ذكر',ic:'beads',t:c[1],b,n:d[1]>1?d[1]:0,s:'حصن المسلم',go:'hisn'})}))}catch(e){}
   try{WIKI.forEach((w,wi)=>{const cat=(WCAT[w[0]]||[])[1]||'معلومة',tp=WTOP[w[0]]||'mind';w[3].split('\n').map(x=>x.replace(/^[-•]\s*/,'').trim()).filter(x=>x.length>40).forEach((l,li)=>P[tp].push({id:'w'+wi+'.'+li,k:'fact',lab:cat,ic:'bulb',t:w[1],b:l,s:w[2],go:'wiki'}))})}catch(e){}
   try{document.querySelectorAll('#v-guide details').forEach((d,di)=>{const sm=d.querySelector('summary'),t=sm?sm.textContent.replace(/^[\d٠-٩]+\.\s*/,'').trim():'';d.querySelectorAll('li').forEach((li,i)=>{const b=li.textContent.trim().replace(/\s+/g,' ');if(b.length>30)P.life.push({id:'g'+di+'.'+i,k:'tip',lab:'دليل الحياة',ic:'compass',t,b,go:'guide'})})})}catch(e){}
@@ -27,13 +29,15 @@ const qPos=()=>(+ls.get('yawmi:fq',0)||0);
 function nextQ(){const Q=FEED.Q;if(!Q)return null;let i=qPos()%Q.length;const s=Q[i][0],a0=Q[i][1];let b=Q[i][2],a1=a0,j=i+1;
   while(j<Q.length&&Q[j][0]===s&&b.length<140&&j-i<4){b+=' ﴿'+arN(Q[j-1][1])+'﴾ '+Q[j][2];a1=Q[j][1];j++}
   ls.set('yawmi:fq',j%Q.length);fDay('q',j-i);return{id:'q'+i,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[s-1]+' · '+(a1>a0?'الآيات '+arN(a0)+'–'+arN(a1):'الآية '+arN(a0)),b,end:a1,s:FEED_SRC_Q}}
-const FPAT=['quran','mind','dhikr','health','quran','fit','life','food','quran','dhikr','mot','health','life','mind'];
-function feedNext(){const P=feedPools();if(!FEED.seed)FEED.seed=Math.floor(Date.now()/864e5)*7919;
-  const pat=FEED.cat==='all'?FPAT:[FEED.cat];
-  for(let tries=0;tries<pat.length+1;tries++){const k=pat[FEED.n++%pat.length];
+const FW={quran:3,dhikr:2,health:2,mind:2,fit:1.5,life:1.5,food:1,mot:1,faith:1.5,med:1.5,tech:1.5,eng:1};
+const FUSER=(()=>{let v=+ls.get('yawmi:fuser',0);if(!v){v=1+Math.floor(Math.random()*2e9);ls.set('yawmi:fuser',v)}return v})();
+const FPTR=ls.get('yawmi:fptr',{})||{};let FN=+ls.get('yawmi:fn',0)||0;const fSaveP=()=>{ls.set('yawmi:fptr',FPTR);ls.set('yawmi:fn',FN)};
+function feedNext(){const P=feedPools();
+  const pickK=()=>{if(FEED.cat!=='all')return FEED.cat;const r=rng(FUSER+FN*2654435761)();const ks=Object.keys(FW).filter(k=>k==='quran'||(P[k]&&P[k].length));const tot=ks.reduce((a,k)=>a+FW[k],0);let x=r*tot;for(const k of ks){x-=FW[k];if(x<=0)return k}return ks[0]};
+  for(let tries=0;tries<6;tries++){const k=pickK();FN++;
     if(k==='quran'){const q=nextQ();if(q)return q;continue}
-    const pool=P[k];if(!pool||!pool.length)continue;const p=FEED.ptr[k]=(FEED.ptr[k]||0);FEED.ptr[k]++;
-    const round=Math.floor(p/pool.length);return shuffled(pool,FEED.seed+round*31+k.length*101,k)[p%pool.length]}
+    const pool=P[k];if(!pool||!pool.length)continue;const p=FPTR[k]=(FPTR[k]||0);FPTR[k]++;
+    const round=Math.floor(p/pool.length);return shuffled(pool,FUSER+round*7919+k.length*104729,k+pool.length)[p%pool.length]}
   return null}
 /* عدّاد اليوم */
 function fDay(k,n){const d=ls.get('yawmi:fday',{});const t=todayKey();if(d.k!==t){d.k=t;d.n=0;d.q=0}if(k==='q')d.q+=n;else d.n+=n;ls.set('yawmi:fday',d)}
@@ -43,13 +47,13 @@ function fCard(x){const sv=fSaved().has(x.id);
   return`<article class="fpost k-${x.k}" data-fid="${x.id}"><header>${I(x.ic)}<span>${esc(x.lab)}</span>${x.t?`<small>${esc(x.t)}</small>`:''}</header>
   <p class="fb${x.k==='q'?' qr':''}">${esc(x.b)}${x.k==='q'?` <span class="qn">﴿${arN(x.end)}﴾</span>`:''}</p>
   ${x.n?`<p class="fn">يُقال ${x.n} مرات</p>`:''}${x.s?`<cite>${x.k==='q'?`نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>`:esc(x.s)}</cite>`:''}
-  <footer><button type="button" class="fbtn${sv?' on':''}" data-fsave aria-label="${sv?'إزالة من المحفوظات':'احفظ'}" aria-pressed="${sv}">${I('heart')}</button><button type="button" class="fbtn" data-fshare aria-label="شارك">${I('share')}</button><button type="button" class="fbtn" data-fcopy aria-label="انسخ">${I('copy')}</button>${x.go?`<button type="button" class="fmore" data-go="${x.go}">المزيد</button>`:''}</footer></article>`}
+  <footer><button type="button" class="fbtn${sv?' on':''}" data-fsave aria-label="${sv?'إزالة من المحفوظات':'احفظ'}" aria-pressed="${sv}">${I('heart')}</button><button type="button" class="fbtn" data-fshare aria-label="شارك">${I('share')}</button><button type="button" class="fbtn" data-fcopy aria-label="انسخ">${I('copy')}</button>${x.url?`<a class="fmore" href="${x.url}" target="_blank" rel="noopener">الفتوى كاملة</a>`:x.go?`<button type="button" class="fmore" data-go="${x.go}">المزيد</button>`:''}</footer></article>`}
 /* استراحة صحية كل 40 منشوراً: ضد التصفّح المؤذي */
 function fBreak(){const m=Math.max(1,Math.round((Date.now()-FEED.t0)/6e4));
   return`<article class="fpost fbreak"><header>${I('clock')}<span>استراحة قصيرة</span></header><p class="fb">صار لك ${m.toLocaleString('ar-u-nu-'+NUL())} دقيقة بالفتلة. قوم اشرب كاسة مي، أو امشِ دقيقتين، أو ارجع لهدفك اليوم. الفتلة باقية.</p><footer><button type="button" class="fmore" data-go="today">ارجع ليومي</button><button type="button" class="fmore" data-fgoon>كمّل</button></footer></article>`}
 const FCACHE={};
 function feedMore(n){const L=$('#fatlaL');if(!L||FEED.cat==='saved')return;let h='';
-  for(let i=0;i<n;i++){const x=feedNext();if(!x)break;FCACHE[x.id]=x;h+=fCard(x);FEED.shown++;if(x.k!=='q')fDay('n',1);if(FEED.shown%40===0)h+=fBreak()}
+  for(let i=0;i<n;i++){const x=feedNext();if(!x)break;FCACHE[x.id]=x;h+=fCard(x);FEED.shown++;if(x.k!=='q')fDay('n',1);if(FEED.shown%40===0)h+=fBreak()}fSaveP();
   L.insertAdjacentHTML('beforeend',h);const c=$('#fatlaC');if(c)c.textContent=fDayTxt()}
 function findPost(id){const P=feedPools();for(const k in P){const x=P[k].find(p=>p.id===id);if(x)return x}
   if(id[0]==='q'&&FEED.Q){const i=+id.slice(1),q=FEED.Q[i];if(q)return{id,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[q[0]-1]+' · الآية '+arN(q[1]),b:q[2],end:q[1],s:FEED_SRC_Q}}return null}
@@ -59,11 +63,11 @@ function renderFatla(){const v=$('#v-fatla');if(!v)return;FEED.t0=FEED.t0||Date.
   <div class="fcats" role="tablist">${FCATS.map(([k,n,i])=>`<button type="button" role="tab" data-fcat="${k}" class="${FEED.cat===k?'on':''}" aria-selected="${FEED.cat===k}">${I(i)}<span>${n}</span></button>`).join('')}</div>
   ${FEED.cat==='quran'||FEED.cat==='all'?`<p class="fq" id="fatlaQ"><span>${qWhere()}</span><button type="button" class="fmore" data-fqreset>من البداية</button></p>`:''}
   <div id="fatlaL" class="feedl"></div><div id="fatlaS" class="feeds" aria-hidden="true"></div></div>`;
-  FEED.n=0;FEED.ptr={};FEED.shown=0;
+  FEED.shown=0;
   if(FEED.cat==='saved'){const ids=[...fSaved()].reverse(),L=$('#fatlaL');
     const show=()=>{L.innerHTML=ids.map(id=>FCACHE[id]||findPost(id)).filter(Boolean).map(fCard).join('')||'<p class="note fempty">لم تحفظ شيئاً بعد. اضغط على القلب في أي منشور.</p>'};
     if(ids.some(id=>id[0]==='q'))loadQ().then(show);else show();return}
-  loadQ().then(()=>{const q=$('#fatlaQ span');if(q)q.textContent=qWhere();feedMore(12);fObserve()})}
+  Promise.all([loadQ(),typeof loadBZ==='function'?loadBZ().then(d=>{if(d&&!feedPools().faith.length)FEED.pools=null}):0]).then(()=>{const q=$('#fatlaQ span');if(q)q.textContent=qWhere();feedMore(12);fObserve()})}
 let FIO=null;function fObserve(){const s=$('#fatlaS');if(!s)return;if(FIO)FIO.disconnect();
   FIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&$('#v-fatla.on'))feedMore(8)},{rootMargin:'900px 0px'});FIO.observe(s)}
 /* لمحة في آخر الرئيسية: ثلاثة منشورات اليوم وزر للفتلة */

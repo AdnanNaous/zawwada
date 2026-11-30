@@ -481,3 +481,110 @@ html.pc-ltr .exhd .ext .en{text-align:left}
 .bzi[open] summary{border-bottom:1px solid var(--hair)}
 .bzb{padding:12px 16px 16px;line-height:1.95;font-size:15.5px}
 .bzb p{margin:0 0 10px}.bzq{color:var(--t2)}.bza b,.bzq b{color:var(--c-dhikr)}
+/* مخطط الذكاء الاصطناعي */
+.aiplan h3{margin:0 0 10px}
+.aisteps{list-style:none;counter-reset:s;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.aisteps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:2px 10px;line-height:1.6}
+.aisteps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--c-study) 15%,transparent);color:var(--c-study);font-weight:700;font-size:13px}
+.aisteps b{font-size:14.5px}.aisteps span{font-size:13px;color:var(--t3)}
+.aiext{margin-bottom:10px}
+#aiPaste{width:100%;min-height:96px;border-radius:14px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);padding:10px 12px;font:inherit;font-size:14px;resize:vertical}
+.aievery{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13.5px;color:var(--t2)}
+.aion{display:flex;align-items:center;gap:6px;color:var(--c-health)!important}
+.fpost.k-med{--fc:#c2504a}.fpost.k-tech{--fc:var(--c-study)}.fpost.k-eng{--fc:var(--c-steps)}.fpost.k-fatwa{--fc:var(--c-dhikr)}
+html.dark .fpost.k-med{--fc:#e07c76}
+.hpanes{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hpanes [data-hpn=fatla]{color:var(--c-quran)}
+.tabbar .dfatla{display:none}
+@media (min-width:1024px){.tabbar .dfatla{display:flex;align-items:center;gap:var(--sp3,12px);width:100%;min-height:42px;padding:0 var(--sp3,12px);border:0;border-radius:var(--r1,10px);background:color-mix(in srgb,var(--c-quran) 12%,transparent);color:var(--c-quran);font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+  .tabbar .dfatla .ic{width:19px;height:19px}#v-fatla.on~* .dfatla{}}
+
+/* ===== الاحتفال والإنجازات: وهج ولمعة ===== */
+#cele.epic{background:radial-gradient(60% 50% at 50% 45%,color-mix(in srgb,var(--c-ach) 30%,transparent),rgba(0,0,0,.55))!important;backdrop-filter:blur(6px)}
+#cele.epic .cbox{position:relative;overflow:hidden;padding:30px 28px 24px!important;border-radius:28px!important;min-width:260px;text-align:center;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c-ach) 22%,var(--bg1)),var(--bg1))!important;border:1px solid color-mix(in srgb,var(--c-ach) 45%,transparent)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset,0 30px 80px -20px color-mix(in srgb,var(--c-ach) 55%,transparent);animation:epicIn .7s cubic-bezier(.2,1.4,.4,1) both}
+#cele.epic .cbox::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);animation:shine 1.6s .4s ease both;pointer-events:none}
+#cele.epic .cbox svg{width:96px!important;height:96px!important;filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--c-ach) 60%,transparent));animation:medalPop .9s .15s cubic-bezier(.2,1.6,.4,1) both}
+#cele.epic .cbox b{font-size:22px!important;display:block;margin-top:10px}
+#cele .ctag{display:inline-block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--c-ach);background:color-mix(in srgb,var(--c-ach) 16%,transparent);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+@keyframes epicIn{from{transform:scale(.6) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes medalPop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+@keyframes shine{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
+/* شارة النار والمستوى: أكبر وأوضح */
+#v-today .fire,#v-today .lvl{min-height:34px!important;padding:0 12px!important;border-radius:999px!important;font-weight:700}
+#v-today .fire{background:color-mix(in srgb,var(--c-ach) 16%,transparent)!important;color:var(--c-ach)!important}
+#v-today .lvl{background:color-mix(in srgb,var(--c-study) 14%,transparent)!important;color:var(--c-study)!important}
+#v-stats .glass:first-child{background:linear-gradient(150deg,color-mix(in srgb,var(--c-ach) 18%,var(--s1)),var(--s1) 70%)!important;border:1px solid color-mix(in srgb,var(--c-ach) 30%,var(--hair))!important}
+#v-stats .glass:first-child svg{filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--c-ach) 50%,transparent))}
+
+/* ============ هوية زوّادة: نحاسي دمشقي + نجمة ثمانية + فصل واضح ============ */
+:root{--brand:#9a6a2c;--brand-soft:color-mix(in srgb,var(--brand) 13%,transparent);--ease8:cubic-bezier(.16,1,.3,1)}
+html.dark{--brand:#d4a45c}
+/* لا حواف خضراء */
+#v-today .glass.hero{background:linear-gradient(165deg,color-mix(in srgb,var(--brand) 9%,var(--s1)),var(--s1) 55%)!important;border:1px solid var(--hair)!important}
+#v-today .glass.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--brand) 60%,transparent),transparent);pointer-events:none}
+#v-today .glass.hero>.ploc{color:var(--brand)!important}
+#v-today .glass.hero .prs button.nx::before{box-shadow:inset 0 0 0 2px var(--brand),0 0 0 4px var(--s1)!important}
+#v-today .glass.hero .prs button.nx small{color:var(--brand)!important}
+#v-today .glass.hero .prs .prnow{background:var(--brand)!important}
+.hpanes button.on,.gpanes button.on,.ftabs button.on{background:var(--brand-soft)!important;color:var(--brand)!important}
+.fcnt{color:var(--brand)!important;background:var(--brand-soft)!important}
+/* صحة: شريط واحد، ونُخفي شريط «الرياضة | الأكل» القديم */
+#v-gym>.subnav,#v-food>.subnav{display:none!important}
+.gpanes{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#fPanes{max-width:760px;margin:0 auto 16px}
+/* التبويبات: مؤشر سفلي نحاسي بدل الكتل */
+.gpanes button{position:relative}
+.gpanes button.on::after{content:"";position:absolute;bottom:4px;left:50%;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--brand)}
+/* عناوين الأقسام بعلامة النجمة الثمانية */
+.glass.card>h3,.sttl,.feed .fhd h2,#v-fatla .fhd h2,.yqh,.aiplan h3{position:relative;padding-inline-start:22px!important}
+.glass.card>h3::before,.sttl::before,.feed .fhd h2::before,#v-fatla .fhd h2::before,.yqh::before,.aiplan h3::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--brand);-webkit-mask:var(--orn-rose) center/contain no-repeat;mask:var(--orn-rose) center/contain no-repeat}
+#v-fatla .fhd h2,.feed .fhd h2{padding-inline-start:30px!important}#v-fatla .fhd h2::before,.feed .fhd h2::before{width:22px;height:22px;margin-top:-11px}
+/* بطاقات بحدود واضحة وزاوية هندسية */
+.glass.card{position:relative;border-radius:22px!important;border:1px solid var(--hair)!important;background:var(--s1)!important;padding:18px!important;margin-bottom:16px!important;overflow:hidden}
+.glass.card::after{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:150px;height:150px;background:var(--brand);opacity:.045;-webkit-mask:var(--orn-rose) center/contain no-repeat;mask:var(--orn-rose) center/contain no-repeat;pointer-events:none}
+#v-today .glass.card:has(#hub)::after{display:none}
+/* فواصل بين الأقسام */
+.view>.gpanes,.view>.hpanes{border-bottom:0}
+.view.on{animation:none}
+/* الشعار في الأعلى أكبر وأوضح */
+.top .brand .zlogo img,.top .zlogo img{height:1.45em!important}
+/* ============ الكمبيوتر: أثقل وأوسع وأوضح ============ */
+@media (min-width:1024px){
+  html{font-size:16.5px}
+  body{font-size:16px}
+  .tabbar{padding:22px 16px!important;background:color-mix(in srgb,var(--bg1) 92%,#000)!important}
+  .tabbar .zlogo.rail{font-size:34px!important;margin-bottom:26px!important}
+  .tabbar>button{min-height:46px!important;font-size:15px!important;border-radius:12px!important}
+  .tabbar>button[aria-selected=true]{background:var(--brand-soft)!important;color:var(--brand)!important}
+  .tabbar>button[aria-selected=true] svg{stroke:var(--brand)!important}
+  .glass.card{padding:24px!important;border-radius:24px!important}
+  .glass.card>h3{font-size:19px!important}
+  #greet h1{font-size:40px!important}
+  .gpanes,.hpanes,.ftabs,#fPanes{max-width:1120px!important}
+  #v-gym>.grid2,.bzbox,#v-fatla .fatla{max-width:1120px!important}
+  #v-gym>.grid2{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+  #v-gym>.grid2>div{display:block!important}
+  #v-gym[data-pane=lib]>.grid2,#v-gym[data-pane=body]>.grid2{grid-template-columns:1fr}
+  .gpanes button{min-height:48px!important;font-size:15px!important}
+  .fpost{padding:20px 24px 12px}
+  .fpost .fb{font-size:17px}
+  .fpost .fb.qr{font-size:24px}
+  #v-fatla .feedl{grid-template-columns:1fr 1fr;align-items:start}
+}
+/* توحيد: لون العلامة في كل ما هو «مختار» */
+.tabbar>button[aria-selected=true]{color:var(--brand)!important}
+.tabbar>button[data-tab][aria-selected=true] svg{stroke:var(--brand)!important}
+.tabbar .dfatla{background:var(--brand-soft)!important;color:var(--brand)!important}
+.hpanes [data-hpn=fatla]{color:var(--brand)!important}
+.ycard{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 12%,var(--s1)),var(--s1) 70%)!important}
+.ycard::after{background:var(--brand)!important}.ycard .yw,.ynow small,.yqh small{color:var(--brand)!important}
+.ynow{background:color-mix(in srgb,var(--brand) 9%,var(--s1))!important}.ylist li.on{background:var(--brand-soft)!important}.ylist li.on::marker{color:var(--brand)!important}
+.mfatla{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--s1)),var(--s1))!important}.mfatla .mfi{color:var(--brand)!important}
+.mhero{background:radial-gradient(120% 120% at 85% 0%,#5a4527 0%,#2e2518 55%,#1d1810 100%)!important}
+.mopen{color:#2e2518!important}
+.aion{color:var(--brand)!important}
+#v-today .hubm{gap:12px!important}
+@media (min-width:1024px){#v-today .hubm .hubt{min-height:104px!important}}
