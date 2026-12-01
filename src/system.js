@@ -22,7 +22,7 @@ function renderLife(){const B=$('#lifeB');if(!B)return;const nm=nowM(),A=k=>{try
   if(LIFEP==='plan'){const rs=(typeof reminders==='function'?reminders():[]).filter(r=>r.on).length,it=build().it,st=it.filter(x=>x.ty==='study'),sd=st.filter(x=>S.done.includes(x.id)).length;
     B.innerHTML=`<h3 class="sttl">نظّم يومك</h3><div class="lgrp">
     ${ROW('data-sheet="journal"','note','دفتر اليوم',S.j&&S.j.rate?'مكتوب اليوم':'خطتك وما أنجزته وتقييم يومك',!!(S.j&&S.j.rate))}
-    ${ROW('data-hub="study"','cal','الدراسة',st.length?sd+' من '+st.length+' جلسات':'لا جلسات اليوم',st.length&&sd===st.length)}
+    ${ROW('data-hub="study"','timer','جلسة تركيز',((S.focus||[]).reduce((a,x)=>a+x.m,0)||0)+' دقيقة اليوم'+(st.length?' · '+sd+' من '+st.length+' بجدولك':''),false)}
     ${ROW('data-sheet="alarms"','bell','المنبّهات والتنبيهات',rs+' منبّه مفعّل',false)}
     ${ROW('data-sheet="work"','user','عملي',G.job&&G.job.on?'دوامك مرتّب في يومك':'أضف دوامك عندما تتوظّف',false)}
     </div>`;return}

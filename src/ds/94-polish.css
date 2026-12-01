@@ -102,3 +102,22 @@ html:not(.dark) .fcats button:not(.on){color:color-mix(in srgb,currentColor 70%,
 @media (max-width:420px){#fPanes>button svg,#fPanes>button .ic{display:none!important}}
 /* شارة الذكر فوق التبويبات العائمة وما تغطي المحتوى */
 @media (max-width:1023.98px){#edge{bottom:calc(var(--dock-h,62px) + 78px + env(safe-area-inset-bottom))!important}}
+/* جلسة تركيز */
+.fo-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.fo-sub button{display:grid;gap:2px;text-align:start;padding:12px;border-radius:16px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font:inherit;cursor:pointer}
+.fo-sub button.on{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.fo-sub b{font-size:14.5px}.fo-sub small{font-size:12px;color:var(--t3)}
+.fo-dur{display:flex;gap:6px;margin:0 0 12px}.fo-dur button{flex:1;min-height:42px}
+.fo-run{display:grid;justify-items:center;gap:6px;padding:22px;border-radius:22px;background:var(--brand-soft);margin-bottom:12px}
+.fo-run b{font-size:58px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--brand)}
+.fo-stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.fo-stat span{display:grid;justify-items:center;padding:12px;border-radius:16px;background:var(--s1);border:1px solid var(--hair)}
+.fo-stat b{font-size:24px}.fo-stat small{font-size:12px;color:var(--t3)}
+.fo-add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+.fo-add input[type=date]{min-height:42px;border-radius:12px;border:1px solid var(--hair2);background:var(--s1);color:var(--t1);padding:0 8px;font:inherit;max-width:150px}
+.fo-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.fo-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--s1);border:1px solid var(--hair)}
+.fo-list li b{flex:1}.fo-list small{color:var(--t3);font-size:12px}
+.fo-list .mdel svg{rotate:45deg}
+@media (max-width:420px){.fo-add{grid-template-columns:1fr 1fr}.fo-add input#foN{grid-column:1/-1}}
+.fo-list .mdel svg{transform:rotate(45deg)}

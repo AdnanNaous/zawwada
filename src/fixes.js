@@ -69,7 +69,7 @@ try{navigator.storage&&navigator.storage.persisted&&navigator.storage.persisted(
 const DRK='yawmi:drafts';
 const drafts=()=>{try{return JSON.parse(localStorage.getItem(DRK)||'{}')}catch(e){return{}}};
 const setDrafts=d=>{try{localStorage.setItem(DRK,JSON.stringify(d))}catch(e){}};
-const draftable=el=>el&&el.id&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|)$/.test(el.type||'')))&&!/^(mQ|libQ|fSearch|nsearch|cmdq|ckq)$/i.test(el.id)&&!el.closest('#pwbox');
+const draftable=el=>el&&el.id&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|)$/.test(el.type||'')))&&!/^(mQ|libQ|fSearch|nsearch|cmdq|ckq|foN|wCus)$/i.test(el.id)&&!el.closest('#pwbox');
 document.addEventListener('input',e=>{const el=e.target;if(!draftable(el))return;const d=drafts();if(el.value)d[el.id]={v:el.value,t:Date.now()};else delete d[el.id];setDrafts(d)},true);
 /* بعد الضغط على زر حفظ أو إرسال، نحذف مسودات ذلك القسم */
 document.addEventListener('click',e=>{const b=e.target.closest('button.pri,button[type=submit],#nAdd,#aiGo,#fAdd,#fbGo');if(!b)return;const box=b.closest('.sheet,.glass,.view,form')||document.body;
