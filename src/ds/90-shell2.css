@@ -158,3 +158,14 @@ html.pc-ltr .ntlink svg{rotate:0deg}
 html.dark .sheet .pill.tgl:not(.pri)::after{background:color-mix(in srgb,var(--t1) 70%,transparent)!important}
 .ntpk .pill.pri{background:var(--brand-soft)!important;color:var(--brand)!important;border-color:transparent!important}
 .ntpk .pill:not(.pri){opacity:.6;text-decoration:line-through}
+
+/* ===== بطاقات «وضعك» ===== */
+.rolec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rolec button{display:grid;gap:3px;align-content:start;text-align:start;padding:12px 12px 11px;min-height:72px;border-radius:16px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .2s var(--rise)}
+.rolec button:hover{background:var(--s2)}
+.rolec button:active{transform:scale(.97)}
+.rolec button b{font-size:14.5px;font-weight:600;line-height:1.5}
+.rolec button small{font-size:12px;line-height:1.55;color:var(--t3)}
+.rolec button.on{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.rolec button.on b{color:var(--brand)}
+@media (min-width:700px){.rolec{grid-template-columns:repeat(3,minmax(0,1fr))}}
