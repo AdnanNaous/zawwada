@@ -69,3 +69,12 @@
   .tabbar>button[data-tab=today]::after{top:50%!important;left:0!important;right:0!important;width:auto!important;height:44px!important;margin:-22px 0 0!important;border-radius:16px!important}
   .tabbar>button[data-tab=today][aria-selected=true] .hlogo{transform:translateY(-1px)!important}
 }
+/* أيقونة التطبيق بالنص */
+.tabbar>button[data-tab=today] .hicon{display:none}
+@media (max-width:1023.98px){
+  .tabbar>button[data-tab=today]::after{content:none!important}
+  .tabbar>button[data-tab=today] .hicon{display:block;width:44px;height:44px;border-radius:13px;object-fit:cover;
+    box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 0 0 1px rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.28);opacity:.88;transition:transform .3s var(--rise),opacity .2s,box-shadow .25s}
+  .tabbar>button[data-tab=today][aria-selected=true] .hicon{opacity:1;transform:scale(1.06);box-shadow:0 0 0 2px var(--brand),0 8px 20px rgba(0,0,0,.32)}
+  .tabbar>button[data-tab=today]:active .hicon{transform:scale(.94)}
+}

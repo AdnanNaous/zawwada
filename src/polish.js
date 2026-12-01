@@ -122,3 +122,5 @@ function exMatch(e,q){const h=fNorm(e.ar+' '+e.en+' '+(EXMUS[e.m]||'')+' '+(EXCA
   setInterval(()=>{const t=$('#spTools');if(t&&t!==obs){io.disconnect();io.observe(t);obs=t}
     const m=TL&&TL.tm,run=m&&m.run&&m.end>Date.now(),onGym=curView()==='gym';fab.hidden=!(run&&onGym&&!vis);
     if(!fab.hidden){const l=Math.max(0,m.end-Date.now());fab.innerHTML=I('timer')+'<b>'+Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0')+'</b><small>راحة</small>'}},250)}
+/* زر الرئيسية = أيقونة التطبيق نفسها */
+{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){const l=hb.querySelector('.hlogo');if(l)l.remove();if(!hb.querySelector('.hicon'))hb.insertAdjacentHTML('beforeend','<img class="hicon" src="icon-192.png" alt="" width="44" height="44" decoding="async">')}}

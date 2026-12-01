@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3RpImmC5ID3hVxktelG/iXWB4aKQuMzPK/2OQj01Xak='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TcRRhcQuZYVWYL5VuH/1mMQFzCPcOtpvY2yg58os4A0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3068,6 +3068,15 @@ html.dark .sheet .pill.tgl:not(.pri)::after{background:color-mix(in srgb,var(--t
   .tabbar>button[data-tab=today] .hlogo{font-size:22px!important;height:auto!important;padding:0!important;line-height:1.2!important;transform:translateY(-1px)!important}
   .tabbar>button[data-tab=today]::after{top:50%!important;left:0!important;right:0!important;width:auto!important;height:44px!important;margin:-22px 0 0!important;border-radius:16px!important}
   .tabbar>button[data-tab=today][aria-selected=true] .hlogo{transform:translateY(-1px)!important}
+}
+/* أيقونة التطبيق بالنص */
+.tabbar>button[data-tab=today] .hicon{display:none}
+@media (max-width:1023.98px){
+  .tabbar>button[data-tab=today]::after{content:none!important}
+  .tabbar>button[data-tab=today] .hicon{display:block;width:44px;height:44px;border-radius:13px;object-fit:cover;
+    box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 0 0 1px rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.28);opacity:.88;transition:transform .3s var(--rise),opacity .2s,box-shadow .25s}
+  .tabbar>button[data-tab=today][aria-selected=true] .hicon{opacity:1;transform:scale(1.06);box-shadow:0 0 0 2px var(--brand),0 8px 20px rgba(0,0,0,.32)}
+  .tabbar>button[data-tab=today]:active .hicon{transform:scale(.94)}
 }
 /* ===== صقل عام ===== */
 /* «فتلة»: رأس مرتّب بدون تداخل */
@@ -7738,6 +7747,8 @@ function exMatch(e,q){const h=fNorm(e.ar+' '+e.en+' '+(EXMUS[e.m]||'')+' '+(EXCA
   setInterval(()=>{const t=$('#spTools');if(t&&t!==obs){io.disconnect();io.observe(t);obs=t}
     const m=TL&&TL.tm,run=m&&m.run&&m.end>Date.now(),onGym=curView()==='gym';fab.hidden=!(run&&onGym&&!vis);
     if(!fab.hidden){const l=Math.max(0,m.end-Date.now());fab.innerHTML=I('timer')+'<b>'+Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0')+'</b><small>راحة</small>'}},250)}
+/* زر الرئيسية = أيقونة التطبيق نفسها */
+{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){const l=hb.querySelector('.hlogo');if(l)l.remove();if(!hb.querySelector('.hicon'))hb.insertAdjacentHTML('beforeend','<img class="hicon" src="icon-192.png" alt="" width="44" height="44" decoding="async">')}}
 
 }
 </script>
