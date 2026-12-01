@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UD6ADkwT39NlsG1eIoafSudCPgIX+0tyeyEc9FlzDO4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TnWLFj1GRgvBPpgM3lfLxYmSBhZdHgT9y+ULNFVKgEE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3118,6 +3118,25 @@ html.dark .sheet .pill.tgl:not(.pri)::after{background:color-mix(in srgb,var(--t
 .sptools .tsec{background:var(--s2)!important;color:var(--t1)!important;border:0!important}
 .sptools .tsec:disabled{opacity:.4}
 .sptools .tbig{border:0!important;box-shadow:none!important}
+@media (min-width:1024px){
+  html.pc-ltr #sbar .sbi,html.pc-ltr #sbar .sbtop{direction:ltr}
+  html.pc-ltr #sbar .sbi span{direction:rtl}
+  html.pc-ltr #sbar .sbi.on::before{inset-inline-start:auto;left:-12px;right:auto}
+  #sbar .sbst{display:grid;gap:4px;margin:10px 4px 6px;padding:12px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--hair)}
+  #sbar .sbclk{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  #sbar .sbclk small{font-size:12px;font-weight:600;color:var(--t3);margin-inline-start:4px}
+  #sbar .sbdt{font-size:12.5px;color:var(--t3)}
+  #sbar .sbnp{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:var(--brand)}
+  #sbar .sbnp svg{width:15px;height:15px;flex:none}
+  html.sb-mini #sbar .sbst{display:none}
+  /* عرض محتوى ثابت بكل الصفحات حتى ما تقفز الحواف */
+  main.wrap>.view{max-width:1180px!important;margin-inline:auto!important}
+  #v-today .greet .gask,#v-today .greet{max-width:860px;margin-inline:auto}
+}
+@media (min-width:1600px){main.wrap>.view{max-width:1320px!important}}
+.sptools .tbtns>*{box-sizing:border-box!important}
+@media (min-width:1024px){.sptop{grid-template-columns:minmax(0,1fr)!important}.sptop .sptools{position:static!important;grid-row:auto!important}
+  .sptools .tbtns{max-width:640px;margin-inline:auto}.sptools .ttabs{max-width:640px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -7548,6 +7567,12 @@ addEventListener('popstate',()=>{if(dayPop.classList.contains('on'))closeDayPop(
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')||SH)return;
   if(e.code==='BracketLeft'||e.code==='BracketRight'){const b=$(e.code==='BracketLeft'?'#prev':'#next');if(b){b.click();e.preventDefault()}}
   else if(e.code==='KeyW'){openSheet('water');e.preventDefault()}});
+/* ----- الكمبيوتر: ودجت حالة مثل أنظمة التشغيل أسفل القائمة ----- */
+function sbStatus(){const a=$('#sbar');if(!a||!DESKQ.matches)return;let w=a.querySelector('.sbst');if(!w){w=document.createElement('div');w.className='sbst';w.setAttribute('role','status');const f=a.querySelector('.sbfoot');if(f)f.before(w);else a.appendChild(w)}
+  const k=ksa(),t=String(k.h%12||12)+':'+String(k.mi).padStart(2,'0'),ap=k.h<12?'ص':'م',hd=(($('#hdate')||{}).textContent||'').split(' · ');let np='';try{np=nextPrayerLine()}catch(_){}
+  w.innerHTML=`<b class="sbclk">${t}<small>${ap}</small></b><span class="sbdt">${esc(hd[1]||hd[0]||'')}</span>${np?`<span class="sbnp">${I('mosque')}${esc(np)}</span>`:''}`}
+{const r=renderSb;renderSb=function(){r();sbStatus()}}
+setInterval(sbStatus,20000);setTimeout(sbStatus,500);
 
 }
 </script>

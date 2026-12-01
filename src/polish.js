@@ -61,3 +61,9 @@ addEventListener('popstate',()=>{if(dayPop.classList.contains('on'))closeDayPop(
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')||SH)return;
   if(e.code==='BracketLeft'||e.code==='BracketRight'){const b=$(e.code==='BracketLeft'?'#prev':'#next');if(b){b.click();e.preventDefault()}}
   else if(e.code==='KeyW'){openSheet('water');e.preventDefault()}});
+/* ----- الكمبيوتر: ودجت حالة مثل أنظمة التشغيل أسفل القائمة ----- */
+function sbStatus(){const a=$('#sbar');if(!a||!DESKQ.matches)return;let w=a.querySelector('.sbst');if(!w){w=document.createElement('div');w.className='sbst';w.setAttribute('role','status');const f=a.querySelector('.sbfoot');if(f)f.before(w);else a.appendChild(w)}
+  const k=ksa(),t=String(k.h%12||12)+':'+String(k.mi).padStart(2,'0'),ap=k.h<12?'ص':'م',hd=(($('#hdate')||{}).textContent||'').split(' · ');let np='';try{np=nextPrayerLine()}catch(_){}
+  w.innerHTML=`<b class="sbclk">${t}<small>${ap}</small></b><span class="sbdt">${esc(hd[1]||hd[0]||'')}</span>${np?`<span class="sbnp">${I('mosque')}${esc(np)}</span>`:''}`}
+{const r=renderSb;renderSb=function(){r();sbStatus()}}
+setInterval(sbStatus,20000);setTimeout(sbStatus,500);

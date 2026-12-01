@@ -54,3 +54,22 @@
 .sptools .tsec{background:var(--s2)!important;color:var(--t1)!important;border:0!important}
 .sptools .tsec:disabled{opacity:.4}
 .sptools .tbig{border:0!important;box-shadow:none!important}
+@media (min-width:1024px){
+  html.pc-ltr #sbar .sbi,html.pc-ltr #sbar .sbtop{direction:ltr}
+  html.pc-ltr #sbar .sbi span{direction:rtl}
+  html.pc-ltr #sbar .sbi.on::before{inset-inline-start:auto;left:-12px;right:auto}
+  #sbar .sbst{display:grid;gap:4px;margin:10px 4px 6px;padding:12px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--hair)}
+  #sbar .sbclk{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  #sbar .sbclk small{font-size:12px;font-weight:600;color:var(--t3);margin-inline-start:4px}
+  #sbar .sbdt{font-size:12.5px;color:var(--t3)}
+  #sbar .sbnp{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;font-weight:600;color:var(--brand)}
+  #sbar .sbnp svg{width:15px;height:15px;flex:none}
+  html.sb-mini #sbar .sbst{display:none}
+  /* عرض محتوى ثابت بكل الصفحات حتى ما تقفز الحواف */
+  main.wrap>.view{max-width:1180px!important;margin-inline:auto!important}
+  #v-today .greet .gask,#v-today .greet{max-width:860px;margin-inline:auto}
+}
+@media (min-width:1600px){main.wrap>.view{max-width:1320px!important}}
+.sptools .tbtns>*{box-sizing:border-box!important}
+@media (min-width:1024px){.sptop{grid-template-columns:minmax(0,1fr)!important}.sptop .sptools{position:static!important;grid-row:auto!important}
+  .sptools .tbtns{max-width:640px;margin-inline:auto}.sptools .ttabs{max-width:640px;margin-inline:auto}}
