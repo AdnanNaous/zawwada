@@ -67,3 +67,16 @@ function sbStatus(){const a=$('#sbar');if(!a||!DESKQ.matches)return;let w=a.quer
   w.innerHTML=`<b class="sbclk">${t}<small>${ap}</small></b><span class="sbdt">${esc(hd[1]||hd[0]||'')}</span>${np?`<span class="sbnp">${I('mosque')}${esc(np)}</span>`:''}`}
 {const r=renderSb;renderSb=function(){r();sbStatus()}}
 setInterval(sbStatus,20000);setTimeout(sbStatus,500);
+/* ----- أذكار الصباح والمساء: كل وقت بنصه الصحيح ----- */
+{const HR=/[\u064B-\u0652\u0670\u0640]/g,pl=t=>t.replace(HR,''),dz=w=>new RegExp([...w].map(c=>c===' '?'\\s+':c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\u064B-\\u0652\\u0670\\u0640]*').join(''),'g');
+  const SUB=[['أصبحنا','أَمْسَيْنَا'],['وأصبح الملك','وَأَمْسَى الْمُلْكُ'],['أصبحت','أَمْسَيْتُ'],['ما أصبح بي','مَا أَمْسَى بِي'],['هذا اليوم','هَذِهِ اللَّيْلَةِ'],['ما بعده','مَا بَعْدَهَا'],['ما فيه','مَا فِيهَا']];
+  const base=HC(27);if(base){const L=base[2],M=[],E=[];
+    for(const d of L){const t=String(d[0]),p=pl(t),onlyM=/إذا أصبح\)/.test(p)&&!/أمسى/.test(p),onlyE=/إذا أمسى\)/.test(p)&&!/أصبح/.test(p);
+      const segs=[...t.matchAll(/\[[^\]]*\]/g)],eSeg=segs.find(m=>/أمسى/.test(pl(m[0]))),core=t.replace(/\[[^\]]*\]/g,'').trim();
+      if(!onlyE)M.push([core,d[1]]);
+      if(onlyM)continue;
+      if(onlyE){E.push([core,d[1]]);continue}
+      let ev=core;if(eSeg){const inner=eSeg[0].slice(1,-1),c=inner.indexOf(':'),txt=(c>=0?inner.slice(c+1):inner).trim();if(txt&&!/(\.\.\.|…)\s*$/.test(txt)&&pl(txt).length>20){ev='(('+txt.replace(/^\(+|\)+\.?$/g,'').trim()+'))'+(core.match(/\)\)\s*(\(.*\))\s*$/)||['',''])[1]}}
+      if(ev===core){for(const[a,b]of SUB)ev=ev.replace(dz(a),b)}
+      E.push([ev,d[1]])}
+    HISN.push([9027,'أذكار الصباح',M],[9028,'أذكار المساء',E]);ADHKAR.morning.c=9027;ADHKAR.evening.c=9028;ADHKAR.evening.w='من بعد العصر حتى المغرب'}}
