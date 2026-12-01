@@ -26,23 +26,36 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
   loadGeo().then(G0=>{if(!G0)return;const r=hero.getBoundingClientRect(),W=Math.max(1,r.width),H=Math.max(1,r.height),dpr=Math.min(2,devicePixelRatio||1);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-    const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c';
-    const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),span=Math.max(5,W/58);/* عرض المنطقة بالدرجات */
-    const sc=W/(span*kx),cx=W*.36,cy=H*.5;/* موقعك على يسار البطاقة بعيداً عن النص */
-    const P=(lo,la)=>[cx+(lo-lng)*kx*sc,cy-(la-lat)*sc];
-    const vx0=lng-(cx/(kx*sc))-1,vx1=lng+((W-cx)/(kx*sc))+1,vy0=lat-((H-cy)/sc)-1,vy1=lat+(cy/sc)+1;
-    const mine=myCountry();
-    for(const g of G0.r){const b=g.bb;if(b[2]<vx0||b[0]>vx1||b[3]<vy0||b[1]>vy1)continue;const own=G0.c[g.fi]&&G0.c[g.fi][0]===mine;
-      x.beginPath();g.pts.forEach(([lo,la],i)=>{const[p,q]=P(lo,la);i?x.lineTo(p,q):x.moveTo(p,q)});x.closePath();
-      x.fillStyle=own?acc:ink;x.globalAlpha=own?.10:.04;x.fill();x.globalAlpha=own?.45:.16;x.strokeStyle=own?acc:ink;x.lineWidth=own?1.2:.8;x.stroke()}
-    /* شبكة خطوط الطول والعرض */
-    x.globalAlpha=.06;x.strokeStyle=ink;x.lineWidth=.6;x.setLineDash([2,4]);for(let d=Math.floor(vx0);d<=vx1;d++){const[p]=P(d,0);x.beginPath();x.moveTo(p,0);x.lineTo(p,H);x.stroke()}for(let d=Math.floor(vy0);d<=vy1;d++){const[,q]=P(0,d);x.beginPath();x.moveTo(0,q);x.lineTo(W,q);x.stroke()}x.setLineDash([]);
-    /* المدن القريبة */
-    x.font='600 10.5px '+(cs.getPropertyValue('--font')||'sans-serif');x.textAlign='center';
-    for(const k in CITIES){const c=CITIES[k];if(c[2]<vx0||c[2]>vx1||c[1]<vy0||c[1]>vy1)continue;const[p,q]=P(c[2],c[1]);if(Math.hypot(p-cx,q-cy)<14)continue;x.globalAlpha=.28;x.fillStyle=ink;x.beginPath();x.arc(p,q,1.6,0,7);x.fill()}
-    /* موقعك */
-    if(innerWidth>=1024){x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4.5,0,7);x.fill();x.globalAlpha=.35;x.beginPath();x.arc(cx,cy,10,0,7);x.strokeStyle=acc;x.lineWidth=1.5;x.stroke();x.globalAlpha=1;}
-    hero.style.setProperty('--px',cx+'px');hero.style.setProperty('--py',cy+'px')})}
+    const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
+    const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),mine=myCountry();
+    /* حلقات دولتك القريبة من مدينتك، ونحدّد إطار الرسم عليها (شكل الدولة كامل وواضح) */
+    const own=G0.r.filter(g=>G0.c[g.fi]&&G0.c[g.fi][0]===mine&&g.bb[0]-12<lng&&g.bb[2]+12>lng&&g.bb[1]-12<lat&&g.bb[3]+12>lat);
+    let bx0=lng-3,bx1=lng+3,by0=lat-3,by1=lat+3;for(const g of own){bx0=Math.min(bx0,g.bb[0]);bx1=Math.max(bx1,g.bb[2]);by0=Math.min(by0,g.bb[1]);by1=Math.max(by1,g.bb[3])}
+    const maxSpan=22;if(bx1-bx0>maxSpan){bx0=Math.max(bx0,lng-maxSpan/2);bx1=Math.min(bx1,lng+maxSpan/2)}if(by1-by0>maxSpan*.8){by0=Math.max(by0,lat-maxSpan*.4);by1=Math.min(by1,lat+maxSpan*.4)}
+    const big=W>=640,boxW=big?W*.46:W*.62,boxH=H*.78,ox=big?W*.04:W*.02,oy=H*.11;
+    const sc=Math.min(boxW/((bx1-bx0)*kx),boxH/(by1-by0)),mx=ox+(boxW-(bx1-bx0)*kx*sc)/2,my=oy+(boxH-(by1-by0)*sc)/2;
+    const P=(lo,la)=>[mx+(lo-bx0)*kx*sc,my+(by1-la)*sc];
+    const vx0=bx0-(mx/(kx*sc))-1,vx1=bx1+((W-mx)/(kx*sc))+1,vy0=by0-((H-my)/sc)-1,vy1=by1+(my/sc)+1;
+    const path=g=>{x.beginPath();g.pts.forEach(([lo,la],i)=>{const[p,q]=P(lo,la);i?x.lineTo(p,q):x.moveTo(p,q)});x.closePath()};
+    /* الجيران: خطوط خفيفة */
+    for(const g of G0.r){const b=g.bb;if(b[2]<vx0||b[0]>vx1||b[3]<vy0||b[1]>vy1)continue;if(own.includes(g))continue;path(g);x.globalAlpha=dark?.05:.04;x.fillStyle=ink;x.fill();x.globalAlpha=dark?.14:.12;x.strokeStyle=ink;x.lineWidth=.7;x.stroke()}
+    if(own.length){
+      /* تعبئة لامعة + زخرفة هندسية (نجمة ثمانية) داخل حدود دولتك */
+      const gr=x.createLinearGradient(mx,my,mx+boxW,my+boxH);gr.addColorStop(0,acc);gr.addColorStop(1,dark?'rgba(0,0,0,0)':'rgba(255,255,255,0)');
+      x.save();x.beginPath();own.forEach(g=>{g.pts.forEach(([lo,la],i)=>{const[p,q]=P(lo,la);i?x.lineTo(p,q):x.moveTo(p,q)});x.closePath()});x.clip();
+      x.globalAlpha=dark?.30:.22;x.fillStyle=gr;x.fillRect(0,0,W,H);
+      const pc=document.createElement('canvas'),ps=22;pc.width=pc.height=ps*2;const px=pc.getContext('2d');px.strokeStyle=acc;px.lineWidth=1.1;px.scale(2,2);
+      const st=(cx,cy,R)=>{px.beginPath();for(let k=0;k<8;k++){const an=k*Math.PI/4;const a1=an,a2=an+Math.PI/4;px.moveTo(cx+Math.cos(a1)*R,cy+Math.sin(a1)*R);px.lineTo(cx+Math.cos(a2+Math.PI/8)*R*.55,cy+Math.sin(a2+Math.PI/8)*R*.55)}px.stroke();px.strokeRect(cx-R*.42,cy-R*.42,R*.84,R*.84);px.save();px.translate(cx,cy);px.rotate(Math.PI/4);px.strokeRect(-R*.42,-R*.42,R*.84,R*.84);px.restore()};
+      st(ps/2,ps/2,ps*.46);x.globalAlpha=dark?.22:.18;x.fillStyle=x.createPattern(pc,'repeat');x.fillRect(0,0,W,H);
+      /* لمعة قطرية */
+      const gl=x.createLinearGradient(mx,my,mx+boxW*.6,my+boxH*.6);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.45,dark?'rgba(255,255,255,.16)':'rgba(255,255,255,.5)');gl.addColorStop(.55,'rgba(255,255,255,0)');x.globalAlpha=1;x.fillStyle=gl;x.fillRect(0,0,W,H);x.restore();
+      x.globalAlpha=.9;x.strokeStyle=acc;x.lineWidth=1.5;x.shadowColor=acc;x.shadowBlur=dark?10:4;own.forEach(g=>{path(g);x.stroke()});x.shadowBlur=0}
+    /* مدن دولتك */
+    for(const k in CITIES){const c=CITIES[k];if(c[4]!==mine)continue;const[p,q]=P(c[2],c[1]);if(p<0||p>W||q<0||q>H)continue;x.globalAlpha=.45;x.fillStyle=ink;x.beginPath();x.arc(p,q,1.5,0,7);x.fill()}
+    const[cx,cy]=P(lng,lat);x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4,0,7);x.fill();x.strokeStyle=dark?'#1d1c1a':'#fff';x.lineWidth=1.5;x.stroke();
+    hero.style.setProperty('--px',cx+'px');hero.style.setProperty('--py',cy+'px');
+    let pin=hero.querySelector('.ppulse');if(!pin){pin=document.createElement('i');pin.className='ppulse';pin.setAttribute('aria-hidden','true');hero.appendChild(pin)}
+    if(tag){const cn=(CTRY[mine]||[])[0]||'';tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>${cn&&!locName().includes(cn)?`<small>${esc(cn)}</small>`:''}<small class="pxy">${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'} ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}</small>`}})}
 addEventListener('resize',()=>{clearTimeout(drawMap._t);drawMap._t=setTimeout(drawMap,150)});
 {const rt=renderToday;renderToday=function(){rt();try{markHome();drawMap()}catch(e){}}}
 setTimeout(()=>{try{markHome();drawMap()}catch(e){}},700);

@@ -186,3 +186,11 @@ a.dl:hover{background:var(--s2)}
 .sudays button.on{background:var(--brand-soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
 .suseg{display:flex;gap:6px}.suseg button{flex:1;min-height:42px}
 .su-lock #tl{filter:blur(1.5px);opacity:.35;pointer-events:none}
+/* بطاقة الصلاة: شكل دولتك الهندسي اللامع ونبض مدينتك */
+#v-today .glass.hero canvas.pmap{opacity:1!important}
+#v-today .glass.hero .ppulse{position:absolute;z-index:0;left:var(--px);top:var(--py);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 60%,transparent);animation:ppulse 2.4s var(--rise) infinite}
+@keyframes ppulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 55%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+@media (prefers-reduced-motion:reduce){#v-today .glass.hero .ppulse{animation:none}}
+#v-today .ploc{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#v-today .ploc small{font-size:11.5px;color:var(--t3);font-weight:500}
+#v-today .ploc small.pxy{direction:ltr;font-variant-numeric:tabular-nums;opacity:.8}
