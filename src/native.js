@@ -22,8 +22,9 @@ async function natSchedule(){if(NAT!=='android')return;const LN=Capacitor.Plugin
     if(LN.checkExactNotificationSetting){const ex=await LN.checkExactNotificationSetting();if(ex&&ex.exact_alarm!=='granted'&&!UI().exAsk){UI().exAsk=1;saveG();try{await LN.changeExactNotificationSetting()}catch(_){}}}
     const pend=await LN.getPending();if(pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
     const n=NT(),out=[],now=Date.now();let id=1;
-    const at=(d,m)=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m);
-    for(let k=0;k<2;k++){const d=new Date();d.setDate(d.getDate()+k);const P2=prayers(d);
+    /* الأوقات بتوقيت مدينتك، نحولها لوقت حقيقي (UTC) حتى لو توقيت الجوال مختلف */
+    const at=(d,m)=>new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),0,m)-(TZN?tzOff(TZN,d):TZ)*36e5);
+    for(let k=0;k<5;k++){const d=new Date();d.setDate(d.getDate()+k);const P2=prayers(d);
       for(const p of PK){if(!n.pk.includes(p))continue;
         if(n.adhan){const t=at(d,P2[p]);if(+t>now)out.push({id:id++,title:'حان وقت صلاة '+PN[p],body:'قم فتوضأ وصلِّ، وكل شيء آخر ينتظر.',schedule:{at:t,allowWhileIdle:true}})}
         if(G.preP){const t=at(d,P2[p]-G.preP);if(+t>now)out.push({id:id++,title:PN[p]+' بعد '+G.preP+' دقيقة',body:'اترك ما بيدك واستعد.',schedule:{at:t,allowWhileIdle:true}})}}
@@ -31,7 +32,7 @@ async function natSchedule(){if(NAT!=='android')return;const LN=Capacitor.Plugin
       if(n.adhE){const t=at(d,P2.asr+30);if(+t>now)out.push({id:id++,title:'أذكار المساء',body:'خذ نفَس واقرأ أذكار المساء.',schedule:{at:t,allowWhileIdle:true}})}
       if(n.wird!=null){const t=at(d,n.wird);if(+t>now)out.push({id:id++,title:'وردك من القرآن',body:'ولو صفحة، المهم ما ينقطع.',schedule:{at:t,allowWhileIdle:true}})}
       for(const r of reminders()){if(!r.on||!(r.days||[]).includes(d.getDay()))continue;const t=at(d,r.t);if(+t>now)out.push({id:id++,title:r.n,body:r.note||'منبّه من زوّادة',schedule:{at:t,allowWhileIdle:true}})}}
-    if(out.length)await LN.schedule({notifications:out.slice(0,60)})}catch(_){}}
+    if(out.length)await LN.schedule({notifications:out.slice(0,64)})}catch(_){}}
 if(NAT==='android'){setTimeout(natSchedule,2500);{const s=saveG;saveG=function(...a){const r=s.apply(this,a);clearTimeout(natSchedule._t);natSchedule._t=setTimeout(natSchedule,1500);return r}}}
 /* ===== صفحة التحميل: روابط مباشرة لكل الأنظمة ===== */
 function drawApps(B){$('#shT').textContent='حمّل زوّادة';const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':/Linux/i.test(ua)?'linux':'';

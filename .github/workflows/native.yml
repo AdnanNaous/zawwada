@@ -71,16 +71,23 @@ jobs:
           cp icon-512.png native/android/assets/icon-only.png
           cp icon-maskable.png native/android/assets/icon-foreground.png
           convert -size 1024x1024 xc:'#3d3b38' native/android/assets/icon-background.png
-          cp icon-maskable.png native/android/assets/splash.png
-          cp icon-maskable.png native/android/assets/splash-dark.png
+          cp icon-maskable.png native/android/assets/logo.png
+          cp icon-maskable.png native/android/assets/logo-dark.png
       - name: Build APK
         working-directory: native/android
+        env:
+          KS_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
           npm install --no-audit --no-fund
           npx cap add android
-          npx @capacitor/assets generate --android --iconBackgroundColor '#3d3b38' --iconBackgroundColorDark '#3d3b38' --splashBackgroundColor '#2a2927' --splashBackgroundColorDark '#2a2927' || true
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' android/app/src/main/AndroidManifest.xml
+          npx @capacitor/assets generate --android --iconBackgroundColor '#3d3b38' --iconBackgroundColorDark '#3d3b38' --splashBackgroundColor '#2a2927' --splashBackgroundColorDark '#2a2927'
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' android/app/src/main/AndroidManifest.xml
+          grep -q USE_EXACT_ALARM android/app/src/main/AndroidManifest.xml || { echo "manifest permissions not injected"; exit 1; }
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
           npx cap sync android
+          # مفتاح توقيع ثابت حتى كل تحديث ينثبت فوق القديم بدون ما تنمسح البيانات
+          mkdir -p ~/.android
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > ~/.android/debug.keystore; else cp zawwada-debug.keystore ~/.android/debug.keystore; fi
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../Zawwada.apk
       - uses: actions/upload-artifact@v4
@@ -90,7 +97,7 @@ jobs:
 
   release:
     needs: [desktop, android]
-    if: always() && (needs.desktop.result == 'success' || needs.android.result == 'success')
+    if: ${{ !cancelled() && needs.desktop.result == 'success' && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -101,12 +108,13 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
           name: زوّادة ${{ github.run_number }}
           make_latest: 'true'
           body: |
             ## تحميل زوّادة
             - **ويندوز:** Zawwada-Setup.exe
-            - **ماك:** Zawwada-mac.dmg (أول مرة: كليك يمين ← فتح، لأن التطبيق غير موقّع من آبل)
+            - **ماك:** Zawwada-mac.dmg (غير موقّع من آبل: أول مرة افتحه، ثم إعدادات النظام ← الخصوصية والأمان ← «افتح على أي حال»)
             - **لينكس:** Zawwada-linux.AppImage (اعطه صلاحية تشغيل)
             - **أندرويد:** Zawwada.apk (اسمح بالتثبيت من مصادر غير معروفة)
             - **آيفون والويب:** https://adnannaous.github.io/zawwada/ ← مشاركة ← إضافة إلى الشاشة الرئيسية

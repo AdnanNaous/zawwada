@@ -1,7 +1,7 @@
 // زوّادة لسطح المكتب (Windows / macOS / Linux)
 // يحمّل نفس تطبيق الويب من ملفات محلية، ويضيف: حفظ دائم بملف على الجهاز، أيقونة بجانب الساعة،
 // تشغيل مع الجهاز (اختياري)، إشعارات النظام حتى لو النافذة مخفية، ونسخة واحدة فقط.
-const { app, BrowserWindow, Tray, Menu, nativeImage, protocol, net, ipcMain, shell, Notification } = require('electron');
+const { app, BrowserWindow, Tray, Menu, nativeImage, protocol, net, ipcMain, shell, Notification, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
@@ -14,7 +14,7 @@ const DATA_DIR = () => path.join(app.getPath('userData'), 'data');
 const DATA_FILE = () => path.join(DATA_DIR(), 'zawwada-data.json');
 
 app.setAppUserModelId('com.zawwada.app');
-if (!app.requestSingleInstanceLock()) { app.quit(); }
+if (!app.requestSingleInstanceLock()) { app.exit(0); }
 
 let win = null, tray = null, quitting = false;
 
@@ -52,15 +52,23 @@ app.on('activate', show);
 
 app.whenReady().then(() => {
   protocol.handle('zw', req => {
-    let p = decodeURIComponent(new URL(req.url).pathname || '/');
+    let p;
+    try { p = decodeURIComponent(new URL(req.url).pathname || '/'); } catch (_) { return new Response('', { status: 400 }); }
     if (p === '/' || p === '') p = '/index.html';
     const f = path.normalize(path.join(WEB, p));
-    if (!f.startsWith(WEB) || !fs.existsSync(f)) return new Response('', { status: 404 });
+    if (!f.startsWith(WEB + path.sep) || !fs.existsSync(f)) return new Response('', { status: 404 });
     return net.fetch(pathToFileURL(f).toString());
   });
 
+  // الصلاحيات: الإشعارات والموقع والكاميرا فقط، ولصفحات التطبيق فقط
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb, details) => {
+    const ok = ['notifications', 'geolocation', 'media', 'clipboard-sanitized-write'].includes(perm) && String((details && details.requestingUrl) || wc.getURL()).startsWith('zw://');
+    cb(ok);
+  });
+  const fromApp = e => { try { return String(e.senderFrame && e.senderFrame.url || '').startsWith('zw://app/'); } catch (_) { return false; } };
   // حفظ دائم: نسخة كاملة من البيانات بملف داخل مجلد المستخدم (مع نسخة سابقة احتياطاً)
   ipcMain.handle('zw:save', async (_e, json) => {
+    if (!fromApp(_e)) return false;
     if (typeof json !== 'string' || json.length > 50e6) return false;
     fs.mkdirSync(DATA_DIR(), { recursive: true });
     const f = DATA_FILE(), tmp = f + '.tmp';
@@ -69,16 +77,19 @@ app.whenReady().then(() => {
     fs.renameSync(tmp, f);
     return true;
   });
-  ipcMain.handle('zw:load', async () => {
+  ipcMain.handle('zw:load', async (e) => {
+    if (!fromApp(e)) return null;
     for (const f of [DATA_FILE(), DATA_FILE() + '.bak']) { try { if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8'); } catch (_) {} }
     return null;
   });
-  ipcMain.handle('zw:dir', async () => { fs.mkdirSync(DATA_DIR(), { recursive: true }); shell.openPath(DATA_DIR()); return DATA_DIR(); });
+  ipcMain.handle('zw:dir', async (e) => { if (!fromApp(e)) return null; fs.mkdirSync(DATA_DIR(), { recursive: true }); shell.openPath(DATA_DIR()); return DATA_DIR(); });
   ipcMain.handle('zw:auto', async (_e, on) => {
+    if (!fromApp(_e) || process.platform === 'linux') return false;
     if (typeof on === 'boolean') app.setLoginItemSettings({ openAtLogin: on, args: ['--hidden'] });
     return app.getLoginItemSettings().openAtLogin;
   });
   ipcMain.handle('zw:notify', async (_e, title, body) => {
+    if (!fromApp(_e)) return false;
     if (!Notification.isSupported()) return false;
     const n = new Notification({ title: String(title || 'زوّادة').slice(0, 120), body: String(body || '').slice(0, 300), icon: ICON, silent: false });
     n.on('click', show); n.show(); return true;

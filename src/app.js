@@ -27,7 +27,7 @@ function locName(){if(G.loc&&G.loc.lat!=null)return placeName(G.loc.lat,G.loc.ln
 function cityOpts(sel){const by={};for(const k in CITIES){const c=CITIES[k];(by[c[4]]=by[c[4]]||[]).push([k,c[0]])}const dc=(CITIES[guessCity()]||[])[4],order=[dc,'SA','SY','EG','JO','PS','LB','IQ','TR','AE','KW','QA','BH','OM','YE','SD','LY','TN','DZ','MA'];const ccs=Object.keys(by).sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)||(CTRY[a][0]).localeCompare(CTRY[b][0],'ar')});return ccs.map(cc=>`<optgroup label="${CTRY[cc][0]}">${by[cc].map(([k,n])=>`<option value="${k}"${sel===k?' selected':''}>${n}</option>`).join('')}</optgroup>`).join('')}
 applyLoc();
 const UI=()=>G.ui=Object.assign({th:'auto',fn:'plex',num:'en',sz:'md',edge:true,edgeN:false,wake:true,badge:false},G.ui||{});
-const saveG=()=>{G.u=Date.now();ls.set('yawmi:set',G);queue('settings')};
+let saveG=()=>{G.u=Date.now();ls.set('yawmi:set',G);queue('settings')};
 let COL=null,dirty=new Set(),writing=false,qt=0,syncMsg=window.claude?'محفوظ على هذا الجهاز':'محفوظ على جهازك · احفظ نسخة خارج الجهاز من الإعدادات';
 const setSync=t=>{syncMsg=t;const e=$('#sync');if(e)e.textContent=t};
 function queue(k){if(!COL)return;dirty.add(k);clearTimeout(qt);qt=setTimeout(flush,1500)}

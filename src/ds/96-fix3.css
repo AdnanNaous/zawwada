@@ -97,3 +97,16 @@ a.dl:hover{background:var(--s2)}
 .vb:hover{background:var(--s2)}.vb svg{width:20px;height:20px;color:var(--brand)}
 .ngc{display:block;width:100%;border-radius:18px;background:var(--s1);border:1px solid var(--hair);touch-action:manipulation;cursor:pointer}
 @media (max-width:380px){.vb span{font-size:11.5px}}
+.nglg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px;font-size:12.5px;color:var(--t3)}
+.nglg span{display:inline-flex;align-items:center;gap:6px}
+.nglg span:last-child{margin-inline-start:auto;color:var(--t2);font-weight:600}
+.nglg i{display:inline-block;width:18px;height:0;border-top:2px solid var(--brand)}
+.nglg i.l2{border-top:1.5px dashed var(--t3)}
+.ngv{display:flex;gap:6px;margin:0 0 12px}.ngv button{flex:1;min-height:40px}
+.ngcard{display:grid;gap:8px;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--hair);min-height:52px}
+.ngcard>b{font-size:16px}.ngcard>small{color:var(--t3);font-size:12.5px}.ngcard .pill.pri{justify-self:start}
+.ngch{display:flex;flex-wrap:wrap;gap:6px}
+.ngch .pill.tg{border-style:dashed}
+.nglist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nglist li{padding:12px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--hair);display:grid;gap:8px}
+.ngt{all:unset;display:grid;gap:2px;cursor:pointer}.ngt b{font-size:15px}.ngt small{color:var(--t3);font-size:12.5px}
