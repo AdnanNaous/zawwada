@@ -30,7 +30,7 @@ function applySbMode(){const u=SBC(),r=document.documentElement;r.classList.togg
 function renderSb(){let a=$('#sbar');if(!a){a=document.createElement('aside');a.id='sbar';a.setAttribute('aria-label','القائمة');document.body.appendChild(a);
     const op=document.createElement('button');op.type='button';op.id='sbOpen';op.setAttribute('aria-label','أظهر القائمة');op.innerHTML=I('list');document.body.appendChild(op)}
   const u=SBC(),cur=((document.querySelector('.view.on')||{}).id||'v-today').slice(2),tab=TABOF[cur]||cur;
-  const items=u.sbi.filter(x=>x[1]).map(([k])=>{const[n,ic]=SBALL[k],on=k===cur||k===tab||(k==='health'&&(cur==='gym'||cur==='food'));return`<button type="button" class="sbi${on?' on':''}" data-sbk="${k}" title="${n}">${I(ic)}<span>${n}</span></button>`});
+  const items=u.sbi.filter(x=>x[1]).map(([k])=>{const[n,ic]=SBALL[k],on=k===cur||(!u.sbi.some(x=>x[1]&&x[0]===cur)&&(k===tab||(k==='health'&&(cur==='gym'||cur==='food'))));return`<button type="button" class="sbi${on?' on':''}" data-sbk="${k}" title="${n}">${I(ic)}<span>${n}</span></button>`});
   a.innerHTML=`<div class="sbtop"><span class="zlogo sbl" role="img" aria-label="زوّادة"><b>زوّادة</b></span><button type="button" class="sbm" data-sbmode aria-label="صغّر أو كبّر القائمة" title="صغّر القائمة">${I('chev')}</button></div>
   <div id="sbDay" class="sbday"></div><nav class="sbnav">${items.join('')}</nav>
   <div class="sbfoot"><button type="button" class="sbi" data-sheet="sbcfg" title="خصّص القائمة">${I('pencil')}<span>خصّص القائمة</span></button><button type="button" class="sbi" data-sbhide title="أخفِ القائمة">${I('phoneoff')}<span>أخفِ القائمة</span></button></div>`;

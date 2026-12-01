@@ -137,3 +137,18 @@ document.addEventListener('click',e=>{const t=e.target;
   if(SH!=='prayers')return;const b=t.closest('[data-prt]');if(!b||b.disabled)return;const p=b.dataset.prt;const was=S.done.includes(p)||S.done.includes('q-'+p);
   toggleMain(was?(S.done.includes(p)?p:'q-'+p):prId(p));drawSheet();if(!was)try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}},true);
 {const ds=drawSheet;drawSheet=function(){if(SH==='prayers'){drawPrayers($('#shB'));return}ds()}}
+/* ----- تراجع سريع (شريط صغير فوق الأزرار) ----- */
+const snackEl=document.createElement('div');snackEl.id='snack';snackEl.setAttribute('role','status');snackEl.setAttribute('aria-live','polite');document.body.appendChild(snackEl);
+let snackT=0,snackFn=null;
+function snack(msg,undo){snackFn=undo||null;snackEl.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" data-snundo>تراجع</button>':''}`;snackEl.classList.add('on');clearTimeout(snackT);snackT=setTimeout(()=>snackEl.classList.remove('on'),4800)}
+snackEl.addEventListener('click',e=>{if(e.target.closest('[data-snundo]')&&snackFn){const f=snackFn;snackFn=null;f();snackEl.classList.remove('on')}});
+{const af=addFood;addFood=function(o){af(o);snack('سجّلنا '+(o.n||'الوجبة'),()=>{S.food.pop();save();renderFood();renderToday();toast('ألغينا')})}}
+document.addEventListener('click',e=>{const b=e.target.closest('#grSug [data-sheet=water],#quick [data-sheet=water]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+  S.c.waterMl=(S.c.waterMl||0)+250;(S.c.wlog=S.c.wlog||[]).push(250);save();renderToday();snack('+250 مل ماء',()=>{S.c.waterMl=Math.max(0,S.c.waterMl-250);S.c.wlog.pop();save();renderToday()})},true);
+/* ----- إنهاء التمرين يُحسب فعلاً: يوم تمرين + مهمة التمرين منجزة + إيقاف مؤقت الراحة ----- */
+document.addEventListener('click',e=>{if(!e.target.closest('#spFin'))return;setTimeout(()=>{try{S.gym=S.gym||true;const gi=build().it.find(x=>x.ty==='gym');if(gi&&!S.done.includes(gi.id)){S.done.push(gi.id);S.sub[gi.id]=steps(gi).map((_,j)=>j)}save();renderToday()}catch(_){}
+  try{if(TL&&TL.tm){TL.tm.run=false;saveTL()}}catch(_){}},50)});
+/* الملاحظات: القائمة تتحدّث لما تتسكّر النافذة */
+{const cs=closeSheet;closeSheet=function(...a){const was=SH;const r=cs.apply(this,a);if(was==='note'||was==='ngraph')try{renderNotes()}catch(_){}return r}}
+/* اختصارات إضافية تبين بقائمة «?» */
+try{KEYS.push(['[ ]','اليوم السابق / التالي',()=>{}],['W','سجّل ماء',()=>openSheet('water')])}catch(_){}

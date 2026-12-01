@@ -110,3 +110,41 @@ a.dl:hover{background:var(--s2)}
 .nglist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .nglist li{padding:12px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--hair);display:grid;gap:8px}
 .ngt{all:unset;display:grid;gap:2px;cursor:pointer}.ngt b{font-size:15px}.ngt small{color:var(--t3);font-size:12.5px}
+/* ===== جولة 3: أحجام الخط الكبيرة والأجهزة الضيقة ===== */
+/* النوافذ ما تطلع فوق الشاشة */
+.sheet>.glass,#sheet>.glass{max-height:calc(100dvh - env(safe-area-inset-top) - 16px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+/* شارة الذكر: داخل الشاشة دائماً ويلتف النص */
+#edge{left:12px!important;right:12px!important;max-width:calc(100vw - 24px)!important;width:auto!important;white-space:normal!important;transform:none!important;margin-inline:auto}
+/* عدّاد الصلاة بسطر واحد */
+.pstat b{white-space:nowrap;flex-shrink:0}
+/* تبويبات الصفحة: ما تنقص الكلمات، تمرر أفقياً إذا ضاقت */
+@media (max-width:1023.98px){
+  .view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes{display:flex!important;overflow-x:auto;scrollbar-width:none}
+  .view.on>.subnav::-webkit-scrollbar,.view.on>.gpanes::-webkit-scrollbar,.view.on>.hpanes::-webkit-scrollbar{display:none}
+  .view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button{flex:1 0 auto!important;min-width:max-content!important;padding:0 12px!important;text-overflow:clip!important;font-size:13px!important}
+  #v-today .hubm .hubt b{white-space:normal!important;line-height:1.3}
+  .sptools .tbtns>button{font-size:min(15px,3.9vw)!important;white-space:normal!important;line-height:1.15}
+  .sptools .ttabs button{text-overflow:clip!important;font-size:min(13px,3.4vw)!important}
+}
+/* الصلاحيات: الحالة تحت النص بعرض كامل، والزر تحت */
+.prm2{grid-template-columns:36px minmax(0,1fr)!important}
+.prm2 .pact{grid-column:2;justify-self:start}.prm2 .pact:empty{display:none}
+.pst{white-space:normal}
+/* مستواك + الرقم */
+#lvl small{margin-inline-end:5px}
+/* حقول الإدخال اليدوي للأكل واضحة */
+.addf input,#fn,#fk,#fp,#fc,#ff{background:var(--s2)!important;border:1px solid var(--hair2)!important;border-radius:12px!important;min-height:44px}
+/* شريط التراجع */
+#snack{position:fixed;z-index:70;left:50%;bottom:calc(var(--dock-h,62px) + 80px + env(safe-area-inset-bottom));transform:translate(-50%,12px);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:10px 12px 10px 16px;border-radius:16px;background:var(--t1);color:var(--bg1,var(--bg));font:600 14px var(--font);box-shadow:0 10px 28px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--rise)}
+#snack.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#snack button{all:unset;cursor:pointer;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--brand) 85%,#000);color:#fff;font-weight:700}
+@media (min-width:1024px){#snack{bottom:28px}}
+/* الكمبيوتر: ودجت الحالة تبقى ظاهرة على شاشات 768 */
+@media (min-width:1024px) and (max-height:820px){#sbar .sbst{display:grid!important;padding:8px 12px}#sbar .sbclk{font-size:20px}}
+@media (min-width:1024px) and (max-height:700px){#sbar .sbst{display:none!important}}
+@media (max-width:1023.98px){
+  .tabbar>button[data-tab=today] .hbtn{width:auto!important;min-width:60px;max-width:100%;padding:0 10px;box-sizing:border-box}
+  .tabbar>button[data-tab=today] .hbtn b{font-size:clamp(13px,4.3vw,19px)!important;white-space:nowrap}
+  .sptools .tbtns{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)!important}
+  .sptools .tbtns>button{padding:0 4px!important;font-size:clamp(12px,3.6vw,15px)!important;white-space:nowrap!important}
+}

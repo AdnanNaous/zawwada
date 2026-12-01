@@ -123,6 +123,7 @@ function renderToday(){
   $('#prs').innerHTML=PK.map(p=>`<button data-p="${p}" class="${S.done.includes(p)||S.done.includes('q-'+p)?'on':''}${isT&&p===nx?' nx':''}"><b>${PN[p]}</b><small>${fmt(P[p])}</small></button>`).join('');
   if(!isT){$('#nxN').textContent=VK>tk?'يوم قادم':'يوم سابق، يمكنك التسجيل فيه';$('#nxL').textContent=VK>tk?'الفجر '+fmt(P.fajr).replace(' ص',''):'';$('#nxA').textContent=''}
   else if(nx){const l=P[nx]-nm;$('#nxN').textContent=PN[nx]+' بعد';$('#nxL').textContent=(l>=60?Math.floor(l/60)+' س ':'')+(l%60)+' د';$('#nxA').textContent=fmt(P[nx])}
+  else if(!S.done.includes('isha')&&!S.done.includes('q-isha')&&nm-P.isha<150){$('#nxN').textContent='العشاء';$('#nxL').textContent='الآن';$('#nxA').textContent='دخل وقتها '+fmt(P.isha)}
   else{$('#nxN').textContent='انتهت صلوات اليوم';$('#nxL').textContent='الفجر '+fmt(prayers(fromKey(shift(VK,1))).fajr).replace(' ص','');$('#nxA').textContent=''}
   // now card
   const und=it.filter(x=>!S.done.includes(x.id)&&x.ty!=='sleep'),cur=isT?(und.find(x=>nm>=x.s&&nm<x.s+Math.max(x.d,1))||und.find(x=>PK.includes(x.id)||x.ty==='qada')&&und.find(x=>(PK.includes(x.id)||x.ty==='qada')&&x.s<nm)||und.find(x=>x.s>nm)||und[und.length-1]):und[0];

@@ -2,9 +2,9 @@
 let NTAG='',NED=null,nedT=0;
 const nTitle=n=>((n.txt||'').split('\n').find(l=>l.trim())||'بدون عنوان').replace(/^#+\s*/,'').replace(/^- \[[ x]\]\s*/,'').slice(0,60);
 const nTags=n=>[...new Set(((n.txt||'').match(/#[؀-ۿa-zA-Z0-9_]+/g)||[]).map(t=>t.slice(1)))];
-const nLinks=n=>[...new Set(((n.txt||'').match(/\[\[([^\]]+)\]\]/g)||[]).map(x=>x.slice(2,-2).trim()))];
+const nLinks=n=>[...new Set(((n.txt||'').match(/\[\[([^\]]+)\]\]/g)||[]).map(x=>x.slice(2,-2).split('|')[0].split('#')[0].trim()))];
 const nByTitle=t=>(NOTES.items||[]).find(n=>nTitle(n).trim()===t.trim());
-function mdInline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[\[([^\]]+)\]\]/g,(m,t)=>`<a class="wl${nByTitle(t)?'':' new'}" data-wl="${esc(t)}">${esc(t)}</a>`).replace(/(^|\s)#([؀-ۿa-zA-Z0-9_]+)/g,'$1<span class="tg" data-tg="$2">#$2</span>')}
+function mdInline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[\[([^\]]+)\]\]/g,(m,t)=>{const[tg,al]=t.split('|'),tt=tg.split('#')[0].trim();return`<a class="wl${nByTitle(tt)?'':' new'}" data-wl="${tt}">${al||tg}</a>`}).replace(/(^|\s)#([؀-ۿa-zA-Z0-9_]+)/g,'$1<span class="tg" data-tg="$2">#$2</span>')}
 function md(txt,id,max){const L=(txt||'').split('\n').slice(0,max||9999);let h='',ul=0;const close=()=>{if(ul){h+='</ul>';ul=0}};
   L.forEach((l,i)=>{let m;if(m=l.match(/^- \[( |x)\]\s?(.*)/)){if(!ul){h+='<ul class="nck">';ul=1}h+=`<li><button class="cb${m[1]==='x'?' on':''}" data-ck="${id}:${i}" aria-label="علّم"></button><span${m[1]==='x'?' class="dn"':''}>${mdInline(m[2])}</span></li>`;return}
     if(m=l.match(/^[-•]\s+(.*)/)){if(!ul){h+='<ul>';ul=1}h+=`<li>${mdInline(m[1])}</li>`;return}close();
@@ -48,7 +48,7 @@ $('#shB').addEventListener('click',e=>{if(SH!=='note')return;const t=e.target,n=
     if(e.target.closest('#nAll')){const all=(NOTES.items||[]).map(n=>n.txt).join('\n\n---\n\n');mdFile('ملاحظات زوّادة '+todayKey(),all||'')}});
   $('#nsearch').addEventListener('input',e=>{nq=e.target.value.trim();renderNotes()});renderNotes()}
 
-$('#nlist').addEventListener('click',e=>{const t=e.target;const ck=t.closest('[data-ck]');if(ck){e.stopPropagation();const[id,i]=ck.dataset.ck.split(':');toggleCk(id,+i);renderNotes();return}
+$('#nlist').addEventListener('click',e=>{const t=e.target;const ck=t.closest('[data-ck]');if(ck){e.stopPropagation();const[id,i]=ck.dataset.ck.split(':');toggleCk(id,+i+1);renderNotes();return}
   const tg=t.closest('[data-tg]');if(tg){NTAG=tg.dataset.tg;renderNotes();return}const wl=t.closest('[data-wl]');if(wl){openWl(wl.dataset.wl);return}
   const li=t.closest('li[data-n]');if(li&&!t.closest('[data-del]')){NED=li.dataset.n;openSheet('note')}},true);
 /* ---------- بحث شامل متل Spotlight (Ctrl+K) ---------- */
@@ -56,7 +56,7 @@ const PAGES=[['today','اليوم','<i class="ii ii-home"></i>'],['gym','الر�
 const ACTS=[['settings','الإعدادات','<i class="ii ii-settings"></i>'],['water','سجّل الماء','<i class="ii ii-droplet"></i>'],['steps','سجّل خطوات','<i class="ii ii-steps"></i>'],['journal','دفتر اليوم','<i class="ii ii-journal"></i>'],['alarms','المنبّهات','<i class="ii ii-alarm"></i>'],['work','عملي','<i class="ii ii-brief"></i>'],['game','النار والإنجازات','<i class="ii ii-flame"></i>'],['perms','صلاحيات زوّادة','<i class="ii ii-key"></i>'],['fb','أرسل لنا ملاحظتك','<i class="ii ii-mail"></i>'],['news','الجديد في زوّادة','<i class="ii ii-sparkles"></i>']];
 function cmdIndex(){const R=[];PAGES.forEach(p=>R.push({k:'صفحة',t:p[1],i:p[2],f:()=>go(p[0])}));ACTS.forEach(a=>R.push({k:'إجراء',t:a[1],i:a[2],f:()=>openSheet(a[0])}));
   R.push({k:'إجراء',t:'ملاحظة جديدة',i:'<i class="ii ii-plus"></i>',f:()=>{go('notes');newNote('')}});
-  (NOTES.items||[]).forEach(n=>R.push({k:'ملاحظة',t:nTitle(n),s:n.txt.slice(0,80),i:'<i class="ii ii-note"></i>',f:()=>{NED=n.id;openSheet('note')}}));
+  (NOTES.items||[]).forEach(n=>R.push({k:'ملاحظة',t:nTitle(n),s:n.txt.slice(0,80),x:n.txt,i:'<i class="ii ii-note"></i>',f:()=>{NED=n.id;openSheet('note')}}));
   WIKI.forEach(w=>R.push({k:'موسوعة',t:w[1],s:WCAT[w[0]][1],i:WCAT[w[0]][0],f:()=>{go('wiki');setTimeout(()=>{$('#wq').value=w[1];renderWiki();const d=$('#wlist details');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}},350)}}));
   document.querySelectorAll('#v-guide details.gs>summary').forEach(s=>R.push({k:'الدليل',t:s.textContent.replace(/^[\d٠-٩]+\.\s*/,''),i:'<i class="ii ii-compass"></i>',f:()=>{go('guide');setTimeout(()=>{const d=s.parentElement;d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})},350)}}));
   HISN.forEach(c=>R.push({k:'حصن المسلم',t:c[1],i:'<i class="ii ii-beads"></i>',f:()=>{go('hisn');setTimeout(()=>{$('#hSearch').value=c[1];$('#hSearch').dispatchEvent(new Event('input'))},300)}}));
@@ -69,7 +69,7 @@ function cmdOpen(){if(SH)closeSheet();let o=$('#cmdk');if(!o){o=document.createE
   CMD=cmdIndex();$('#ckq').value='';o.classList.add('on');cmdFilter();setTimeout(()=>$('#ckq').focus(),60)}
 function cmdClose(){const o=$('#cmdk');if(o)o.classList.remove('on')}
 function cmdFilter(){const q=norm($('#ckq').value.trim()),W=q.split(/\s+/).filter(Boolean);CI=0;
-  CR=!W.length?CMD.filter(r=>r.k==='صفحة'||r.k==='إجراء').slice(0,12):CMD.map(r=>{const h=norm(r.t+' '+(r.s||'')+' '+r.k);let sc=0;for(const w of W){if(!h.includes(w))return null;sc+=norm(r.t).startsWith(w)?3:norm(r.t).includes(w)?2:1}return[r,sc]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0]);cmdDraw()}
+  CR=!W.length?CMD.filter(r=>r.k==='صفحة'||r.k==='إجراء').slice(0,12):CMD.map(r=>{const h=norm(r.t+' '+(r.s||'')+' '+r.k+' '+(r.x||''));let sc=0;for(const w of W){if(!h.includes(w))return null;sc+=norm(r.t).startsWith(w)?3:norm(r.t).includes(w)?2:1}return[r,sc]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0]);cmdDraw()}
 function cmdDraw(){$('#ckr').innerHTML=CR.map((r,i)=>`<li data-ci="${i}" class="${i===CI?'on':''}"><i>${r.i}</i><span><b>${esc(r.t)}</b>${r.s?`<small>${esc(r.s)}</small>`:''}</span><em>${r.k}</em></li>`).join('')||'<li class="empty">لا توجد نتائج</li>';const a=$('#ckr li.on');if(a)a.scrollIntoView({block:'nearest'})}
 function cmdRun(i){const r=CR[i];if(!r)return;cmdClose();r.f()}
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdOpen()}if(e.key==='Escape')cmdClose()});

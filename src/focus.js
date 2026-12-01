@@ -1,5 +1,6 @@
 /* ===== جلسة تركيز: مذاكرة أو شغل على مشروع، بمؤقت يسجّل الدقائق لكل مادة/مشروع، وعدّاد للامتحانات ===== */
 function FO(){G.fo=Object.assign({list:[],dur:25},G.fo||{});return G.fo}
+function foPush(k,x){if(!k||k===VK){foLog().push(x);save();return}const d=ALL[k]||(ALL[k]={});(d.focus=d.focus||[]).push(x);d.u=Date.now();ls.set(LS+k,d);try{queue(k)}catch(_){}}
 function foLog(){S.focus=S.focus||[];return S.focus}
 let FOT=JSON.parse(localStorage.getItem('yawmi:fot')||'null');/* {n,end,dur} */
 const foSave=()=>{try{localStorage.setItem('yawmi:fot',JSON.stringify(FOT))}catch(_){}};
@@ -19,15 +20,15 @@ function drawFocus(B){const f=FO(),[one,many,verb]=foWord(),L=foLog(),tot={};L.f
   <ul class="fo-list">${f.list.map((x,i)=>`<li><b>${esc(x.n)}</b>${x.exam?`<small>${STUDENT(G.role)?'امتحان':'تسليم'} ${dname(new Date(x.exam),{day:'numeric',month:'short'})}</small>`:''}<button type="button" class="mdel" data-fodel="${i}" aria-label="احذف">${I('plus')}</button></li>`).join('')}</ul>`;
   if(run)foTick()}
 function foTick(){const c=$('#foClk');if(!FOT)return;const left=Math.max(0,FOT.end-Date.now());if(c)c.textContent=String(Math.floor(left/60000)).padStart(2,'0')+':'+String(Math.floor(left/1000)%60).padStart(2,'0');
-  if(left<=0){const n=FOT.n,m=FOT.dur;FOT=null;foSave();foLog().push({n,m,t:Date.now()});save();showAlert('خلصت جلسة '+m+' دقيقة','خذ 5 دقايق راحة، امشِ واشرب ماء.');if(SH==='focus')drawSheet();try{renderToday()}catch(_){}}}
+  if(left<=0){const n=FOT.n,m=FOT.dur,k=FOT.k;FOT=null;foSave();foPush(k,{n,m,t:Date.now()});showAlert('خلصت جلسة '+m+' دقيقة','خذ 5 دقايق راحة، امشِ واشرب ماء.');if(SH==='focus')drawSheet();try{renderToday()}catch(_){}}}
 setInterval(foTick,1000);
 document.addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-hub=study]')){e.stopImmediatePropagation();e.preventDefault();openSheet('focus');return}
   if(SH!=='focus'||!t.closest('#shB'))return;const f=FO();
   const pk=t.closest('[data-fopick]');if(pk){f.cur=+pk.dataset.fopick;saveG();drawSheet();return}
   const du=t.closest('[data-fodur]');if(du){f.dur=+du.dataset.fodur;saveG();drawSheet();return}
-  if(t.closest('[data-fogo]')){const x=f.list[f.cur??0]||f.list[0];if(!x)return;FOT={n:x.n,dur:f.dur,end:Date.now()+f.dur*60000};foSave();drawSheet();toast('بالتوفيق، ركّز');return}
-  if(t.closest('[data-fostop]')){const m=Math.round((FOT.dur*60000-(FOT.end-Date.now()))/60000);if(m>=5){foLog().push({n:FOT.n,m,t:Date.now()});save();toast('سجّلنا '+m+' دقيقة')}else toast('أقل من 5 دقايق، ما سجّلناها');FOT=null;foSave();drawSheet();return}
+  if(t.closest('[data-fogo]')){const x=f.list[f.cur??0]||f.list[0];if(!x)return;FOT={n:x.n,dur:f.dur,end:Date.now()+f.dur*60000,k:VK};foSave();drawSheet();toast('بالتوفيق، ركّز');return}
+  if(t.closest('[data-fostop]')){const m=Math.round((FOT.dur*60000-(FOT.end-Date.now()))/60000);if(m>=5){foPush(FOT.k,{n:FOT.n,m,t:Date.now()});toast('سجّلنا '+m+' دقيقة')}else toast('أقل من 5 دقايق، ما سجّلناها');FOT=null;foSave();drawSheet();return}
   if(t.closest('[data-foadd]')){const n=$('#foN').value.trim().slice(0,40),ex=$('#foE').value||null;if(!n){toast('اكتب الاسم');return}f.list.push({n,exam:ex});f.cur=f.list.length-1;saveG();drawSheet();return}
   const dl=t.closest('[data-fodel]');if(dl){f.list.splice(+dl.dataset.fodel,1);f.cur=0;saveG();drawSheet()}},true);
 {const ds=drawSheet;drawSheet=function(){if(SH==='focus'){drawFocus($('#shB'));return}ds()}}

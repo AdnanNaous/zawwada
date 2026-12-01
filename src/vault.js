@@ -62,14 +62,17 @@ function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
     cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+data.length}
   const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'})}
-function exportVault(){const used=new Set(),files=(NOTES.items||[]).filter(n=>n.txt.trim()).map(n=>{let b=nTitle(n).replace(/[\\/:*?"<>|#^[\]]/g,'').trim()||'ملاحظة',nm=b,i=2;while(used.has(nm))nm=b+' '+i++;used.add(nm);return{name:'زوادة/'+nm+'.md',text:n.txt}});
+function exportVault(){const used=new Set(),files=(NOTES.items||[]).filter(n=>n.txt.trim()).map(n=>{let b=nTitle(n).replace(/[\\/:*?"<>|#^[\]]/g,'').trim()||'ملاحظة',nm=b,i=2;while(used.has(nm))nm=b+' '+i++;used.add(nm);return{name:'زوادة/'+nm+'.md',text:(n.fm||'')+n.txt}});
   if(!files.length){toast('ما في ملاحظات للتصدير');return}saveFile('zawwada-vault.zip',zipStore(files));toast('صدّرنا '+files.length+' ملاحظة كخزنة Markdown')}
 function importMd(list){let n=0;const go=[...list].filter(f=>/\.(md|txt)$/i.test(f.name)&&f.size<2e6);let left=go.length;if(!left){toast('اختر ملفات .md');return}
-  go.forEach(f=>f.text().then(t=>{const title=f.name.replace(/\.(md|txt)$/i,'');const body=/^#\s/.test(t.trim())?t:'# '+title+'\n'+t;if(!nByTitle(title)){(NOTES.items=NOTES.items||[]).push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),u:Date.now(),txt:body});n++}
+  go.forEach(f=>f.text().then(t0=>{let t=t0.replace(/^\uFEFF/,''),fm='',tags=[];const fmm=t.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);if(fmm){fm=fmm[0];t=t.slice(fm.length);const tl=fmm[1].match(/^tags:\s*\[?([^\]\n]*)\]?/m);if(tl)tags=tl[1].split(/[,\s]+/).map(x=>x.replace(/^#|["']/g,'')).filter(Boolean);
+    const tli=fmm[1].match(/^tags:\s*\n((?:\s*-\s*.+\n?)+)/m);if(tli)tags=tags.concat(tli[1].split('\n').map(x=>x.replace(/^\s*-\s*/,'').trim()).filter(Boolean))}
+    const h1=(t.match(/^#\s+(.+)$/m)||[])[1],title=(h1||f.name.replace(/\.(md|txt)$/i,'')).trim();let body=/^#\s/.test(t.trim())?t.trim():'# '+title+'\n'+t;if(tags.length)body=body.replace(/^(#\s.*)$/m,'$1\n'+tags.map(x=>'#'+x.replace(/\s+/g,'_')).join(' '));
+    if(!nByTitle(title)){const nn={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),u:Date.now(),txt:body};if(fm)nn.fm=fm;(NOTES.items=NOTES.items||[]).push(nn);n++}
     if(--left===0){saveNotes();renderNotes();toast('استوردنا '+n+' ملاحظة')}}))}
 /* شريط أدوات الخزنة فوق الملاحظات */
 {const v=$('#v-notes');if(v&&!$('#vaultBar')){const d=document.createElement('div');d.id='vaultBar';d.className='vbar';
-  d.innerHTML=`<button type="button" class="vb" data-vday>${I('cal')}<span>ملاحظة اليوم</span></button><button type="button" class="vb" data-sheet="ngraph">${I('compass')}<span>خريطة الروابط</span></button><button type="button" class="vb" data-vexp>${I('download')}<span>صدّر كخزنة</span></button><label class="vb">${I('upload')}<span>استورد .md</span><input type="file" id="vImp" accept=".md,.txt,text/markdown" multiple hidden></label>`;
+  d.innerHTML=`<button type="button" class="vb" data-vday>${I('cal')}<span>ملاحظة اليوم</span></button><button type="button" class="vb" data-sheet="ngraph">${I('compass')}<span>خريطة الروابط</span></button><button type="button" class="vb" data-vexp>${I('download')}<span>صدّر كخزنة</span></button><label class="vb">${I('upload')}<span>استورد ملفات</span><input type="file" id="vImp" accept=".md,.txt,text/markdown" multiple hidden></label>`;
   const first=v.querySelector('.glass.card');(first||v.firstChild)?v.insertBefore(d,first||v.firstChild):v.appendChild(d)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-vday]'))dailyNote();else if(e.target.closest('[data-vexp]'))exportVault()});
 document.addEventListener('change',e=>{if(e.target.id==='vImp'){importMd(e.target.files);e.target.value=''}});
