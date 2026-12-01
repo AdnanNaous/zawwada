@@ -23,8 +23,8 @@ setInterval(dayMark,1500);
 /* ===== الشريط الجانبي للكمبيوتر ===== */
 const SBALL={today:['الرئيسية','home',()=>go('today')],health:['الصحة','activity',()=>go('health')],life:['الحياة','moon',()=>go('life')],stats:['الإنجازات','trophy',()=>go('stats')],more:['المزيد','more',()=>go('more')],
   fatla:['فتلة','sparkles',()=>go('fatla')],mushaf:['المصحف','quran',()=>go('mushaf')],hisn:['حصن المسلم','beads',()=>go('hisn')],notes:['ملاحظاتي','note',()=>go('notes')],wiki:['الموسوعة','book',()=>go('wiki')],guide:['الدليل','compass',()=>go('guide')],links:['روابط مهمة','link',()=>go('links')],
-  search:['البحث','search',()=>{try{cmdOpen()}catch(_){}}],settings:['الإعدادات','settings',()=>openSheet('settings')],notif:['الإشعارات','bell',()=>openSheet('notif')]};
-const SBDEF=[['today',1],['health',1],['life',1],['stats',1],['fatla',1],['mushaf',1],['more',1],['hisn',0],['notes',0],['wiki',0],['guide',0],['links',0],['search',1],['notif',0],['settings',1]];
+  search:['البحث','search',()=>{try{cmdOpen()}catch(_){}}],settings:['الإعدادات','settings',()=>openSheet('settings')],notif:['الإشعارات','bell',()=>openSheet('notif')],apps:['حمّل التطبيق','download',()=>openSheet('apps')]};
+const SBDEF=[['today',1],['health',1],['life',1],['stats',1],['fatla',1],['mushaf',1],['more',1],['hisn',0],['notes',0],['wiki',0],['guide',0],['links',0],['search',1],['notif',0],['apps',0],['settings',1]];
 function SBC(){const u=UI();let c=u.sbi;if(!Array.isArray(c))c=SBDEF.map(x=>x.slice());for(const[k]of SBDEF)if(!c.some(x=>x[0]===k))c.push([k,0]);c=c.filter(x=>SBALL[x[0]]);u.sbi=c;if(!['full','mini','hidden'].includes(u.sbm))u.sbm='full';return u}
 function applySbMode(){const u=SBC(),r=document.documentElement;r.classList.toggle('sb-mini',u.sbm==='mini');r.classList.toggle('sb-hidden',u.sbm==='hidden')}
 function renderSb(){let a=$('#sbar');if(!a){a=document.createElement('aside');a.id='sbar';a.setAttribute('aria-label','القائمة');document.body.appendChild(a);

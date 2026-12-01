@@ -1,0 +1,112 @@
+name: Native apps
+
+# يبني تطبيقات زوّادة (ويندوز، ماك، لينكس، أندرويد) وينشرها كـ Release بروابط تحميل مباشرة.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'src/**', 'native/**', 'data/**', '.github/workflows/native.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Copy web app
+        shell: bash
+        run: |
+          mkdir -p native/desktop/web
+          cp index.html manifest.webmanifest sw.js *.png native/desktop/web/
+          cp -r data vendor native/desktop/web/
+          cp icon-512.png native/desktop/icon.png
+      - name: Build
+        working-directory: native/desktop
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            native/desktop/dist/Zawwada-Setup.exe
+            native/desktop/dist/Zawwada-mac.dmg
+            native/desktop/dist/Zawwada-linux.AppImage
+          if-no-files-found: ignore
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Copy web app (without CSP meta so the native bridge can load)
+        run: |
+          mkdir -p native/android/www native/android/assets
+          cp index.html manifest.webmanifest *.png native/android/www/
+          cp -r data vendor native/android/www/
+          sed -i '/http-equiv="Content-Security-Policy"/d' native/android/www/index.html
+          cp icon-512.png native/android/assets/icon-only.png
+          cp icon-maskable.png native/android/assets/icon-foreground.png
+          cp icon-maskable.png native/android/assets/splash.png
+          cp icon-maskable.png native/android/assets/splash-dark.png
+      - name: Build APK
+        working-directory: native/android
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#3d3b38' --iconBackgroundColorDark '#3d3b38' --splashBackgroundColor '#2a2927' --splashBackgroundColorDark '#2a2927' || true
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Zawwada.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: native/android/Zawwada.apk
+
+  release:
+    needs: [desktop, android]
+    if: always() && (needs.desktop.result == 'success' || needs.android.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - run: ls -la out
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: زوّادة ${{ github.run_number }}
+          make_latest: 'true'
+          body: |
+            ## تحميل زوّادة
+            - **ويندوز:** Zawwada-Setup.exe
+            - **ماك:** Zawwada-mac.dmg (أول مرة: كليك يمين ← فتح، لأن التطبيق غير موقّع من آبل)
+            - **لينكس:** Zawwada-linux.AppImage (اعطه صلاحية تشغيل)
+            - **أندرويد:** Zawwada.apk (اسمح بالتثبيت من مصادر غير معروفة)
+            - **آيفون والويب:** https://adnannaous.github.io/zawwada/ ← مشاركة ← إضافة إلى الشاشة الرئيسية
+          files: out/*

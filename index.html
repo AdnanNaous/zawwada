@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6GdUWWYCEnU99+84g3S4ddiFcOjNdD+cbbRo3La8/4Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SCXXSFnB12HN6NLc/Liu1T5r79+VIZr2mxsZsUN1J84='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3296,6 +3296,20 @@ input.in:focus,#fSearch:focus{border-color:color-mix(in srgb,var(--brand) 55%,tr
   .tabbar>button[data-tab=today] .hday{top:-6px!important;z-index:2}
 }
 @media (max-width:1023.98px){.tabbar>button[data-tab=today][aria-selected=true] .hbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 85%,#fff),0 6px 16px color-mix(in srgb,var(--brand) 28%,rgba(0,0,0,.3))}}
+/* صفحة التحميل */
+.dlist{display:grid;gap:8px}
+.dl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--s1);border:1px solid var(--hair);color:var(--t1);text-decoration:none}
+a.dl:hover{background:var(--s2)}
+.dl.me{border-color:color-mix(in srgb,var(--brand) 50%,transparent);background:var(--brand-soft)}
+.dl .dic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--s2);color:var(--t2)}
+.dl .dic svg{width:22px;height:22px}
+.dl b{display:block;font-size:15px}.dl small{display:block;font-size:12.5px;color:var(--t3);line-height:1.5}
+.dl>svg{width:20px;height:20px;color:var(--brand)}
+.dweb{display:grid;gap:6px;margin-top:14px;padding:12px 14px;border-radius:16px;border:1px dashed var(--hair2)}
+.dweb a{direction:ltr;text-align:start;color:var(--brand);word-break:break-all}
+.dweb .pill{justify-self:start}
+.napp{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c-health) 14%,transparent)}
+.napp svg{width:18px;height:18px;color:var(--c-health)}
 </style>
 </head>
 <body>
@@ -3403,6 +3417,7 @@ input.in:focus,#fSearch:focus{border-color:color-mix(in srgb,var(--brand) 55%,tr
   <div class="glass card menu">
     <button data-go="wiki"><span>الموسوعة <small>· علوم ومعارف من مصادر عالمية بالعربية</small></span><span>‹</span></button>
     <button data-go="guide"><span>الدليل <small>· كيف تعيش يومك، وجداول علمية</small></span><span>‹</span></button>
+    <button data-sheet="apps"><span>حمّل تطبيق زوّادة <small>· أندرويد، ويندوز، ماك، لينكس، آيفون</small></span><span>‹</span></button>
     <button data-sheet="notif"><span>الإشعارات والتنبيهات <small>· الصلاة، الأذكار، الماء، التمرين</small></span><span>‹</span></button>
     <button data-sheet="settings"><span>الإعدادات</span><span>‹</span></button>
     <button data-sheet="install"><span>ثبّت زوّادة كتطبيق على جوالك</span><span>‹</span></button>
@@ -6107,7 +6122,7 @@ const svgI=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||I
 /* ===== قائمة «المزيد» مرتّبة بمجموعات ===== */
 Object.assign(LI,{bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.5 20a1.7 1.7 0 0 0 3 0"/>',pin:'<path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',badge:'<rect x="4" y="6" width="14" height="14" rx="4"/><circle cx="18" cy="6" r="3"/>',vib:'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',finger:'<path d="M12 11v4M8.5 8.5a5 5 0 0 1 7 0M6 12a6 6 0 0 1 .5-2.5M18 12c0 3-1 5-2.5 7M9 19c1-2 1.5-4 1.5-6.5a1.5 1.5 0 0 1 3 0"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>'});
 {const M=document.querySelector('#v-more .menu');if(M){const btn=s=>M.querySelector(s);
-  const G5=[['معرفتك',[['[data-go=wiki]','book'],['[data-go=guide]','compass'],['[data-go=links]','link']]],['التطبيق',[['[data-sheet=notif]','bell'],['[data-sheet=settings]','settings'],['[data-sheet=move]','swap'],['[data-sheet=perms]','shield'],['[data-sheet=install]','phone'],['#deskInst','phone'],['[data-sheet=fb]','mail'],['[data-sheet=news]','spark']]]];
+  const G5=[['معرفتك',[['[data-go=wiki]','book'],['[data-go=guide]','compass'],['[data-go=links]','link']]],['التطبيق',[['[data-sheet=apps]','download'],['[data-sheet=notif]','bell'],['[data-sheet=settings]','settings'],['[data-sheet=move]','swap'],['[data-sheet=perms]','shield'],['[data-sheet=install]','phone'],['#deskInst','phone'],['[data-sheet=fb]','mail'],['[data-sheet=news]','spark']]]];
   const SUB={'[data-sheet=settings]':'الحساب، الشكل، الحفظ والنسخ','[data-sheet=install]':'يعمل دون إنترنت وبملء الشاشة','#deskInst':'في نافذة مستقلة على الكمبيوتر','[data-sheet=news]':'آخر التحديثات والإضافات'};
   const fix=(b,ic,s)=>{const sp=b.querySelector('span');if(sp){if(sp.firstChild&&sp.firstChild.nodeType===3)sp.firstChild.data=sp.firstChild.data.replace(/^[\u{1F300}-\u{1FAFF}☀-➿️\s]+/u,'').trim();sp.className='mt';let sm=sp.querySelector('small');if(sm)sm.textContent=sm.textContent.replace(/^\s*·\s*/,'');else if(s&&SUB[s])sp.insertAdjacentHTML('beforeend',`<small>${SUB[s]}</small>`)}
     b.insertAdjacentHTML('afterbegin',svgI(ic));const ch=b.lastElementChild;if(ch&&ch.textContent.trim()==='‹')ch.outerHTML=svgI('chev')};
@@ -7636,8 +7651,8 @@ setInterval(dayMark,1500);
 /* ===== الشريط الجانبي للكمبيوتر ===== */
 const SBALL={today:['الرئيسية','home',()=>go('today')],health:['الصحة','activity',()=>go('health')],life:['الحياة','moon',()=>go('life')],stats:['الإنجازات','trophy',()=>go('stats')],more:['المزيد','more',()=>go('more')],
   fatla:['فتلة','sparkles',()=>go('fatla')],mushaf:['المصحف','quran',()=>go('mushaf')],hisn:['حصن المسلم','beads',()=>go('hisn')],notes:['ملاحظاتي','note',()=>go('notes')],wiki:['الموسوعة','book',()=>go('wiki')],guide:['الدليل','compass',()=>go('guide')],links:['روابط مهمة','link',()=>go('links')],
-  search:['البحث','search',()=>{try{cmdOpen()}catch(_){}}],settings:['الإعدادات','settings',()=>openSheet('settings')],notif:['الإشعارات','bell',()=>openSheet('notif')]};
-const SBDEF=[['today',1],['health',1],['life',1],['stats',1],['fatla',1],['mushaf',1],['more',1],['hisn',0],['notes',0],['wiki',0],['guide',0],['links',0],['search',1],['notif',0],['settings',1]];
+  search:['البحث','search',()=>{try{cmdOpen()}catch(_){}}],settings:['الإعدادات','settings',()=>openSheet('settings')],notif:['الإشعارات','bell',()=>openSheet('notif')],apps:['حمّل التطبيق','download',()=>openSheet('apps')]};
+const SBDEF=[['today',1],['health',1],['life',1],['stats',1],['fatla',1],['mushaf',1],['more',1],['hisn',0],['notes',0],['wiki',0],['guide',0],['links',0],['search',1],['notif',0],['apps',0],['settings',1]];
 function SBC(){const u=UI();let c=u.sbi;if(!Array.isArray(c))c=SBDEF.map(x=>x.slice());for(const[k]of SBDEF)if(!c.some(x=>x[0]===k))c.push([k,0]);c=c.filter(x=>SBALL[x[0]]);u.sbi=c;if(!['full','mini','hidden'].includes(u.sbm))u.sbm='full';return u}
 function applySbMode(){const u=SBC(),r=document.documentElement;r.classList.toggle('sb-mini',u.sbm==='mini');r.classList.toggle('sb-hidden',u.sbm==='hidden')}
 function renderSb(){let a=$('#sbar');if(!a){a=document.createElement('aside');a.id='sbar';a.setAttribute('aria-label','القائمة');document.body.appendChild(a);
@@ -7667,6 +7682,55 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#shB')||SH
 {const g0=go;go=function(v){g0(v);if(DESKQ.matches)renderSb()}}
 DESKQ.addEventListener('change',()=>{renderSb();placeDayNav()});
 applySbMode();renderSb();placeDayNav();
+
+/* ===== الجسر للتطبيقات الأصلية: حفظ بملف حقيقي، وإشعارات مجدولة تشتغل والتطبيق مسكّر ===== */
+const REPO='AdnanNaous/zawwada',ZW_WEB='https://adnannaous.github.io/zawwada/',ZW_DL=f=>`https://github.com/${REPO}/releases/latest/download/${f}`;
+const NAT=window.zwNative?'desktop':(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?'android':null;
+const natSnap=()=>{try{return JSON.stringify(backupDoc())}catch(_){return null}};
+let natLast='';
+async function natSave(force){const s=natSnap();if(!s||(!force&&s===natLast))return;natLast=s;
+  try{if(NAT==='desktop')await window.zwNative.save(s);else if(NAT==='android'){const F=Capacitor.Plugins.Filesystem;if(F)await F.writeFile({path:'zawwada-data.json',data:s,directory:'DATA',encoding:'utf8'})}}catch(_){}}
+async function natLoad(){try{if(NAT==='desktop')return await window.zwNative.load();if(NAT==='android'){const F=Capacitor.Plugins.Filesystem;if(F){const r=await F.readFile({path:'zawwada-data.json',directory:'DATA',encoding:'utf8'});return r&&r.data}}}catch(_){}return null}
+if(NAT){
+  document.documentElement.classList.add('native','native-'+NAT);
+  /* استرجاع تلقائي لو بيانات المتصفح انمسحت بس ملف التطبيق موجود */
+  (async()=>{if(!G.onb){const tx=await natLoad();if(tx&&importBackup(tx,true)>=0){toast('رجّعنا بياناتك من ملف الجهاز');setTimeout(()=>location.reload(),600)}}})();
+  setInterval(()=>natSave(false),45000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){natSave(true);if(NAT==='android')natSchedule()}});
+  addEventListener('pagehide',()=>natSave(true));
+}
+/* الكمبيوتر: إشعارات النظام حتى لو النافذة مخفية */
+if(NAT==='desktop'){const sn=sysNotify;sysNotify=function(body){try{window.zwNative.notify('زوّادة',String(body||''));return}catch(_){}return sn(body)}}
+/* أندرويد: جدولة تنبيهات الصلاة والأذكار والمنبّهات ليومين قدام، حتى لو التطبيق مسكّر */
+async function natSchedule(){if(NAT!=='android')return;const LN=Capacitor.Plugins.LocalNotifications;if(!LN)return;
+  try{const pr=await LN.checkPermissions();if(pr.display!=='granted'){const r=await LN.requestPermissions();if(r.display!=='granted')return}
+    if(LN.checkExactNotificationSetting){const ex=await LN.checkExactNotificationSetting();if(ex&&ex.exact_alarm!=='granted'&&!UI().exAsk){UI().exAsk=1;saveG();try{await LN.changeExactNotificationSetting()}catch(_){}}}
+    const pend=await LN.getPending();if(pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+    const n=NT(),out=[],now=Date.now();let id=1;
+    const at=(d,m)=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m);
+    for(let k=0;k<2;k++){const d=new Date();d.setDate(d.getDate()+k);const P2=prayers(d);
+      for(const p of PK){if(!n.pk.includes(p))continue;
+        if(n.adhan){const t=at(d,P2[p]);if(+t>now)out.push({id:id++,title:'حان وقت صلاة '+PN[p],body:'قم فتوضأ وصلِّ، وكل شيء آخر ينتظر.',schedule:{at:t,allowWhileIdle:true}})}
+        if(G.preP){const t=at(d,P2[p]-G.preP);if(+t>now)out.push({id:id++,title:PN[p]+' بعد '+G.preP+' دقيقة',body:'اترك ما بيدك واستعد.',schedule:{at:t,allowWhileIdle:true}})}}
+      if(n.adhM){const t=at(d,P2.fajr+30);if(+t>now)out.push({id:id++,title:'أذكار الصباح',body:'دقيقتين تحصّن فيهن يومك.',schedule:{at:t,allowWhileIdle:true}})}
+      if(n.adhE){const t=at(d,P2.asr+30);if(+t>now)out.push({id:id++,title:'أذكار المساء',body:'خذ نفَس واقرأ أذكار المساء.',schedule:{at:t,allowWhileIdle:true}})}
+      if(n.wird!=null){const t=at(d,n.wird);if(+t>now)out.push({id:id++,title:'وردك من القرآن',body:'ولو صفحة، المهم ما ينقطع.',schedule:{at:t,allowWhileIdle:true}})}
+      for(const r of reminders()){if(!r.on||!(r.days||[]).includes(d.getDay()))continue;const t=at(d,r.t);if(+t>now)out.push({id:id++,title:r.n,body:r.note||'منبّه من زوّادة',schedule:{at:t,allowWhileIdle:true}})}}
+    if(out.length)await LN.schedule({notifications:out.slice(0,60)})}catch(_){}}
+if(NAT==='android'){setTimeout(natSchedule,2500);{const s=saveG;saveG=function(...a){const r=s.apply(this,a);clearTimeout(natSchedule._t);natSchedule._t=setTimeout(natSchedule,1500);return r}}}
+/* ===== صفحة التحميل: روابط مباشرة لكل الأنظمة ===== */
+function drawApps(B){$('#shT').textContent='حمّل زوّادة';const ua=navigator.userAgent,os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':/Mac/i.test(ua)?'mac':/Win/i.test(ua)?'win':/Linux/i.test(ua)?'linux':'';
+  const L=[['android','أندرويد','phone','Zawwada.apk','تنبيهات صلاة تشتغل والتطبيق مسكّر، وحفظ بملف على الجوال'],['win','ويندوز','laptop','Zawwada-Setup.exe','أيقونة جنب الساعة، إشعارات، تشغيل مع الجهاز'],['mac','ماك','laptop','Zawwada-mac.dmg','أول مرة: كليك يمين ← فتح'],['linux','لينكس','laptop','Zawwada-linux.AppImage','اعطه صلاحية تشغيل ثم افتحه']];
+  B.innerHTML=`${NAT?`<p class="note napp">${I('check')} أنت تستخدم تطبيق زوّادة ${NAT==='desktop'?'للكمبيوتر':'لأندرويد'}: بياناتك محفوظة كمان بملف على جهازك.</p>`:''}
+  <div class="dlist">${L.map(([k,n,ic,f,d])=>`<a class="dl${k===os?' me':''}" href="${ZW_DL(f)}" rel="noopener" download><span class="dic">${I(ic)}</span><span><b>${n}${k===os?' · جهازك':''}</b><small>${d}</small></span>${I('download')}</a>`).join('')}
+  <div class="dl${os==='ios'?' me':''}"><span class="dic">${I('phone')}</span><span><b>آيفون وآيباد${os==='ios'?' · جهازك':''}</b><small>افتح الرابط بسفاري ← مشاركة ← «إضافة إلى الشاشة الرئيسية»</small></span></div></div>
+  <div class="dweb"><b>رابط زوّادة على الويب</b><a href="${ZW_WEB}" target="_blank" rel="noopener">${ZW_WEB}</a><button type="button" class="pill sm" data-cplink>انسخ الرابط</button></div>
+  <p class="note">كل التطبيقات مبنية تلقائياً من نفس الكود المفتوح على GitHub وبتتحدّث مع كل إصلاح. ${NAT==='desktop'?'<button type="button" class="pill sm" data-natdir>افتح مجلد بياناتي</button> <button type="button" class="pill sm" data-natauto>شغّل زوّادة مع الجهاز</button>':''}</p>`}
+document.addEventListener('click',async e=>{const t=e.target;if(SH!=='apps')return;
+  if(t.closest('[data-cplink]')){try{await navigator.clipboard.writeText(ZW_WEB);toast('نسخنا الرابط')}catch(_){toast(ZW_WEB)}}
+  if(t.closest('[data-natdir]'))window.zwNative.openDir();
+  if(t.closest('[data-natauto]')){const on=await window.zwNative.autostart(true);toast(on?'زوّادة بتشتغل مع الجهاز بالخلفية':'ما قدرنا نفعّلها')}},true);
+{const ds=drawSheet;drawSheet=function(){if(SH==='apps'){drawApps($('#shB'));return}ds()}}
 
 /* ===== جلسة تركيز: مذاكرة أو شغل على مشروع، بمؤقت يسجّل الدقائق لكل مادة/مشروع، وعدّاد للامتحانات ===== */
 function FO(){G.fo=Object.assign({list:[],dur:25},G.fo||{});return G.fo}

@@ -1,0 +1,14 @@
+{
+  "appId": "com.zawwada.app",
+  "appName": "زوّادة",
+  "webDir": "www",
+  "backgroundColor": "#2a2927",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#c9a36a"
+    }
+  }
+}

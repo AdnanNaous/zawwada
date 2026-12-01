@@ -15,6 +15,22 @@
 - 🎨 **شكلك إنت:** 6 ألوان، و6 خطوط، وأرقام 123 أو ١٢٣، وحجم الكتابة.
 - 📿 **أذكار وتحفيز على طرف الشاشة** (وبتقدر تطفيها).
 
+## حمّل زوّادة
+
+| النظام | الرابط المباشر |
+|---|---|
+| 🌐 الويب (كل الأجهزة) | https://adnannaous.github.io/zawwada/ |
+| 🤖 أندرويد | [Zawwada.apk](https://github.com/AdnanNaous/zawwada/releases/latest/download/Zawwada.apk) |
+| 🪟 ويندوز | [Zawwada-Setup.exe](https://github.com/AdnanNaous/zawwada/releases/latest/download/Zawwada-Setup.exe) |
+| 🍎 ماك | [Zawwada-mac.dmg](https://github.com/AdnanNaous/zawwada/releases/latest/download/Zawwada-mac.dmg) |
+| 🐧 لينكس | [Zawwada-linux.AppImage](https://github.com/AdnanNaous/zawwada/releases/latest/download/Zawwada-linux.AppImage) |
+| 📱 آيفون | افتح رابط الويب بسفاري ← مشاركة ← «إضافة إلى الشاشة الرئيسية» |
+
+- **أندرويد:** تنبيهات الصلاة والأذكار والمنبّهات مجدولة بالنظام وتشتغل حتى لو التطبيق مسكّر، وبياناتك محفوظة كمان بملف على الجوال. أول تثبيت: اسمح بالتثبيت من مصادر غير معروفة.
+- **الكمبيوتر:** أيقونة جنب الساعة، إشعارات النظام والنافذة مخفية، تشغيل مع الجهاز (اختياري)، وحفظ دائم بملف داخل مجلد المستخدم مع نسخة احتياطية.
+- **ماك:** التطبيق غير موقّع من آبل، فأول مرة: كليك يمين على التطبيق ← فتح.
+- كل التطبيقات تنبني تلقائياً من هذا المستودع (GitHub Actions ← `native.yml`) مع كل تحديث، وتنزل بصفحة [الإصدارات](https://github.com/AdnanNaous/zawwada/releases/latest).
+
 ## ليش زوّادة؟
 - **مجانية بالكامل**، وبدون حساب، وبدون إعلانات.
 - **بياناتك على جهازك إلك بس.** ما في سيرفر بيشوفها.

@@ -1,0 +1,16 @@
+{
+  "name": "zawwada-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "زوّادة لأندرويد (Capacitor)",
+  "dependencies": {
+    "@capacitor/android": "6.2.0",
+    "@capacitor/core": "6.2.0",
+    "@capacitor/filesystem": "6.0.2",
+    "@capacitor/local-notifications": "6.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "6.2.0"
+  }
+}
