@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MXnKHsASKgkc/t+FL5anO97X8yEVEqE8m946Wzfoblo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qudMeI5LZu2PeAGsicIoeEbqUQ6cyP8q+KjuLAPdzHQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3137,6 +3137,35 @@ html.dark .sheet .pill.tgl:not(.pri)::after{background:color-mix(in srgb,var(--t
 .sptools .tbtns>*{box-sizing:border-box!important}
 @media (min-width:1024px){.sptop{grid-template-columns:minmax(0,1fr)!important}.sptop .sptools{position:static!important;grid-row:auto!important}
   .sptools .tbtns{max-width:640px;margin-inline:auto}.sptools .ttabs{max-width:640px;margin-inline:auto}}
+/* تباين أوضح للنص الثانوي (≥4.5:1) */
+html:root{--t3:color-mix(in srgb,var(--ink) 66%,var(--bg1))!important}
+#fire,#lvl{min-height:40px}
+@media (pointer:coarse){.pill.sm{min-height:40px}.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button{min-height:42px!important;height:42px}}
+#sbar .daynav button,#sbar .sbm{width:38px!important;height:38px!important}
+@media (min-width:1024px){.subnav{top:12px!important;margin-bottom:20px!important}
+  @media (max-height:820px){#sbar .sbst{display:none}#sbar .sbi{min-height:40px}}}
+html #v-gym.spx[data-pane] #gHero[data-pane],html #v-gym.spx[data-pane] [data-legacy][data-pane]{display:none!important}
+.bwk{display:grid;place-items:center;min-height:40px;border-radius:10px;background:var(--s2);color:var(--t3);font-size:12px;font-weight:600}
+.spfl2{opacity:.8;font-weight:600}
+/* العدّ التنازلي ما يتقصّ: حجمه حسب مساحته */
+#v-today .heroin>div:first-child{container-type:inline-size;min-width:0}
+#v-today .nxt b{font-size:min(64px,21cqi)!important;white-space:nowrap}
+@media (min-width:1024px){#v-today .nxt b{font-size:min(84px,22cqi)!important}}
+#prs button small,.prs button small{white-space:nowrap}
+#prs{column-gap:6px}
+.mstep [data-mp="-1"]{min-width:48px;display:grid;place-items:center}
+.mstep [data-mp="-1"] svg{width:20px;height:20px}
+/* إنجازات → تقارير: الأزرار ما تتقص */
+#v-stats .pill{white-space:normal!important;height:auto!important;min-height:40px;line-height:1.35;padding-block:8px}
+/* فتلة: ألوان الفئات أغمق بالثيم الفاتح لتباين كافٍ */
+html:not(.dark) .fpost header>span,html:not(.dark) .fpost header>svg{color:color-mix(in srgb,currentColor 60%,#000)}
+html:not(.dark) .fcats button:not(.on){color:color-mix(in srgb,currentColor 70%,#000)}
+/* حدّ البطاقة الملوّن: شريط داخلي نظيف بدل الحد المائل */
+.fpost{border-inline-start:1px solid var(--hair)!important;box-shadow:inset -3px 0 0 color-mix(in srgb,var(--fc,var(--hair)) 60%,transparent)}
+/* تبويبات الصحة والأكل بنفس الشكل */
+@media (max-width:420px){#fPanes>button svg,#fPanes>button .ic{display:none!important}}
+/* شارة الذكر فوق التبويبات العائمة وما تغطي المحتوى */
+@media (max-width:1023.98px){#edge{bottom:calc(var(--dock-h,62px) + 78px + env(safe-area-inset-bottom))!important}}
 </style>
 </head>
 <body>
@@ -4979,14 +5008,15 @@ function build(){
   const ends={fajr:P.sunrise,dhuhr:P.asr,asr:P.maghrib,maghrib:P.isha,isha:1440+P.fajr},dur={fajr:40,dhuhr:25,asr:20,maghrib:30,isha:25};let q=W+10;
   for(const p of PK){
     if(ends[p]<=W+10){add('q-'+p,'qada',q,10,{nm:PN[p]});q+=10;continue}
-    if(fri&&p==='dhuhr'){const j=Math.max(P.dhuhr-30,W+20);if(j-75>W)add('ghusl','ghusl',j-75,20);add('dhuhr','jumua',j,75);continue}
+    if(fri&&p==='dhuhr'&&G.prof.sex!=='f'){const j=Math.max(P.dhuhr-30,W+20);if(j-75>W)add('ghusl','ghusl',j-75,20);add('dhuhr','jumua',j,75);continue}
     add(p,p,Math.max(p==='fajr'?P.fajr-10:P[p],q,W+10),dur[p])}
   const fE=Math.max(P.fajr+30,W+50);
   if(P.dhuhr-30>W+30)add('duha','duha',Math.max(P.sunrise+20,W+25),10);
   add('bf','bf',Math.max(P.sunrise+40,W+35),20);
   if(fri)add('kahf','kahf',Math.max(P.sunrise+65,W+60),20);
-  const lS=fri?Math.max(P.dhuhr-30,W+20)+75:Math.max(P.dhuhr,W+10)+25;add('lunch','lunch',lS,30);
-  if(W<7*60&&lS+30<P.asr-25)add('nap','nap',lS+30,20);
+  const JB=G.job,wkD=JB&&JB.on&&(JB.days||[]).includes(D.getDay())&&JB.s!=null&&JB.e!=null,jE=wkD?(JB.e>JB.s?JB.e:JB.e+1440)+(+JB.c||0):0;
+  let lS=fri?Math.max(P.dhuhr-30,W+20)+75:Math.max(P.dhuhr,W+10)+25;if(wkD&&lS>=JB.s-30&&lS<jE)lS=jE+15;add('lunch','lunch',lS,30);
+  if(!wkD&&W<7*60&&lS+30<P.asr-25)add('nap','nap',lS+30,20);
   add('dinner','dinner',Math.max(P.isha+45,W+60),25);
   add('wind','wind',SL-45,15);add('witr','witr',SL-30,15);add('sleep','sleep',SL,0);
   if(S.mode==='lec'&&S.lecS!=null)add('lec','lec',S.lecS<W?S.lecS+1440:S.lecS,S.lecD);
@@ -4995,7 +5025,7 @@ function build(){
   const warns=[],M0=roleMode(MODE[S.mode]),wk0=G.job&&G.job.on&&(G.job.days||[]).includes(D.getDay()),M=wk0?Object.assign({},M0,{study:Math.min(M0.study,120),skill:Math.min(M0.skill,30),job:0,game:Math.min(M0.game,60)}):M0;
   const alloc=(ty,pref,need,ch,mn,gap,maxE,lab)=>{let n=1;while(need>=mn){let best=null;for(const iv of fr){const s=iv[1]>pref?Math.max(iv[0],pref):iv[0],e=Math.min(iv[1],maxE),len=e-s;if(len<mn)continue;const sc=s>=pref?s-pref:pref-s+3000;if(!best||sc<best.sc)best={s,len,sc}}if(!best)break;const d=Math.min(need,ch,best.len);it.push({id:ty+'-'+n++,ty,s:best.s,d});fr=cut(fr,best.s,best.s+d+gap);need-=d}if(need>=mn)warns.push(lab+': لا يوجد وقت كافٍ لـ'+need+' دقيقة. استيقظ مبكراً أو خفّف شيئاً.')};
   if(G.plan){alloc('study',fE,M.study,50,25,10,9999,'الدراسة');
-  alloc('skill',lS+60,M.skill,60,30,10,9999,'المهارة');
+  if(G.role==='free')alloc('skill',W+30,M.skill,90,30,15,lS,'مشروعك');alloc('skill',lS+60,M.skill-(G.role==='free'?Math.min(M.skill,180):0),60,30,10,9999,'المهارة');
   alloc('job',lS+60,M.job,45,20,5,9999,'البحث عن عمل');}
   alloc(S.gym?'gym':'walk',P.asr+20,S.gym?60:30,60,25,5,9999,'الرياضة');
   if(G.plan)alloc('fam',P.maghrib+30,30,30,15,0,9999,'وقت الأهل');
@@ -5230,10 +5260,10 @@ function drawSheet(){if(!SH)return;const B=$('#shB');
     ${STANDALONE&&'Notification' in window?`<div class="row"><label>إشعارات النظام</label><button class="pill sm${Notification.permission==='granted'?' pri':''}" id="notifOn">${Notification.permission==='granted'?'مفعّلة ✓':'تفعيل'}</button></div>`:''}
     <p class="note">يعمل المنبّه (اهتزاز وتنبيه على الشاشة) عندما تكون زوّادة مفتوحة. على الكمبيوتر، يرسل تطبيق زوّادة إشعاراً حتى لو كان مصغّراً. أما على الجوال، فلا يصل الإشعار إذا كانت زوّادة مغلقة، لذا أضف المنبّهات المهمة جداً (مثل الاستيقاظ) إلى منبّه الجوال أيضاً.</p>`;return}
   if(SH==='work'){$('#shT').textContent='عملي';const J=Object.assign({on:false,t:'',s:540,e:1020,c:30,days:[0,1,2,3,4],sal:'',note:''},G.job||{});
-    B.innerHTML=`<p class="note" style="margin-top:0">نسأل الله لك وظيفة قريبة. عندما تبدأ العمل، فعّل هذا الخيار، وستضيف زوّادة الدوام والطريق إلى جدولك، وتخفّف الدراسة والألعاب في أيام العمل تلقائياً.</p>
+    B.innerHTML=`<p class="note" style="margin-top:0">${J.on?'دوامك داخل بيومك: زوّادة تحطّ الدوام والطريق بجدولك، وتنقل الغداء لبعد الدوام، وتخفّف الباقي بأيام العمل.':'نسأل الله لك وظيفة قريبة. عندما تبدأ العمل، فعّل هذا الخيار، وستضيف زوّادة الدوام والطريق إلى جدولك، وتخفّف الدراسة والألعاب في أيام العمل تلقائياً.'}</p>
     <div class="row"><label for="jon">أنا موظف</label><select id="jon"><option value="0"${J.on?'':' selected'}>ليس بعد</option><option value="1"${J.on?' selected':''}>نعم</option></select></div>
     <div class="row"><label for="jt">المسمّى الوظيفي</label><input id="jt" value="${esc(J.t)}" placeholder="مثلاً: خدمة عملاء" style="width:170px"></div>
-    <div class="row"><label>الدوام</label><span><input type="time" id="js" value="${toV(J.s)}"> لـ <input type="time" id="je" value="${toV(J.e)}"></span></div>
+    <div class="row"><label>الدوام</label><span><input type="time" id="js" value="${toV(J.s)}"> إلى <input type="time" id="je" value="${toV(J.e)}"></span></div>
     <div class="row"><label for="jc">الطريق (دقيقة كل اتجاه)</label><input id="jc" type="number" inputmode="numeric" value="${J.c}" style="width:90px"></div>
     <label class="note" style="display:block;margin:8px 0 6px">أيام الدوام</label><div class="chips" id="jdays">${DAYN.map((d,i)=>`<button class="pill sm${J.days.includes(i)?' pri':''}" data-jd="${i}">${d}</button>`).join('')}</div>
     <div class="row"><label for="jsal">الراتب الشهري (اختياري)</label><input id="jsal" type="number" inputmode="numeric" value="${esc(J.sal)}" style="width:120px"></div>
@@ -5581,7 +5611,7 @@ const THEMES={
   light:['فاتح',{'--bg1':'#e9e5dc','--bg2':'#e1dcd2','--ink':'#2d2a25','--mut':'#706a60','--pri':'#2d2a25','--pri2':'#45413a','--acc':'#a8641f','--ok':'#2b7a52'},0]};
 const THMAP=t=>({comet:'dark',layl:'dark',kawni:'dark',fahmi:'dark',sahra:'dark',dark:'dark'})[t]||(t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):(t==='light'||!t?'light':'light'));
 const FONTS={alx:['Alexandria','Alexandria:wght@400;500;600;700']};
-const SIZES={sm:['صغير',.92],md:['عادي',1],lg:['كبير',1.1]};
+const SIZES={sm:['صغير',.92],md:['عادي',1],lg:['كبير',1.12],xl:['كبير جداً',1.28]};
 
 const fontsLoaded={};
 function applyUI(){const u=UI(),r=document.documentElement;
@@ -6213,14 +6243,17 @@ function applyRole(){const r=G.role||'stu',st=STUDENT(r);
   T.lec[0]=st?T0.lec[0]:'موعد أو التزام';T.lec[1]=st?'دراسة':'التزام';
   T.skill[0]=(G.skillN||'').trim()||(r==='free'?'مشروعك':r==='seek'?'مهارة تقوّي سيرتك':st?'مهارة أو مشروع جانبي':r==='ret'||r==='home'?'هواية أو مهارة':'تطوير نفسك');
   MODE.study.n=st?MN0.study:'يوم عادي';MODE.lec.n=st?MN0.lec:'يوم فيه موعد';
-  try{HUBN.study=st?'الدراسة':'التعلّم'}catch(_){}}
+  try{HUBN.study=st?'الدراسة':'التعلّم'}catch(_){}
+  T.work[0]=r==='school'?'المدرسة':'الدوام';T.work[1]=r==='school'?'مدرسة':'شغل';T.work[2]=r==='school'?'ركّز بالحصص واكتب ملاحظاتك':'بالتوفيق، وصلِّ في الوقت أثناء العمل'}
 applyRole();setTimeout(()=>{applyRole();try{renderAll()}catch(_){}},0);
-{const sr=setRole;setRole=function(r){sr(r);applyRole()}}
+{const sr=setRole;setRole=function(r){sr(r);if(G.plan!==true)G.plan=true;
+  if(r==='school'){G.job=Object.assign({on:true,t:'المدرسة',s:420,e:840,c:20,days:[0,1,2,3,4],school:1},G.job&&G.job.school?G.job:{});G.job.on=true}
+  else if(G.job&&G.job.school&&r!=='emp'&&r!=='both')G.job.on=false;saveG();applyRole()}}
 /* اختيار الوضع ببطاقات واضحة (بالإعدادات وبداية الاستخدام) */
-const roleCards=()=>`<div class="rolec">${ROLES.map(([k,n])=>`<button type="button" class="${(G.role||'stu')===k?'on':''}" data-role="${k}"><b>${n}</b><small>${RDESC[k]||''}</small></button>`).join('')}</div>
+const roleCards=()=>`<div class="rolec">${ROLES.map(([k,n])=>`<button type="button" class="${G.role===k?'on':''}" data-role="${k}"><b>${n}</b><small>${RDESC[k]||''}</small></button>`).join('')}</div>
   <label class="note" for="skillN" style="display:block;margin:12px 0 6px">${G.role==='free'?'شو مشروعك؟':'مهارة أو هدف شخصي تشتغل عليه (اختياري)'}</label><input id="skillN" class="in" value="${esc(G.skillN||'')}" placeholder="مثلاً: البرمجة، التصميم، اللغة الإنجليزية، حفظ القرآن" style="width:100%">`;
 {const ds=drawSheet;drawSheet=function(){ds();const B=$('#shB');
-  if(SH==='onb'&&ONB===5){const o=B.querySelector('.onbs');if(o&&!o.querySelector('.rolec'))o.insertAdjacentHTML('beforeend','<h4 style="margin:18px 0 4px">وش وضعك هالفترة؟</h4><p class="note" style="margin:0 0 8px">زوّادة ترتّب يومك على حسبه، وتقدر تغيّره بأي وقت من الإعدادات.</p>'+roleCards())}
+  if(SH==='onb'&&ONB===5){const o=B.querySelector('.onbs');if(o&&!o.querySelector('.rolec'))o.insertAdjacentHTML('beforeend','<h4 style="margin:18px 0 4px">ما وضعك هالفترة؟</h4><p class="note" style="margin:0 0 8px">زوّادة ترتّب يومك على حسبه، وتقدر تغيّره بأي وقت من الإعدادات.</p>'+roleCards())}
   if(SH==='settings'){const c=[...B.querySelectorAll('[data-role]')];if(c.length&&!B.querySelector('.rolec')){const box=c[0].closest('.chips');if(box)box.outerHTML=roleCards()}}}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='skillN'){G.skillN=e.target.value.trim().slice(0,60);saveG();applyRole();try{renderToday()}catch(_){}}});
 
@@ -6277,7 +6310,7 @@ const WCON=[[150,'فنجان','كاسة صغيرة',22],[250,'كاسة','كوب 
 function wGlyph(h,ml){const w=ml<300?26:ml<600?22:ml<1200?26:30,x=(40-w)/2,y=64-h,neck=ml>=330;
   return`<svg viewBox="0 0 40 66" aria-hidden="true">${neck?`<rect x="${20-w*.18}" y="${y-6}" width="${w*.36}" height="7" rx="2"/>`:''}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${neck?7:4}" class="wb"/><rect x="${x+2}" y="${y+h*.35}" width="${w-4}" height="${h*.65-2}" rx="${neck?5:3}" class="wf"/></svg>`}
 function drawWaterSheet(B){const T1=targets()||{water:2500},ml=S.c.waterMl||0,pc=Math.min(1,ml/T1.water),lg=S.c.wlog||[];$('#shT').textContent='الماء';
-  B.innerHTML=`<div class="wtop"><div class="wbig"><b>${(ml/1000).toFixed(2)}</b><span>من ${(T1.water/1000).toFixed(1)} لتر</span></div><div class="wbar"><i style="width:${pc*100}%"></i></div><small class="note">${pc>=1?'وصلت هدفك اليوم، الله يعطيك العافية':'باقي '+Math.max(0,T1.water-ml)+' مل · الهدف حسب وزنك (35 مل لكل كيلو تقريباً)'}</small></div>
+  B.innerHTML=`<div class="wtop"><div class="wbig"><b>${(ml/1000).toFixed(2)}</b><span>من ${(T1.water/1000).toFixed(1)} لتر</span></div><div class="wbar"><i style="width:${pc*100}%"></i></div><small class="note">${pc>=1?'وصلت هدفك اليوم، الله يعطيك العافية':'باقي '+Math.max(0,T1.water-ml)+' مل · '+(G.prof.w?'الهدف حسب وزنك (35 مل لكل كيلو تقريباً)':'هدف عام، اكتب وزنك بالأكل ← أهدافك لهدف أدق')}</small></div>
   <div class="wcon">${WCON.map(([v,n,s,h])=>`<button type="button" data-wc="${v}" aria-label="أضف ${n} ${v} مل">${wGlyph(h,v)}<b>${n}</b><small>${v>=1000?(v/1000)+' لتر':v+' مل'}</small></button>`).join('')}</div>
   <div class="wrow"><button type="button" class="pill" data-wundo ${lg.length?'':'disabled'}>${I('undo')} تراجع${lg.length?' عن '+lg[lg.length-1]+' مل':''}</button><span class="wcus"><input id="wCus" type="number" inputmode="numeric" min="10" max="3000" placeholder="كمية أخرى (مل)" aria-label="كمية أخرى بالمل"><button type="button" class="pill pri" data-wcus>أضف</button></span></div>
   <p class="note">زِد على هدفك في الأيام الحارة وأيام التمرين. الشاي والقهوة تُحسب جزئياً، لكن الماء أفضل.</p>`}
@@ -6798,7 +6831,7 @@ function drawToday(){const box=$('#spToday');if(!box)return;const s=SPST(),st=sp
   if(st.rest){box.innerHTML=pin+`<div class="sprest">${I('moon')}<div><b>اليوم راحة</b><span>تمرينك الجاي يوم ${st.next}: ${esc(st.nextDay.n)}. امشِ شوي وتمدد.</span></div></div>${freeList()}`;return}
   const rows=st.day.ex.map(([id,sets,reps],k)=>{const e=EXDB[id]||{ar:id,en:''},lg=(ss.ex[id]||[]),dn=lg.filter(x=>x&&x.d).length;
     return`<div class="spx-ex${ss.open===id?' open':''}" data-se="${id}"><button type="button" class="spx-h" data-seo="${id}"><span class="n">${k+1}</span><span class="t"><b>${esc(e.ar)}</b><small>${esc(e.en)} · ${sets} × ${esc(String(reps))}</small></span><span class="c${dn>=sets?' ok':''}">${dn>=sets?I('check'):dn+'/'+sets}</span></button>
-    <div class="spx-b">${Array.from({length:sets},(_,i)=>{const x=lg[i]||{};return`<div class="spset"><span>${i+1}</span><input type="number" inputmode="decimal" placeholder="كغ" value="${x.k??''}" data-sk="${id}:${i}:k" aria-label="الوزن"><input type="number" inputmode="numeric" placeholder="${/\d/.test(reps)?String(reps).match(/\d+/)[0]:'عدّات'}" value="${x.r??''}" data-sk="${id}:${i}:r" aria-label="العدّات"><button type="button" class="spck${x.d?' on':''}" data-sd="${id}:${i}" aria-label="أنهيت المجموعة">${I('check')}</button></div>`}).join('')}
+    <div class="spx-b">${Array.from({length:sets},(_,i)=>{const x=lg[i]||{};return`<div class="spset"><span>${i+1}</span>${(EXDB[id]||{}).cat==='bw'?'<span class="bwk">وزن الجسم</span>':`<input type="number" inputmode="decimal" placeholder="كغ" value="${x.k??''}" data-sk="${id}:${i}:k" aria-label="الوزن">`}<input type="number" inputmode="numeric" placeholder="${/\d/.test(reps)?String(reps).match(/\d+/)[0]:'عدّات'}" value="${x.r??''}" data-sk="${id}:${i}:r" aria-label="العدّات"><button type="button" class="spck${x.d?' on':''}" data-sd="${id}:${i}" aria-label="أنهيت المجموعة">${I('check')}</button></div>`}).join('')}
     <a class="pill sm" href="${exVideo(id)[0]}" target="_blank" rel="noopener">${I('play')} شرح بالفيديو · ${exVideo(id)[1]}</a></div></div>`}).join('');
   const tot=st.day.ex.reduce((a,x)=>a+x[1],0),dn=st.day.ex.reduce((a,[id,s])=>a+Math.min(s,(ss.ex[id]||[]).filter(x=>x&&x.d).length),0);
   box.innerHTML=pin+`<div class="sptd"><div class="sptd-h"><small>${WDN[D.getDay()]} · ${esc(st.p.n)}</small><h3>${esc(st.day.n)}</h3><span>${st.day.ex.length} تمارين · ${tot} مجموعة</span><div class="xpbar"><i style="width:${tot?dn/tot*100:0}%"></i></div></div>${rows}</div>${freeList()}`}
@@ -6999,6 +7032,7 @@ function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const n
 sysNotify=function(body){try{if('Notification' in window&&Notification.permission==='granted'){const o={body,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200],silent:false,requireInteraction:true,tag:'zw-prayer'};
   if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('زوّادة',o));else new Notification('زوّادة',o)}}catch(e){}};
 
+const RPH={stu:'أنا طالب جامعي.',school:'أنا طالب مدرسة.',emp:'أنا موظف.',both:'أنا طالب وموظف.',free:'أعمل عملاً حراً على مشروعي.',seek:'أبحث عن عمل.',home:'أهتم بالبيت والعائلة.',ret:'أنا متقاعد.',self:'أريد أحسّن حياتي بعادات صغيرة.',sch:''};
 /* ===== خطط يومك مع ذكاء اصطناعي خارجي =====
    نجهّز لك طلباً فيه أوقات صلاتك ونومك وظروفك، تنسخه للذكاء الاصطناعي الذي تفضّله، تتحاور معه، ثم تلصق الجدول هنا فيُطبَّق.
    أوقات الصلاة والنوم والوجبات تبقى ثابتة من زوّادة، والذكاء الاصطناعي يرتّب الأوقات الحرة فقط. */
@@ -7007,7 +7041,7 @@ function aiPlanActive(){const a=G.aiPlan;return a&&a.items&&a.items.length&&(a.e
 function planPrompt(){const pp=PK.map(p=>PN[p]+' '+fmt(P[p])).join('، ');const role=(typeof ROLES!=='undefined'&&(ROLES.find(r=>r[0]===(G.role||'stu'))||[])[1])||'طالب';
   const J=G.job&&G.job.on?`دوامي من ${fmt(G.job.s)} إلى ${fmt(G.job.e)}.`:'ما عندي دوام ثابت.';
   return `أنت مساعد تخطيط. ساعدني أرتّب يومي ${dname(D,{weekday:'long',day:'numeric',month:'long'})} بشكل واقعي.
-معلوماتي: أنا ${role}. أستيقظ ${fmt(S.wake)} وأنام ${fmt(S.sleepT)}. ${J}
+معلوماتي: ${RPH[G.role||'stu']||''}${G.skillN?` وأشتغل على: ${G.skillN}.`:''}. أستيقظ ${fmt(S.wake)} وأنام ${fmt(S.sleepT)}. ${J}
 أوقات الصلاة اليوم (ثابتة، لا تضع شيئاً فوقها، واترك 20 دقيقة لكل صلاة): ${pp}.
 اسألني أولاً 3 أسئلة قصيرة عن أهدافي اليوم وطاقتي ومهامي، ثم اقترح الجدول.
 عند الاتفاق، أعطني الجدول النهائي فقط بهذه الصيغة (JSON) دون أي كلام آخر، ولا تضع فيه الصلوات ولا الوجبات ولا النوم:
@@ -7076,7 +7110,7 @@ function renderMushaf(){const v=$('#v-mushaf');if(!v)return;const m=MU(),pi=page
   v.innerHTML=`<div class="mshf"><div class="mside">
    <div class="mhero"><div class="mh-t"><small>مصحف المدينة النبوية</small><h2>صفحة ${m.p}</h2><span>${esc(pi.s)} · الجزء ${pi.j}</span></div>
      <a class="pill pri big mopen" href="${ksuUrl(m.p)}" target="_blank" rel="noopener">${I('quran')} افتح الصفحة ${m.p}</a>
-     <div class="mstep"><button type="button" class="pill" data-mp="-1" aria-label="رجوع صفحة">رجوع صفحة</button><label><span>وصلت إلى صفحة</span><input type="number" id="mpIn" min="1" max="604" value="${m.p}" inputmode="numeric"></label><button type="button" class="pill pri" data-mp="+1" aria-label="قرأت صفحة">قرأت صفحة</button></div>
+     <div class="mstep"><button type="button" class="pill" data-mp="-1" aria-label="رجوع صفحة" title="رجوع صفحة">${I('undo')}</button><label><span>وصلت إلى صفحة</span><input type="number" id="mpIn" min="1" max="604" value="${m.p}" inputmode="numeric"></label><button type="button" class="pill pri" data-mp="+1" aria-label="قرأت صفحة">قرأت صفحة</button></div>
      <button type="button" class="pill mmark" data-mmark>${I('pushpin')} ضع علامة هنا</button></div>
    <div class="mstats"><div><b>${today}/${goal}</b><span>ورد اليوم (صفحات)</span><i style="--v:${Math.min(100,today/goal*100)}%"></i></div><div><b>${pct}%</b><span>الختمة${m.k.n?' · ختمت '+m.k.n+' مرة':''}</span><i style="--v:${pct}%"></i></div><div><b>${Math.max(0,604-(m.k.done||0))}</b><span>صفحة باقية للختم</span></div></div></div><div class="mmain">
    <div class="seg mtabs"><button type="button" data-mt="sura" class="${MTAB==='sura'?'on':''}">السور</button><button type="button" data-mt="juz" class="${MTAB==='juz'?'on':''}">الأجزاء</button><button type="button" data-mt="marks" class="${MTAB==='marks'?'on':''}">علاماتي ${m.marks.length?'('+m.marks.length+')':''}</button></div>
@@ -7304,7 +7338,7 @@ function fDayTxt(){const d=ls.get('yawmi:fday',{});if(d.k!==todayKey()||!(d.n||d
 function fCard(x){const sv=fSaved().has(x.id);
   return`<article class="fpost k-${x.k}" data-fid="${x.id}"><header>${I(x.ic)}<span>${esc(x.lab)}</span>${x.t?`<small>${esc(x.t)}</small>`:''}</header>
   ${x.bas?`<p class="qbas">${BASM}</p>`:''}<p class="fb${x.k==='q'?' qr':''}">${esc(x.b)}${x.k==='q'?` <span class="qn">﴿${arN(x.end)}﴾</span>`:''}</p>
-  ${x.n?`<p class="fn">يُقال ${x.n==1?'مرة واحدة':x.n==2?'مرتين':x.n<=10?x.n+' مرات':x.n+' مرة'}</p>`:''}${x.s?`<cite>${x.k==='q'?`نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>`:esc(x.s).replace(/([A-Za-z][\w .&()'’\-]*[\w).])/g,'<bdi>$1</bdi>')}</cite>`:''}
+  ${x.n?`<p class="fn">يُقال ${x.n==1?'مرة واحدة':x.n==2?'مرتين':x.n<=10?x.n+' مرات':x.n+' مرة'}</p>`:''}${x.s?`<cite>${x.k==='q'?`نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>`:esc(x.s).replace(/([A-Za-z][\w .&()'’\-]*[\w).])/g,(m0,g)=>{let x=g,tail='';while(x.endsWith(')')&&(x.match(/\(/g)||[]).length<(x.match(/\)/g)||[]).length){x=x.slice(0,-1);tail+=')'}return'<bdi>'+x+'</bdi>'+tail})}</cite>`:''}
   <footer><button type="button" class="fbtn${sv?' on':''}" data-fsave aria-label="${sv?'إزالة من المحفوظات':'احفظ'}" aria-pressed="${sv}">${I('heart')}</button><button type="button" class="fbtn" data-fshare aria-label="شارك">${I('share')}</button><button type="button" class="fbtn" data-fcopy aria-label="انسخ">${I('copy')}</button>${x.url?`<a class="fmore" href="${x.url}" target="_blank" rel="noopener">الفتوى كاملة</a>`:x.go?`<button type="button" class="fmore" data-go="${x.go}">المزيد</button>`:''}</footer></article>`}
 /* استراحة صحية كل 40 منشوراً: ضد التصفّح المؤذي */
 function fBreak(){const m=Math.max(1,Math.round((Date.now()-FEED.t0)/6e4));
@@ -7586,6 +7620,31 @@ setInterval(sbStatus,20000);setTimeout(sbStatus,500);
       if(ev===core){for(const[a,b]of SUB)ev=ev.replace(dz(a),b)}
       E.push([ev,d[1]])}
     HISN.push([9027,'أذكار الصباح',M],[9028,'أذكار المساء',E]);ADHKAR.morning.c=9027;ADHKAR.evening.c=9028;ADHKAR.evening.w='من بعد العصر حتى المغرب'}}
+/* ----- إتاحة: الورقة تحبس التركيز، والتنقل له aria-current ----- */
+{let trig=null;const bg=()=>[document.querySelector('main.wrap'),document.querySelector('.tabbar'),$('#sbar'),$('#sbOpen'),$('#dayPop')].filter(Boolean);
+  const os=openSheet;openSheet=function(...a){if(!SH)trig=document.activeElement;const r=os.apply(this,a);if(SH)bg().forEach(e=>e.inert=true);return r};
+  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH){bg().forEach(e=>e.inert=false);const t=trig;trig=null;if(t&&t.isConnected&&t.offsetParent)try{t.focus({preventScroll:true})}catch(_){}}return r}}
+{const tb=document.querySelector('.tabbar');if(tb){tb.setAttribute('role','navigation');tb.setAttribute('aria-label','الأقسام');tb.querySelectorAll('button[data-tab]').forEach(b=>b.removeAttribute('role'))}
+  const sb=$('#sbar'),mn=document.querySelector('main.wrap');if(sb&&mn&&sb.compareDocumentPosition(mn)&Node.DOCUMENT_POSITION_PRECEDING)mn.before(sb)}
+function navCurrent(){document.querySelectorAll('.tabbar button[data-tab]').forEach(b=>{if(b.getAttribute('aria-selected')==='true')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  document.querySelectorAll('#sbar .sbi[data-sbk]').forEach(b=>{if(b.classList.contains('on'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+{const g=go;go=function(v){g(v);setTimeout(navCurrent,80)}}
+setTimeout(navCurrent,300);
+/* ملاحظة جديدة: التركيز على الكتابة فوراً، والفارغة ما تنحفظ */
+{const nn=newNote;newNote=function(t){const n=nn(t);setTimeout(()=>{const x=$('#shB textarea');if(x)x.focus()},80);return n}}
+{const cs=closeSheet;closeSheet=function(...a){if(SH==='note'&&typeof NED!=='undefined'&&NED){const n=(NOTES.items||[]).find(x=>x.id===NED);if(n&&!String(n.txt||'').trim()&&!(n.title||'').trim()){NOTES.items=NOTES.items.filter(x=>x!==n);saveNotes()}}return cs.apply(this,a)}}
+/* زر نهاية التمرين يبيّن التقدّم */
+{const f=spFinVis;spFinVis=function(){f();const b=$('#spFin');if(!b||b.hidden)return;let tot=0,dn=0;try{const st=spToday();if(st&&!st.rest){st.day.ex.forEach(([id,s])=>{tot+=s;dn+=Math.min(s,((SS().ex[id]||[]).filter(x=>x&&x.d)).length)})}}catch(_){}
+  const lab=b.querySelector('.spfl2')||(()=>{const sp=document.createElement('span');sp.className='spfl2';b.appendChild(sp);return sp})();lab.textContent=tot&&dn<tot?` (${dn}/${tot} مجموعة)`:''}}
+/* الصلاة: تأكيد واضح وإمكانية التراجع بنفس الزر */
+document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p]');if(!b)return;const p=b.dataset.p;setTimeout(()=>{const on=S.done.includes(p)||S.done.includes('q-'+p);toast(on?'سجّلنا صلاة '+PN[p]+' ✓ · اضغطها مرة ثانية للتراجع':'ألغينا تسجيل '+PN[p])},60)});
+/* الاحتفالات ما تقاطع الأذكار أو أي نافذة مفتوحة: تنتظر لحد ما تتسكّر */
+{let Q=[];const c0=celebrate;celebrate=function(...a){if(SH){Q.push(a);return}return c0.apply(this,a)};
+  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH&&Q.length){const q=Q.splice(0);setTimeout(()=>{q.slice(-1).forEach(x=>c0.apply(null,x))},450)}return r}}
+/* الرجوع للرئيسية يحدّث بطاقاتها */
+{const g=go;go=function(v){g(v);if(v==='today')try{renderToday()}catch(_){}}}
+/* فتلة: محتوى الصيف/الحر بس بموسمه */
+{const fp=feedPools;let done=null;feedPools=function(){const P=fp();const m=new Date().getMonth(),hot=m>=4&&m<=8;if(done!==P&&!hot){for(const k in P)if(Array.isArray(P[k]))P[k]=P[k].filter(x=>!/صيف|ضربة الشمس|الحر الشديد/.test((x.t||'')+' '+(x.b||'')));done=P}return P}}
 
 }
 </script>

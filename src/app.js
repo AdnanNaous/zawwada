@@ -73,14 +73,15 @@ function build(){
   const ends={fajr:P.sunrise,dhuhr:P.asr,asr:P.maghrib,maghrib:P.isha,isha:1440+P.fajr},dur={fajr:40,dhuhr:25,asr:20,maghrib:30,isha:25};let q=W+10;
   for(const p of PK){
     if(ends[p]<=W+10){add('q-'+p,'qada',q,10,{nm:PN[p]});q+=10;continue}
-    if(fri&&p==='dhuhr'){const j=Math.max(P.dhuhr-30,W+20);if(j-75>W)add('ghusl','ghusl',j-75,20);add('dhuhr','jumua',j,75);continue}
+    if(fri&&p==='dhuhr'&&G.prof.sex!=='f'){const j=Math.max(P.dhuhr-30,W+20);if(j-75>W)add('ghusl','ghusl',j-75,20);add('dhuhr','jumua',j,75);continue}
     add(p,p,Math.max(p==='fajr'?P.fajr-10:P[p],q,W+10),dur[p])}
   const fE=Math.max(P.fajr+30,W+50);
   if(P.dhuhr-30>W+30)add('duha','duha',Math.max(P.sunrise+20,W+25),10);
   add('bf','bf',Math.max(P.sunrise+40,W+35),20);
   if(fri)add('kahf','kahf',Math.max(P.sunrise+65,W+60),20);
-  const lS=fri?Math.max(P.dhuhr-30,W+20)+75:Math.max(P.dhuhr,W+10)+25;add('lunch','lunch',lS,30);
-  if(W<7*60&&lS+30<P.asr-25)add('nap','nap',lS+30,20);
+  const JB=G.job,wkD=JB&&JB.on&&(JB.days||[]).includes(D.getDay())&&JB.s!=null&&JB.e!=null,jE=wkD?(JB.e>JB.s?JB.e:JB.e+1440)+(+JB.c||0):0;
+  let lS=fri?Math.max(P.dhuhr-30,W+20)+75:Math.max(P.dhuhr,W+10)+25;if(wkD&&lS>=JB.s-30&&lS<jE)lS=jE+15;add('lunch','lunch',lS,30);
+  if(!wkD&&W<7*60&&lS+30<P.asr-25)add('nap','nap',lS+30,20);
   add('dinner','dinner',Math.max(P.isha+45,W+60),25);
   add('wind','wind',SL-45,15);add('witr','witr',SL-30,15);add('sleep','sleep',SL,0);
   if(S.mode==='lec'&&S.lecS!=null)add('lec','lec',S.lecS<W?S.lecS+1440:S.lecS,S.lecD);
@@ -89,7 +90,7 @@ function build(){
   const warns=[],M0=roleMode(MODE[S.mode]),wk0=G.job&&G.job.on&&(G.job.days||[]).includes(D.getDay()),M=wk0?Object.assign({},M0,{study:Math.min(M0.study,120),skill:Math.min(M0.skill,30),job:0,game:Math.min(M0.game,60)}):M0;
   const alloc=(ty,pref,need,ch,mn,gap,maxE,lab)=>{let n=1;while(need>=mn){let best=null;for(const iv of fr){const s=iv[1]>pref?Math.max(iv[0],pref):iv[0],e=Math.min(iv[1],maxE),len=e-s;if(len<mn)continue;const sc=s>=pref?s-pref:pref-s+3000;if(!best||sc<best.sc)best={s,len,sc}}if(!best)break;const d=Math.min(need,ch,best.len);it.push({id:ty+'-'+n++,ty,s:best.s,d});fr=cut(fr,best.s,best.s+d+gap);need-=d}if(need>=mn)warns.push(lab+': لا يوجد وقت كافٍ لـ'+need+' دقيقة. استيقظ مبكراً أو خفّف شيئاً.')};
   if(G.plan){alloc('study',fE,M.study,50,25,10,9999,'الدراسة');
-  alloc('skill',lS+60,M.skill,60,30,10,9999,'المهارة');
+  if(G.role==='free')alloc('skill',W+30,M.skill,90,30,15,lS,'مشروعك');alloc('skill',lS+60,M.skill-(G.role==='free'?Math.min(M.skill,180):0),60,30,10,9999,'المهارة');
   alloc('job',lS+60,M.job,45,20,5,9999,'البحث عن عمل');}
   alloc(S.gym?'gym':'walk',P.asr+20,S.gym?60:30,60,25,5,9999,'الرياضة');
   if(G.plan)alloc('fam',P.maghrib+30,30,30,15,0,9999,'وقت الأهل');
@@ -324,10 +325,10 @@ function drawSheet(){if(!SH)return;const B=$('#shB');
     ${STANDALONE&&'Notification' in window?`<div class="row"><label>إشعارات النظام</label><button class="pill sm${Notification.permission==='granted'?' pri':''}" id="notifOn">${Notification.permission==='granted'?'مفعّلة ✓':'تفعيل'}</button></div>`:''}
     <p class="note">يعمل المنبّه (اهتزاز وتنبيه على الشاشة) عندما تكون زوّادة مفتوحة. على الكمبيوتر، يرسل تطبيق زوّادة إشعاراً حتى لو كان مصغّراً. أما على الجوال، فلا يصل الإشعار إذا كانت زوّادة مغلقة، لذا أضف المنبّهات المهمة جداً (مثل الاستيقاظ) إلى منبّه الجوال أيضاً.</p>`;return}
   if(SH==='work'){$('#shT').textContent='عملي';const J=Object.assign({on:false,t:'',s:540,e:1020,c:30,days:[0,1,2,3,4],sal:'',note:''},G.job||{});
-    B.innerHTML=`<p class="note" style="margin-top:0">نسأل الله لك وظيفة قريبة. عندما تبدأ العمل، فعّل هذا الخيار، وستضيف زوّادة الدوام والطريق إلى جدولك، وتخفّف الدراسة والألعاب في أيام العمل تلقائياً.</p>
+    B.innerHTML=`<p class="note" style="margin-top:0">${J.on?'دوامك داخل بيومك: زوّادة تحطّ الدوام والطريق بجدولك، وتنقل الغداء لبعد الدوام، وتخفّف الباقي بأيام العمل.':'نسأل الله لك وظيفة قريبة. عندما تبدأ العمل، فعّل هذا الخيار، وستضيف زوّادة الدوام والطريق إلى جدولك، وتخفّف الدراسة والألعاب في أيام العمل تلقائياً.'}</p>
     <div class="row"><label for="jon">أنا موظف</label><select id="jon"><option value="0"${J.on?'':' selected'}>ليس بعد</option><option value="1"${J.on?' selected':''}>نعم</option></select></div>
     <div class="row"><label for="jt">المسمّى الوظيفي</label><input id="jt" value="${esc(J.t)}" placeholder="مثلاً: خدمة عملاء" style="width:170px"></div>
-    <div class="row"><label>الدوام</label><span><input type="time" id="js" value="${toV(J.s)}"> لـ <input type="time" id="je" value="${toV(J.e)}"></span></div>
+    <div class="row"><label>الدوام</label><span><input type="time" id="js" value="${toV(J.s)}"> إلى <input type="time" id="je" value="${toV(J.e)}"></span></div>
     <div class="row"><label for="jc">الطريق (دقيقة كل اتجاه)</label><input id="jc" type="number" inputmode="numeric" value="${J.c}" style="width:90px"></div>
     <label class="note" style="display:block;margin:8px 0 6px">أيام الدوام</label><div class="chips" id="jdays">${DAYN.map((d,i)=>`<button class="pill sm${J.days.includes(i)?' pri':''}" data-jd="${i}">${d}</button>`).join('')}</div>
     <div class="row"><label for="jsal">الراتب الشهري (اختياري)</label><input id="jsal" type="number" inputmode="numeric" value="${esc(J.sal)}" style="width:120px"></div>

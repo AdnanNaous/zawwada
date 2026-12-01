@@ -80,3 +80,28 @@ setInterval(sbStatus,20000);setTimeout(sbStatus,500);
       if(ev===core){for(const[a,b]of SUB)ev=ev.replace(dz(a),b)}
       E.push([ev,d[1]])}
     HISN.push([9027,'أذكار الصباح',M],[9028,'أذكار المساء',E]);ADHKAR.morning.c=9027;ADHKAR.evening.c=9028;ADHKAR.evening.w='من بعد العصر حتى المغرب'}}
+/* ----- إتاحة: الورقة تحبس التركيز، والتنقل له aria-current ----- */
+{let trig=null;const bg=()=>[document.querySelector('main.wrap'),document.querySelector('.tabbar'),$('#sbar'),$('#sbOpen'),$('#dayPop')].filter(Boolean);
+  const os=openSheet;openSheet=function(...a){if(!SH)trig=document.activeElement;const r=os.apply(this,a);if(SH)bg().forEach(e=>e.inert=true);return r};
+  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH){bg().forEach(e=>e.inert=false);const t=trig;trig=null;if(t&&t.isConnected&&t.offsetParent)try{t.focus({preventScroll:true})}catch(_){}}return r}}
+{const tb=document.querySelector('.tabbar');if(tb){tb.setAttribute('role','navigation');tb.setAttribute('aria-label','الأقسام');tb.querySelectorAll('button[data-tab]').forEach(b=>b.removeAttribute('role'))}
+  const sb=$('#sbar'),mn=document.querySelector('main.wrap');if(sb&&mn&&sb.compareDocumentPosition(mn)&Node.DOCUMENT_POSITION_PRECEDING)mn.before(sb)}
+function navCurrent(){document.querySelectorAll('.tabbar button[data-tab]').forEach(b=>{if(b.getAttribute('aria-selected')==='true')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  document.querySelectorAll('#sbar .sbi[data-sbk]').forEach(b=>{if(b.classList.contains('on'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+{const g=go;go=function(v){g(v);setTimeout(navCurrent,80)}}
+setTimeout(navCurrent,300);
+/* ملاحظة جديدة: التركيز على الكتابة فوراً، والفارغة ما تنحفظ */
+{const nn=newNote;newNote=function(t){const n=nn(t);setTimeout(()=>{const x=$('#shB textarea');if(x)x.focus()},80);return n}}
+{const cs=closeSheet;closeSheet=function(...a){if(SH==='note'&&typeof NED!=='undefined'&&NED){const n=(NOTES.items||[]).find(x=>x.id===NED);if(n&&!String(n.txt||'').trim()&&!(n.title||'').trim()){NOTES.items=NOTES.items.filter(x=>x!==n);saveNotes()}}return cs.apply(this,a)}}
+/* زر نهاية التمرين يبيّن التقدّم */
+{const f=spFinVis;spFinVis=function(){f();const b=$('#spFin');if(!b||b.hidden)return;let tot=0,dn=0;try{const st=spToday();if(st&&!st.rest){st.day.ex.forEach(([id,s])=>{tot+=s;dn+=Math.min(s,((SS().ex[id]||[]).filter(x=>x&&x.d)).length)})}}catch(_){}
+  const lab=b.querySelector('.spfl2')||(()=>{const sp=document.createElement('span');sp.className='spfl2';b.appendChild(sp);return sp})();lab.textContent=tot&&dn<tot?` (${dn}/${tot} مجموعة)`:''}}
+/* الصلاة: تأكيد واضح وإمكانية التراجع بنفس الزر */
+document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p]');if(!b)return;const p=b.dataset.p;setTimeout(()=>{const on=S.done.includes(p)||S.done.includes('q-'+p);toast(on?'سجّلنا صلاة '+PN[p]+' ✓ · اضغطها مرة ثانية للتراجع':'ألغينا تسجيل '+PN[p])},60)});
+/* الاحتفالات ما تقاطع الأذكار أو أي نافذة مفتوحة: تنتظر لحد ما تتسكّر */
+{let Q=[];const c0=celebrate;celebrate=function(...a){if(SH){Q.push(a);return}return c0.apply(this,a)};
+  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH&&Q.length){const q=Q.splice(0);setTimeout(()=>{q.slice(-1).forEach(x=>c0.apply(null,x))},450)}return r}}
+/* الرجوع للرئيسية يحدّث بطاقاتها */
+{const g=go;go=function(v){g(v);if(v==='today')try{renderToday()}catch(_){}}}
+/* فتلة: محتوى الصيف/الحر بس بموسمه */
+{const fp=feedPools;let done=null;feedPools=function(){const P=fp();const m=new Date().getMonth(),hot=m>=4&&m<=8;if(done!==P&&!hot){for(const k in P)if(Array.isArray(P[k]))P[k]=P[k].filter(x=>!/صيف|ضربة الشمس|الحر الشديد/.test((x.t||'')+' '+(x.b||'')));done=P}return P}}

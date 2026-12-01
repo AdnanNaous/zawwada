@@ -73,3 +73,32 @@
 .sptools .tbtns>*{box-sizing:border-box!important}
 @media (min-width:1024px){.sptop{grid-template-columns:minmax(0,1fr)!important}.sptop .sptools{position:static!important;grid-row:auto!important}
   .sptools .tbtns{max-width:640px;margin-inline:auto}.sptools .ttabs{max-width:640px;margin-inline:auto}}
+/* تباين أوضح للنص الثانوي (≥4.5:1) */
+html:root{--t3:color-mix(in srgb,var(--ink) 66%,var(--bg1))!important}
+#fire,#lvl{min-height:40px}
+@media (pointer:coarse){.pill.sm{min-height:40px}.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button{min-height:42px!important;height:42px}}
+#sbar .daynav button,#sbar .sbm{width:38px!important;height:38px!important}
+@media (min-width:1024px){.subnav{top:12px!important;margin-bottom:20px!important}
+  @media (max-height:820px){#sbar .sbst{display:none}#sbar .sbi{min-height:40px}}}
+html #v-gym.spx[data-pane] #gHero[data-pane],html #v-gym.spx[data-pane] [data-legacy][data-pane]{display:none!important}
+.bwk{display:grid;place-items:center;min-height:40px;border-radius:10px;background:var(--s2);color:var(--t3);font-size:12px;font-weight:600}
+.spfl2{opacity:.8;font-weight:600}
+/* العدّ التنازلي ما يتقصّ: حجمه حسب مساحته */
+#v-today .heroin>div:first-child{container-type:inline-size;min-width:0}
+#v-today .nxt b{font-size:min(64px,21cqi)!important;white-space:nowrap}
+@media (min-width:1024px){#v-today .nxt b{font-size:min(84px,22cqi)!important}}
+#prs button small,.prs button small{white-space:nowrap}
+#prs{column-gap:6px}
+.mstep [data-mp="-1"]{min-width:48px;display:grid;place-items:center}
+.mstep [data-mp="-1"] svg{width:20px;height:20px}
+/* إنجازات → تقارير: الأزرار ما تتقص */
+#v-stats .pill{white-space:normal!important;height:auto!important;min-height:40px;line-height:1.35;padding-block:8px}
+/* فتلة: ألوان الفئات أغمق بالثيم الفاتح لتباين كافٍ */
+html:not(.dark) .fpost header>span,html:not(.dark) .fpost header>svg{color:color-mix(in srgb,currentColor 60%,#000)}
+html:not(.dark) .fcats button:not(.on){color:color-mix(in srgb,currentColor 70%,#000)}
+/* حدّ البطاقة الملوّن: شريط داخلي نظيف بدل الحد المائل */
+.fpost{border-inline-start:1px solid var(--hair)!important;box-shadow:inset -3px 0 0 color-mix(in srgb,var(--fc,var(--hair)) 60%,transparent)}
+/* تبويبات الصحة والأكل بنفس الشكل */
+@media (max-width:420px){#fPanes>button svg,#fPanes>button .ic{display:none!important}}
+/* شارة الذكر فوق التبويبات العائمة وما تغطي المحتوى */
+@media (max-width:1023.98px){#edge{bottom:calc(var(--dock-h,62px) + 78px + env(safe-area-inset-bottom))!important}}

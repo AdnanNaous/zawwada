@@ -5,7 +5,7 @@ const THEMES={
   light:['فاتح',{'--bg1':'#e9e5dc','--bg2':'#e1dcd2','--ink':'#2d2a25','--mut':'#706a60','--pri':'#2d2a25','--pri2':'#45413a','--acc':'#a8641f','--ok':'#2b7a52'},0]};
 const THMAP=t=>({comet:'dark',layl:'dark',kawni:'dark',fahmi:'dark',sahra:'dark',dark:'dark'})[t]||(t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):(t==='light'||!t?'light':'light'));
 const FONTS={alx:['Alexandria','Alexandria:wght@400;500;600;700']};
-const SIZES={sm:['صغير',.92],md:['عادي',1],lg:['كبير',1.1]};
+const SIZES={sm:['صغير',.92],md:['عادي',1],lg:['كبير',1.12],xl:['كبير جداً',1.28]};
 
 const fontsLoaded={};
 function applyUI(){const u=UI(),r=document.documentElement;
