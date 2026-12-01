@@ -1,0 +1,56 @@
+/* ===== صقل عام ===== */
+/* «فتلة»: رأس مرتّب بدون تداخل */
+#v-fatla .fhd{display:grid!important;gap:10px;align-items:start!important}
+#v-fatla .fhd .fcnt{justify-self:start;position:static!important}
+.fq{padding:8px 12px;border-radius:14px;background:var(--s1);border:1px solid var(--hair)}
+.fq .fmore,.spact .fmore{all:unset;flex:none;display:inline-grid;place-items:center;height:32px;padding:0 14px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font:600 13px var(--font);cursor:pointer;transition:transform .15s var(--rise)}
+.fq .fmore:active,.spact .fmore:active{transform:scale(.95)}
+.fcats{padding-inline:16px!important;scroll-padding-inline:16px}
+.fcats>button{flex:none}
+/* «المزيد»: فتلة أول بطاقة */
+#v-more>.mfatla{margin-top:6px}
+/* الصلاحيات */
+.prms{display:grid;border-radius:18px;background:var(--s1);border:1px solid var(--hair);overflow:hidden}
+.prm2{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--hair)}
+.prm2:last-child{border-bottom:0}
+.prm2 .pic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--s2);color:var(--t2)}
+.prm2 .pic svg{width:18px;height:18px}
+.prm2>div{display:grid;gap:2px;min-width:0}
+.prm2 b{font-size:14.5px;font-weight:600}
+.prm2 small{font-size:12.5px;color:var(--t3);line-height:1.5}
+.pst{justify-self:start;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--s2);color:var(--t2)}
+.pst.ok{background:color-mix(in srgb,var(--c-health) 16%,transparent);color:var(--c-health)}
+.pst.bad{background:color-mix(in srgb,#c0503a 16%,transparent);color:#d8705a}
+.pwarn{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#c0503a 10%,transparent)}
+.pwarn svg{width:18px;height:18px;flex:none;margin-top:3px}
+/* الرياضة: بطاقة البرنامج القديمة تختفي لما تثبّت برنامج، وزر النتيجة بس بعد ما تسجّل */
+#v-gym.spx .glass:has(#gHero),#v-gym.spx #gHero{display:none!important}
+#spFin[hidden]{display:none!important}
+.spdays{margin-top:-4px!important}
+/* أدوات الرياضة: الأزرار داخل البطاقة دائماً */
+.sptools{overflow:hidden}
+.sptools .tbtns,.sptools .tacts{display:grid!important;grid-template-columns:2fr 1fr 1fr;gap:8px;width:100%}
+.sptools .tbtns>*,.sptools .tacts>*{min-width:0;width:100%!important}
+/* منشئ البرامج على الجوال */
+@media (max-width:520px){.bldl li{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.bldl li>b,.bldl li>span:first-child{grid-column:1/-1;writing-mode:horizontal-tb;white-space:normal}}
+.sptools .tbtns:has(>:only-child){grid-template-columns:1fr}
+.sptools .tbtns>button{min-height:52px;padding:0 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbas{text-align:center;margin:2px 0 8px;font-family:'Noto Naskh Arabic',serif;font-size:1.1em;color:var(--brand)}
+:root{--acc:var(--brand)}
+:focus-visible{outline:2px solid var(--brand)!important;outline-offset:2px}
+#sbar{z-index:26!important}#sbOpen{z-index:27!important}
+.sheet{z-index:40!important}
+.ntwarn{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#d09a3a 12%,transparent);margin:0 0 10px}
+.ntwarn svg{width:17px;height:17px;flex:none;margin-top:3px}
+.ntpkh{margin:10px 0 0;font-size:12.5px;color:var(--t3)}
+.ntpk .pill{min-height:44px}
+.ntseg button{min-height:42px!important}
+.sheet .pill.tgl.tgl{width:54px!important;min-width:54px!important;height:32px!important}
+/* أنظف: زخرفة الزاوية كانت تتداخل مع المحتوى بكل بطاقة، نخليها بس للبطاقات الرئيسية */
+.glass.card::after{display:none!important}
+.glass.hero::after,.ycard::after,.mhero::after{display:block}
+.menu .mgw:first-child .mgh{padding-top:6px}
+.menu .mgh{margin-top:4px}
+.sptools .tsec{background:var(--s2)!important;color:var(--t1)!important;border:0!important}
+.sptools .tsec:disabled{opacity:.4}
+.sptools .tbig{border:0!important;box-shadow:none!important}

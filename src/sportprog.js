@@ -88,4 +88,7 @@ const SPDEF=[
 ['gym','أداء رياضي','رياضي',2,['at','uA','at','lB']],['gym','أداء رياضي','رياضي',3,['at','uA','at','lB']],
 ['gym','قوة ولياقة (6 أيام)','متقدم',3,['puA','plA','lgA','co','uB','lB']],['gym','صدر وظهر','ضخامة',2,['ch','bk','lgC','uB']],['gym','تركيز على الأرجل','أرجل',2,['lgA','uA','lgB','gl']],
 ['gym','دفع وسحب وأرجل + كارديو','ضخامة',2,['puA','plA','lgA','co','uB']],['gym','دائري سريع 45 دقيقة','عام',2,['fA','ci','fB']]];
-const SPROGS=SPDEF.map((d,i)=>({id:(d[0]==='home'?'h':'g')+(i+1),pl:d[0],n:d[1],ty:d[2],lv:d[3],days:d[4].map(k=>({n:SPB[k][0],ex:SPB[k][1].map(([id,s,r])=>[id,Math.max(1,s+(s>1?d[3]-2:0)),r])}))}));
+/* ضبط الحجم حسب المستوى: المبتدئ ما ننقص مجموعات القوة (5 عدّات أو أقل)، والمتقدم يزيد مجموعة على التمارين الأساسية، وسقف للجلسة */
+function spAdj(ex,lv){const out=ex.map(([id,s,r])=>{const low=/^\s*[1-5]\s*$/.test(String(r));let n=s;if(lv===1&&s>2&&!low)n=s-1;else if(lv===3&&s>=3)n=s+1;return[id,n,r]});
+  const cap=lv===1?18:lv===2?24:27;let tot=out.reduce((a,x)=>a+x[1],0);while(tot>cap){let m=0;out.forEach((x,i)=>{if(x[1]>out[m][1])m=i});if(out[m][1]<=2)break;out[m][1]--;tot--}return out}
+const SPROGS=SPDEF.map((d,i)=>{const lv=d[4].length>=6&&d[3]===1?2:d[3];return{id:(d[0]==='home'?'h':'g')+(i+1),pl:d[0],n:d[1],ty:d[2],lv,days:d[4].map(k=>({n:SPB[k][0],ex:spAdj(SPB[k][1],lv)}))}});

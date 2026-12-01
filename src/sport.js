@@ -8,8 +8,8 @@ const exName=id=>{const e=EXDB[id];return e?e.ar:id};
 function exVideo(id){const f=EXFIG[id];if(f&&JV[f])return[JV[f][0],JV[f][1]];const e=EXDB[id];return['https://www.youtube.com/@BuffDudes/search?query='+encodeURIComponent(e?e.en:id),'Buff Dudes']}
 /* اليوم في البرنامج المثبّت */
 function spToday(){const s=SPST(),p=progById(s.pid);if(!p)return null;const wd=s.wd||WDDEF[Math.min(6,Math.max(3,p.days.length))]||[0,2,4],dw=D.getDay(),i=wd.indexOf(dw);
-  if(i<0){let k=1;while(k<8&&wd.indexOf((dw+k)%7)<0)k++;return{p,rest:true,next:WDN[(dw+k)%7],nextDay:p.days[wd.indexOf((dw+k)%7)%p.days.length]}}
-  return{p,rest:false,di:i%p.days.length,day:p.days[i%p.days.length]}}
+  if(i<0){let k=1;while(k<8&&wd.indexOf((dw+k)%7)<0)k++;const wk2=Math.floor((D-new Date(2024,0,7))/6048e5)+((dw+k)%7<dw?1:0);return{p,rest:true,next:WDN[(dw+k)%7],nextDay:p.days[(wk2*wd.length+wd.indexOf((dw+k)%7))%p.days.length]}}
+  const wk=Math.floor((D-new Date(2024,0,7))/6048e5),di=(wk*wd.length+i)%p.days.length;return{p,rest:false,di,day:p.days[di]}}
 /* سجل جلسة اليوم */
 function SS(){S.sp=Object.assign({ex:{},free:[],t0:null,done:false},S.sp||{});return S.sp}
 
@@ -28,7 +28,7 @@ function toolsTick(){const box=$('#spTools');if(!box||!box.isConnected)return;co
     box.classList.toggle('rest',s.run&&s.ph==='rest');if(s.run&&s.ph!==lastPh){if(lastPh)try{chime(s.ph==='work'?'':'pre');navigator.vibrate&&navigator.vibrate(200)}catch(e){}lastPh=s.ph}if(s.run&&s.ph==='end'){TL.iv.run=false;saveTL();lastPh='';toast('أحسنت، خلصت الجولات');drawTools()}}}
 setInterval(toolsTick,200);
 function drawTools(){const box=$('#spTools');if(!box)return;const t=TL.tab;
-  const tabs=[['sw','ساعة إيقاف','clock'],['tm','مؤقّت','timer'],['iv','جولات','activity'],['ct','عدّاد','plus']].map(([k,n,i])=>`<button type="button" data-tt="${k}" class="${t===k?'on':''}">${I(i)}<span>${n}</span></button>`).join('');
+  const tabs=[['sw','توقيت','clock'],['tm','مؤقّت','timer'],['iv','جولات','activity'],['ct','عدّاد','plus']].map(([k,n,i])=>`<button type="button" data-tt="${k}" class="${t===k?'on':''}">${I(i)}<span>${n}</span></button>`).join('');
   let body='';
   if(t==='sw'){const w=TL.sw;body=`<div class="tdig">${mmss(swNow())}</div><div class="tbtns"><button type="button" class="tbig${w.run?' pause':''}" data-tw="${w.run?'pause':'start'}">${w.run?'إيقاف مؤقت':'ابدأ'}</button><button type="button" class="tsec" data-tw="lap" ${w.run?'':'disabled'}>لفّة</button><button type="button" class="tsec" data-tw="reset">تصفير</button></div>${w.laps.length?`<ol class="laps">${w.laps.slice(-5).map((l,i)=>`<li><span>لفّة ${w.laps.length-Math.min(5,w.laps.length)+i+1}</span><b>${mmss(l)}</b></li>`).join('')}</ol>`:''}`}
   else if(t==='tm'){const m=TL.tm;body=`<div class="tdig">${mmss((m.run?Math.max(0,m.end-Date.now()):m.left*1000))}</div><div class="tpre">${[30,45,60,90,120,180,300].map(s=>`<button type="button" data-tp="${s}" class="${m.dur===s?'on':''}">${s<60?s+' ث':s/60+' د'}</button>`).join('')}</div><div class="tbtns"><button type="button" class="tbig${m.run?' pause':''}" data-tm="${m.run?'pause':'start'}">${m.run?'إيقاف مؤقت':'ابدأ'}</button><button type="button" class="tsec" data-tm="+30">+30 ث</button><button type="button" class="tsec" data-tm="reset">تصفير</button></div>`}
@@ -65,20 +65,20 @@ function freeList(){const ss=SS();if(!ss.free.length)return`<button type="button
 document.addEventListener('click',e=>{const t=e.target;
   const g2=t.closest('[data-gp2]');if(g2){setGymPane(g2.dataset.gp2);window.scrollTo({top:0,behavior:'smooth'});return}
   const o=t.closest('[data-seo]');if(o){const ss=SS();ss.open=ss.open===o.dataset.seo?null:o.dataset.seo;drawToday();return}
-  const sd=t.closest('[data-sd]');if(sd){const[id,i]=sd.dataset.sd.split(':'),ss=SS();ss.ex[id]=ss.ex[id]||[];const x=ss.ex[id][+i]=ss.ex[id][+i]||{};x.d=!x.d;if(!ss.t0)ss.t0=Date.now();save();drawToday();if(x.d){startRest(90);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}return}
+  const sd=t.closest('[data-sd]');if(sd){const[id,i]=sd.dataset.sd.split(':'),ss=SS();ss.ex[id]=ss.ex[id]||[];const x=ss.ex[id][+i]=ss.ex[id][+i]||{};x.d=!x.d;const rp=spReps(id);if(x.d){const pv=ss.ex[id][+i-1]||{};if(x.r==null&&rp.n)x.r=pv.r??rp.n;if(x.k==null&&pv.k!=null)x.k=pv.k}if(!ss.t0)ss.t0=Date.now();save();drawToday();spFinVis();if(x.d){startRest(rp.rest);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}return}
   const fr=t.closest('[data-frd]');if(fr){SS().free.splice(+fr.dataset.frd,1);save();drawToday();return}});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sk;if(!k)return;const[id,i,f]=k.split(':'),ss=SS();ss.ex[id]=ss.ex[id]||[];const x=ss.ex[id][+i]=ss.ex[id][+i]||{};x[f]=e.target.value===''?null:+e.target.value;if(!ss.t0)ss.t0=Date.now();save()});
 
 /* ========== البرامج: 40 بيت، 40 جيم، وبرامجي ========== */
-let PTAB='home',PDAYS=0;
+let PTAB='home',PDAYS=0,PLV=0;
 function drawProgs(){const box=$('#spProgs');if(!box)return;const s=SPST();
-  const list=PTAB==='mine'?(G.myProgs||[]):SPROGS.filter(p=>p.pl===PTAB&&(!PDAYS||p.days.length===PDAYS));
+  const list=PTAB==='mine'?(G.myProgs||[]):SPROGS.filter(p=>p.pl===PTAB&&(!PDAYS||p.days.length===PDAYS)&&(!PLV||p.lv===PLV));
   box.innerHTML=`<div class="sph"><h3>البرامج</h3><button type="button" class="pill pri" data-sheet="spbuild">${I('pencil')} صمّم برنامجك</button></div>
   <div class="seg sptabs"><button type="button" data-pt="home" class="${PTAB==='home'?'on':''}">البيت (40)</button><button type="button" data-pt="gym" class="${PTAB==='gym'?'on':''}">الجيم (40)</button><button type="button" data-pt="mine" class="${PTAB==='mine'?'on':''}">برامجي (${(G.myProgs||[]).length})</button></div>
-  ${PTAB==='mine'?'':`<div class="fcats spdays">${[0,3,4,5,6].map(d=>`<button type="button" data-pd="${d}" class="${PDAYS===d?'on':''}"><span>${d?d+' أيام':'كل الأيام'}</span></button>`).join('')}</div>`}
+  ${PTAB==='mine'?'':`<div class="fcats spdays">${[0,3,4,5,6].map(d=>`<button type="button" data-pd="${d}" class="${PDAYS===d?'on':''}"><span>${d?d+' أيام':'كل الأيام'}</span></button>`).join('')}</div><div class="fcats spdays">${[[0,'كل المستويات'],[1,'مبتدئ'],[2,'متوسط'],[3,'متقدم']].map(([l,n])=>`<button type="button" data-plv="${l}" class="${PLV===l?'on':''}"><span>${n}</span></button>`).join('')}</div>`}
   ${s.pid!=='zw'?'':`<div class="spcur">${I('pushpin')} المثبّت الآن: برنامج زوّادة الأساسي (4 أيام)</div>`}
   <div class="spgrid">${list.map(p=>`<button type="button" class="spcard${s.pid===p.id?' on':''}" data-sheet="spp:${p.id}"><span class="spt">${esc(p.ty||'مخصص')}</span><b>${esc(p.n)}</b><span class="spm">${p.days.length} أيام · ${LVN[p.lv]||'مخصص'}</span><span class="spd">${p.days.map(d=>esc(d.n)).slice(0,4).join(' · ')}${p.days.length>4?'…':''}</span>${s.pid===p.id?`<i class="spon">${I('pushpin')} مثبّت</i>`:''}</button>`).join('')||'<p class="note">ما عندك برامج بعد. اضغط «صمّم برنامجك».</p>'}</div>`}
-document.addEventListener('click',e=>{const t=e.target;const pt=t.closest('[data-pt]');if(pt){PTAB=pt.dataset.pt;drawProgs();return}const pd=t.closest('[data-pd]');if(pd){PDAYS=+pd.dataset.pd;drawProgs();return}});
+document.addEventListener('click',e=>{const t=e.target;const pt=t.closest('[data-pt]');if(pt){PTAB=pt.dataset.pt;drawProgs();return}const pd=t.closest('[data-pd]');if(pd){PDAYS=+pd.dataset.pd;drawProgs();return}const pl=t.closest('[data-plv]');if(pl){PLV=+pl.dataset.plv;drawProgs();return}});
 /* ورقة البرنامج */
 function drawProgSheet(B,id){const p=progById(id);if(!p){closeSheet();return}const s=SPST(),on=s.pid===id,n=p.days.length,wd=(on&&s.wd)||WDDEF[Math.min(6,Math.max(3,n))]||[0,2,4];
   $('#shT').textContent=p.n;

@@ -11,18 +11,18 @@ pageInfo=p=>{p=Math.max(1,Math.min(604,p|0));const st=MP[p-1],nx=MP[p]||[115,1];
 const ksuUrl=p=>{const a=MP[Math.max(1,Math.min(604,p))-1];return`https://quran.ksu.edu.sa/index.php?l=ar#aya=${a[0]}_${a[1]}`};
 /* الحالة: الصفحة الحالية، والعلامات، والختمة */
 function MU(){const m=G.mushaf=Object.assign({p:Math.max(1,Math.min(604,G.wp||1)),marks:[],k:{start:Date.now(),n:0,done:0}},G.mushaf||{});if(!G.mushaf.k)G.mushaf.k={start:Date.now(),n:0,done:0};return m}
-function setPage(p,silent){const m=MU();p=Math.max(1,Math.min(604,p|0));const read=p-m.p;m.p=p;if(read>0){m.k.done=Math.min(604,(m.k.done||0)+read);if(typeof S!=='undefined'&&S.c){S.c.pages=(S.c.pages||0)+read;try{save()}catch(e){}}}
+function setPage(p,silent,nocount){const m=MU();p=Math.max(1,Math.min(604,p|0));const read=p-m.p;m.p=p;if(read>0&&!nocount){m.k.done=Math.min(604,(m.k.done||0)+read);if(typeof S!=='undefined'&&S.c){S.c.pages=(S.c.pages||0)+read;try{save()}catch(e){}}}
   if(m.k.done>=604){m.k.n=(m.k.n||0)+1;m.k.done=0;m.k.start=Date.now();try{celebrate('ختمت القرآن، تقبّل الله منك')}catch(e){}}saveG();if(!silent)renderMushaf()}
 let MTAB='sura',MQ='';
 function renderMushaf(){const v=$('#v-mushaf');if(!v)return;const m=MU(),pi=pageInfo(m.p),goal=Math.max(1,(G.ppp||2)*5),today=(typeof S!=='undefined'&&S.c&&S.c.pages)||0;
   const pct=Math.round((m.k.done||0)/604*100);
-  const list=MTAB==='sura'?MS.map((x,i)=>({n:i+1,t:x[0],s:`${x[2]?'مدنية':'مكية'} · ${x[1]} آية`,p:suraPage(i+1),en:x[3]})).filter(x=>!MQ||x.t.includes(MQ)||x.en.toLowerCase().includes(MQ.toLowerCase())||String(x.n)===MQ)
+  const list=MTAB==='sura'?MS.map((x,i)=>({n:i+1,t:x[0],s:`${x[2]?'مدنية':'مكية'} · ${x[1]===1?'آية واحدة':x[1]===2?'آيتان':x[1]%100>=3&&x[1]%100<=10?x[1]+' آيات':x[1]+' آية'}`,p:suraPage(i+1),en:x[3]})).filter(x=>!MQ||x.t.includes(MQ)||x.en.toLowerCase().includes(MQ.toLowerCase())||String(x.n)===MQ)
     :MTAB==='juz'?MJ.map((x,i)=>({n:i+1,t:'الجزء '+(i+1),s:'يبدأ من '+MS[x[0]-1][0]+' '+x[1],p:juzPage(i+1)}))
     :m.marks.slice().reverse().map((x,i)=>({n:m.marks.length-i,t:x.t||('علامة '+(m.marks.length-i)),s:pageInfo(x.p).s,p:x.p,mk:x.id}));
   v.innerHTML=`<div class="mshf"><div class="mside">
    <div class="mhero"><div class="mh-t"><small>مصحف المدينة النبوية</small><h2>صفحة ${m.p}</h2><span>${esc(pi.s)} · الجزء ${pi.j}</span></div>
      <a class="pill pri big mopen" href="${ksuUrl(m.p)}" target="_blank" rel="noopener">${I('quran')} افتح الصفحة ${m.p}</a>
-     <div class="mstep"><button type="button" class="pill" data-mp="-1" aria-label="الصفحة السابقة">›</button><label><span>وصلت إلى صفحة</span><input type="number" id="mpIn" min="1" max="604" value="${m.p}" inputmode="numeric"></label><button type="button" class="pill pri" data-mp="+1" aria-label="قرأت صفحة">قرأت صفحة ‹</button></div>
+     <div class="mstep"><button type="button" class="pill" data-mp="-1" aria-label="رجوع صفحة">رجوع صفحة</button><label><span>وصلت إلى صفحة</span><input type="number" id="mpIn" min="1" max="604" value="${m.p}" inputmode="numeric"></label><button type="button" class="pill pri" data-mp="+1" aria-label="قرأت صفحة">قرأت صفحة</button></div>
      <button type="button" class="pill mmark" data-mmark>${I('pushpin')} ضع علامة هنا</button></div>
    <div class="mstats"><div><b>${today}/${goal}</b><span>ورد اليوم (صفحات)</span><i style="--v:${Math.min(100,today/goal*100)}%"></i></div><div><b>${pct}%</b><span>الختمة${m.k.n?' · ختمت '+m.k.n+' مرة':''}</span><i style="--v:${pct}%"></i></div><div><b>${Math.max(0,604-(m.k.done||0))}</b><span>صفحة باقية للختم</span></div></div></div><div class="mmain">
    <div class="seg mtabs"><button type="button" data-mt="sura" class="${MTAB==='sura'?'on':''}">السور</button><button type="button" data-mt="juz" class="${MTAB==='juz'?'on':''}">الأجزاء</button><button type="button" data-mt="marks" class="${MTAB==='marks'?'on':''}">علاماتي ${m.marks.length?'('+m.marks.length+')':''}</button></div>
@@ -35,7 +35,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#v-mushaf'
   const g=t.closest('[data-mgo]');if(g){const p=+g.dataset.mgo;const m=MU();if(p!==m.p){m.p=p;saveG()}window.open(ksuUrl(p),'_blank','noopener');renderMushaf();return}
   if(t.closest('[data-mmark]')){const m=MU();m.marks.push({id:Date.now().toString(36),p:m.p,t:(()=>{const st=MP[m.p-1],nx=MP[m.p]||[115,1];let s=st[0];for(let k=st[0]+(st[1]===1?0:1);k<=114&&cmpA([k,1],nx)<0;k++)s=k;return MS[s-1][0]})()+' · ص '+m.p,at:Date.now()});m.marks=m.marks.slice(-50);saveG();MTAB='marks';renderMushaf();toast('حُفظت العلامة');return}
   const d=t.closest('[data-mdel]');if(d){const m=MU();m.marks=m.marks.filter(x=>x.id!==d.dataset.mdel);saveG();renderMushaf();return}});
-document.addEventListener('change',e=>{if(e.target.id==='mpIn'){const v=+e.target.value;if(v>=1&&v<=604)setPage(v)}});
+document.addEventListener('change',e=>{if(e.target.id==='mpIn'){const v=+e.target.value,d=v-MU().p;if(v>=1&&v<=604){if(d>0&&d<=20){setPage(v);toast('سجّلنا '+d+' صفحات بوردك')}else{setPage(v,false,true);toast('حفظنا مكانك عند صفحة '+v+'. لتسجيل القراءة اضغط «قرأت صفحة»')}}}});
 document.addEventListener('input',e=>{if(e.target.id==='mQ'){MQ=e.target.value.trim();const c=e.target.selectionStart;renderMushaf();const n=$('#mQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}}});
 /* الورد اليومي يفتح المصحف بدل قائمة ثابتة */
 {const os=openSheet;openSheet=function(k){if(k==='wird'){go('mushaf');return}os(k)}}

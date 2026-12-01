@@ -145,7 +145,7 @@ function moveInd(){const b=document.querySelector('.tabbar button[aria-selected=
   const r=b.getBoundingClientRect(),p=bar.getBoundingClientRect();tind.style.left=(r.left-p.left+r.width/2-2)+'px'}
 new MutationObserver(moveInd).observe($('.tabbar'),{subtree:true,attributes:true,attributeFilter:['aria-selected']});addEventListener('resize',moveInd);setTimeout(moveInd,50);
 /* انتقال ناعم بين الصفحات */
-{const go0=go;go=function(v){const cur0=(document.querySelector('.view.on')||{}).id;if(!RM&&matchMedia('(pointer:fine)').matches&&document.startViewTransition&&cur0!=='v-'+v){document.startViewTransition(()=>go0(v))}else go0(v)}}
+{const go0=go;go=function(v){const cur0=(document.querySelector('.view.on')||{}).id;if(!RM&&matchMedia('(pointer:fine)').matches&&document.startViewTransition&&cur0!=='v-'+v){if(window.__vt){go0(v);return}try{const t=document.startViewTransition(()=>go0(v));window.__vt=t;const z=()=>{window.__vt=null};t.ready.catch(()=>{});t.finished.then(z,z)}catch(_){go0(v)}}else go0(v)}}
 /* ظهور البطاقات والقوائم الطويلة لما توصلها بالسكرول */
 const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
 function markRv(root){if(RM)return;(root||document).querySelectorAll('.gs,.lst>li,.wk,.lk,.ex,.tl li,.ach').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rv');rio.observe(el)})}

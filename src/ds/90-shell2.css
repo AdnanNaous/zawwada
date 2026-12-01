@@ -4,9 +4,6 @@ main.wrap{padding-top:calc(var(--sp3) + env(safe-area-inset-top))!important}
 
 /* زر الرئيسية = شعار زوّادة (جوال) */
 .tabbar>button[data-tab=today]>svg,.tabbar>button[data-tab=today]>.ii{display:none}
-.tabbar>button[data-tab=today]{width:96px!important;height:54px!important;margin-top:-20px!important;border-radius:19px!important;font-size:inherit!important;line-height:normal!important;
-  background:color-mix(in srgb,var(--bg1) 70%,var(--s3))!important;border:1px solid var(--hair2)!important;box-shadow:0 0 0 5px var(--bg),0 10px 26px rgba(0,0,0,.28)!important}
-.tabbar>button[data-tab=today][aria-selected=true]{background:color-mix(in srgb,var(--brand) 16%,var(--panel))!important;border-color:color-mix(in srgb,var(--brand) 40%,transparent)!important}
 .tabbar>button[data-tab=today] .hlogo{display:block;font-size:24px;line-height:1.15;padding-bottom:2px;font-weight:800;letter-spacing:0;
   background:var(--logo-pat) center/.42em .42em repeat,var(--logo-ink,var(--t2));-webkit-background-clip:text;background-clip:text;color:transparent;
   opacity:.62;transition:opacity .2s,transform .35s var(--rise)}

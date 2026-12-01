@@ -14,7 +14,11 @@ const pushV=st=>{if(BACK_PENDING){QUEUED=st;return}try{window.history.pushState(
 try{if(!window.history.state||!window.history.state.zw)window.history.replaceState({zw:1,v:curView()},'')}catch(e){}
 {const os=openSheet;openSheet=function(k){const was=!!SH;os(k);if(SH&&!was)pushV({zw:1,sheet:1,v:curView()})}}
 {const cs=closeSheet;closeSheet=function(){const was=!!SH;cs();if(was&&!NAV_POP&&window.history.state&&window.history.state.sheet){BACK_PENDING=true;window.history.back()}}}
-{const g0=go;go=function(v){const before=curView();g0(v);if(!NAV_POP&&v&&v!==before&&!(TABOF[before]&&TABOF[before]===v))pushV({zw:1,v})}}
+const TOPV=new Set(['today','health','gym','food','life','stats','more','notes']);
+{const g0=go;go=function(v){const before=curView();g0(v);const now=curView();if(NAV_POP||!v||now===before||(TABOF[before]&&TABOF[before]===v))return;
+  if(TOPV.has(now)&&TOPV.has(before)){/* بين التبويبات الرئيسية: الرجوع يوديك للرئيسية ثم يطلع */
+    if(before==='today'&&now!=='today')pushV({zw:1,v:now});else{try{window.history.replaceState({zw:1,v:now},'','#'+now)}catch(e){}}}
+  else pushV({zw:1,v:now})}}
 addEventListener('popstate',e=>{if(BACK_PENDING){BACK_PENDING=false;if(QUEUED){const q=QUEUED;QUEUED=null;try{window.history.pushState(q,'','#'+q.v)}catch(x){}}return}
   const st=e.state||{};NAV_POP=true;
   try{if(SH){dismissSheet();return}if(st.v&&st.v!==curView())go(st.v)}finally{setTimeout(()=>NAV_POP=false,300)}});
@@ -46,13 +50,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SH&&!document.querySelector(
   el.addEventListener('touchend',()=>{el.style.transition='';if(Math.abs(dx)>80){el.classList.remove('on')}el.style.transform='';el.style.opacity=''});return true};
  if(!fix()){const t=setInterval(()=>{if(fix())clearInterval(t)},3000)}}
 
-/* المساحة السورية وجَرد: بطاقتان بارزتان في أعلى «المزيد» (للجوال والكمبيوتر) */
-{const mv=$('#v-more');if(mv&&!mv.querySelector('.msites')){const w=document.createElement('div');w.className='msites';
-  w.innerHTML=[['https://syrian.zone/','المساحة السورية','syrian.zone','س','خدمات يومية، معابر، عملات، ودليل الدولة'],['https://jard.chat/','جَرد','jard.chat','ج','ابحث بالعربية في القرارات والمراسيم الرسمية']]
-    .map(([u,n,d,m,t])=>`<a class="msite" href="${u}" target="_blank" rel="noopener"><i>${m}</i><span><b>${n}</b><small>${t}</small><em>${d}</em></span>${I('upload','dsx')}</a>`).join('');
-  mv.prepend(w);
+/* «فتلة» أول شيء في «المزيد» (المساحة السورية وجَرد صارت داخل «روابط مهمة» فقط) */
+{const mv=$('#v-more');if(mv&&!mv.querySelector('.mfatla')){
   const f=document.createElement('button');f.type='button';f.className='mfatla';f.dataset.go='fatla';
-  f.innerHTML=`<span class="mfi">${I('sparkles')}</span><span><b>فتلة</b><small>تصفّح مفيد لا ينتهي: قرآن بالترتيب، وذكر، وعلم للصحة والحياة</small></span>${I('chev','mfc')}`;w.after(f)}}
+  f.innerHTML=`<span class="mfi">${I('sparkles')}</span><span><b>فتلة</b><small>تصفّح مفيد لا ينتهي: قرآن بالترتيب، وذكر، وعلم للصحة والحياة</small></span>${I('chev','mfc')}`;mv.prepend(f)}}
 /* البدء: زر «تخطّى» يصبح «التالي» عند كتابة الاسم */
 document.addEventListener('input',e=>{if(e.target.id==='oName'){const b=$('#oNext');if(b)b.textContent=e.target.value.trim()?'التالي':'تخطّى'}});
 

@@ -1,3 +1,4 @@
+const BASM='بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ';
 /* ===== «فتلة»: تصفّح مفيد لا ينتهي =====
    القرآن بالترتيب من حيث توقفت، وأذكار حصن المسلم، ومعلومات الموسوعة بمصادرها، ونصائح الدليل والتمارين والتغذية.
    كل المحتوى من مصادر موثّقة داخل التطبيق، والقرآن من مشروع تنزيل (tanzil.net) بنصه دون أي تعديل. */
@@ -12,8 +13,8 @@ function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;retur
 const _shc={};function shuffled(a,seed,key){const ck=key+'|'+seed;if(_shc[ck])return _shc[ck];const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return _shc[ck]=b}
 function feedPools(){if(FEED.pools)return FEED.pools;const P={dhikr:[],health:[],food:[],fit:[],mind:[],life:[],mot:[],faith:[],med:[],tech:[],eng:[]};
   try{[['med','طب','aid'],['tech','تقنية','code'],['eng','هندسة','zap']].forEach(([k,lab,ic])=>FX[k].forEach((x,i)=>P[k].push({id:'x'+k[0]+i,k,lab,ic,t:x[0],b:x[1],s:x[2]})))}catch(e){}
-  try{if(BZ)BZ.forEach(x=>{const a=x.a.length>420?x.a.slice(0,400).replace(/\s\S*$/,'')+'…':x.a;P.faith.push({id:'bz'+x.id,k:'fatwa',lab:'فتوى ابن باز',ic:'book',t:x.t,b:'س: '+x.q+'\n\nج: '+a,s:'موقع سماحة الشيخ ابن باز',url:x.u})})}catch(e){}
-  try{HISN.forEach(c=>(c[2]||[]).forEach((d,i)=>{const b=String(d[0]||'').trim();if(b.length>8)P.dhikr.push({id:'h'+c[0]+'.'+i,k:'dhikr',lab:'ذكر',ic:'beads',t:c[1],b,n:d[1]>1?d[1]:0,s:'حصن المسلم',go:'hisn'})}))}catch(e){}
+  try{if(BZ)BZ.forEach(x=>{const a=x.a.length>700?(()=>{const c=x.a.slice(0,700),m=Math.max(c.lastIndexOf('.'),c.lastIndexOf('。'),c.lastIndexOf('؛'),c.lastIndexOf('\n'));const cut=m>250?c.slice(0,m+1):c.replace(/\s\S*$/,'')+'…';return cut.replace(/[:：]\s*$/,'')+'\n(مختصر، الفتوى كاملة بالرابط)'})():x.a;P.faith.push({id:'bz'+x.id,k:'fatwa',lab:'فتوى ابن باز',ic:'book',t:x.t,b:'س: '+x.q+'\n\nج: '+a,s:'موقع سماحة الشيخ ابن باز',url:x.u})})}catch(e){}
+  try{HISN.forEach(c=>(c[2]||[]).forEach((d,i)=>{const b=String(d[0]||'').trim();if(b.length>8)P.dhikr.push({id:'h'+c[0]+'.'+i,k:'dhikr',lab:'ذكر',ic:'beads',t:c[1],b,n:d[1]>1&&!/^\s*(و?قال|عن|كان)\b|من قال/.test(b)?d[1]:0,s:'حصن المسلم',go:'hisn'})}))}catch(e){}
   try{WIKI.forEach((w,wi)=>{const cat=(WCAT[w[0]]||[])[1]||'معلومة',tp=WTOP[w[0]]||'mind';w[3].split('\n').map(x=>x.replace(/^[-•]\s*/,'').trim()).filter(x=>x.length>40&&!/^(ثم|و|أو|لكن|لذلك|فـ|ف)\s/.test(x)&&!/:$/.test(x)).forEach((l,li)=>P[tp].push({id:'w'+wi+'.'+li,k:'fact',lab:cat,ic:'bulb',t:w[1],b:l,s:w[2],go:'wiki'}))})}catch(e){}
   try{document.querySelectorAll('#v-guide details').forEach((d,di)=>{const sm=d.querySelector('summary'),t=sm?sm.textContent.replace(/^[\d٠-٩]+\.\s*/,'').trim():'';d.querySelectorAll('li').forEach((li,i)=>{const b=li.textContent.trim().replace(/\s+/g,' ');if(b.length>30)P.life.push({id:'g'+di+'.'+i,k:'tip',lab:'دليل الحياة',ic:'compass',t,b,go:'guide'})})})}catch(e){}
   try{Object.values(EXL).forEach(e=>{(e.tips||[]).forEach((x,i)=>P.fit.push({id:'x'+e.id+'.'+i,k:'ex',lab:'تمرين',ic:'dumbbell',t:e.ar,b:x}));if(e.err)P.fit.push({id:'x'+e.id+'.e',k:'ex',lab:'خطأ شائع',ic:'dumbbell',t:e.ar,b:e.err})})}catch(e){}
@@ -24,11 +25,11 @@ function feedPools(){if(FEED.pools)return FEED.pools;const P={dhikr:[],health:[]
 function feedCount(){const P=feedPools();return Object.values(P).reduce((a,x)=>a+x.length,0)+6236}
 /* القرآن: يُحمَّل عند الحاجة فقط، ويُعرض بالترتيب من حيث توقفت */
 function loadQ(){if(FEED.Q)return Promise.resolve(FEED.Q);if(FEED.qLoad)return FEED.qLoad;
-  FEED.qLoad=fetch('data/quran-simple.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const Q=[];for(const l of t.split('\n')){const m=/^(\d+)\|(\d+)\|(.+)$/.exec(l);if(m)Q.push([+m[1],+m[2],m[3].trim()])}FEED.Q=Q;return Q}).catch(()=>{FEED.qLoad=null;return null});return FEED.qLoad}
+  FEED.qLoad=fetch('data/quran-simple.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const Q=[];for(const l of t.split('\n')){const m=/^(\d+)\|(\d+)\|(.+)$/.exec(l);if(m){let tx=m[3].trim(),bs=0;const S0=+m[1],A0=+m[2];if(S0!==1&&A0===1&&tx.startsWith(BASM+' ')){tx=tx.slice(BASM.length+1);bs=1}Q.push([S0,A0,tx,bs])}}FEED.Q=Q;return Q}).catch(()=>{FEED.qLoad=null;return null});return FEED.qLoad}
 const qPos=()=>(+ls.get('yawmi:fq',0)||0);
 function nextQ(){const Q=FEED.Q;if(!Q)return null;let i=qPos()%Q.length;const s=Q[i][0],a0=Q[i][1];let b=Q[i][2],a1=a0,j=i+1;
   while(j<Q.length&&Q[j][0]===s&&b.length<140&&j-i<4){b+=' ﴿'+arN(Q[j-1][1])+'﴾ '+Q[j][2];a1=Q[j][1];j++}
-  ls.set('yawmi:fq',j%Q.length);fDay('q',j-i);return{id:'q'+i,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[s-1]+' · '+(a1>a0?'الآيات '+arN(a0)+'–'+arN(a1):'الآية '+arN(a0)),b,end:a1,s:FEED_SRC_Q}}
+  ls.set('yawmi:fq',j%Q.length);fDay('q',j-i);return{bas:Q[i][3],id:'q'+i,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[s-1]+' · '+(a1>a0?'الآيات '+arN(a0)+'–'+arN(a1):'الآية '+arN(a0)),b,end:a1,s:FEED_SRC_Q}}
 const FW={quran:3,dhikr:2,health:2,mind:2,fit:1.5,life:1.5,food:1,mot:1,faith:1.5,med:1.5,tech:1.5,eng:1};
 const FUSER=(()=>{let v=+ls.get('yawmi:fuser',0);if(!v){v=1+Math.floor(Math.random()*2e9);ls.set('yawmi:fuser',v)}return v})();
 const FPTR=ls.get('yawmi:fptr',{})||{};let FN=+ls.get('yawmi:fn',0)||0;const fSaveP=()=>{ls.set('yawmi:fptr',FPTR);ls.set('yawmi:fn',FN)};
@@ -45,8 +46,8 @@ const plAr=(n,one,few,many)=>{const f=n.toLocaleString('ar-u-nu-'+NUL());return 
 function fDayTxt(){const d=ls.get('yawmi:fday',{});if(d.k!==todayKey()||!(d.n||d.q))return'ابدأ فتلتك';return'اليوم: '+plAr(d.n||0,'منشور واحد','منشورات','منشوراً')+(d.q?' · '+plAr(d.q,'آية واحدة','آيات','آية'):'')}
 function fCard(x){const sv=fSaved().has(x.id);
   return`<article class="fpost k-${x.k}" data-fid="${x.id}"><header>${I(x.ic)}<span>${esc(x.lab)}</span>${x.t?`<small>${esc(x.t)}</small>`:''}</header>
-  <p class="fb${x.k==='q'?' qr':''}">${esc(x.b)}${x.k==='q'?` <span class="qn">﴿${arN(x.end)}﴾</span>`:''}</p>
-  ${x.n?`<p class="fn">يُقال ${x.n} مرات</p>`:''}${x.s?`<cite>${x.k==='q'?`نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>`:esc(x.s).replace(/([A-Za-z][\w .&()'’\-]*[\w).])/g,'<bdi>$1</bdi>')}</cite>`:''}
+  ${x.bas?`<p class="qbas">${BASM}</p>`:''}<p class="fb${x.k==='q'?' qr':''}">${esc(x.b)}${x.k==='q'?` <span class="qn">﴿${arN(x.end)}﴾</span>`:''}</p>
+  ${x.n?`<p class="fn">يُقال ${x.n==1?'مرة واحدة':x.n==2?'مرتين':x.n<=10?x.n+' مرات':x.n+' مرة'}</p>`:''}${x.s?`<cite>${x.k==='q'?`نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>`:esc(x.s).replace(/([A-Za-z][\w .&()'’\-]*[\w).])/g,'<bdi>$1</bdi>')}</cite>`:''}
   <footer><button type="button" class="fbtn${sv?' on':''}" data-fsave aria-label="${sv?'إزالة من المحفوظات':'احفظ'}" aria-pressed="${sv}">${I('heart')}</button><button type="button" class="fbtn" data-fshare aria-label="شارك">${I('share')}</button><button type="button" class="fbtn" data-fcopy aria-label="انسخ">${I('copy')}</button>${x.url?`<a class="fmore" href="${x.url}" target="_blank" rel="noopener">الفتوى كاملة</a>`:x.go?`<button type="button" class="fmore" data-go="${x.go}">المزيد</button>`:''}</footer></article>`}
 /* استراحة صحية كل 40 منشوراً: ضد التصفّح المؤذي */
 function fBreak(){const m=Math.max(1,Math.round((Date.now()-FEED.t0)/6e4));
@@ -56,7 +57,7 @@ function feedMore(n){const L=$('#fatlaL');if(!L||FEED.cat==='saved')return;let h
   for(let i=0;i<n;i++){const x=feedNext();if(!x)break;FCACHE[x.id]=x;h+=fCard(x);FEED.shown++;if(x.k!=='q')fDay('n',1);if(FEED.shown%40===0&&Date.now()-FEED.t0>15*6e4)h+=fBreak()}fSaveP();
   L.insertAdjacentHTML('beforeend',h);const c=$('#fatlaC');if(c)c.textContent=fDayTxt()}
 function findPost(id){const P=feedPools();for(const k in P){const x=P[k].find(p=>p.id===id);if(x)return x}
-  if(id[0]==='q'&&FEED.Q){const i=+id.slice(1),q=FEED.Q[i];if(q)return{id,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[q[0]-1]+' · الآية '+arN(q[1]),b:q[2],end:q[1],s:FEED_SRC_Q}}return null}
+  if(id[0]==='q'&&FEED.Q){const i=+id.slice(1),q=FEED.Q[i];if(q)return{bas:q[3],id,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[q[0]-1]+' · الآية '+arN(q[1]),b:q[2],end:q[1],s:FEED_SRC_Q}}return null}
 function qWhere(){const Q=FEED.Q;if(!Q)return'';const i=qPos()%Q.length;return'تتابع من سورة '+SURAH[Q[i][0]-1]+'، الآية '+arN(Q[i][1])}
 function renderFatla(){const v=$('#v-fatla');if(!v)return;FEED.t0=FEED.t0||Date.now();
   v.innerHTML=`<div class="fatla"><div class="fhd"><div><h2>فتلة</h2><p>تصفّح مفيد لا ينتهي: القرآن بالترتيب، وأذكار، وعلم موثّق للصحة والحياة. أكثر من ${feedCount().toLocaleString('ar-u-nu-'+NUL())} منشور.</p></div><span class="fcnt" id="fatlaC">${fDayTxt()}</span></div>

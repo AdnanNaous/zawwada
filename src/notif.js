@@ -16,15 +16,17 @@ const toV2=m=>m==null?'':String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(
 function drawNotif(B){$('#shT').textContent='الإشعارات والتنبيهات';const n=NT(),[pt,pc]=permTxt(),R=reminders(),on=R.filter(r=>r.on).length;
   B.innerHTML=`<div class="ntst ${pc}"><span class="ntic">${I('bell')}</span><div><b>إشعارات النظام: ${pt}</b><small>${pc==='bad'?'فعّلها من إعدادات المتصفح ← الموقع ← الإشعارات':'تحتاجها ليوصلك التنبيه والتطبيق بالخلفية'}</small></div>
     ${pc==='off'&&'Notification' in window?'<button type="button" class="pill pri sm" data-ntperm>فعّل</button>':''}</div>
-  <div class="ntrow"><button type="button" class="pill sm" data-nttest>${I('send')} جرّب إشعار</button><button type="button" class="pill sm" data-ntsnd>${I('bell')} اسمع الصوت</button><span class="ntsp"></span><span class="ntl">الصوت</span>${ntT(G.snd!==false,'data-nt="snd"','صوت التنبيه')}</div>
+  ${pc!=='ok'?`<p class="note ntwarn">${I('help')} بدون السماح، التنبيهات تطلع بس وزوّادة مفتوحة قدامك (صوت ونافذة داخل التطبيق)، وما يوصلك إشعار على الشاشة المقفولة.</p>`:''}
+  <div class="ntrow"><button type="button" class="pill sm" data-nttest>${I('send')} جرّب تنبيه</button><button type="button" class="pill sm" data-ntsnd>${I('bell')} اسمع الصوت</button></div>
+  <div class="ntit"><div><b>صوت التنبيه</b><small>نغمة هادئة مع كل تنبيه</small></div>${ntT(G.snd!==false,'data-nt="snd"','صوت التنبيه')}</div>
   <h4 class="nth">${I('mosque')} الصلاة</h4>
   <div class="ntit"><div><b>تنبيه عند الأذان</b><small>مع صوت هادئ واهتزاز</small></div>${ntT(n.adhan,'data-nt="adhan"','تنبيه عند الأذان')}</div>
   <div class="ntit"><div><b>تنبيه قبل الصلاة</b><small>عشان تلحق تتوضأ</small></div><div class="seg ntseg">${[0,5,10,15,20].map(v=>`<button type="button" data-ntpre="${v}" class="${(G.preP||0)===v?'on':''}">${v?v+' د':'لا'}</button>`).join('')}</div></div>
-  <div class="ntpk">${PK.map(p=>`<button type="button" class="pill sm${n.pk.includes(p)?' pri':''}" data-ntpk="${p}">${PN[p]} <small>${fmt(P[p])}</small></button>`).join('')}</div>
+  <p class="ntpkh">التنبيه يشمل هالصلوات (اضغط لتشيل أو ترجّع):</p><div class="ntpk">${PK.map(p=>`<button type="button" class="pill sm${n.pk.includes(p)?' pri':''}" data-ntpk="${p}">${PN[p]} <small>${fmt(P[p])}</small></button>`).join('')}</div>
   <h4 class="nth">${I('beads')} الأذكار والقرآن</h4>
   <div class="ntit"><div><b>أذكار الصباح</b><small>بعد الفجر بنص ساعة · ${fmt(P.fajr+30)}</small></div>${ntT(n.adhM,'data-nt="adhM"','أذكار الصباح')}</div>
   <div class="ntit"><div><b>أذكار المساء</b><small>بعد العصر بنص ساعة · ${fmt(P.asr+30)}</small></div>${ntT(n.adhE,'data-nt="adhE"','أذكار المساء')}</div>
-  <div class="ntit"><div><b>الورد اليومي</b><small>${n.wird!=null?'يذكّرك إذا ما قرأت بعد':'اختر وقت'}</small></div><span class="nttm"><input type="time" id="ntWird" value="${toV2(n.wird??(P.isha+30)%1440)}" aria-label="وقت تذكير الورد">${ntT(n.wird!=null,'data-nt="wird"','تذكير الورد')}</span></div>
+  <div class="ntit"><div><b>الورد اليومي</b><small>${n.wird!=null?'يذكّرك إذا ما قرأت بعد':'اختر الوقت وفعّله'}</small></div><span class="nttm"><input type="time" id="ntWird" value="${toV2(n.wird??(P.isha+30)%1440)}" aria-label="وقت تذكير الورد">${ntT(n.wird!=null,'data-nt="wird"','تذكير الورد')}</span></div>
   <div class="ntit"><div><b>ذكر خفيف كل ساعتين</b><small>على الكمبيوتر لما يكون التطبيق مصغّر</small></div>${ntT(UI().edgeN,'data-nt="edgeN"','ذكر كل ساعتين')}</div>
   <h4 class="nth">${I('activity')} الصحة</h4>
   <div class="ntit"><div><b>الماء</b><small>كل ساعتين من 10 الصبح، بس إذا كنت متأخر عن هدفك</small></div>${ntT(n.water,'data-nt="water"','تذكير الماء')}</div>

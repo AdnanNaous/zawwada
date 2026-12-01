@@ -170,9 +170,9 @@ smb|ضغط الصدر على السميث|Smith Machine Bench Press|gym|chest
 sms|سكوات على السميث|Smith Machine Squat|gym|legs
 lp|دفع الرجلين|Leg Press|gym|legs
 hsq|هاك سكوات|Hack Squat|gym|legs
-lex|رفرفة أمامية للرجلين|Leg Extension|gym|legs
-slc|رفرفة خلفية جالساً|Seated Leg Curl|gym|legs
-llc|رفرفة خلفية منبطحاً|Lying Leg Curl|gym|legs
+lex|مدّ الرجلين بالجهاز|Leg Extension|gym|legs
+slc|ثني الرجلين جالساً|Seated Leg Curl|gym|legs
+llc|ثني الرجلين منبطحاً|Lying Leg Curl|gym|legs
 hab|جهاز فتح الورك|Hip Abduction Machine|gym|glutes
 had|جهاز ضم الورك|Hip Adduction Machine|gym|legs
 scm|رفع السمانة واقفاً على الجهاز|Standing Calf Raise Machine|gym|legs

@@ -28,14 +28,22 @@ FOOD.push(
 ['جبنة شيدر','شريحة 28 غ',113,7,0.4,9.3,'hw'],['جبنة مثلثات','قطعة',45,2,1,3.5,'hw'],['زبدة','ملعقة صغيرة',34,0,0,3.8,'hw'],['زيت زيتون','ملعقة كبيرة',119,0,0,13.5,'hw'],
 ['سكر','ملعقة صغيرة',16,0,4,0,'hw'],['كورن فليكس بالحليب','صحن',250,10,36,8,'hw']);
 
+
+/* تصحيحات القيم وإزالة المكرر (مراجعة أخصائية تغذية) */
+{const fx={'عدس مطبوخ / شوربة عدس':['عدس مسلوق','كوب',230,18,40,0.8],'شوربة عدس':['شوربة عدس','صحن 300 مل',170,9,26,3,'sy'],'خيار':['خيار','حبة متوسطة',30,1.3,7,0.2,'fr']};
+  for(let i=0;i<FOOD.length;i++){const f=FOOD[i];if(fx[f[0]])FOOD[i]=fx[f[0]].length>6?fx[f[0]]:fx[f[0]].concat(f[6]?[f[6]]:[])}
+  const seen=new Set();for(let i=FOOD.length-1;i>=0;i--){const k=FOOD[i][0]+'|'+FOOD[i][2];if(seen.has(k)){if(!FOOD[i][6]){FOOD.splice(i,1);continue}}seen.add(k)}}
+FOOD.push(['بامية باللحمة (تقديري)','صحن 300 غ',350,20,20,20,'sy'],['قلاية بندورة','صحن',220,3,14,17,'sy'],['مفتول بالدجاج (تقديري)','صحن',550,25,70,18,'sy'],
+  ['فريكة بالدجاج (تقديري)','صحن',520,30,65,15,'sy'],['كعك بسمسم (كعك القدس)','حبة',300,9,55,5,'hw'],['مناقيش لبنة','قطعة',280,10,32,12,'sy'],['شوربة خضار','صحن',120,4,18,3,'hw']);
 /* بحث أذكى: يتجاهل التشكيل والهمزات والتاء المربوطة و«ال»، ويفهم المرادفات المحلية */
 const FSYN=[['دجاج','فراخ','جاج','chicken'],['رز','ارز','تمن','عيش','rice'],['لبن','زبادي','روب'],['بطاطا','بطاطس','بطاطه'],['طماطم','بندوره','قوطه'],['قهوه','كوفي','coffee'],['شوكولا','شوكولاته','شوكلت','شوكلاته','شكولاته','شوكلا','chocolate'],
   ['ساندويش','سندويش','سندويشه','ساندويتش'],['مشروب غازي','بيبسي','كوكا','بيبس','pepsi','cola'],['خبز','عيش','صمون'],['لحمه','لحم','meat'],['بيض','بيضه','egg'],['سمك','سمكه','fish'],['حلو','حلويات','حلا'],['عصير','juice'],
-  ['بروتين','protein','واي'],['شاي','tea'],['حليب','milk'],['موز','banana'],['جبنه','جبن','cheese'],['فول','foul'],['تونه','tuna'],['شاورما','shawarma'],['برجر','برغر','burger'],['بيتزا','pizza'],['فواكه','فاكهه','fruit']];
+  ['بروتين','protein','واي'],['شاي','tea'],['حليب','milk'],['موز','banana'],['جبنه','جبن','cheese'],['فول','foul'],['تونه','tuna'],['شاورما','shawarma'],['برجر','برغر','burger'],['بيتزا','pizza'],['فواكه','فاكهه','fruit'],['سلمون','salmon'],['تفاح','تفاحه','apple'],['شوفان','oats','oat','oatmeal'],['فشار','بوشار','popcorn'],['نودلز','اندومي','indomie','noodles'],['بامية','بامياء','okra'],['شاورما','شاورمه','شوارما'],['فلافل','فلافيل','طعميه'],['بيتزا','بيتزه'],['برجر','بركر','برغر'],['عدس','lentil','lentils'],['حمص','hummus'],['تمر','dates'],['حلاوه','halawa']];
 function fNorm(s){return String(s||'').toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
 const FSYNN=FSYN.map(g=>g.map(fNorm));
 function fAlts(t){const out=new Set([t]);if(t.length>3&&t.startsWith('ال'))out.add(t.slice(2));for(const g of FSYNN)if(g.some(w=>w===t||(t.length>2&&w.startsWith(t))||(w.length>3&&t.startsWith(w))))g.forEach(w=>out.add(w));return[...out]}
-function fMatch(hay,q){const h=fNorm(hay),toks=fNorm(q).split(' ').filter(Boolean);return toks.every(t=>fAlts(t).some(a=>h.includes(a)))}
+function lev1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
+function fMatch(hay,q){const h=fNorm(hay),hw=h.split(' '),toks=fNorm(q).split(' ').filter(Boolean);return toks.every(t=>fAlts(t).some(a=>h.includes(a))||(t.length>=4&&hw.some(w=>lev1(w,t)||lev1(w.slice(0,t.length+1),t))))}
 function fRank(name,q){const n=fNorm(name),qq=fNorm(q);return n===qq?3:n.startsWith(qq)?2:n.split(' ').some(w=>w.startsWith(qq))?1:0}
 
 /* الماء: عبوات جاهزة بضغطة */
@@ -53,6 +61,6 @@ function addWater(v){v=Math.round(+v);if(!v)return;S.c.waterMl=Math.max(0,(S.c.w
 document.addEventListener('click',e=>{const t=e.target;if(SH!=='water'||!t.closest('#shB'))return;
   const c=t.closest('[data-wc]');if(c){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');addWater(c.dataset.wc);e.stopPropagation();return}
   if(t.closest('[data-wundo]')){const lg=S.c.wlog||[];if(lg.length)addWater(-lg.pop());e.stopPropagation();return}
-  if(t.closest('[data-wcus]')){const i=$('#wCus'),v=+i.value;if(v>0&&v<=3000)addWater(v);else toast('اكتب كمية بين 10 و3000 مل');e.stopPropagation()}},true);
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='wCus'){const v=+e.target.value;if(v>0&&v<=3000)addWater(v)}});
+  if(t.closest('[data-wcus]')){const i=$('#wCus'),v=+i.value;if(v>=10&&v<=3000)addWater(v);else toast('اكتب كمية بين 10 و3000 مل');e.stopPropagation()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='wCus'){const v=+e.target.value;if(v>=10&&v<=3000)addWater(v);else toast('اكتب كمية بين 10 و3000 مل')}});
 {const ds=drawSheet;drawSheet=function(){if(SH==='water'){drawWaterSheet($('#shB'));return}ds()}}
