@@ -70,6 +70,7 @@ jobs:
           sed -i '/http-equiv="Content-Security-Policy"/d' native/android/www/index.html
           cp icon-512.png native/android/assets/icon-only.png
           cp icon-maskable.png native/android/assets/icon-foreground.png
+          convert -size 1024x1024 xc:'#3d3b38' native/android/assets/icon-background.png
           cp icon-maskable.png native/android/assets/splash.png
           cp icon-maskable.png native/android/assets/splash-dark.png
       - name: Build APK
