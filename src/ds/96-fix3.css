@@ -148,3 +148,28 @@ a.dl:hover{background:var(--s2)}
   .sptools .tbtns{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)!important}
   .sptools .tbtns>button{padding:0 4px!important;font-size:clamp(12px,3.6vw,15px)!important;white-space:nowrap!important}
 }
+/* نافذة الموقع */
+.lchead{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--s1);border:1px solid var(--hair);margin-bottom:10px}
+.lchead.warn{border-color:color-mix(in srgb,#d09a3a 55%,transparent);background:color-mix(in srgb,#d09a3a 10%,var(--s1))}
+.lchead .lpin{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand);flex:none}
+.lchead .lpin svg{width:20px;height:20px}
+.lchead>div{display:grid;gap:3px;min-width:0}.lchead b{font-size:17px}.lchead small{color:var(--t3);font-size:12.5px;direction:rtl}.lchead em{font-style:normal;font-size:13px;color:#c8892e;font-weight:600}
+.lctimes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.lctimes span{display:grid;justify-items:center;padding:8px 4px;border-radius:12px;background:var(--s1);border:1px solid var(--hair)}
+.lctimes small{font-size:12px;color:var(--t3)}.lctimes b{font-size:15px;font-variant-numeric:tabular-nums}
+.lgps{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}.lgps svg{width:18px;height:18px}
+.lclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:300px;overflow:auto;margin:8px 0 10px;padding:2px}
+.lclist button{display:grid;gap:1px;text-align:start;padding:10px 12px;border-radius:14px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font:inherit;cursor:pointer}
+.lclist button.on{border-color:color-mix(in srgb,var(--brand) 55%,transparent);background:var(--brand-soft)}
+.lclist b{font-size:14.5px}.lclist small{font-size:12px;color:var(--t3)}
+.lcman{margin:6px 0 4px;padding:10px 12px;border-radius:14px;border:1px dashed var(--hair2)}.lcman summary{cursor:pointer;font-weight:600;color:var(--t2)}
+.lcxy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.lcxy label{display:grid;gap:4px;font-size:12.5px;color:var(--t3)}
+.lcxy input{min-height:42px;border-radius:12px;border:1px solid var(--hair2);background:var(--s2);color:var(--t1);padding:0 10px;font:inherit;direction:ltr}
+.ladj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ladj>div{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;padding:6px 8px 6px 10px;border-radius:12px;background:var(--s1);border:1px solid var(--hair)}
+.ladj span{font-size:13.5px}.ladj b{min-width:3ch;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
+.ladj button{width:32px;height:32px;border-radius:10px;border:1px solid var(--hair2);background:var(--s2);color:var(--t1);font:600 16px var(--font);cursor:pointer}
+/* تنبيه الموقع التقديري على بطاقة الصلاة */
+.lnudge{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;min-height:42px;border-radius:14px;border:1px solid color-mix(in srgb,#d09a3a 55%,transparent);background:color-mix(in srgb,#d09a3a 14%,transparent);color:#c8892e;font:600 14px var(--font);cursor:pointer}
+.lnudge svg{width:17px;height:17px}
+#v-today .ploc{cursor:pointer}
