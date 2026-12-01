@@ -1,0 +1,11 @@
+/* ===== حياة هندسية سورية: لمسات قليلة مدروسة (بدون تحريك كل شي) ===== */
+const ROSE='<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="50" y="50" width="100" height="100"/><rect x="50" y="50" width="100" height="100" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="92" stroke-dasharray="2 6"/>'+Array.from({length:16},(_,i)=>`<line x1="100" y1="100" x2="${100+Math.cos(i*Math.PI/8)*92}" y2="${100+Math.sin(i*Math.PI/8)*92}" stroke-opacity=".35"/>`).join('')+'<rect x="72" y="72" width="56" height="56" transform="rotate(22.5 100 100)"/><rect x="72" y="72" width="56" height="56" transform="rotate(67.5 100 100)"/></g></svg>';
+function heroRose(){const h=document.querySelector('#v-today .glass.hero');if(!h||h.querySelector('.hrose'))return;const r=document.createElement('div');r.className='hrose';r.innerHTML=ROSE;h.appendChild(r)}
+/* نجمة تتفتح لما تسجّل صلاة */
+function starBurst(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=el.getBoundingClientRect(),s=document.createElement('i');s.className='sburst';s.innerHTML='<svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="11" width="18" height="18"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/></g></svg>';
+  s.style.left=(b.left+b.width/2)+'px';s.style.top=(b.top+b.height/2)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[data-prt]');if(!b||b.disabled)return;setTimeout(()=>{const p=b.dataset.p||b.dataset.prt;if(S.done.includes(p)||S.done.includes('q-'+p))starBurst(b)},80)});
+/* شريط هندسي بين أقسام الرئيسية */
+function homeBands(){const v=$('#v-today');if(!v)return;const hub=v.querySelector('.hubm');if(hub&&!hub.previousElementSibling?.classList?.contains('gband')){const d=document.createElement('div');d.className='gband';d.setAttribute('aria-hidden','true');hub.before(d)}}
+{const rt=renderToday;renderToday=function(){rt();try{heroRose();homeBands()}catch(_){}}}
+setTimeout(()=>{try{heroRose();homeBands()}catch(_){}},500);

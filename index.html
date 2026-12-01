@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aovf9gDt4YG2SwZ7JSqhy01vybchwZbRtm9k4spN8Tk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UV0S3CJSPuXYFqpdNPU+SwrePkW2lK91kVG1mOylpzQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3418,6 +3418,22 @@ html.dark{--logo-pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 /* زخرفة أوضح داخل الكلمة: بلاطة أكبر شوي ولمعة خفيفة */
 .zlogo b,.tabbar>button[data-tab=today] .hlogo{background-size:.5em .5em,auto!important}
 .tabbar>button[data-tab=today] .hbtn b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%233d3b38' stroke-opacity='0.5' stroke-width='2.3' stroke-linejoin='miter'%3E%3Crect x='9' y='9' width='22' height='22'/%3E%3Cpath d='M20 4.4 L35.6 20 L20 35.6 L4.4 20 Z'/%3E%3Cpath d='M20 0 V4.4 M20 35.6 V40 M0 20 H4.4 M35.6 20 H40' /%3E%3Ccircle cx='20' cy='20' r='3.4'/%3E%3Cpath d='M0 0 L9 9 M40 0 L31 9 M0 40 L9 31 M40 40 L31 31' stroke-opacity='0.30'/%3E%3C/g%3E%3C/svg%3E") center/.5em .5em repeat,linear-gradient(#fff,#e9e6df)!important;-webkit-background-clip:text!important;background-clip:text!important}
+/* وردة هندسية تدور ببطء خلف العدّ التنازلي */
+#v-today .glass.hero .hrose{position:absolute;z-index:0;inset-inline-start:-40px;top:50%;width:260px;height:260px;margin-top:-130px;color:var(--brand);opacity:.10;pointer-events:none;animation:rose 140s linear infinite}
+#v-today .glass.hero .hrose svg{width:100%;height:100%}
+#v-today .glass.hero>*:not(.hrose):not(canvas){position:relative;z-index:1}
+@keyframes rose{to{rotate:360deg}}
+@media (min-width:1024px){#v-today .glass.hero .hrose{width:380px;height:380px;margin-top:-190px;inset-inline-start:-60px}}
+/* نجمة الصلاة */
+.sburst{position:fixed;z-index:80;width:44px;height:44px;margin:-22px 0 0 -22px;color:var(--c-pray);pointer-events:none;animation:sburst .85s var(--rise) forwards}
+.sburst svg{width:100%;height:100%}
+@keyframes sburst{0%{transform:scale(.3) rotate(0);opacity:1}70%{opacity:.9}100%{transform:scale(1.9) rotate(45deg);opacity:0}}
+/* شريط زخرفي رفيع */
+.gband{height:14px;margin:6px 0 14px;opacity:.5;background:var(--brand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M0 7h4M24 7h4'/%3E%3Crect x='9' y='2' width='10' height='10'/%3E%3Crect x='9' y='2' width='10' height='10' transform='rotate(45 14 7)'/%3E%3C/g%3E%3C/svg%3E") center/28px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M0 7h4M24 7h4'/%3E%3Crect x='9' y='2' width='10' height='10'/%3E%3Crect x='9' y='2' width='10' height='10' transform='rotate(45 14 7)'/%3E%3C/g%3E%3C/svg%3E") center/28px 14px repeat-x}
+@media (prefers-reduced-motion:reduce){#v-today .glass.hero .hrose{animation:none}}
+html.fx-lite #v-today .glass.hero .hrose{animation:none}
+@media (max-width:1023.98px){#v-today .glass.hero .hrose{display:none}}
+@media (min-width:1024px){#v-today .glass.hero .hrose{opacity:.06;inset-inline-start:auto;inset-inline-end:-80px}}
 </style>
 </head>
 <body>
@@ -8227,6 +8243,18 @@ function noAssume(){const T0=targets();
   const pl=document.querySelector('#v-today #tl');const card=pl&&pl.closest('.glass.card');if(card){card.classList.toggle('su-lock',!SETUP_DONE()&&!G.wakeU)}}
 {const rt=renderToday;renderToday=function(){rt();try{setupCard();noAssume()}catch(_){}}}
 setTimeout(()=>{try{setupCard();noAssume()}catch(_){}},400);
+
+/* ===== حياة هندسية سورية: لمسات قليلة مدروسة (بدون تحريك كل شي) ===== */
+const ROSE='<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="50" y="50" width="100" height="100"/><rect x="50" y="50" width="100" height="100" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="22"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="92" stroke-dasharray="2 6"/>'+Array.from({length:16},(_,i)=>`<line x1="100" y1="100" x2="${100+Math.cos(i*Math.PI/8)*92}" y2="${100+Math.sin(i*Math.PI/8)*92}" stroke-opacity=".35"/>`).join('')+'<rect x="72" y="72" width="56" height="56" transform="rotate(22.5 100 100)"/><rect x="72" y="72" width="56" height="56" transform="rotate(67.5 100 100)"/></g></svg>';
+function heroRose(){const h=document.querySelector('#v-today .glass.hero');if(!h||h.querySelector('.hrose'))return;const r=document.createElement('div');r.className='hrose';r.innerHTML=ROSE;h.appendChild(r)}
+/* نجمة تتفتح لما تسجّل صلاة */
+function starBurst(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=el.getBoundingClientRect(),s=document.createElement('i');s.className='sburst';s.innerHTML='<svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="11" width="18" height="18"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/></g></svg>';
+  s.style.left=(b.left+b.width/2)+'px';s.style.top=(b.top+b.height/2)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[data-prt]');if(!b||b.disabled)return;setTimeout(()=>{const p=b.dataset.p||b.dataset.prt;if(S.done.includes(p)||S.done.includes('q-'+p))starBurst(b)},80)});
+/* شريط هندسي بين أقسام الرئيسية */
+function homeBands(){const v=$('#v-today');if(!v)return;const hub=v.querySelector('.hubm');if(hub&&!hub.previousElementSibling?.classList?.contains('gband')){const d=document.createElement('div');d.className='gband';d.setAttribute('aria-hidden','true');hub.before(d)}}
+{const rt=renderToday;renderToday=function(){rt();try{heroRose();homeBands()}catch(_){}}}
+setTimeout(()=>{try{heroRose();homeBands()}catch(_){}},500);
 
 }
 </script>
