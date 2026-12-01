@@ -123,4 +123,17 @@ function exMatch(e,q){const h=fNorm(e.ar+' '+e.en+' '+(EXMUS[e.m]||'')+' '+(EXCA
     const m=TL&&TL.tm,run=m&&m.run&&m.end>Date.now(),onGym=curView()==='gym';fab.hidden=!(run&&onGym&&!vis);
     if(!fab.hidden){const l=Math.max(0,m.end-Date.now());fab.innerHTML=I('timer')+'<b>'+Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0')+'</b><small>راحة</small>'}},250)}
 /* زر الرئيسية = أيقونة التطبيق نفسها */
-{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){const l=hb.querySelector('.hlogo');if(l)l.remove();if(!hb.querySelector('.hicon'))hb.insertAdjacentHTML('beforeend','<img class="hicon" src="icon-192.png" alt="" width="44" height="44" decoding="async">')}}
+{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){hb.querySelectorAll('.hlogo,.hicon').forEach(x=>x.remove());hb.insertAdjacentHTML('beforeend','<span class="hbtn" aria-hidden="true"><b>زوّادة</b></span>');hb.setAttribute('aria-label','الرئيسية: زوّادة')}}
+/* ----- نافذة الصلاة: تسجيل واضح لكل صلاة ----- */
+function prId(p){try{return build().it.some(x=>x.id==='q-'+p)?'q-'+p:p}catch(_){return p}}
+function drawPrayers(B){const tk=todayKey(),isT=VK===tk,nm=nowM();let n=0;$('#shT').textContent='صلوات اليوم';
+  const rows=PK.map(p=>{const id=prId(p),done=S.done.includes(p)||S.done.includes('q-'+p);if(done)n++;const early=isT&&nm<P[p]&&!done;
+    return`<div class="prow${done?' done':''}"><span class="pnm"><b>${PN[p]}</b><small>${fmt(P[p])}${early?' · ما دخل وقتها':''}</small></span>
+    <button type="button" class="pbtn${done?' on':''}" data-prt="${p}" ${early?'disabled':''} aria-pressed="${done}">${done?I('check')+' صلّيتها':'صلّيتها'}</button></div>`}).join('');
+  B.innerHTML=`<div class="pstat"><b>${n}/5</b><span>${n===5?'تقبّل الله، كمّلت صلوات اليوم':'سجّل كل صلاة بعد ما تصليها'}</span></div><div class="plist">${rows}</div>
+  <p class="note">ضغطة ثانية على «صلّيتها» تلغي التسجيل. الأوقات حسب ${esc(locName())}.</p>`}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-hub=prs]')){e.stopImmediatePropagation();e.preventDefault();openSheet('prayers');return}
+  if(SH!=='prayers')return;const b=t.closest('[data-prt]');if(!b||b.disabled)return;const p=b.dataset.prt;const was=S.done.includes(p)||S.done.includes('q-'+p);
+  toggleMain(was?(S.done.includes(p)?p:'q-'+p):prId(p));drawSheet();if(!was)try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}},true);
+{const ds=drawSheet;drawSheet=function(){if(SH==='prayers'){drawPrayers($('#shB'));return}ds()}}

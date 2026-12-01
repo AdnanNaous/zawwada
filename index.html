@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9iaHsPmLEpFL/FRnw5X+6M1LdawiB/4gVHwPosVlqtg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6GdUWWYCEnU99+84g3S4ddiFcOjNdD+cbbRo3La8/4Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3265,6 +3265,37 @@ html:not(.dark) .fcats button:not(.on){color:color-mix(in srgb,currentColor 70%,
   #v-today .hubm .hubt>*:not(.hi):not(b):not(small){grid-column:1/-1}
   .view.on>.hpanes>button svg,.view.on>.hpanes>button .ic{display:none!important}
 }
+/* حقول البحث والإدخال واضحة بكل الثيمات */
+input.in,.in[type=search],#fSearch,#xQ,#bldQ,#hSearch,#mQ{background:var(--s2)!important;border:1px solid var(--hair2)!important;border-radius:14px!important;min-height:46px;padding-inline:14px!important}
+input.in:focus,#fSearch:focus{border-color:color-mix(in srgb,var(--brand) 55%,transparent)!important}
+/* نافذة الصلاة */
+.pstat{display:flex;align-items:baseline;gap:10px;margin:2px 0 14px}.pstat b{font-size:34px;color:var(--c-pray);font-variant-numeric:tabular-nums}.pstat span{color:var(--t2)}
+.plist{display:grid;border-radius:18px;background:var(--s1);border:1px solid var(--hair);overflow:hidden}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--hair)}
+.prow:last-child{border-bottom:0}
+.prow .pnm{display:grid;gap:2px}.prow .pnm b{font-size:16px}.prow .pnm small{font-size:13px;color:var(--t3)}
+.pbtn{display:inline-flex;align-items:center;gap:6px;min-height:46px;min-width:112px;justify-content:center;padding:0 16px;border-radius:14px;border:1px solid var(--hair2);background:var(--s2);color:var(--t1);font:600 15px var(--font);cursor:pointer;transition:background .2s,transform .15s}
+.pbtn:active{transform:scale(.96)}
+.pbtn.on{background:color-mix(in srgb,var(--c-pray) 22%,transparent);border-color:color-mix(in srgb,var(--c-pray) 50%,transparent);color:var(--c-pray)}
+.pbtn.on svg{width:17px;height:17px}
+.pbtn:disabled{opacity:.45;cursor:not-allowed}
+.prow.done .pnm b{color:var(--c-pray)}
+/* ===== زر «زوّادة» بالنص: زر رئيسي واضح بنفس روح أيقونة التطبيق (رمادي، حافة لامعة، كتابة بيضاء مزخرفة) ===== */
+.tabbar>button[data-tab=today] .hbtn{display:none}
+@media (max-width:1023.98px){
+  .tabbar>button[data-tab=today]{overflow:visible!important}
+  .tabbar>button[data-tab=today]::after,.tabbar>button[data-tab=today]::before{content:none!important}
+  .tabbar>button[data-tab=today] .hbtn{display:grid;place-items:center;width:min(78px,100%);height:48px;border-radius:16px;
+    background:linear-gradient(180deg,#55534f 0%,#3d3b38 55%,#34322f 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.10),0 1px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.28);
+    transition:transform .2s var(--rise),box-shadow .25s}
+  .tabbar>button[data-tab=today] .hbtn b{font:800 19px/1 var(--font);letter-spacing:0;padding-bottom:2px;color:#fff;
+    background:var(--logo-pat) center/.42em .42em repeat,linear-gradient(#fff,#ecebe7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .tabbar>button[data-tab=today][aria-selected=true] .hbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 2px var(--bg1,var(--bg)),0 0 0 4px var(--brand),0 8px 18px rgba(0,0,0,.3)}
+  .tabbar>button[data-tab=today]:active .hbtn{transform:scale(.95)}
+  .tabbar>button[data-tab=today] .hday{top:-6px!important;z-index:2}
+}
+@media (max-width:1023.98px){.tabbar>button[data-tab=today][aria-selected=true] .hbtn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 85%,#fff),0 6px 16px color-mix(in srgb,var(--brand) 28%,rgba(0,0,0,.3))}}
 </style>
 </head>
 <body>
@@ -5169,7 +5200,7 @@ function renderToday(){
   $('#trk').innerHTML=tr.map(t=>t[0]==='water'?`<button class="glass trb" data-sheet="water">${mini(wp,'#4a90c2')}<small>الماء</small><b>${((S.c.waterMl||0)/1000).toFixed(2)}<small style="display:inline"> ل</small></b></button>`:t[0]==='steps'?`<button class="glass trb" data-sheet="steps">${mini(sp,'#5c7a3d')}<small>خطوات</small><b>${S.c.steps!=null?(S.c.steps/1000).toFixed(1)+'k':'—'}</b></button>`:`<div class="glass"><small>${t[1]}</small><b>${t[2]}<small style="display:inline">${t[3]}</small></b>${t[0]==='pages'?`<div class="bt"><button data-open="wird" aria-label="الورد"><i class="ii ii-quran"></i></button></div>`:`<div class="bt"><button data-c="${t[0]}" data-d="-${t[4]}" aria-label="إنقاص">−</button><button data-c="${t[0]}" data-d="${t[4]}" aria-label="زيادة">+</button></div>`}</div>`).join('');
   {const T1=targets()||{water:2500,prot:140},ft=foodTot(),pr0=prog().find(p=>p.id===S.wt),gIt=it.find(x=>x.ty==='gym'),gd=gIt&&S.done.includes(gIt.id),stI=it.filter(x=>x.ty==='study'),stD=stI.filter(x=>S.done.includes(x.id)).length,dkM=adhkarDone(S,'morning'),dkE=adhkarDone(S,'evening');
    const H=[['<i class="ii ii-mosque"></i>','الصلاة',(sm.pray+(sm.qada?0:0))+'/5','prs',sm.pray/5,'#7a4b2a'],['<i class="ii ii-beads"></i>','الأذكار',(dkM?'✓':'·')+' صباح  '+(dkE?'✓':'·')+' مساء','adh',(dkM+dkE)/2,'#b07a48'],['<i class="ii ii-quran"></i>','الورد',(S.c.pages||0)+'/'+G.ppp*5+' صفحة','wird',(S.c.pages||0)/(G.ppp*5),'#2f6b8f'],
-   ['<i class="ii ii-dumbbell"></i>','التمرين',S.gym?(gd?'تم ✓':pr0.n):'راحة ومشي','gym',gd?1:0,'#b4532f'],['<i class="ii ii-utensils"></i>','الأكل',ft.p+'/'+T1.prot+' غ','food',ft.p/T1.prot,'#5c7a3d'],['<i class="ii ii-droplet"></i>','الماء',((S.c.waterMl||0)/1000).toFixed(1)+' ل','water',(S.c.waterMl||0)/T1.water,'#4a90c2'],
+   ['<i class="ii ii-dumbbell"></i>','التمرين',S.gym?(gd?'تم ✓':pr0.n):'راحة ومشي','gym',gd?1:0,'#b4532f'],['<i class="ii ii-utensils"></i>','الأكل',ft.p+'/'+T1.prot+' غ','food',ft.p/T1.prot,'#5c7a3d'],['<i class="ii ii-droplet"></i>','الماء',((S.c.waterMl||0)/1000).toFixed(2)+' ل','water',(S.c.waterMl||0)/T1.water,'#4a90c2'],
    ['<i class="ii ii-steps"></i>','الخطوات',S.c.steps?(S.c.steps/1000).toFixed(1)+'k':'سجّل','steps',(S.c.steps||0)/stepGoal(VK),'#4d6b35'],['<i class="ii ii-cap"></i>','الدراسة',stI.length?stD+'/'+stI.length+' جلسة':'إجازة','study',stI.length?stD/stI.length:1,'#3b6fd8'],['<i class="ii ii-journal"></i>','الدفتر',S.j.rate?'✓ مكتوب':'اكتب','journal',S.j.rate?1:0,'#8a6a4a'],
    ['<i class="ii ii-alarm"></i>','المنبّهات',(reminders().filter(r=>r.on).length)+' مفعّل','alarms',0,'#a07a16'],['<i class="ii ii-brief"></i>','عملي',G.job&&G.job.on?'موظف ✓':'ليس بعد','work',G.job&&G.job.on?1:0,'#6a5a4a'],['<i class="ii ii-note"></i>','ملاحظاتي',(NOTES.items||[]).length+'','notes',0,'#7b3fa0']];
    const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${HUBI[k]||''}</svg>`,ring=v=>{const p=Math.round(Math.min(1,Math.max(0,v||0))*100);return`<svg class="hr" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/><circle class="hv" cx="22" cy="22" r="20" pathLength="100" style="stroke-dashoffset:${100-p}"/></svg>`};
@@ -6294,8 +6325,8 @@ function renderLife(){const B=$('#lifeB');if(!B)return;const nm=nowM(),A=k=>{try
 
 /* ----- الإنجازات: السلسلة + المستوى + مهام اليوم + دافعك ----- */
 function quests(){const it=build().it,sm=summ(it),T1=targets()||{water:2500},A=k=>{try{return adhkarDone(S,k)}catch(e){return false}},pg=S.c.pages||0,goal=(G.ppp||2)*5;
-  const q=[['الصلوات الخمس',Math.min(1,sm.pray/5),sm.pray+'/5','+50'],['أذكار الصباح والمساء',(A('morning')+A('evening'))/2,(A('morning')+A('evening'))+'/2','+10'],['وردي اليوم',Math.min(1,pg/goal),pg+'/'+goal+' صفحة','+'+goal*2],['الماء',Math.min(1,(S.c.waterMl||0)/T1.water),((S.c.waterMl||0)/1000).toFixed(1)+' ل','+5']];
-  const gi=it.find(x=>x.ty==='gym');if(gi)q.push(['تمرين اليوم',S.done.includes(gi.id)?1:0,S.done.includes(gi.id)?'تم':'لم يبدأ','+20']);return q}
+  const q=[['الصلوات الخمس',Math.min(1,sm.pray/5),sm.pray+'/5','\u2066+50\u2069'],['أذكار الصباح والمساء',(A('morning')+A('evening'))/2,(A('morning')+A('evening'))+'/2','\u2066+10\u2069'],['وردي اليوم',Math.min(1,pg/goal),pg+'/'+goal+' صفحة','\u2066+'+goal*2+'\u2069'],['الماء',Math.min(1,(S.c.waterMl||0)/T1.water),((S.c.waterMl||0)/1000).toFixed(2)+' ل','\u2066+5\u2069']];
+  const gi=it.find(x=>x.ty==='gym');if(gi)q.push(['تمرين اليوم',S.done.includes(gi.id)?1:0,S.done.includes(gi.id)?'تم':'لم يبدأ','\u2066+20\u2069']);return q}
 function editWhy(){const box=$('#whyBox');if(!box)return;box.innerHTML=`<textarea id="whyIn" rows="2" maxlength="160" placeholder="مثلاً: أريد أن أحافظ على صلاتي وأتخرّج بتقدير ممتاز">${esc(G.why||'')}</textarea><div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="pill sm" id="whyCancel">إلغاء</button><button type="button" class="pill sm pri" id="whySave">حفظ</button></div>`;
   const i=$('#whyIn');i.focus();$('#whySave').onclick=()=>{G.why=clean(i.value).slice(0,160);saveG();renderProg();renderGreet()};$('#whyCancel').onclick=renderProg}
 function renderProg(){const P0=$('#prog');if(!P0)return;let si,xi,A;try{si=streakInfo();xi=xpInfo();A=achList()}catch(e){return}
@@ -7796,7 +7827,20 @@ function exMatch(e,q){const h=fNorm(e.ar+' '+e.en+' '+(EXMUS[e.m]||'')+' '+(EXCA
     const m=TL&&TL.tm,run=m&&m.run&&m.end>Date.now(),onGym=curView()==='gym';fab.hidden=!(run&&onGym&&!vis);
     if(!fab.hidden){const l=Math.max(0,m.end-Date.now());fab.innerHTML=I('timer')+'<b>'+Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0')+'</b><small>راحة</small>'}},250)}
 /* زر الرئيسية = أيقونة التطبيق نفسها */
-{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){const l=hb.querySelector('.hlogo');if(l)l.remove();if(!hb.querySelector('.hicon'))hb.insertAdjacentHTML('beforeend','<img class="hicon" src="icon-192.png" alt="" width="44" height="44" decoding="async">')}}
+{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){hb.querySelectorAll('.hlogo,.hicon').forEach(x=>x.remove());hb.insertAdjacentHTML('beforeend','<span class="hbtn" aria-hidden="true"><b>زوّادة</b></span>');hb.setAttribute('aria-label','الرئيسية: زوّادة')}}
+/* ----- نافذة الصلاة: تسجيل واضح لكل صلاة ----- */
+function prId(p){try{return build().it.some(x=>x.id==='q-'+p)?'q-'+p:p}catch(_){return p}}
+function drawPrayers(B){const tk=todayKey(),isT=VK===tk,nm=nowM();let n=0;$('#shT').textContent='صلوات اليوم';
+  const rows=PK.map(p=>{const id=prId(p),done=S.done.includes(p)||S.done.includes('q-'+p);if(done)n++;const early=isT&&nm<P[p]&&!done;
+    return`<div class="prow${done?' done':''}"><span class="pnm"><b>${PN[p]}</b><small>${fmt(P[p])}${early?' · ما دخل وقتها':''}</small></span>
+    <button type="button" class="pbtn${done?' on':''}" data-prt="${p}" ${early?'disabled':''} aria-pressed="${done}">${done?I('check')+' صلّيتها':'صلّيتها'}</button></div>`}).join('');
+  B.innerHTML=`<div class="pstat"><b>${n}/5</b><span>${n===5?'تقبّل الله، كمّلت صلوات اليوم':'سجّل كل صلاة بعد ما تصليها'}</span></div><div class="plist">${rows}</div>
+  <p class="note">ضغطة ثانية على «صلّيتها» تلغي التسجيل. الأوقات حسب ${esc(locName())}.</p>`}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-hub=prs]')){e.stopImmediatePropagation();e.preventDefault();openSheet('prayers');return}
+  if(SH!=='prayers')return;const b=t.closest('[data-prt]');if(!b||b.disabled)return;const p=b.dataset.prt;const was=S.done.includes(p)||S.done.includes('q-'+p);
+  toggleMain(was?(S.done.includes(p)?p:'q-'+p):prId(p));drawSheet();if(!was)try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}},true);
+{const ds=drawSheet;drawSheet=function(){if(SH==='prayers'){drawPrayers($('#shB'));return}ds()}}
 
 }
 </script>

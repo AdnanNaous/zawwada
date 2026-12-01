@@ -43,8 +43,8 @@ function renderLife(){const B=$('#lifeB');if(!B)return;const nm=nowM(),A=k=>{try
 
 /* ----- الإنجازات: السلسلة + المستوى + مهام اليوم + دافعك ----- */
 function quests(){const it=build().it,sm=summ(it),T1=targets()||{water:2500},A=k=>{try{return adhkarDone(S,k)}catch(e){return false}},pg=S.c.pages||0,goal=(G.ppp||2)*5;
-  const q=[['الصلوات الخمس',Math.min(1,sm.pray/5),sm.pray+'/5','+50'],['أذكار الصباح والمساء',(A('morning')+A('evening'))/2,(A('morning')+A('evening'))+'/2','+10'],['وردي اليوم',Math.min(1,pg/goal),pg+'/'+goal+' صفحة','+'+goal*2],['الماء',Math.min(1,(S.c.waterMl||0)/T1.water),((S.c.waterMl||0)/1000).toFixed(1)+' ل','+5']];
-  const gi=it.find(x=>x.ty==='gym');if(gi)q.push(['تمرين اليوم',S.done.includes(gi.id)?1:0,S.done.includes(gi.id)?'تم':'لم يبدأ','+20']);return q}
+  const q=[['الصلوات الخمس',Math.min(1,sm.pray/5),sm.pray+'/5','\u2066+50\u2069'],['أذكار الصباح والمساء',(A('morning')+A('evening'))/2,(A('morning')+A('evening'))+'/2','\u2066+10\u2069'],['وردي اليوم',Math.min(1,pg/goal),pg+'/'+goal+' صفحة','\u2066+'+goal*2+'\u2069'],['الماء',Math.min(1,(S.c.waterMl||0)/T1.water),((S.c.waterMl||0)/1000).toFixed(2)+' ل','\u2066+5\u2069']];
+  const gi=it.find(x=>x.ty==='gym');if(gi)q.push(['تمرين اليوم',S.done.includes(gi.id)?1:0,S.done.includes(gi.id)?'تم':'لم يبدأ','\u2066+20\u2069']);return q}
 function editWhy(){const box=$('#whyBox');if(!box)return;box.innerHTML=`<textarea id="whyIn" rows="2" maxlength="160" placeholder="مثلاً: أريد أن أحافظ على صلاتي وأتخرّج بتقدير ممتاز">${esc(G.why||'')}</textarea><div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="pill sm" id="whyCancel">إلغاء</button><button type="button" class="pill sm pri" id="whySave">حفظ</button></div>`;
   const i=$('#whyIn');i.focus();$('#whySave').onclick=()=>{G.why=clean(i.value).slice(0,160);saveG();renderProg();renderGreet()};$('#whyCancel').onclick=renderProg}
 function renderProg(){const P0=$('#prog');if(!P0)return;let si,xi,A;try{si=streakInfo();xi=xpInfo();A=achList()}catch(e){return}
