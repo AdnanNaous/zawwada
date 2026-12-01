@@ -41,7 +41,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
     x.font='600 10.5px '+(cs.getPropertyValue('--font')||'sans-serif');x.textAlign='center';
     for(const k in CITIES){const c=CITIES[k];if(c[2]<vx0||c[2]>vx1||c[1]<vy0||c[1]>vy1)continue;const[p,q]=P(c[2],c[1]);if(Math.hypot(p-cx,q-cy)<14)continue;x.globalAlpha=.28;x.fillStyle=ink;x.beginPath();x.arc(p,q,1.6,0,7);x.fill()}
     /* موقعك */
-    x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4.5,0,7);x.fill();x.globalAlpha=.35;x.beginPath();x.arc(cx,cy,10,0,7);x.strokeStyle=acc;x.lineWidth=1.5;x.stroke();x.globalAlpha=1;
+    if(innerWidth>=1024){x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4.5,0,7);x.fill();x.globalAlpha=.35;x.beginPath();x.arc(cx,cy,10,0,7);x.strokeStyle=acc;x.lineWidth=1.5;x.stroke();x.globalAlpha=1;}
     hero.style.setProperty('--px',cx+'px');hero.style.setProperty('--py',cy+'px')})}
 addEventListener('resize',()=>{clearTimeout(drawMap._t);drawMap._t=setTimeout(drawMap,150)});
 {const rt=renderToday;renderToday=function(){rt();try{markHome();drawMap()}catch(e){}}}

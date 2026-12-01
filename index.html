@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TcRRhcQuZYVWYL5VuH/1mMQFzCPcOtpvY2yg58os4A0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9iaHsPmLEpFL/FRnw5X+6M1LdawiB/4gVHwPosVlqtg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3217,6 +3217,54 @@ html:not(.dark) .fcats button:not(.on){color:color-mix(in srgb,currentColor 70%,
 #restFab[hidden]{display:none}
 #restFab b{font-size:18px;font-variant-numeric:tabular-nums}#restFab small{opacity:.85}#restFab svg{width:18px;height:18px}
 @media (min-width:1024px){#restFab{bottom:24px;left:auto;right:24px}}
+/* ===== جولة إصلاح 3 (لقطات المستخدم + تدقيق ذاتي) ===== */
+/* فتلة: مسافة ثابتة بين شارة اليوم والتصنيفات مهما كان حجم الخط */
+#v-fatla .fhd{gap:12px!important;margin-bottom:14px!important}
+#v-fatla .fcnt{position:relative;z-index:1;line-height:1.6;padding:6px 14px!important}
+#v-fatla .fcats{position:relative;z-index:0;margin-top:0!important;padding-top:4px!important}
+/* أدوات الرياضة: أربع تبويبات متساوية ومرتبة */
+.sptools .ttabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:var(--s2)}
+.sptools .ttabs button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:42px;padding:0 4px;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(14px,3.6vw)}
+.sptools .ttabs button svg{width:16px;height:16px;flex:none}
+.sptools .ttabs button.on{background:var(--bg1,var(--bg));box-shadow:0 1px 3px rgba(0,0,0,.18)}
+@media (max-width:380px){.sptools .ttabs button svg{display:none}}
+/* الرئيسية: البطاقات مربعات مرتبة (عمودين) بدل أشرطة طويلة فاضية */
+@media (max-width:1023.98px){
+  #v-today .hubm{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #v-today .hubm .hubt{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:2px;min-height:76px!important;height:auto!important;padding:12px!important}
+  #v-today .hubm .hubt .hi{grid-row:1/3;width:40px!important;height:40px!important}
+  #v-today .hubm .hubt b{align-self:end;font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #v-today .hubm .hubt small{align-self:start;justify-self:start;font-variant-numeric:tabular-nums}
+}
+/* الخط الزمني للصلوات: مؤشر «الآن» ما يتراكب فوق نقطة الصلاة */
+#v-today .prnow{z-index:0;opacity:.55;transform:scale(.7)}
+@media (max-width:1023.98px){#v-today .glass.hero canvas+*{}}
+/* الشريط السفلي: التبويبات الداخلية جزء من نفس اللوح (بدون فراغ يبين المحتوى من تحته) */
+@media (max-width:1023.98px){
+  .view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes{left:0!important;right:0!important;bottom:calc(var(--dock-h) + 12px + env(safe-area-inset-bottom))!important;
+    padding:8px 12px 4px!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:22px 22px 0 0!important;
+    background:color-mix(in srgb,var(--bg1,var(--bg)) 94%,transparent)!important;box-shadow:0 -8px 24px rgba(0,0,0,.16)!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:min(13px,3.3vw)!important;background:transparent!important;border:1px solid transparent!important}
+  .view.on>.subnav>button.on,.view.on>.gpanes>button.on,.view.on>.hpanes>button.on{background:var(--brand-soft)!important;border-color:color-mix(in srgb,var(--brand) 30%,transparent)!important}
+  body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:0!important;border-top:0!important;box-shadow:none!important}
+  #edge,#restFab{bottom:calc(var(--dock-h,62px) + 72px + env(safe-area-inset-bottom))!important}
+  /* زر زوّادة: بدون إطار حوله، تحته نقطة لما يكون مختار، وبمحاذاة باقي الأيقونات */
+  .tabbar>button[data-tab=today] .hicon{width:42px!important;height:42px!important;border-radius:12px!important;transform:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 4px 12px rgba(0,0,0,.25)!important;opacity:.82}
+  .tabbar>button[data-tab=today][aria-selected=true] .hicon{opacity:1;transform:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 6px 16px rgba(0,0,0,.3)!important}
+  .tabbar>button[data-tab=today]::after{content:""!important;position:absolute;top:auto!important;bottom:4px!important;left:50%!important;right:auto!important;width:5px!important;height:5px!important;margin:0 0 0 -2.5px!important;border-radius:50%!important;background:var(--brand)!important;opacity:0;transform:none!important}
+  .tabbar>button[data-tab=today][aria-selected=true]::after{opacity:1}
+}
+@media (max-width:1023.98px){
+  .view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes,.tabbar{background:var(--bg1,var(--bg))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  #v-today .hubm .hubt small{position:static!important;inset:auto!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #v-today .prnow{display:none!important}
+}
+@media (max-width:1023.98px){
+  #v-today .hubm .hubt{grid-template-areas:"i t" "i s"!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto auto!important}
+  #v-today .hubm .hubt>.hi{grid-area:i!important}#v-today .hubm .hubt>b{grid-area:t!important;min-width:0}#v-today .hubm .hubt>small{grid-area:s!important}
+  #v-today .hubm .hubt>*:not(.hi):not(b):not(small){grid-column:1/-1}
+  .view.on>.hpanes>button svg,.view.on>.hpanes>button .ic{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -7050,7 +7098,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
     x.font='600 10.5px '+(cs.getPropertyValue('--font')||'sans-serif');x.textAlign='center';
     for(const k in CITIES){const c=CITIES[k];if(c[2]<vx0||c[2]>vx1||c[1]<vy0||c[1]>vy1)continue;const[p,q]=P(c[2],c[1]);if(Math.hypot(p-cx,q-cy)<14)continue;x.globalAlpha=.28;x.fillStyle=ink;x.beginPath();x.arc(p,q,1.6,0,7);x.fill()}
     /* موقعك */
-    x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4.5,0,7);x.fill();x.globalAlpha=.35;x.beginPath();x.arc(cx,cy,10,0,7);x.strokeStyle=acc;x.lineWidth=1.5;x.stroke();x.globalAlpha=1;
+    if(innerWidth>=1024){x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4.5,0,7);x.fill();x.globalAlpha=.35;x.beginPath();x.arc(cx,cy,10,0,7);x.strokeStyle=acc;x.lineWidth=1.5;x.stroke();x.globalAlpha=1;}
     hero.style.setProperty('--px',cx+'px');hero.style.setProperty('--py',cy+'px')})}
 addEventListener('resize',()=>{clearTimeout(drawMap._t);drawMap._t=setTimeout(drawMap,150)});
 {const rt=renderToday;renderToday=function(){rt();try{markHome();drawMap()}catch(e){}}}
