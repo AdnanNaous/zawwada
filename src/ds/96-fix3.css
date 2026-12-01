@@ -173,3 +173,16 @@ a.dl:hover{background:var(--s2)}
 .lnudge{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;min-height:42px;border-radius:14px;border:1px solid color-mix(in srgb,#d09a3a 55%,transparent);background:color-mix(in srgb,#d09a3a 14%,transparent);color:#c8892e;font:600 14px var(--font);cursor:pointer}
 .lnudge svg{width:17px;height:17px}
 #v-today .ploc{cursor:pointer}
+/* إعداد يومك */
+.sucard{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;margin:0 0 14px;padding:14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);background:linear-gradient(135deg,var(--brand-soft),transparent 70%),var(--s1);color:var(--t1);text-align:start;font:inherit;cursor:pointer}
+.sucard .suic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--brand);color:#fff}.sucard .suic svg{width:22px;height:22px}
+.sucard b{display:block;font-size:16px}.sucard small{display:block;font-size:13px;color:var(--t2);line-height:1.5}.sucard>svg{width:18px;height:18px;color:var(--t3);rotate:180deg}
+.sust{padding:14px;border-radius:18px;background:var(--s1);border:1px solid var(--hair);margin-bottom:10px;display:grid;gap:10px}
+.sust h4{display:flex;align-items:center;gap:8px;margin:0;font-size:15px}.sust h4 span{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:13px}
+.sug2,.sug3{display:grid;gap:8px}.sug2{grid-template-columns:1fr 1fr}.sug3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sust label{display:grid;gap:4px;font-size:12.5px;color:var(--t3)}
+.sust input,.sust select{min-height:44px;border-radius:12px;border:1px solid var(--hair2);background:var(--s2);color:var(--t1);padding:0 10px;font:inherit;width:100%;box-sizing:border-box}
+.sudays{display:flex;flex-wrap:wrap;gap:6px}.sudays button{min-height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--hair2);background:var(--s2);color:var(--t2);font:600 13px var(--font);cursor:pointer}
+.sudays button.on{background:var(--brand-soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.suseg{display:flex;gap:6px}.suseg button{flex:1;min-height:42px}
+.su-lock #tl{filter:blur(1.5px);opacity:.35;pointer-events:none}

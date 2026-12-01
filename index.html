@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IqU4SX+uRxZ1lA7PxouZZDsNczf+RXGvJFVCZ5N1OQ4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-buMtu4+Y+5QgFnzEYbrxgVUL2gZ04+dA2sOyfQo73cM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3392,6 +3392,19 @@ a.dl:hover{background:var(--s2)}
 .lnudge{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;min-height:42px;border-radius:14px;border:1px solid color-mix(in srgb,#d09a3a 55%,transparent);background:color-mix(in srgb,#d09a3a 14%,transparent);color:#c8892e;font:600 14px var(--font);cursor:pointer}
 .lnudge svg{width:17px;height:17px}
 #v-today .ploc{cursor:pointer}
+/* إعداد يومك */
+.sucard{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;margin:0 0 14px;padding:14px;border-radius:20px;border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);background:linear-gradient(135deg,var(--brand-soft),transparent 70%),var(--s1);color:var(--t1);text-align:start;font:inherit;cursor:pointer}
+.sucard .suic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--brand);color:#fff}.sucard .suic svg{width:22px;height:22px}
+.sucard b{display:block;font-size:16px}.sucard small{display:block;font-size:13px;color:var(--t2);line-height:1.5}.sucard>svg{width:18px;height:18px;color:var(--t3);rotate:180deg}
+.sust{padding:14px;border-radius:18px;background:var(--s1);border:1px solid var(--hair);margin-bottom:10px;display:grid;gap:10px}
+.sust h4{display:flex;align-items:center;gap:8px;margin:0;font-size:15px}.sust h4 span{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:13px}
+.sug2,.sug3{display:grid;gap:8px}.sug2{grid-template-columns:1fr 1fr}.sug3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sust label{display:grid;gap:4px;font-size:12.5px;color:var(--t3)}
+.sust input,.sust select{min-height:44px;border-radius:12px;border:1px solid var(--hair2);background:var(--s2);color:var(--t1);padding:0 10px;font:inherit;width:100%;box-sizing:border-box}
+.sudays{display:flex;flex-wrap:wrap;gap:6px}.sudays button{min-height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--hair2);background:var(--s2);color:var(--t2);font:600 13px var(--font);cursor:pointer}
+.sudays button.on{background:var(--brand-soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.suseg{display:flex;gap:6px}.suseg button{flex:1;min-height:42px}
+.su-lock #tl{filter:blur(1.5px);opacity:.35;pointer-events:none}
 </style>
 </head>
 <body>
@@ -8133,6 +8146,61 @@ document.addEventListener('click',e=>{if(!e.target.closest('#spFin'))return;setT
 {const cs=closeSheet;closeSheet=function(...a){const was=SH;const r=cs.apply(this,a);if(was==='note'||was==='ngraph')try{renderNotes()}catch(_){}return r}}
 /* اختصارات إضافية تبين بقائمة «?» */
 try{KEYS.push(['[ ]','اليوم السابق / التالي',()=>{}],['W','سجّل ماء',()=>openSheet('water')])}catch(_){}
+
+/* ===== زوّادة تتكوّن حولك: بدون افتراضات. الجدول والسعرات والماء والتمرين من بياناتك أنت ===== */
+const SETUP_DONE=()=>!!G.setupDone;
+const WDN2=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+{const d0=defaults;defaults=function(d,p){const b=d0(d,p);if(G.wakeU!=null)b.wake=G.wakeU;if(Array.isArray(G.trainDays)){b.gym=G.trainDays.includes(d.getDay())?1:0}return b}}
+let SU={};
+function suInit(){const p=G.prof||{},J=G.job||{};SU={wake:G.wakeU??null,sleep:G.sleep??null,role:G.role||'',js:J.on?J.s:null,je:J.on?J.e:null,jd:J.on?(J.days||[0,1,2,3,4]):[0,1,2,3,4],
+  sex:p.sex||'',a:p.a??'',w:p.w??'',h:p.h??'',act:p.act||'',g:p.g??'',train:Array.isArray(G.trainDays)?G.trainDays.slice():null,place:G.place||''}}
+const tV=m=>m==null?'':String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function drawSetup(B){$('#shT').textContent='خلّينا نبني يومك';const s=SU,works=['emp','both','school'].includes(s.role),studies=['stu','both','school'].includes(s.role);
+  const miss=[];if(s.wake==null||s.sleep==null)miss.push('النوم');if(!s.sex||!s.w||!s.h||!s.a)miss.push('جسمك');if(s.train==null)miss.push('التمرين');
+  B.innerHTML=`<p class="note" style="margin-top:0">زوّادة ما بتفترض شي عنك. جاوب على هدول، وبنبني جدولك وأكلك ومايك وتمرينك على قدّك. كل شي بيتعدل بعدين.</p>
+  <section class="sust"><h4><span>1</span>نومك</h4><div class="sug2"><label>بتصحى عادةً<input type="time" id="suW" value="${tV(s.wake)}"></label><label>بتنام عادةً<input type="time" id="suS" value="${tV(s.sleep)}"></label></div></section>
+  <section class="sust"><h4><span>2</span>${works?(s.role==='school'?'المدرسة':'الدوام'):'دوامك أو دراستك'}</h4>
+    ${s.role?'':'<p class="note">اختر وضعك من الإعدادات (طالب، موظف…) وبنضيف دوامك هون.</p>'}
+    ${works?`<div class="sug2"><label>من<input type="time" id="suJs" value="${tV(s.js)}"></label><label>إلى<input type="time" id="suJe" value="${tV(s.je)}"></label></div><div class="sudays">${WDN2.map((n,i)=>`<button type="button" data-sujd="${i}" class="${s.jd.includes(i)?'on':''}">${n}</button>`).join('')}</div>`:studies?'<p class="note">مواعيد محاضراتك وموادك تضيفها من «جلسة تركيز» و«جدولي».</p>':s.role?'<p class="note">ما عندك دوام ثابت؟ تمام، يومك بيتنظّم حول الصلاة ونومك.</p>':''}</section>
+  <section class="sust"><h4><span>3</span>جسمك (للأكل والماء)</h4>
+    <div class="seg suseg">${[['m','ذكر'],['f','أنثى']].map(([k,n])=>`<button type="button" data-susex="${k}" class="${s.sex===k?'on':''}">${n}</button>`).join('')}</div>
+    <div class="sug3"><label>العمر<input type="number" id="suA" inputmode="numeric" min="10" max="100" value="${s.a}"></label><label>الوزن (كغ)<input type="number" id="suKg" inputmode="decimal" min="25" max="300" value="${s.w}"></label><label>الطول (سم)<input type="number" id="suH" inputmode="numeric" min="100" max="230" value="${s.h}"></label></div>
+    <label class="sul">نشاطك اليومي<select id="suAct"><option value="">اختر</option>${[[1.2,'قاعد أغلب اليوم'],[1.375,'حركة خفيفة'],[1.55,'متوسط (تمرين 3–5 أيام)'],[1.725,'عالي (تمرين يومي أو شغل بدني)']].map(([v,n])=>`<option value="${v}"${+s.act===v?' selected':''}>${n}</option>`).join('')}</select></label>
+    <div class="seg suseg">${[[0,'نزول وزن'],[1,'ثبات'],[2,'زيادة عضل']].map(([k,n])=>`<button type="button" data-sug="${k}" class="${s.g!==''&&+s.g===k?'on':''}">${n}</button>`).join('')}</div></section>
+  <section class="sust"><h4><span>4</span>التمرين</h4>
+    <div class="seg suseg"><button type="button" data-sutr="none" class="${Array.isArray(s.train)&&!s.train.length?'on':''}">ما بتمرن حالياً</button><button type="button" data-sutr="yes" class="${s.train&&s.train.length?'on':''}">بتمرن</button></div>
+    ${s.train&&s.train.length?`<div class="sudays">${WDN2.map((n,i)=>`<button type="button" data-sutd="${i}" class="${s.train.includes(i)?'on':''}">${n}</button>`).join('')}</div><div class="seg suseg">${[['home','بالبيت'],['gym','بالجيم']].map(([k,n])=>`<button type="button" data-supl="${k}" class="${s.place===k?'on':''}">${n}</button>`).join('')}</div>`:''}</section>
+  <button type="button" class="pill pri big" data-susave style="width:100%">${miss.length?'احفظ (ناقص: '+miss.join('، ')+')':'ابنِ يومي'}</button>`}
+document.addEventListener('click',e=>{if(SH!=='setup')return;const t=e.target,s=SU;
+  const d=t.closest('[data-sujd]');if(d){const i=+d.dataset.sujd;s.jd=s.jd.includes(i)?s.jd.filter(x=>x!==i):s.jd.concat(i);drawSheet();return}
+  const x=t.closest('[data-susex]');if(x){s.sex=x.dataset.susex;drawSheet();return}
+  const g=t.closest('[data-sug]');if(g){s.g=+g.dataset.sug;drawSheet();return}
+  const tr=t.closest('[data-sutr]');if(tr){s.train=tr.dataset.sutr==='none'?[]:(s.train&&s.train.length?s.train:[0,2,4]);drawSheet();return}
+  const td=t.closest('[data-sutd]');if(td){const i=+td.dataset.sutd;s.train=s.train.includes(i)?s.train.filter(y=>y!==i):s.train.concat(i).sort();drawSheet();return}
+  const pl=t.closest('[data-supl]');if(pl){s.place=pl.dataset.supl;drawSheet();return}
+  if(t.closest('[data-susave]')){if(s.wake!=null)G.wakeU=s.wake;if(s.sleep!=null)G.sleep=s.sleep;
+    if(['emp','both','school'].includes(s.role)&&s.js!=null&&s.je!=null){G.job=Object.assign({},G.job||{},{on:true,s:s.js,e:s.je,days:s.jd.slice().sort(),c:(G.job&&G.job.c)||20})}
+    G.prof=Object.assign({},G.prof,{sex:s.sex||G.prof.sex,a:s.a!==''?+s.a:G.prof.a,w:s.w!==''?+s.w:G.prof.w,h:s.h!==''?+s.h:G.prof.h,act:s.act?+s.act:G.prof.act,g:s.g!==''?+s.g:G.prof.g});
+    if(s.train!=null)G.trainDays=s.train.slice();if(s.place)G.place=s.place;G.plan=true;
+    G.setupDone=!!(G.wakeU!=null&&G.sleep!=null&&G.prof.w&&G.prof.h&&Array.isArray(G.trainDays));saveG();try{load();renderAll()}catch(_){}
+    closeSheet();toast(G.setupDone?'جاهز. يومك صار مبني عليك':'حفظنا اللي عبّيته. كمّل الباقي وقت ما بدك')}},true);
+document.addEventListener('change',e=>{if(SH!=='setup')return;const id=e.target.id,v=e.target.value,s=SU;
+  if(id==='suW')s.wake=toM(v);else if(id==='suS')s.sleep=toM(v);else if(id==='suJs')s.js=toM(v);else if(id==='suJe')s.je=toM(v);
+  else if(id==='suA')s.a=v;else if(id==='suKg')s.w=v;else if(id==='suH')s.h=v;else if(id==='suAct')s.act=v;else return;drawSheet()});
+{const ds=drawSheet;drawSheet=function(){if(SH==='setup'){drawSetup($('#shB'));return}ds()}}
+{const os=openSheet;openSheet=function(k,...a){if(k==='setup')suInit();return os(k,...a)}}
+/* الرئيسية: بطاقة إعداد لحد ما يكتمل، وما نعرض أرقام مفترضة */
+function setupCard(){const v=$('#v-today');if(!v)return;let c=$('#suCard');
+  if(SETUP_DONE()){if(c)c.remove();return}
+  if(!c){c=document.createElement('button');c.type='button';c.id='suCard';c.className='sucard';c.dataset.sheet='setup';const ref=$('#hPanes')||$('#greet');if(ref)ref.after(c);else v.prepend(c)}
+  const need=[G.wakeU==null||G.sleep==null?'نومك':'',!(G.prof&&G.prof.w&&G.prof.h)?'جسمك':'',!Array.isArray(G.trainDays)?'تمرينك':''].filter(Boolean);
+  c.innerHTML=`<span class="suic">${I('sparkles')}</span><span><b>زوّادة لسا ما بتعرفك</b><small>${need.length?'ناقص: '+need.join('، ')+'. دقيقة وحدة وبنبني يومك عليك.':'كمّل الإعداد'}</small></span>${I('chev')}`}
+function noAssume(){const T0=targets();
+  const f=document.querySelector('[data-hub=food] small');if(f&&!T0)f.textContent='حدد بياناتك';
+  const w=document.querySelector('[data-hub=water] small');if(w&&!(G.prof&&G.prof.w)&&!(S.c&&S.c.waterMl))w.textContent='حدد هدفك';
+  const pl=document.querySelector('#v-today #tl');const card=pl&&pl.closest('.glass.card');if(card){card.classList.toggle('su-lock',!SETUP_DONE()&&!G.wakeU)}}
+{const rt=renderToday;renderToday=function(){rt();try{setupCard();noAssume()}catch(_){}}}
+setTimeout(()=>{try{setupCard();noAssume()}catch(_){}},400);
 
 }
 </script>
