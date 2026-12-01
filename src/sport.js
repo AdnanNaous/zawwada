@@ -97,7 +97,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#shB'))ret
 let BLD=null,BLDQ='',BLDD=0;
 function drawBuild(B,id){if(!BLD||BLD._for!==id){const p=id&&progById(id);BLD=p?JSON.parse(JSON.stringify(p)):{id:'u'+Date.now().toString(36),n:'برنامجي',pl:'custom',ty:'مخصص',lv:0,days:[{n:'اليوم 1',ex:[]},{n:'اليوم 2',ex:[]},{n:'اليوم 3',ex:[]}]};BLD._for=id;BLDD=0}
   $('#shT').textContent=id?'عدّل برنامجك':'صمّم برنامجك';const d=BLD.days[BLDD],q=norm(BLDQ);
-  const res=q?Object.values(EXDB).filter(e=>norm(e.ar+' '+e.en+' '+EXCAT[e.cat]+' '+EXMUS[e.m]).includes(q)).slice(0,30):[];
+  const res=q?Object.values(EXDB).filter(e=>exMatch(e,q)).slice(0,30):[];
   B.innerHTML=`<div class="row"><label for="bldN">اسم البرنامج</label><input id="bldN" class="in" value="${esc(BLD.n)}"></div>
   <h4>كم يوم بالأسبوع؟</h4><div class="seg spnd">${[2,3,4,5,6,7].map(n=>`<button type="button" data-bn="${n}" class="${BLD.days.length===n?'on':''}">${n}</button>`).join('')}</div>
   <div class="fcats bldd">${BLD.days.map((x,i)=>`<button type="button" data-bd="${i}" class="${BLDD===i?'on':''}"><span>${esc(x.n)} (${x.ex.length})</span></button>`).join('')}</div>
@@ -112,13 +112,13 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#shB')||!B
   const ba=t.closest('[data-ba]');if(ba){d.ex.push([ba.dataset.ba,3,'10']);toast('أضفنا '+exName(ba.dataset.ba));drawSheet();return}
   const bs=t.closest('[data-bs]');if(bs){const x=d.ex[+bs.dataset.bs];x[1]=Math.max(1,Math.min(10,x[1]+(+bs.dataset.d)));drawSheet();return}
   const bx=t.closest('[data-bx]');if(bx){d.ex.splice(+bx.dataset.bx,1);drawSheet();return}
-  if(t.closest('#bldSave')){if(!BLD.days.some(x=>x.ex.length)){toast('أضف تمرين واحد على الأقل');return}const p=JSON.parse(JSON.stringify(BLD));delete p._for;G.myProgs=(G.myProgs||[]).filter(x=>x.id!==p.id).concat(p);saveG();BLD=null;PTAB='mine';closeSheet();drawProgs();celebrate('حفظنا برنامجك');setTimeout(()=>openSheet('spp:'+p.id),400)}},true);
+  if(t.closest('#bldSave')){const em=BLD.days.findIndex(x=>!x.ex.length);if(em>=0){toast('اليوم '+(em+1)+' فاضي، أضف له تمارين أو قلّل عدد الأيام');return}const p=JSON.parse(JSON.stringify(BLD));delete p._for;G.myProgs=(G.myProgs||[]).filter(x=>x.id!==p.id).concat(p);saveG();BLD=null;PTAB='mine';closeSheet();drawProgs();celebrate('حفظنا برنامجك');setTimeout(()=>openSheet('spp:'+p.id),400)}},true);
 document.addEventListener('input',e=>{if(!BLD)return;const id=e.target.id;if(id==='bldN')BLD.n=e.target.value;else if(id==='bldDn')BLD.days[BLDD].n=e.target.value;else if(e.target.dataset.br!=null)BLD.days[BLDD].ex[+e.target.dataset.br][2]=e.target.value;
   else if(id==='bldQ'){BLDQ=e.target.value;clearTimeout(drawBuild._t);drawBuild._t=setTimeout(()=>{const c=e.target.selectionStart;drawSheet();const n=$('#bldQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}},200)}});
 
 /* ========== كل التمارين ========== */
 let XC='all',XQ='';
-function drawExAll(){const box=$('#spAll');if(!box)return;const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||norm(e.ar+' '+e.en+' '+EXMUS[e.m]+' '+EXCAT[e.cat]).includes(q)));
+function drawExAll(){const box=$('#spAll');if(!box)return;const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
   box.innerHTML=`<div class="sph"><h3>كل التمارين <small>${Object.keys(EXDB).length} تمرين</small></h3></div>
   <input class="in" id="xQ" placeholder="ابحث بالعربي أو English: squat، صدر، دمبل…" value="${esc(XQ)}" style="width:100%">
   <div class="fcats">${[['all','الكل'],...Object.entries(EXCAT),...Object.entries(EXMUS).filter(([k])=>!['cardio','mob','full'].includes(k))].map(([k,n])=>`<button type="button" data-xc="${k}" class="${XC===k?'on':''}"><span>${n}</span></button>`).join('')}</div>
@@ -139,7 +139,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#xlAdd');if(!b)r
 
 /* ========== تركيب الصفحة ========== */
 function sportMount(){const v=$('#v-gym');if(!v||$('#spTools'))return;const grid=v.querySelector('.grid2');
-  const top=document.createElement('div');top.className='sptop';top.dataset.pane='today';top.innerHTML=`<div class="glass card sptools" id="spTools"></div><div id="spToday"></div><button type="button" class="spfin" id="spFin">${I('trophy')} خلصت تمارين اليوم · اعرض النتيجة</button>`;grid.before(top);
+  const top=document.createElement('div');top.className='sptop';top.dataset.pane='today';top.innerHTML=`<div class="glass card sptools" id="spTools"></div><div id="spToday"></div><button type="button" class="spfin" id="spFin">${I('trophy')} <span class="spft">خلصت تمارين اليوم · اعرض النتيجة</button>`;grid.before(top);
   const pr=document.createElement('div');pr.className='glass card';pr.id='spProgs';pr.dataset.pane='prog';grid.before(pr);
   const al=document.createElement('div');al.className='glass card';al.id='spAll';al.dataset.pane='lib';grid.before(al);
   ['#gHero'].forEach(s=>{const x=$(s);if(x)x.dataset.legacy='1'});['gPlace','gEx'].forEach(i=>{const x=$('#'+i);const c=x&&x.closest('.glass.card');if(c)c.dataset.legacy='1'});

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GG0eCVVZPMn8Id6a9z27nXQsE+CBQuaKQnMAD7xAggw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3RpImmC5ID3hVxktelG/iXWB4aKQuMzPK/2OQj01Xak='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3185,6 +3185,22 @@ html:not(.dark) .fcats button:not(.on){color:color-mix(in srgb,currentColor 70%,
 .fo-list .mdel svg{rotate:45deg}
 @media (max-width:420px){.fo-add{grid-template-columns:1fr 1fr}.fo-add input#foN{grid-column:1/-1}}
 .fo-list .mdel svg{transform:rotate(45deg)}
+/* حقول الأهداف واضحة */
+#fProf input,#fProf select{background:var(--s2)!important;border:1px solid var(--hair2)!important;border-radius:10px;min-height:40px;padding:0 10px}
+/* صف تمرين بالمنشئ */
+.bldl li{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto!important;gap:8px;align-items:center}
+.bldl li>b{min-width:0;writing-mode:horizontal-tb!important}
+.bldl .stp{display:inline-flex;align-items:center;gap:4px}
+.bldl .stp b{min-width:2ch;text-align:center;display:inline-block}
+.bldl .stp button{width:32px;height:32px}
+.bldl li>input{width:64px!important;min-width:0;text-align:center}
+@media (max-width:520px){.bldl li{grid-template-columns:minmax(0,1fr) auto auto!important}.bldl li>b{grid-column:1/-1}.bldl li .mdel{justify-self:end}}
+.bldl li .mdel svg{transform:rotate(45deg)}
+/* مؤقت الراحة العائم */
+#restFab{position:fixed;z-index:26;left:16px;bottom:calc(var(--dock-h,62px) + 78px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;border:0;background:var(--c-health);color:#fff;font:inherit;box-shadow:0 10px 26px rgba(0,0,0,.3);cursor:pointer}
+#restFab[hidden]{display:none}
+#restFab b{font-size:18px;font-variant-numeric:tabular-nums}#restFab small{opacity:.85}#restFab svg{width:18px;height:18px}
+@media (min-width:1024px){#restFab{bottom:24px;left:auto;right:24px}}
 </style>
 </head>
 <body>
@@ -6316,7 +6332,7 @@ FOOD.push(['بامية باللحمة (تقديري)','صحن 300 غ',350,20,20,
 /* بحث أذكى: يتجاهل التشكيل والهمزات والتاء المربوطة و«ال»، ويفهم المرادفات المحلية */
 const FSYN=[['دجاج','فراخ','جاج','chicken'],['رز','ارز','تمن','عيش','rice'],['لبن','زبادي','روب'],['بطاطا','بطاطس','بطاطه'],['طماطم','بندوره','قوطه'],['قهوه','كوفي','coffee'],['شوكولا','شوكولاته','شوكلت','شوكلاته','شكولاته','شوكلا','chocolate'],
   ['ساندويش','سندويش','سندويشه','ساندويتش'],['مشروب غازي','بيبسي','كوكا','بيبس','pepsi','cola'],['خبز','عيش','صمون'],['لحمه','لحم','meat'],['بيض','بيضه','egg'],['سمك','سمكه','fish'],['حلو','حلويات','حلا'],['عصير','juice'],
-  ['بروتين','protein','واي'],['شاي','tea'],['حليب','milk'],['موز','banana'],['جبنه','جبن','cheese'],['فول','foul'],['تونه','tuna'],['شاورما','shawarma'],['برجر','برغر','burger'],['بيتزا','pizza'],['فواكه','فاكهه','fruit'],['سلمون','salmon'],['تفاح','تفاحه','apple'],['شوفان','oats','oat','oatmeal'],['فشار','بوشار','popcorn'],['نودلز','اندومي','indomie','noodles'],['بامية','بامياء','okra'],['شاورما','شاورمه','شوارما'],['فلافل','فلافيل','طعميه'],['بيتزا','بيتزه'],['برجر','بركر','برغر'],['عدس','lentil','lentils'],['حمص','hummus'],['تمر','dates'],['حلاوه','halawa']];
+  ['بروتين','protein','واي'],['شاي','tea'],['حليب','milk'],['موز','banana'],['جبنه','جبن','cheese'],['فول','foul'],['تونه','tuna'],['شاورما','shawarma'],['برجر','برغر','burger'],['بيتزا','pizza'],['فواكه','فاكهه','fruit'],['سلمون','salmon'],['تفاح','تفاحه','apple'],['شوفان','oats','oat','oatmeal'],['فشار','بوشار','popcorn'],['نودلز','اندومي','indomie','noodles'],['بامية','بامياء','okra'],['شاورما','شاورمه','شوارما'],['فلافل','فلافيل','طعميه'],['بيتزا','بيتزه'],['برجر','بركر','برغر'],['عدس','lentil','lentils'],['حمص','hummus'],['تمر','dates'],['حلاوه','halawa'],['دجاج','دياي'],['كبسه','مجبوس','مچبوس'],['فول','باجله','باقلاء'],['حمص','نخي'],['شاي','جاي','چاي'],['واي','whey'],['سمك','زبيدي','هامور'],['خبز','رقاق','خبز تنور']];
 function fNorm(s){return String(s||'').toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
 const FSYNN=FSYN.map(g=>g.map(fNorm));
 function fAlts(t){const out=new Set([t]);if(t.length>3&&t.startsWith('ال'))out.add(t.slice(2));for(const g of FSYNN)if(g.some(w=>w===t||(t.length>2&&w.startsWith(t))||(w.length>3&&t.startsWith(w))))g.forEach(w=>out.add(w));return[...out]}
@@ -6891,7 +6907,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#shB'))ret
 let BLD=null,BLDQ='',BLDD=0;
 function drawBuild(B,id){if(!BLD||BLD._for!==id){const p=id&&progById(id);BLD=p?JSON.parse(JSON.stringify(p)):{id:'u'+Date.now().toString(36),n:'برنامجي',pl:'custom',ty:'مخصص',lv:0,days:[{n:'اليوم 1',ex:[]},{n:'اليوم 2',ex:[]},{n:'اليوم 3',ex:[]}]};BLD._for=id;BLDD=0}
   $('#shT').textContent=id?'عدّل برنامجك':'صمّم برنامجك';const d=BLD.days[BLDD],q=norm(BLDQ);
-  const res=q?Object.values(EXDB).filter(e=>norm(e.ar+' '+e.en+' '+EXCAT[e.cat]+' '+EXMUS[e.m]).includes(q)).slice(0,30):[];
+  const res=q?Object.values(EXDB).filter(e=>exMatch(e,q)).slice(0,30):[];
   B.innerHTML=`<div class="row"><label for="bldN">اسم البرنامج</label><input id="bldN" class="in" value="${esc(BLD.n)}"></div>
   <h4>كم يوم بالأسبوع؟</h4><div class="seg spnd">${[2,3,4,5,6,7].map(n=>`<button type="button" data-bn="${n}" class="${BLD.days.length===n?'on':''}">${n}</button>`).join('')}</div>
   <div class="fcats bldd">${BLD.days.map((x,i)=>`<button type="button" data-bd="${i}" class="${BLDD===i?'on':''}"><span>${esc(x.n)} (${x.ex.length})</span></button>`).join('')}</div>
@@ -6906,13 +6922,13 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#shB')||!B
   const ba=t.closest('[data-ba]');if(ba){d.ex.push([ba.dataset.ba,3,'10']);toast('أضفنا '+exName(ba.dataset.ba));drawSheet();return}
   const bs=t.closest('[data-bs]');if(bs){const x=d.ex[+bs.dataset.bs];x[1]=Math.max(1,Math.min(10,x[1]+(+bs.dataset.d)));drawSheet();return}
   const bx=t.closest('[data-bx]');if(bx){d.ex.splice(+bx.dataset.bx,1);drawSheet();return}
-  if(t.closest('#bldSave')){if(!BLD.days.some(x=>x.ex.length)){toast('أضف تمرين واحد على الأقل');return}const p=JSON.parse(JSON.stringify(BLD));delete p._for;G.myProgs=(G.myProgs||[]).filter(x=>x.id!==p.id).concat(p);saveG();BLD=null;PTAB='mine';closeSheet();drawProgs();celebrate('حفظنا برنامجك');setTimeout(()=>openSheet('spp:'+p.id),400)}},true);
+  if(t.closest('#bldSave')){const em=BLD.days.findIndex(x=>!x.ex.length);if(em>=0){toast('اليوم '+(em+1)+' فاضي، أضف له تمارين أو قلّل عدد الأيام');return}const p=JSON.parse(JSON.stringify(BLD));delete p._for;G.myProgs=(G.myProgs||[]).filter(x=>x.id!==p.id).concat(p);saveG();BLD=null;PTAB='mine';closeSheet();drawProgs();celebrate('حفظنا برنامجك');setTimeout(()=>openSheet('spp:'+p.id),400)}},true);
 document.addEventListener('input',e=>{if(!BLD)return;const id=e.target.id;if(id==='bldN')BLD.n=e.target.value;else if(id==='bldDn')BLD.days[BLDD].n=e.target.value;else if(e.target.dataset.br!=null)BLD.days[BLDD].ex[+e.target.dataset.br][2]=e.target.value;
   else if(id==='bldQ'){BLDQ=e.target.value;clearTimeout(drawBuild._t);drawBuild._t=setTimeout(()=>{const c=e.target.selectionStart;drawSheet();const n=$('#bldQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}},200)}});
 
 /* ========== كل التمارين ========== */
 let XC='all',XQ='';
-function drawExAll(){const box=$('#spAll');if(!box)return;const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||norm(e.ar+' '+e.en+' '+EXMUS[e.m]+' '+EXCAT[e.cat]).includes(q)));
+function drawExAll(){const box=$('#spAll');if(!box)return;const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
   box.innerHTML=`<div class="sph"><h3>كل التمارين <small>${Object.keys(EXDB).length} تمرين</small></h3></div>
   <input class="in" id="xQ" placeholder="ابحث بالعربي أو English: squat، صدر، دمبل…" value="${esc(XQ)}" style="width:100%">
   <div class="fcats">${[['all','الكل'],...Object.entries(EXCAT),...Object.entries(EXMUS).filter(([k])=>!['cardio','mob','full'].includes(k))].map(([k,n])=>`<button type="button" data-xc="${k}" class="${XC===k?'on':''}"><span>${n}</span></button>`).join('')}</div>
@@ -6933,7 +6949,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#xlAdd');if(!b)r
 
 /* ========== تركيب الصفحة ========== */
 function sportMount(){const v=$('#v-gym');if(!v||$('#spTools'))return;const grid=v.querySelector('.grid2');
-  const top=document.createElement('div');top.className='sptop';top.dataset.pane='today';top.innerHTML=`<div class="glass card sptools" id="spTools"></div><div id="spToday"></div><button type="button" class="spfin" id="spFin">${I('trophy')} خلصت تمارين اليوم · اعرض النتيجة</button>`;grid.before(top);
+  const top=document.createElement('div');top.className='sptop';top.dataset.pane='today';top.innerHTML=`<div class="glass card sptools" id="spTools"></div><div id="spToday"></div><button type="button" class="spfin" id="spFin">${I('trophy')} <span class="spft">خلصت تمارين اليوم · اعرض النتيجة</button>`;grid.before(top);
   const pr=document.createElement('div');pr.className='glass card';pr.id='spProgs';pr.dataset.pane='prog';grid.before(pr);
   const al=document.createElement('div');al.className='glass card';al.id='spAll';al.dataset.pane='lib';grid.before(al);
   ['#gHero'].forEach(s=>{const x=$(s);if(x)x.dataset.legacy='1'});['gPlace','gEx'].forEach(i=>{const x=$('#'+i);const c=x&&x.closest('.glass.card');if(c)c.dataset.legacy='1'});
@@ -7698,6 +7714,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p]');
 {const g=go;go=function(v){g(v);if(v==='today')try{renderToday()}catch(_){}}}
 /* فتلة: محتوى الصيف/الحر بس بموسمه */
 {const fp=feedPools;let done=null;feedPools=function(){const P=fp();const m=new Date().getMonth(),hot=m>=4&&m<=8;if(done!==P&&!hot){for(const k in P)if(Array.isArray(P[k]))P[k]=P[k].filter(x=>!/صيف|ضربة الشمس|الحر الشديد/.test((x.t||'')+' '+(x.b||'')));done=P}return P}}
+/* ----- بحث التمارين: يفهم لغة الجيم ----- */
+const EXSYN=[['بنش','bench press','ضغط صدر'],['لات','lat pulldown','سحب علوي'],['ديدلفت','ديد لفت','deadlift'],['سكوات','سكوت','squat'],['عقله','بول اب','pull up','pullup','pull-up'],['ضغط','push'],['دمبل','دامبل','dumbbell'],['بار','barbell'],['كيبل','cable'],['كتف','اكتاف','shoulder'],['بايسبس','باي','biceps'],['ترايسبس','تراي','triceps'],['بطن','core','abs'],['رجل','ارجل','legs','leg'],['ظهر','back'],['صدر','chest'],['تمدد','stretch'],['جري','ركض','run']].map(g=>g.map(fNorm));
+function exMatch(e,q){const h=fNorm(e.ar+' '+e.en+' '+(EXMUS[e.m]||'')+' '+(EXCAT[e.cat]||'')),hs=h.replace(/[\s-]/g,''),qq=fNorm(q);if(!qq)return true;
+  if(hs.includes(qq.replace(/[\s-]/g,'')))return true;
+  const alts=t=>{const o=new Set([t]);if(t.length>3&&t.startsWith('ال'))o.add(t.slice(2));for(const g of EXSYN)if(g.some(w=>w===t||w.replace(/\s/g,'')===t||(t.length>2&&w.startsWith(t))))g.forEach(w=>o.add(w));return[...o]};
+  for(const g of EXSYN)if(g.some(w=>w===qq||w.replace(/\s/g,'')===qq.replace(/\s/g,'')))if(g.some(w=>h.includes(w)||hs.includes(w.replace(/\s/g,''))))return true;
+  return qq.split(' ').every(t=>alts(t).some(a=>h.includes(a)||hs.includes(a.replace(/\s/g,''))))}
+/* زر النهاية: «أنهِ التمرين» لحد ما تخلّص كل المجموعات */
+{const f=spFinVis;spFinVis=function(){f();const b=$('#spFin');if(!b||b.hidden)return;const l=b.querySelector('.spfl2'),t=b.querySelector('.spft');const m=(l&&l.textContent.match(/(\d+)\/(\d+)/))||null;
+  if(t)t.textContent=m&&+m[1]<+m[2]?'أنهِ التمرين واعرض النتيجة':'خلصت تمارين اليوم · اعرض النتيجة'}}
+/* مؤقت الراحة العائم لما تكون نازل بالتمارين */
+{const fab=document.createElement('button');fab.type='button';fab.id='restFab';fab.hidden=true;fab.setAttribute('aria-live','polite');document.body.appendChild(fab);
+  fab.addEventListener('click',()=>{const t=$('#spTools');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
+  let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3});let obs=null;
+  setInterval(()=>{const t=$('#spTools');if(t&&t!==obs){io.disconnect();io.observe(t);obs=t}
+    const m=TL&&TL.tm,run=m&&m.run&&m.end>Date.now(),onGym=curView()==='gym';fab.hidden=!(run&&onGym&&!vis);
+    if(!fab.hidden){const l=Math.max(0,m.end-Date.now());fab.innerHTML=I('timer')+'<b>'+Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0')+'</b><small>راحة</small>'}},250)}
 
 }
 </script>

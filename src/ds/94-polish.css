@@ -121,3 +121,19 @@ html:not(.dark) .fcats button:not(.on){color:color-mix(in srgb,currentColor 70%,
 .fo-list .mdel svg{rotate:45deg}
 @media (max-width:420px){.fo-add{grid-template-columns:1fr 1fr}.fo-add input#foN{grid-column:1/-1}}
 .fo-list .mdel svg{transform:rotate(45deg)}
+/* حقول الأهداف واضحة */
+#fProf input,#fProf select{background:var(--s2)!important;border:1px solid var(--hair2)!important;border-radius:10px;min-height:40px;padding:0 10px}
+/* صف تمرين بالمنشئ */
+.bldl li{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto!important;gap:8px;align-items:center}
+.bldl li>b{min-width:0;writing-mode:horizontal-tb!important}
+.bldl .stp{display:inline-flex;align-items:center;gap:4px}
+.bldl .stp b{min-width:2ch;text-align:center;display:inline-block}
+.bldl .stp button{width:32px;height:32px}
+.bldl li>input{width:64px!important;min-width:0;text-align:center}
+@media (max-width:520px){.bldl li{grid-template-columns:minmax(0,1fr) auto auto!important}.bldl li>b{grid-column:1/-1}.bldl li .mdel{justify-self:end}}
+.bldl li .mdel svg{transform:rotate(45deg)}
+/* مؤقت الراحة العائم */
+#restFab{position:fixed;z-index:26;left:16px;bottom:calc(var(--dock-h,62px) + 78px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;border:0;background:var(--c-health);color:#fff;font:inherit;box-shadow:0 10px 26px rgba(0,0,0,.3);cursor:pointer}
+#restFab[hidden]{display:none}
+#restFab b{font-size:18px;font-variant-numeric:tabular-nums}#restFab small{opacity:.85}#restFab svg{width:18px;height:18px}
+@media (min-width:1024px){#restFab{bottom:24px;left:auto;right:24px}}

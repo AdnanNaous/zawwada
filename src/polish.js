@@ -105,3 +105,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p]');
 {const g=go;go=function(v){g(v);if(v==='today')try{renderToday()}catch(_){}}}
 /* فتلة: محتوى الصيف/الحر بس بموسمه */
 {const fp=feedPools;let done=null;feedPools=function(){const P=fp();const m=new Date().getMonth(),hot=m>=4&&m<=8;if(done!==P&&!hot){for(const k in P)if(Array.isArray(P[k]))P[k]=P[k].filter(x=>!/صيف|ضربة الشمس|الحر الشديد/.test((x.t||'')+' '+(x.b||'')));done=P}return P}}
+/* ----- بحث التمارين: يفهم لغة الجيم ----- */
+const EXSYN=[['بنش','bench press','ضغط صدر'],['لات','lat pulldown','سحب علوي'],['ديدلفت','ديد لفت','deadlift'],['سكوات','سكوت','squat'],['عقله','بول اب','pull up','pullup','pull-up'],['ضغط','push'],['دمبل','دامبل','dumbbell'],['بار','barbell'],['كيبل','cable'],['كتف','اكتاف','shoulder'],['بايسبس','باي','biceps'],['ترايسبس','تراي','triceps'],['بطن','core','abs'],['رجل','ارجل','legs','leg'],['ظهر','back'],['صدر','chest'],['تمدد','stretch'],['جري','ركض','run']].map(g=>g.map(fNorm));
+function exMatch(e,q){const h=fNorm(e.ar+' '+e.en+' '+(EXMUS[e.m]||'')+' '+(EXCAT[e.cat]||'')),hs=h.replace(/[\s-]/g,''),qq=fNorm(q);if(!qq)return true;
+  if(hs.includes(qq.replace(/[\s-]/g,'')))return true;
+  const alts=t=>{const o=new Set([t]);if(t.length>3&&t.startsWith('ال'))o.add(t.slice(2));for(const g of EXSYN)if(g.some(w=>w===t||w.replace(/\s/g,'')===t||(t.length>2&&w.startsWith(t))))g.forEach(w=>o.add(w));return[...o]};
+  for(const g of EXSYN)if(g.some(w=>w===qq||w.replace(/\s/g,'')===qq.replace(/\s/g,'')))if(g.some(w=>h.includes(w)||hs.includes(w.replace(/\s/g,''))))return true;
+  return qq.split(' ').every(t=>alts(t).some(a=>h.includes(a)||hs.includes(a.replace(/\s/g,''))))}
+/* زر النهاية: «أنهِ التمرين» لحد ما تخلّص كل المجموعات */
+{const f=spFinVis;spFinVis=function(){f();const b=$('#spFin');if(!b||b.hidden)return;const l=b.querySelector('.spfl2'),t=b.querySelector('.spft');const m=(l&&l.textContent.match(/(\d+)\/(\d+)/))||null;
+  if(t)t.textContent=m&&+m[1]<+m[2]?'أنهِ التمرين واعرض النتيجة':'خلصت تمارين اليوم · اعرض النتيجة'}}
+/* مؤقت الراحة العائم لما تكون نازل بالتمارين */
+{const fab=document.createElement('button');fab.type='button';fab.id='restFab';fab.hidden=true;fab.setAttribute('aria-live','polite');document.body.appendChild(fab);
+  fab.addEventListener('click',()=>{const t=$('#spTools');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
+  let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3});let obs=null;
+  setInterval(()=>{const t=$('#spTools');if(t&&t!==obs){io.disconnect();io.observe(t);obs=t}
+    const m=TL&&TL.tm,run=m&&m.run&&m.end>Date.now(),onGym=curView()==='gym';fab.hidden=!(run&&onGym&&!vis);
+    if(!fab.hidden){const l=Math.max(0,m.end-Date.now());fab.innerHTML=I('timer')+'<b>'+Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0')+'</b><small>راحة</small>'}},250)}
