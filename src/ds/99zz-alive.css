@@ -302,3 +302,60 @@ html:not(.dark) :is(#hub .hi,.lic,.mfi,.sdi,.lpin,.suic)>svg{filter:drop-shadow(
   html body #sbar .sbi span{font-weight:600}
   html body #sbar .sbi.on span{font-weight:750}
 }
+
+/* ===== اسم زوّادة ثلاثي الأبعاد (بدون زخرفة) ===== */
+.hi3d{position:relative;display:grid;place-items:center;padding:18px 0 6px;isolation:isolate}
+.hi3d::before{content:"";position:absolute;z-index:-1;width:min(260px,70%);height:90px;top:50%;left:50%;translate:-50% -45%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 38%,transparent),transparent);filter:blur(18px);opacity:.8}
+.hi3d .w3{font:800 clamp(56px,17vw,84px)/1.15 var(--font);letter-spacing:0;color:var(--t1);
+  text-shadow:0 1px 0 color-mix(in srgb,var(--brand) 55%,#3a2a18),0 2px 0 color-mix(in srgb,var(--brand) 48%,#2e2113),0 3px 0 color-mix(in srgb,var(--brand) 40%,#251a0f),0 4px 0 color-mix(in srgb,var(--brand) 32%,#1d140b),0 10px 18px rgba(0,0,0,.45),0 22px 38px rgba(0,0,0,.3);
+  animation:w3in .9s var(--spring,ease) both}
+html:not(.dark) .hi3d .w3{color:#3a2814;
+  text-shadow:0 1px 0 #f6e9d2,0 2px 0 #e9d4b0,0 3px 0 #dcc193,0 4px 0 #cfae79,0 10px 16px rgba(80,50,15,.28),0 20px 34px rgba(80,50,15,.18)}
+/* text-shadow لا يظهر مع نص شفاف في بعض المتصفحات: نرسمه بطبقة خلفية */
+@keyframes w3in{from{opacity:0;transform:translateY(14px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hi3d.sm .w3{font-size:44px}
+.hi3d.sm{padding:4px 0 0}
+.hisub{text-align:center;color:var(--t2);font-size:15px;line-height:1.75;margin:6px auto 4px;max-width:34ch}
+.onbh.welcome{text-align:center}
+.hiacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 6px}
+.hiacts .hia{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;padding:0 20px!important;border-radius:99px!important;font-weight:700;width:auto!important;cursor:pointer}
+.hiacts .hia svg{width:17px;height:17px}
+
+/* ===== الترحيب اليومي ===== */
+#dayhi{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:24px;opacity:0;pointer-events:auto;
+  background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);transition:opacity .45s ease}
+#dayhi.on{opacity:1}#dayhi.off{opacity:0;transition-duration:.4s}
+#dayhi .dhin{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transform:translateY(10px) scale(.97);transition:transform .7s var(--spring,ease)}
+#dayhi.on .dhin{transform:none}#dayhi.off .dhin{transform:translateY(-8px) scale(.98)}
+#dayhi .dhg{font-size:26px;font-weight:800;color:var(--t1);margin-top:4px}
+#dayhi .dhd{font-size:14px;color:var(--t2)}
+#dayhi .dhp,#dayhi .dhs,#dayhi .dhk{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 14px;border-radius:99px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);font-weight:700;font-size:14px;box-shadow:inset 0 1px 0 var(--edge,transparent)}
+#dayhi .dhk{background:var(--s2);color:var(--t1);font-weight:600}
+#dayhi .dhp svg{width:16px;height:16px}
+#dayhi .dhin>*{animation:enter .6s var(--out,ease) both}#dayhi .dhin>*:nth-child(2){animation-delay:.12s}#dayhi .dhin>*:nth-child(3){animation-delay:.2s}#dayhi .dhin>*:nth-child(n+4){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){#dayhi,#dayhi .dhin{transition:none}#dayhi .dhin>*{animation:none}}
+
+/* ===== شريط تحديث التطبيقات المثبتة ===== */
+#updbar{position:fixed;z-index:120;top:calc(env(safe-area-inset-top) + 12px);left:50%;translate:-50% -20px;opacity:0;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--brand) 40%,transparent);
+  background:color-mix(in srgb,var(--bg1,var(--bg)) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--t1);font:inherit;text-align:start;cursor:pointer;box-shadow:0 16px 40px -14px rgba(0,0,0,.5);transition:translate .5s var(--spring,ease),opacity .3s}
+#updbar.on{translate:-50% 0;opacity:1}
+#updbar svg{width:20px;height:20px;color:var(--brand);flex:none}
+#updbar span{display:flex;flex-direction:column}#updbar small{color:var(--t2);font-size:12px}
+
+/* ===== الجوال: الصلاة أول شي تشوفه (الترحيب ← بطاقة الصلاة ← الباقي) ===== */
+@media (max-width:1023.98px){
+  html #v-today.on[data-hp=ov]{display:flex!important;flex-direction:column}
+  html #v-today.on[data-hp=ov]>*{order:20}
+  html #v-today.on[data-hp=ov]>#greet{display:contents!important}
+  html #v-today.on[data-hp=ov]>#greet>#grH{order:1;margin-bottom:0!important}
+  html #v-today.on[data-hp=ov]>#greet>#grS{order:2;margin-bottom:14px!important}
+  html #v-today.on[data-hp=ov]>.glass.hero{order:3}
+  html #v-today.on[data-hp=ov]>.sday{order:4;margin-top:12px!important}
+  html #v-today.on[data-hp=ov]>#suCard{order:5;margin-top:12px!important}
+  html #v-today.on[data-hp=ov]>#greet>.gask{order:6;margin-top:14px!important}
+  html #v-today.on[data-hp=ov]>#greet>.gsug{order:7}
+  html #v-today.on[data-hp=ov]>#greet>#grH{font-size:clamp(26px,7.4vw,34px)!important}
+}
+@media (max-width:1023.98px){
+  html #v-today.on[data-hp=ov]>:not(#greet),html #v-today.on[data-hp=ov]>#greet>*{align-self:stretch!important;width:auto!important;max-width:none!important;margin-inline:0!important}
+}

@@ -164,3 +164,33 @@ new MutationObserver(()=>{clearTimeout(scrubBind._t);scrubBind._t=setTimeout(scr
     .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
   new MutationObserver(()=>kick(650)).observe(document.documentElement,{attributes:true,attributeFilter:['data-sday']});
   addEventListener('scroll',()=>kick(650),{passive:true});addEventListener('resize',()=>kick(300));setTimeout(()=>kick(800),300)}
+
+/* ---------- ترحيب أول مرة: اسم زوّادة بارز ثلاثي الأبعاد، وخياران صغيران ---------- */
+{const ds=drawSheet;drawSheet=function(){ds();try{if(SH!=='onb'||(ONB||0)!==0)return;const B=$('#shB');if(!B||B.querySelector('.hi3d'))return;
+  const w=B.querySelector('.onbh.welcome');if(w){w.innerHTML=`<div class="hi3d" aria-label="زوّادة"><span class="w3">زوّادة</span></div><p class="hisub">زوّادتك ليومك: صلاتك وأذكارك وتمرينك وأكلك ونومك، بمكان واحد. بدون حساب، وبياناتك على جهازك.</p>`}
+  const nw=$('#oNew'),rs=B.querySelector('label.hubt'),ct=$('#oCont');const row=document.createElement('div');row.className='hiacts';
+  if(ct){ct.className='pill pri hia';ct.innerHTML='كمّل من بياناتك';row.appendChild(ct)}
+  if(nw){nw.className=ct?'pill hia':'pill pri hia';nw.innerHTML=(ct?'':I('sparkles'))+'<span>ابدأ</span>';row.appendChild(nw)}
+  if(rs){rs.className='pill hia';const inp=rs.querySelector('input');rs.innerHTML=I('inbox')+'<span>عندي نسخة محفوظة</span>';if(inp)rs.appendChild(inp);row.appendChild(rs)}
+  (w||B).after(row);$('#shT').textContent=''}catch(_){}}}
+/* إغلاق الترحيب بدون اختيار = شافه؛ ما نرجع نعامله كجديد (بطاقة «زوّادة لسا ما بتعرفك» تكمّل الباقي) */
+{const cs=closeSheet;closeSheet=function(...a){const was=SH;const r=cs.apply(this,a);try{if(was==='onb'&&!G.onb){G.onb=1;if(G.plan===undefined)G.plan=false;saveG();try{localStorage.setItem('zw:hi',todayKey())}catch(_){}}}catch(_){}return r}}
+
+/* ---------- ترحيب يومي: مرة باليوم، لطيف وسريع، وبيعرفك ---------- */
+function dayHello(force){try{if(!G.onb)return;const k=todayKey();let seen='';try{seen=localStorage.getItem('zw:hi')||''}catch(_){}if(!force&&seen===k)return;try{localStorage.setItem('zw:hi',k)}catch(_){}
+  const h=new Date().getHours(),nm=(G.name||'').trim();let line='';try{const p=prayers(new Date()),nmn=h*60+new Date().getMinutes();const order=['fajr','dhuhr','asr','maghrib','isha'],N={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+    const nx=order.find(x=>p[x]>nmn);if(nx){const m=p[nx]-nmn;line=`${N[nx]} بعد ${m>=60?Math.floor(m/60)+' س ':''}${m%60} د · ${fmt(p[nx])}`}else line='الفجر '+fmt(p.fajr)}catch(_){}
+  let hj='';try{hj=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
+  const sk=(streakInfo()||{}).n||0;const sd=typeof specialDay==='function'?specialDay():null;
+  const el=document.createElement('div');el.id='dayhi';el.setAttribute('role','status');
+  el.innerHTML=`<div class="dhin"><div class="hi3d sm"><span class="w3">زوّادة</span></div><b class="dhg">${esc(greetWord(h)+(nm?'، '+nm:''))}</b><small class="dhd">${esc(new Intl.DateTimeFormat('ar',{weekday:'long',day:'numeric',month:'long'}).format(new Date()))}${hj?' · '+esc(hj):''}</small>
+    ${sd?`<span class="dhs">${esc(sd.t)}</span>`:''}${line?`<span class="dhp">${I('mosque')}${esc(line)}</span>`:''}${sk>1?`<span class="dhk">${sk} يوم ورا بعض، كمّل</span>`:''}</div>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));const close=()=>{if(!el.isConnected)return;el.classList.remove('on');el.classList.add('off');setTimeout(()=>el.remove(),450)};
+  el.addEventListener('pointerdown',close);setTimeout(close,2800)}catch(_){}}
+setTimeout(()=>{if(!SH)dayHello()},900);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!SH)dayHello()},400)});
+
+/* ---------- تحديث التطبيقات المثبّتة: إذا في نسخة أحدث على GitHub نعرض شريط تحميل ---------- */
+function updCheck(){try{if(!NAT||typeof ZW_BUILD==='undefined')return;fetch(ZW_WEB+'version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===ZW_BUILD||document.querySelector('#updbar'))return;
+  const b=document.createElement('button');b.type='button';b.id='updbar';b.innerHTML=`${I('download')}<span><b>نسخة أحدث من زوّادة جاهزة</b><small>اضغط وحمّلها، بياناتك بتضل</small></span>`;b.addEventListener('click',()=>{b.remove();openSheet('apps')});document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'))}).catch(()=>{})}catch(_){}}
+setTimeout(updCheck,4000);setInterval(updCheck,6*3600e3);

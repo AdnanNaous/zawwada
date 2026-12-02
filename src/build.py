@@ -41,10 +41,13 @@ def build():
     js = '\n'.join(rd(f) for f in JS_ORDER if os.path.exists(os.path.join(SRC, f))).replace('</script', '<\\/script')
     js = js.replace('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'vendor/html2canvas.min.js') \
            .replace('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'vendor/jspdf.umd.min.js')
-    code = '\n{\n' + js + '\n}\n'
+    bver = hashlib.md5((css + body + js).encode()).hexdigest()[:10]
+    code = '\n{\nconst ZW_BUILD=\'%s\';\n' % bver + js + '\n}\n'
+    with open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8') as f:
+        f.write(json.dumps({'v': bver}))
     digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
     csp = ("default-src 'self'; script-src 'self' 'sha256-%s'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-           "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; "
+           "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; "
            "worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'") % digest
     html = '''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
