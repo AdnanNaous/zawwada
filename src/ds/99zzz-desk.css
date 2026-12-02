@@ -156,3 +156,28 @@ html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
 .psug .psc small{font-size:12px;color:var(--t3)}
 @media (min-width:1024px){.psug .psl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.psug .psc{flex:auto}}
 .psug .psh .fmore{border-radius:99px!important;padding:4px 12px!important;background:var(--s2)!important;border:0!important;color:var(--t2)!important;font-size:12px!important}
+
+/* ===== القائمة الجانبية: الأيقونة نفسها بارزة، بدون مربعات أو حواف ===== */
+@media (min-width:1024px){
+  /* بدون ودجت الصلاة */
+  html body #sbar .sbst{display:none!important}
+  /* الشعار: الكلمة نفسها هي البارزة */
+  html body #sbar .zlogo.sbl>i.zfrost{display:none!important}
+  html body #sbar .zlogo.sbl{padding:2px 4px!important}
+  html body #sbar .zlogo.sbl>b{text-shadow:0 1px 0 rgba(255,255,255,.06),0 2px 0 rgba(0,0,0,.45),0 3px 0 rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.25),0 10px 18px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.3)!important}
+  html:not(.dark) body #sbar .zlogo.sbl>b{text-shadow:0 1px 0 #fff,0 2px 0 #d9c7a8,0 3px 0 #cbb48e,0 4px 0 #bda176,0 10px 16px rgba(80,55,20,.3)!important}
+  /* أيقونات العناصر: بدون مربع، الأيقونة بارزة بظل */
+  html body #sbar .sbi>svg{background:none!important;box-shadow:none!important;padding:0!important;width:21px!important;height:21px!important;stroke-width:2!important;
+    filter:drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 3px 4px rgba(0,0,0,.45))!important}
+  html:not(.dark) body #sbar .sbi>svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 4px rgba(80,55,20,.3))!important}
+  html body #sbar .sbi.on>svg{color:var(--brand);filter:drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 3px 6px color-mix(in srgb,var(--brand) 45%,transparent))!important}
+  html body #sbar .sbi:hover>svg{transform:translateY(-2px) scale(1.08)}
+  /* أسفل القائمة: أيقونات بلا مربعات */
+  html body #sbar .sbfoot.icons>button{background:none!important;box-shadow:none!important;border:0!important}
+  html body #sbar .sbfoot.icons>button svg{width:21px!important;height:21px!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+  html:not(.dark) body #sbar .sbfoot.icons>button svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 4px rgba(80,55,20,.3))}
+  /* أسهم اليوم: بدون مربعات */
+  html body #sbar .daynav button{background:none!important;border:0!important;box-shadow:none!important}
+  html body #sbar .daynav button svg,html body #sbar .daynav button{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+}
+@media (min-width:1024px){html:not(.dark) body #sbar .sbfoot.icons>button,html.dark body #sbar .sbfoot.icons>button{background:none!important;box-shadow:none!important;border:0!important}}
