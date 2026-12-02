@@ -24,7 +24,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   if(!cv){cv=document.createElement('canvas');cv.className='pmap';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const tag=document.createElement('div');tag.className='ploc';hero.prepend(tag)}
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
-  loadGeo().then(G0=>{if(!G0)return;const r=hero.getBoundingClientRect(),W=Math.max(1,r.width),H=Math.max(1,r.height),dpr=Math.min(2,devicePixelRatio||1);
+  loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),dpr=Math.min(2,devicePixelRatio||1);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
     const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),mine=myCountry();

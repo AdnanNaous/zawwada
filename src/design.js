@@ -23,7 +23,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('#cele.on');if(c)
 /* زر تثبيت الكمبيوتر بالويب: إذا المتصفح ما بيدعم، يفتح شرح التثبيت */
 document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof DESK!=='undefined'&&DESK)){e.stopPropagation();openSheet('install')}},true);
 /* مكان الحلقة بالجوال: بنفس سطر شارات المستوى */
-function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.getBoundingClientRect().top-h.getBoundingClientRect().top;if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
+function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.offsetParent===h?g.offsetTop:(g.getBoundingClientRect().top-h.getBoundingClientRect().top);if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
 {const rt=renderToday;renderToday=function(){rt();try{ringSpot()}catch(_){}}}
 addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
 /* الكمبيوتر: عنوان واضح لكل صفحة فوق شريط تبويباتها */
@@ -37,3 +37,7 @@ function gymSide(){const v=$('#v-gym'),t=$('#spTools');if(!v||!t)return;let s=$(
   if(t.parentElement!==s)s.appendChild(t);const pc=$('#gPlace');const card=pc&&pc.closest('.glass.card');if(card&&card.parentElement!==s){card.classList.add('gplc');s.appendChild(card)}}
 {const g0=go;go=function(...a){const r=g0.apply(this,a);try{if(a[0]==='gym'||a[0]==='health')gymSide()}catch(_){}return r}}
 setTimeout(()=>{try{gymSide()}catch(_){}},900);
+/* الخريطة تنرسم من جديد كل ما تغيّر حجم بطاقة الصلاة (حجم الخط، الطيّ، تدوير الشاشة) */
+{let ro=null,lastW=0,lastH=0;function watchHero(){const h=document.querySelector('#v-today .glass.hero');if(!h||!window.ResizeObserver)return;if(ro)ro.disconnect();
+  ro=new ResizeObserver(es=>{const r=es[0].contentRect;if(Math.abs(r.width-lastW)<2&&Math.abs(r.height-lastH)<2)return;lastW=r.width;lastH=r.height;clearTimeout(watchHero._t);watchHero._t=setTimeout(()=>{try{drawMap();ringSpot()}catch(_){}},120)});ro.observe(h)}
+  setTimeout(watchHero,800);{const rt=renderToday;renderToday=function(){rt();const h=document.querySelector('#v-today .glass.hero');if(h&&!h.__zwro){h.__zwro=1;watchHero()}}}}

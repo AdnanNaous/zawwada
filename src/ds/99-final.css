@@ -236,3 +236,5 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   html #v-today #hub .hubs>.hubx small{display:block!important;font-size:12px;color:var(--t3)}
 }
 @media (min-width:1024px) and (max-width:1399.98px){html #v-today #hub .hubs{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+#pwt{width:150px!important;text-align:center}
+#bQ:placeholder-shown,#bUrl:placeholder-shown{direction:rtl}

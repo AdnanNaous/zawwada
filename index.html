@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ACZ1twSfJa76lXdGVItDAgd+UStwwYGwkTlLY1Vjqfw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4onEN7hI8OCDlnuY8HkTmqkse9F78AwZtiNTiiVCYg4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3692,6 +3692,8 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   html #v-today #hub .hubs>.hubx small{display:block!important;font-size:12px;color:var(--t3)}
 }
 @media (min-width:1024px) and (max-width:1399.98px){html #v-today #hub .hubs{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+#pwt{width:150px!important;text-align:center}
+#bQ:placeholder-shown,#bUrl:placeholder-shown{direction:rtl}
 </style>
 </head>
 <body>
@@ -7557,7 +7559,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   if(!cv){cv=document.createElement('canvas');cv.className='pmap';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const tag=document.createElement('div');tag.className='ploc';hero.prepend(tag)}
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
-  loadGeo().then(G0=>{if(!G0)return;const r=hero.getBoundingClientRect(),W=Math.max(1,r.width),H=Math.max(1,r.height),dpr=Math.min(2,devicePixelRatio||1);
+  loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),dpr=Math.min(2,devicePixelRatio||1);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
     const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),mine=myCountry();
@@ -8583,7 +8585,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('#cele.on');if(c)
 /* زر تثبيت الكمبيوتر بالويب: إذا المتصفح ما بيدعم، يفتح شرح التثبيت */
 document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof DESK!=='undefined'&&DESK)){e.stopPropagation();openSheet('install')}},true);
 /* مكان الحلقة بالجوال: بنفس سطر شارات المستوى */
-function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.getBoundingClientRect().top-h.getBoundingClientRect().top;if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
+function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.offsetParent===h?g.offsetTop:(g.getBoundingClientRect().top-h.getBoundingClientRect().top);if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
 {const rt=renderToday;renderToday=function(){rt();try{ringSpot()}catch(_){}}}
 addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
 /* الكمبيوتر: عنوان واضح لكل صفحة فوق شريط تبويباتها */
@@ -8597,6 +8599,10 @@ function gymSide(){const v=$('#v-gym'),t=$('#spTools');if(!v||!t)return;let s=$(
   if(t.parentElement!==s)s.appendChild(t);const pc=$('#gPlace');const card=pc&&pc.closest('.glass.card');if(card&&card.parentElement!==s){card.classList.add('gplc');s.appendChild(card)}}
 {const g0=go;go=function(...a){const r=g0.apply(this,a);try{if(a[0]==='gym'||a[0]==='health')gymSide()}catch(_){}return r}}
 setTimeout(()=>{try{gymSide()}catch(_){}},900);
+/* الخريطة تنرسم من جديد كل ما تغيّر حجم بطاقة الصلاة (حجم الخط، الطيّ، تدوير الشاشة) */
+{let ro=null,lastW=0,lastH=0;function watchHero(){const h=document.querySelector('#v-today .glass.hero');if(!h||!window.ResizeObserver)return;if(ro)ro.disconnect();
+  ro=new ResizeObserver(es=>{const r=es[0].contentRect;if(Math.abs(r.width-lastW)<2&&Math.abs(r.height-lastH)<2)return;lastW=r.width;lastH=r.height;clearTimeout(watchHero._t);watchHero._t=setTimeout(()=>{try{drawMap();ringSpot()}catch(_){}},120)});ro.observe(h)}
+  setTimeout(watchHero,800);{const rt=renderToday;renderToday=function(){rt();const h=document.querySelector('#v-today .glass.hero');if(h&&!h.__zwro){h.__zwro=1;watchHero()}}}}
 
 }
 </script>
