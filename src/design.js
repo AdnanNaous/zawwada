@@ -1,5 +1,5 @@
 /* ===== نظام التصميم النهائي: رمز واحد (النجمة الثمانية/الخاتم) وتخطيط كمبيوتر حقيقي ===== */
-const STAR8=(c='')=>`<svg class="star8 ${c}" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"><rect x="6.2" y="6.2" width="11.6" height="11.6"/><rect x="6.2" y="6.2" width="11.6" height="11.6" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.6"/></g></svg>`;
+const STAR8=(c='')=>`<svg class="star8 ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.60 L14.46 6.06 L17.94 6.06 L17.94 9.54 L20.40 12.00 L17.94 14.46 L17.94 17.94 L14.46 17.94 L12.00 20.40 L9.54 17.94 L6.06 17.94 L6.06 14.46 L3.60 12.00 L6.06 9.54 L6.06 6.06 L9.54 6.06Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 /* زر الرئيسية: نفس بنية باقي التبويبات (رمز + اسم)، والرمز هو نجمة زوّادة */
 {const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){hb.querySelectorAll('.hbtn,.hlogo,.hicon').forEach(x=>x.remove());const sv=hb.querySelector(':scope>svg');if(sv)sv.outerHTML=STAR8('tabstar');else hb.insertAdjacentHTML('afterbegin',STAR8('tabstar'));const l=hb.querySelector('.tlab');if(l){l.textContent='زوّادة';l.classList.add('brandlab')}hb.setAttribute('aria-label','الرئيسية')}}
 /* القائمة الجانبية تتبع الصفحة الحالية مهما كانت طريقة التنقل */
@@ -26,3 +26,14 @@ document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof
 function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.getBoundingClientRect().top-h.getBoundingClientRect().top;if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
 {const rt=renderToday;renderToday=function(){rt();try{ringSpot()}catch(_){}}}
 addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
+/* الكمبيوتر: عنوان واضح لكل صفحة فوق شريط تبويباتها */
+const PGT={gym:'الصحة',food:'الصحة',life:'الحياة',notes:'الحياة',stats:'الإنجازات',more:'المزيد',wiki:'الموسوعة',guide:'الدليل',links:'روابط مهمة',browse:'المتصفح'};
+function pgTitles(){for(const[v,t]of Object.entries(PGT)){const el=$('#v-'+v);if(!el)continue;let h=el.querySelector(':scope>.pgt');if(!h){h=document.createElement('h1');h.className='pgt';h.textContent=t}if(el.firstElementChild!==h)el.prepend(h)}}
+{const g0=go;go=function(...a){const r=g0.apply(this,a);try{pgTitles()}catch(_){}return r}}
+pgTitles();setTimeout(pgTitles,900);
+/* الصحة/اليوم: عمود جانبي حقيقي فيه الأدوات واختيار المكان */
+function gymSide(){const v=$('#v-gym'),t=$('#spTools');if(!v||!t)return;let s=$('#gSide');
+  if(!s){s=document.createElement('aside');s.id='gSide';s.className='gside';s.dataset.pane='today';s.setAttribute('aria-label','أدوات التمرين');const top=v.querySelector('.sptop');(top||v.querySelector('.grid2')).after(s)}
+  if(t.parentElement!==s)s.appendChild(t);const pc=$('#gPlace');const card=pc&&pc.closest('.glass.card');if(card&&card.parentElement!==s){card.classList.add('gplc');s.appendChild(card)}}
+{const g0=go;go=function(...a){const r=g0.apply(this,a);try{if(a[0]==='gym'||a[0]==='health')gymSide()}catch(_){}return r}}
+setTimeout(()=>{try{gymSide()}catch(_){}},900);

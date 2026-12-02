@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5zkYXwcDsM0Z5UAlDfl/N3mYXG3v2rWUwDYqYB9rI0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ACZ1twSfJa76lXdGVItDAgd+UStwwYGwkTlLY1Vjqfw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3545,8 +3545,8 @@ html.fx-lite #v-today .glass.hero .hrose{animation:none}
 @media (min-width:1024px){
   html #v-gym.on[data-pane=today]{display:grid!important;grid-template-columns:minmax(0,1fr) 360px;column-gap:24px;row-gap:16px;align-items:start;grid-auto-flow:row dense}
   html #v-gym.on[data-pane=today]>*{grid-column:1/-1;margin:0!important}
-  html #v-gym.on[data-pane=today]>#gPanes{grid-row:1}
-  html #v-gym.on[data-pane=today] .sptop>#spToday.x,html #v-gym.on[data-pane=today] #spToday{grid-row:2}html #v-gym.on[data-pane=today] #spFin{grid-row:auto}
+  html #v-gym.on[data-pane=today]>#gPanes{grid-row:2}html #v-gym.on[data-pane=today]>.pgt{grid-row:1}
+  html #v-gym.on[data-pane=today] #spToday{grid-row:3}html #v-gym.on[data-pane=today] #spFin{grid-row:auto}
   html #v-gym.on[data-pane=today] .sptop.sptop[data-pane],html #v-gym.on[data-pane=today]>.grid2.grid2,html #v-gym.on[data-pane=today]>.grid2>div{display:contents!important}
   html #v-gym.on[data-pane=today] #spTools{grid-column:2!important;grid-row:2/span 12!important;position:sticky!important;top:24px;margin:0!important}
   html #v-gym.on[data-pane=today] #spToday,html #v-gym.on[data-pane=today] #spFin,html #v-gym.on[data-pane=today] #gHero,html #v-gym.on[data-pane=today] .grid2 .glass.card{grid-column:1;margin:0!important}
@@ -3634,6 +3634,53 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   html #v-stats.on #prog>.pall{grid-column:2;grid-row:4;width:100%}
   html #v-stats.on>.sttl{margin-top:36px!important}
 }
+
+/* ===== مراجعة التصميم: نجمة ثمانية نظيفة (بدون دائرة، ما تشبه الترس) ===== */
+:root{--star8:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.00%203.60%20L14.46%206.06%20L17.94%206.06%20L17.94%209.54%20L20.40%2012.00%20L17.94%2014.46%20L17.94%2017.94%20L14.46%2017.94%20L12.00%2020.40%20L9.54%2017.94%20L6.06%2017.94%20L6.06%2014.46%20L3.60%2012.00%20L6.06%209.54%20L6.06%206.06%20L9.54%206.06Z' fill='%23000'/%3E%3C/svg%3E")}
+.glass.card>h3::before,.sttl::before,.feed .fhd h2::before,#v-fatla .fhd h2::before,.yqh::before,.aiplan h3::before{width:13px!important;height:13px!important;margin-top:-6.5px!important;opacity:.85}
+/* فاصل بنجمة واحدة بالنص بدل السلسلة */
+.gband{-webkit-mask:none!important;mask:none!important;background:linear-gradient(var(--hair),var(--hair)) right center/calc(50% - 22px) 1px no-repeat,linear-gradient(var(--hair),var(--hair)) left center/calc(50% - 22px) 1px no-repeat!important;opacity:1!important;height:16px!important;position:relative}
+.gband::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--brand);opacity:.7;-webkit-mask:var(--star8) center/contain no-repeat;mask:var(--star8) center/contain no-repeat}
+
+/* ===== مراجعة التصميم: رأس صفحة حقيقي للكمبيوتر ===== */
+.pgt{display:none}
+@media (min-width:1024px){
+  html .view.on>.pgt{display:block;grid-column:1/-1;margin:4px 0 10px!important;font-size:30px;font-weight:800;line-height:1.25;letter-spacing:0;color:var(--t1)}
+  /* تبويبات تحت العنوان: خط سفلي بدل الحبوب */
+  html .view.on>.gpanes,html .view.on>.subnav,html #v-today.on[data-hp]>#hPanes{display:flex!important;width:100%!important;justify-self:stretch!important;grid-column:1/-1;background:transparent!important;border:0!important;border-bottom:1px solid var(--hair)!important;border-radius:0!important;padding:0!important;gap:8px!important;margin:0 0 24px!important;box-shadow:none!important}
+  html .view.on>.gpanes>button,html .view.on>.subnav>button,html #v-today.on[data-hp]>#hPanes>button{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;min-height:44px!important;padding:0 6px!important;margin:0 0 -1px!important;color:var(--t2)!important;font-weight:600!important;box-shadow:none!important}
+  html .view.on>.gpanes>button:hover,html .view.on>.subnav>button:hover,html #v-today.on[data-hp]>#hPanes>button:hover{color:var(--t1)!important}
+  html .view.on>.gpanes>button.on,html .view.on>.subnav>button.on,html #v-today.on[data-hp]>#hPanes>button.on{color:var(--brand)!important;border-bottom-color:var(--brand)!important}
+  html .view.on>.gpanes>button svg,html #v-today.on[data-hp]>#hPanes>button svg{width:16px;height:16px}
+  /* الصحة: عمود جانبي حقيقي */
+  html #v-gym.on[data-pane=today] #gSide{display:flex!important;flex-direction:column;gap:16px;grid-column:2;grid-row:3/span 12;position:sticky;top:24px;align-self:start}
+  html #v-gym.on[data-pane=today] #gSide>*{margin:0!important;position:static!important}
+  html #v-gym.on[data-pane=today] #gSide .gplc{padding:6px!important}
+  html #v-gym:not([data-pane=today]) #gSide{display:none!important}
+  /* البطل: عدّاد أهدأ وواضح فوق الخريطة */
+  #v-today .glass.hero .nxt b{font-size:min(68px,15cqi)!important}
+}
+@media (max-width:1023.98px){
+  html #v-gym #gSide{display:contents!important}
+  html #v-gym.on[data-pane=today] #gSide>#spTools{order:4}html #v-gym.on[data-pane=today] #gSide>.gplc{order:5;margin-bottom:14px!important}
+  html #v-gym:not([data-pane=today]) #gSide>*{display:none!important}
+  /* اختيار التبويب الفرعي بنفس أسلوب الشريط الرئيسي */
+  html .view.on>.subnav>button.on,html .view.on>.gpanes>button.on,html .view.on>.hpanes>button.on{border-color:transparent!important}
+}
+/* زر واحد أساسي: بدء المؤقت ثانوي */
+#spTools .tbig:not(.pause){background:var(--s2)!important;color:var(--t1)!important;border:1px solid var(--hair2,var(--hair))!important;box-shadow:none!important}
+#spTools .tbig.pause{background:var(--brand-soft)!important;color:var(--brand)!important}
+#gHero .gshare{width:auto!important;justify-self:start;align-self:start;padding-inline:18px!important}
+#gHero .ghtx small,#gHero .ghtx p,#gHero .ghtx span{text-wrap:balance}
+/* فتلة: شريط اللون داخل البطاقة بدون ما يلتف حول الزوايا */
+.fpost{position:relative;box-shadow:none!important}
+.fpost::before{content:"";position:absolute;inset-inline-start:-1px;top:18px;bottom:18px;width:3px;border-radius:3px;background:color-mix(in srgb,var(--fc,var(--hair)) 70%,transparent);pointer-events:none}
+@media (min-width:1024px){#v-fatla .fcats{flex-wrap:wrap!important;overflow:visible!important}}
+/* تفاصيل */
+.ycard .ych{margin-inline-start:4px!important}
+#v-more .madeby{justify-content:center;text-align:center;display:flex}
+#v-today .hubt small{color:var(--t2)!important}
+.quests small,.quests .qx{color:var(--t2)}
 </style>
 </head>
 <body>
@@ -5539,7 +5586,7 @@ function renderToday(){
   const T1=targets()||{water:2500},wp=Math.min(1,(S.c.waterMl||0)/T1.water),sp=Math.min(1,(S.c.steps||0)/stepGoal(VK));const tr=[['water'],['pages','قرآن',S.c.pages||0,' ص',0],['steps'],['gameA','الألعاب',S.c.gameA||0,' د',15]];
   $('#trk').innerHTML=tr.map(t=>t[0]==='water'?`<button class="glass trb" data-sheet="water">${mini(wp,'#4a90c2')}<small>الماء</small><b>${((S.c.waterMl||0)/1000).toFixed(2)}<small style="display:inline"> ل</small></b></button>`:t[0]==='steps'?`<button class="glass trb" data-sheet="steps">${mini(sp,'#5c7a3d')}<small>خطوات</small><b>${S.c.steps!=null?(S.c.steps/1000).toFixed(1)+'k':'—'}</b></button>`:`<div class="glass"><small>${t[1]}</small><b>${t[2]}<small style="display:inline">${t[3]}</small></b>${t[0]==='pages'?`<div class="bt"><button data-open="wird" aria-label="الورد"><i class="ii ii-quran"></i></button></div>`:`<div class="bt"><button data-c="${t[0]}" data-d="-${t[4]}" aria-label="إنقاص">−</button><button data-c="${t[0]}" data-d="${t[4]}" aria-label="زيادة">+</button></div>`}</div>`).join('');
   {const T1=targets()||{water:2500,prot:140},ft=foodTot(),pr0=prog().find(p=>p.id===S.wt),gIt=it.find(x=>x.ty==='gym'),gd=gIt&&S.done.includes(gIt.id),stI=it.filter(x=>x.ty==='study'),stD=stI.filter(x=>S.done.includes(x.id)).length,dkM=adhkarDone(S,'morning'),dkE=adhkarDone(S,'evening');
-   const H=[['<i class="ii ii-mosque"></i>','الصلاة',(sm.pray+(sm.qada?0:0))+'/5','prs',sm.pray/5,'#7a4b2a'],['<i class="ii ii-beads"></i>','الأذكار',(dkM?'✓':'·')+' صباح  '+(dkE?'✓':'·')+' مساء','adh',(dkM+dkE)/2,'#b07a48'],['<i class="ii ii-quran"></i>','الورد',(S.c.pages||0)+'/'+G.ppp*5+' صفحة','wird',(S.c.pages||0)/(G.ppp*5),'#2f6b8f'],
+   const H=[['<i class="ii ii-mosque"></i>','الصلاة',(sm.pray+(sm.qada?0:0))+'/5','prs',sm.pray/5,'#7a4b2a'],['<i class="ii ii-beads"></i>','الأذكار',(dkM&&dkE?'الصباح والمساء ✓':dkM?'الصباح ✓ · باقي المساء':dkE?'المساء ✓ · باقي الصباح':'الصباح والمساء'),'adh',(dkM+dkE)/2,'#b07a48'],['<i class="ii ii-quran"></i>','الورد',(S.c.pages||0)+'/'+G.ppp*5+' صفحة','wird',(S.c.pages||0)/(G.ppp*5),'#2f6b8f'],
    ['<i class="ii ii-dumbbell"></i>','التمرين',S.gym?(gd?'تم ✓':pr0.n):'راحة ومشي','gym',gd?1:0,'#b4532f'],['<i class="ii ii-utensils"></i>','الأكل',ft.p+'/'+T1.prot+' غ','food',ft.p/T1.prot,'#5c7a3d'],['<i class="ii ii-droplet"></i>','الماء',((S.c.waterMl||0)/1000).toFixed(2)+' ل','water',(S.c.waterMl||0)/T1.water,'#4a90c2'],
    ['<i class="ii ii-steps"></i>','الخطوات',S.c.steps?(S.c.steps/1000).toFixed(1)+'k':'سجّل','steps',(S.c.steps||0)/stepGoal(VK),'#4d6b35'],['<i class="ii ii-cap"></i>','الدراسة',stI.length?stD+'/'+stI.length+' جلسة':'إجازة','study',stI.length?stD/stI.length:1,'#3b6fd8'],['<i class="ii ii-journal"></i>','الدفتر',S.j.rate?'✓ مكتوب':'اكتب','journal',S.j.rate?1:0,'#8a6a4a'],
    ['<i class="ii ii-alarm"></i>','المنبّهات',(reminders().filter(r=>r.on).length)+' مفعّل','alarms',0,'#a07a16'],['<i class="ii ii-brief"></i>','عملي',G.job&&G.job.on?'موظف ✓':'ليس بعد','work',G.job&&G.job.on?1:0,'#6a5a4a'],['<i class="ii ii-note"></i>','ملاحظاتي',(NOTES.items||[]).length+'','notes',0,'#7b3fa0']];
@@ -7521,7 +7568,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
       x.globalAlpha=dark?.30:.22;x.fillStyle=gr;x.fillRect(0,0,W,H);
       const pc=document.createElement('canvas'),ps=W>600?34:26;pc.width=pc.height=ps*2;const px=pc.getContext('2d');px.strokeStyle=acc;px.lineWidth=.9;px.scale(2,2);
       const st=(cx,cy,R)=>{const q=R*.72;px.strokeRect(cx-q,cy-q,2*q,2*q);px.save();px.translate(cx,cy);px.rotate(Math.PI/4);px.strokeRect(-q,-q,2*q,2*q);px.restore();px.beginPath();px.arc(cx,cy,R*.2,0,7);px.stroke();px.beginPath();px.moveTo(cx,cy-R*1.02);px.lineTo(cx,0);px.moveTo(cx,cy+R*1.02);px.lineTo(cx,ps);px.moveTo(cx-R*1.02,cy);px.lineTo(0,cy);px.moveTo(cx+R*1.02,cy);px.lineTo(ps,cy);px.stroke()};
-      st(ps/2,ps/2,ps*.46);x.globalAlpha=(dark?.22:.18)*(W>600?.6:1);x.fillStyle=x.createPattern(pc,'repeat');x.fillRect(0,0,W,H);
+      st(ps/2,ps/2,ps*.46);x.globalAlpha=(dark?.17:.26)*(W>600?.7:1);x.fillStyle=x.createPattern(pc,'repeat');x.fillRect(0,0,W,H);
       /* لمعة قطرية */
       const gl=x.createLinearGradient(mx,my,mx+boxW*.6,my+boxH*.6);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.45,dark?'rgba(255,255,255,.16)':'rgba(255,255,255,.5)');gl.addColorStop(.55,'rgba(255,255,255,0)');x.globalAlpha=1;x.fillStyle=gl;x.fillRect(0,0,W,H);x.restore();
       x.globalAlpha=.9;x.strokeStyle=acc;x.lineWidth=1.5;x.shadowColor=acc;x.shadowBlur=dark?10:4;own.forEach(g=>{path(g);x.stroke()});x.shadowBlur=0}
@@ -8501,7 +8548,7 @@ function homeBands(){const v=$('#v-today');if(!v)return;const hub=v.querySelecto
 setTimeout(()=>{try{heroRose();homeBands()}catch(_){}},500);
 
 /* ===== نظام التصميم النهائي: رمز واحد (النجمة الثمانية/الخاتم) وتخطيط كمبيوتر حقيقي ===== */
-const STAR8=(c='')=>`<svg class="star8 ${c}" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"><rect x="6.2" y="6.2" width="11.6" height="11.6"/><rect x="6.2" y="6.2" width="11.6" height="11.6" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.6"/></g></svg>`;
+const STAR8=(c='')=>`<svg class="star8 ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.60 L14.46 6.06 L17.94 6.06 L17.94 9.54 L20.40 12.00 L17.94 14.46 L17.94 17.94 L14.46 17.94 L12.00 20.40 L9.54 17.94 L6.06 17.94 L6.06 14.46 L3.60 12.00 L6.06 9.54 L6.06 6.06 L9.54 6.06Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 /* زر الرئيسية: نفس بنية باقي التبويبات (رمز + اسم)، والرمز هو نجمة زوّادة */
 {const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){hb.querySelectorAll('.hbtn,.hlogo,.hicon').forEach(x=>x.remove());const sv=hb.querySelector(':scope>svg');if(sv)sv.outerHTML=STAR8('tabstar');else hb.insertAdjacentHTML('afterbegin',STAR8('tabstar'));const l=hb.querySelector('.tlab');if(l){l.textContent='زوّادة';l.classList.add('brandlab')}hb.setAttribute('aria-label','الرئيسية')}}
 /* القائمة الجانبية تتبع الصفحة الحالية مهما كانت طريقة التنقل */
@@ -8528,6 +8575,17 @@ document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof
 function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.getBoundingClientRect().top-h.getBoundingClientRect().top;if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
 {const rt=renderToday;renderToday=function(){rt();try{ringSpot()}catch(_){}}}
 addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
+/* الكمبيوتر: عنوان واضح لكل صفحة فوق شريط تبويباتها */
+const PGT={gym:'الصحة',food:'الصحة',life:'الحياة',notes:'الحياة',stats:'الإنجازات',more:'المزيد',wiki:'الموسوعة',guide:'الدليل',links:'روابط مهمة',browse:'المتصفح'};
+function pgTitles(){for(const[v,t]of Object.entries(PGT)){const el=$('#v-'+v);if(!el)continue;let h=el.querySelector(':scope>.pgt');if(!h){h=document.createElement('h1');h.className='pgt';h.textContent=t}if(el.firstElementChild!==h)el.prepend(h)}}
+{const g0=go;go=function(...a){const r=g0.apply(this,a);try{pgTitles()}catch(_){}return r}}
+pgTitles();setTimeout(pgTitles,900);
+/* الصحة/اليوم: عمود جانبي حقيقي فيه الأدوات واختيار المكان */
+function gymSide(){const v=$('#v-gym'),t=$('#spTools');if(!v||!t)return;let s=$('#gSide');
+  if(!s){s=document.createElement('aside');s.id='gSide';s.className='gside';s.dataset.pane='today';s.setAttribute('aria-label','أدوات التمرين');const top=v.querySelector('.sptop');(top||v.querySelector('.grid2')).after(s)}
+  if(t.parentElement!==s)s.appendChild(t);const pc=$('#gPlace');const card=pc&&pc.closest('.glass.card');if(card&&card.parentElement!==s){card.classList.add('gplc');s.appendChild(card)}}
+{const g0=go;go=function(...a){const r=g0.apply(this,a);try{if(a[0]==='gym'||a[0]==='health')gymSide()}catch(_){}return r}}
+setTimeout(()=>{try{gymSide()}catch(_){}},900);
 
 }
 </script>

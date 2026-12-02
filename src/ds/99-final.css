@@ -89,8 +89,8 @@
 @media (min-width:1024px){
   html #v-gym.on[data-pane=today]{display:grid!important;grid-template-columns:minmax(0,1fr) 360px;column-gap:24px;row-gap:16px;align-items:start;grid-auto-flow:row dense}
   html #v-gym.on[data-pane=today]>*{grid-column:1/-1;margin:0!important}
-  html #v-gym.on[data-pane=today]>#gPanes{grid-row:1}
-  html #v-gym.on[data-pane=today] .sptop>#spToday.x,html #v-gym.on[data-pane=today] #spToday{grid-row:2}html #v-gym.on[data-pane=today] #spFin{grid-row:auto}
+  html #v-gym.on[data-pane=today]>#gPanes{grid-row:2}html #v-gym.on[data-pane=today]>.pgt{grid-row:1}
+  html #v-gym.on[data-pane=today] #spToday{grid-row:3}html #v-gym.on[data-pane=today] #spFin{grid-row:auto}
   html #v-gym.on[data-pane=today] .sptop.sptop[data-pane],html #v-gym.on[data-pane=today]>.grid2.grid2,html #v-gym.on[data-pane=today]>.grid2>div{display:contents!important}
   html #v-gym.on[data-pane=today] #spTools{grid-column:2!important;grid-row:2/span 12!important;position:sticky!important;top:24px;margin:0!important}
   html #v-gym.on[data-pane=today] #spToday,html #v-gym.on[data-pane=today] #spFin,html #v-gym.on[data-pane=today] #gHero,html #v-gym.on[data-pane=today] .grid2 .glass.card{grid-column:1;margin:0!important}
@@ -178,3 +178,50 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   html #v-stats.on #prog>.pall{grid-column:2;grid-row:4;width:100%}
   html #v-stats.on>.sttl{margin-top:36px!important}
 }
+
+/* ===== مراجعة التصميم: نجمة ثمانية نظيفة (بدون دائرة، ما تشبه الترس) ===== */
+:root{--star8:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.00%203.60%20L14.46%206.06%20L17.94%206.06%20L17.94%209.54%20L20.40%2012.00%20L17.94%2014.46%20L17.94%2017.94%20L14.46%2017.94%20L12.00%2020.40%20L9.54%2017.94%20L6.06%2017.94%20L6.06%2014.46%20L3.60%2012.00%20L6.06%209.54%20L6.06%206.06%20L9.54%206.06Z' fill='%23000'/%3E%3C/svg%3E")}
+.glass.card>h3::before,.sttl::before,.feed .fhd h2::before,#v-fatla .fhd h2::before,.yqh::before,.aiplan h3::before{width:13px!important;height:13px!important;margin-top:-6.5px!important;opacity:.85}
+/* فاصل بنجمة واحدة بالنص بدل السلسلة */
+.gband{-webkit-mask:none!important;mask:none!important;background:linear-gradient(var(--hair),var(--hair)) right center/calc(50% - 22px) 1px no-repeat,linear-gradient(var(--hair),var(--hair)) left center/calc(50% - 22px) 1px no-repeat!important;opacity:1!important;height:16px!important;position:relative}
+.gband::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--brand);opacity:.7;-webkit-mask:var(--star8) center/contain no-repeat;mask:var(--star8) center/contain no-repeat}
+
+/* ===== مراجعة التصميم: رأس صفحة حقيقي للكمبيوتر ===== */
+.pgt{display:none}
+@media (min-width:1024px){
+  html .view.on>.pgt{display:block;grid-column:1/-1;margin:4px 0 10px!important;font-size:30px;font-weight:800;line-height:1.25;letter-spacing:0;color:var(--t1)}
+  /* تبويبات تحت العنوان: خط سفلي بدل الحبوب */
+  html .view.on>.gpanes,html .view.on>.subnav,html #v-today.on[data-hp]>#hPanes{display:flex!important;width:100%!important;justify-self:stretch!important;grid-column:1/-1;background:transparent!important;border:0!important;border-bottom:1px solid var(--hair)!important;border-radius:0!important;padding:0!important;gap:8px!important;margin:0 0 24px!important;box-shadow:none!important}
+  html .view.on>.gpanes>button,html .view.on>.subnav>button,html #v-today.on[data-hp]>#hPanes>button{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;min-height:44px!important;padding:0 6px!important;margin:0 0 -1px!important;color:var(--t2)!important;font-weight:600!important;box-shadow:none!important}
+  html .view.on>.gpanes>button:hover,html .view.on>.subnav>button:hover,html #v-today.on[data-hp]>#hPanes>button:hover{color:var(--t1)!important}
+  html .view.on>.gpanes>button.on,html .view.on>.subnav>button.on,html #v-today.on[data-hp]>#hPanes>button.on{color:var(--brand)!important;border-bottom-color:var(--brand)!important}
+  html .view.on>.gpanes>button svg,html #v-today.on[data-hp]>#hPanes>button svg{width:16px;height:16px}
+  /* الصحة: عمود جانبي حقيقي */
+  html #v-gym.on[data-pane=today] #gSide{display:flex!important;flex-direction:column;gap:16px;grid-column:2;grid-row:3/span 12;position:sticky;top:24px;align-self:start}
+  html #v-gym.on[data-pane=today] #gSide>*{margin:0!important;position:static!important}
+  html #v-gym.on[data-pane=today] #gSide .gplc{padding:6px!important}
+  html #v-gym:not([data-pane=today]) #gSide{display:none!important}
+  /* البطل: عدّاد أهدأ وواضح فوق الخريطة */
+  #v-today .glass.hero .nxt b{font-size:min(68px,15cqi)!important}
+}
+@media (max-width:1023.98px){
+  html #v-gym #gSide{display:contents!important}
+  html #v-gym.on[data-pane=today] #gSide>#spTools{order:4}html #v-gym.on[data-pane=today] #gSide>.gplc{order:5;margin-bottom:14px!important}
+  html #v-gym:not([data-pane=today]) #gSide>*{display:none!important}
+  /* اختيار التبويب الفرعي بنفس أسلوب الشريط الرئيسي */
+  html .view.on>.subnav>button.on,html .view.on>.gpanes>button.on,html .view.on>.hpanes>button.on{border-color:transparent!important}
+}
+/* زر واحد أساسي: بدء المؤقت ثانوي */
+#spTools .tbig:not(.pause){background:var(--s2)!important;color:var(--t1)!important;border:1px solid var(--hair2,var(--hair))!important;box-shadow:none!important}
+#spTools .tbig.pause{background:var(--brand-soft)!important;color:var(--brand)!important}
+#gHero .gshare{width:auto!important;justify-self:start;align-self:start;padding-inline:18px!important}
+#gHero .ghtx small,#gHero .ghtx p,#gHero .ghtx span{text-wrap:balance}
+/* فتلة: شريط اللون داخل البطاقة بدون ما يلتف حول الزوايا */
+.fpost{position:relative;box-shadow:none!important}
+.fpost::before{content:"";position:absolute;inset-inline-start:-1px;top:18px;bottom:18px;width:3px;border-radius:3px;background:color-mix(in srgb,var(--fc,var(--hair)) 70%,transparent);pointer-events:none}
+@media (min-width:1024px){#v-fatla .fcats{flex-wrap:wrap!important;overflow:visible!important}}
+/* تفاصيل */
+.ycard .ych{margin-inline-start:4px!important}
+#v-more .madeby{justify-content:center;text-align:center;display:flex}
+#v-today .hubt small{color:var(--t2)!important}
+.quests small,.quests .qx{color:var(--t2)}
