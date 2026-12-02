@@ -1,0 +1,4 @@
+/* ===== نظام التصميم النهائي: رمز واحد (النجمة الثمانية/الخاتم) وتخطيط كمبيوتر حقيقي ===== */
+const STAR8=(c='')=>`<svg class="star8 ${c}" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"><rect x="6.2" y="6.2" width="11.6" height="11.6"/><rect x="6.2" y="6.2" width="11.6" height="11.6" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.6"/></g></svg>`;
+/* زر الرئيسية: نفس بنية باقي التبويبات (رمز + اسم)، والرمز هو نجمة زوّادة */
+{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){hb.querySelectorAll('.hbtn,.hlogo,.hicon').forEach(x=>x.remove());const sv=hb.querySelector(':scope>svg');if(sv)sv.outerHTML=STAR8('tabstar');else hb.insertAdjacentHTML('afterbegin',STAR8('tabstar'));const l=hb.querySelector('.tlab');if(l){l.textContent='زوّادة';l.classList.add('brandlab')}hb.setAttribute('aria-label','الرئيسية')}}

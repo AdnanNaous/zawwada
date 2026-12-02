@@ -1,0 +1,21 @@
+/* ===== الطبقة النهائية للتصميم ===== */
+/* --- زر الرئيسية متسق مع الباقي --- */
+@media (max-width:1023.98px){
+  .tabbar>button[data-tab=today] .hbtn,.tabbar>button[data-tab=today] .hlogo,.tabbar>button[data-tab=today] .hicon{display:none!important}
+  .tabbar>button[data-tab=today]>svg.tabstar,.tabbar>button[data-tab=today]>.tlab{display:block!important}
+  .tabbar>button[data-tab=today]::after,.tabbar>button[data-tab=today]::before{content:none!important}
+  .tabbar>button[data-tab=today]>svg.tabstar{width:24px!important;height:24px!important;padding:4px 16px;box-sizing:content-box;border-radius:99px;transition:background .25s var(--rise),transform .5s var(--rise)}
+  .tabbar>button[data-tab=today][aria-selected=true]>svg.tabstar{background:var(--brand-soft);transform:rotate(45deg)}
+  .tabbar>button[data-tab=today] .brandlab{font-weight:800!important;letter-spacing:0}
+}
+@media (max-width:1023.98px){
+  .tabbar>button[data-tab][aria-selected=true],.tabbar>button[data-tab][aria-selected=true] .tlab{color:var(--brand)!important}
+  .tabbar>button[data-tab][aria-selected=true]>svg{stroke:var(--brand)!important;color:var(--brand)!important}
+}
+
+/* --- نظام هندسي واحد: النجمة الثمانية (خاتم) بنفس الهندسة بكل مكان --- */
+:root{--star8:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='6.2' y='6.2' width='11.6' height='11.6'/%3E%3Crect x='6.2' y='6.2' width='11.6' height='11.6' transform='rotate%2845 12 12%29'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3C/g%3E%3C/svg%3E");--star8band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='16' viewBox='0 0 36 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cpath d='M0 8H7M29 8H36'/%3E%3Crect x='12' y='3' width='10' height='10'/%3E%3Crect x='12' y='3' width='10' height='10' transform='rotate%2845 17 8%29'/%3E%3Ccircle cx='17' cy='8' r='1.3'/%3E%3C/g%3E%3C/svg%3E");--star8big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate%2845 100 100%29'/%3E%3Ccircle cx='100' cy='100' r='20'/%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Crect x='70' y='70' width='60' height='60' transform='rotate%2822.5 100 100%29'/%3E%3Crect x='70' y='70' width='60' height='60' transform='rotate%2867.5 100 100%29'/%3E%3C/g%3E%3C/svg%3E")}
+.glass.card>h3::before,.sttl::before,.feed .fhd h2::before,#v-fatla .fhd h2::before,.yqh::before,.aiplan h3::before{-webkit-mask:var(--star8) center/contain no-repeat!important;mask:var(--star8) center/contain no-repeat!important;width:15px!important;height:15px!important;margin-top:-7.5px!important}
+.gband{-webkit-mask:var(--star8band) center/36px 16px repeat-x!important;mask:var(--star8band) center/36px 16px repeat-x!important;height:16px!important;opacity:.45!important}
+.ycard::after,.mhero::after{-webkit-mask:var(--star8big) center/contain no-repeat!important;mask:var(--star8big) center/contain no-repeat!important}
+#v-today .glass.hero .hrose{display:none!important}

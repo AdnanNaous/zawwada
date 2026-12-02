@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yA6uciwfBy/0bH+fdEKK4jFtStRikNfQ8kxcvMTt1uA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OUun3pcRYVQC7q0GgsO5MkCUEXk3By2fzMSUD4V9I5g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3454,6 +3454,27 @@ html.fx-lite #v-today .glass.hero .hrose{animation:none}
 .bhist{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:start}.bhist button{all:unset;display:grid;gap:2px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:var(--s1);border:1px solid var(--hair);cursor:pointer}
 .bhist b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bhist small{color:var(--t3);font-size:12px}
 .bbar[hidden],.btabs[hidden]{display:none!important}
+/* ===== الطبقة النهائية للتصميم ===== */
+/* --- زر الرئيسية متسق مع الباقي --- */
+@media (max-width:1023.98px){
+  .tabbar>button[data-tab=today] .hbtn,.tabbar>button[data-tab=today] .hlogo,.tabbar>button[data-tab=today] .hicon{display:none!important}
+  .tabbar>button[data-tab=today]>svg.tabstar,.tabbar>button[data-tab=today]>.tlab{display:block!important}
+  .tabbar>button[data-tab=today]::after,.tabbar>button[data-tab=today]::before{content:none!important}
+  .tabbar>button[data-tab=today]>svg.tabstar{width:24px!important;height:24px!important;padding:4px 16px;box-sizing:content-box;border-radius:99px;transition:background .25s var(--rise),transform .5s var(--rise)}
+  .tabbar>button[data-tab=today][aria-selected=true]>svg.tabstar{background:var(--brand-soft);transform:rotate(45deg)}
+  .tabbar>button[data-tab=today] .brandlab{font-weight:800!important;letter-spacing:0}
+}
+@media (max-width:1023.98px){
+  .tabbar>button[data-tab][aria-selected=true],.tabbar>button[data-tab][aria-selected=true] .tlab{color:var(--brand)!important}
+  .tabbar>button[data-tab][aria-selected=true]>svg{stroke:var(--brand)!important;color:var(--brand)!important}
+}
+
+/* --- نظام هندسي واحد: النجمة الثمانية (خاتم) بنفس الهندسة بكل مكان --- */
+:root{--star8:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='6.2' y='6.2' width='11.6' height='11.6'/%3E%3Crect x='6.2' y='6.2' width='11.6' height='11.6' transform='rotate%2845 12 12%29'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3C/g%3E%3C/svg%3E");--star8band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='16' viewBox='0 0 36 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cpath d='M0 8H7M29 8H36'/%3E%3Crect x='12' y='3' width='10' height='10'/%3E%3Crect x='12' y='3' width='10' height='10' transform='rotate%2845 17 8%29'/%3E%3Ccircle cx='17' cy='8' r='1.3'/%3E%3C/g%3E%3C/svg%3E");--star8big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate%2845 100 100%29'/%3E%3Ccircle cx='100' cy='100' r='20'/%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Crect x='70' y='70' width='60' height='60' transform='rotate%2822.5 100 100%29'/%3E%3Crect x='70' y='70' width='60' height='60' transform='rotate%2867.5 100 100%29'/%3E%3C/g%3E%3C/svg%3E")}
+.glass.card>h3::before,.sttl::before,.feed .fhd h2::before,#v-fatla .fhd h2::before,.yqh::before,.aiplan h3::before{-webkit-mask:var(--star8) center/contain no-repeat!important;mask:var(--star8) center/contain no-repeat!important;width:15px!important;height:15px!important;margin-top:-7.5px!important}
+.gband{-webkit-mask:var(--star8band) center/36px 16px repeat-x!important;mask:var(--star8band) center/36px 16px repeat-x!important;height:16px!important;opacity:.45!important}
+.ycard::after,.mhero::after{-webkit-mask:var(--star8big) center/contain no-repeat!important;mask:var(--star8big) center/contain no-repeat!important}
+#v-today .glass.hero .hrose{display:none!important}
 </style>
 </head>
 <body>
@@ -7339,8 +7360,8 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
       const gr=x.createLinearGradient(mx,my,mx+boxW,my+boxH);gr.addColorStop(0,acc);gr.addColorStop(1,dark?'rgba(0,0,0,0)':'rgba(255,255,255,0)');
       x.save();x.beginPath();own.forEach(g=>{g.pts.forEach(([lo,la],i)=>{const[p,q]=P(lo,la);i?x.lineTo(p,q):x.moveTo(p,q)});x.closePath()});x.clip();
       x.globalAlpha=dark?.30:.22;x.fillStyle=gr;x.fillRect(0,0,W,H);
-      const pc=document.createElement('canvas'),ps=22;pc.width=pc.height=ps*2;const px=pc.getContext('2d');px.strokeStyle=acc;px.lineWidth=1.1;px.scale(2,2);
-      const st=(cx,cy,R)=>{px.beginPath();for(let k=0;k<8;k++){const an=k*Math.PI/4;const a1=an,a2=an+Math.PI/4;px.moveTo(cx+Math.cos(a1)*R,cy+Math.sin(a1)*R);px.lineTo(cx+Math.cos(a2+Math.PI/8)*R*.55,cy+Math.sin(a2+Math.PI/8)*R*.55)}px.stroke();px.strokeRect(cx-R*.42,cy-R*.42,R*.84,R*.84);px.save();px.translate(cx,cy);px.rotate(Math.PI/4);px.strokeRect(-R*.42,-R*.42,R*.84,R*.84);px.restore()};
+      const pc=document.createElement('canvas'),ps=26;pc.width=pc.height=ps*2;const px=pc.getContext('2d');px.strokeStyle=acc;px.lineWidth=.9;px.scale(2,2);
+      const st=(cx,cy,R)=>{const q=R*.72;px.strokeRect(cx-q,cy-q,2*q,2*q);px.save();px.translate(cx,cy);px.rotate(Math.PI/4);px.strokeRect(-q,-q,2*q,2*q);px.restore();px.beginPath();px.arc(cx,cy,R*.2,0,7);px.stroke();px.beginPath();px.moveTo(cx,cy-R*1.02);px.lineTo(cx,0);px.moveTo(cx,cy+R*1.02);px.lineTo(cx,ps);px.moveTo(cx-R*1.02,cy);px.lineTo(0,cy);px.moveTo(cx+R*1.02,cy);px.lineTo(ps,cy);px.stroke()};
       st(ps/2,ps/2,ps*.46);x.globalAlpha=dark?.22:.18;x.fillStyle=x.createPattern(pc,'repeat');x.fillRect(0,0,W,H);
       /* لمعة قطرية */
       const gl=x.createLinearGradient(mx,my,mx+boxW*.6,my+boxH*.6);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.45,dark?'rgba(255,255,255,.16)':'rgba(255,255,255,.5)');gl.addColorStop(.55,'rgba(255,255,255,0)');x.globalAlpha=1;x.fillStyle=gl;x.fillRect(0,0,W,H);x.restore();
@@ -8319,6 +8340,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[d
 function homeBands(){const v=$('#v-today');if(!v)return;const hub=v.querySelector('.hubm');if(hub&&!hub.previousElementSibling?.classList?.contains('gband')){const d=document.createElement('div');d.className='gband';d.setAttribute('aria-hidden','true');hub.before(d)}}
 {const rt=renderToday;renderToday=function(){rt();try{heroRose();homeBands()}catch(_){}}}
 setTimeout(()=>{try{heroRose();homeBands()}catch(_){}},500);
+
+/* ===== نظام التصميم النهائي: رمز واحد (النجمة الثمانية/الخاتم) وتخطيط كمبيوتر حقيقي ===== */
+const STAR8=(c='')=>`<svg class="star8 ${c}" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"><rect x="6.2" y="6.2" width="11.6" height="11.6"/><rect x="6.2" y="6.2" width="11.6" height="11.6" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.6"/></g></svg>`;
+/* زر الرئيسية: نفس بنية باقي التبويبات (رمز + اسم)، والرمز هو نجمة زوّادة */
+{const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){hb.querySelectorAll('.hbtn,.hlogo,.hicon').forEach(x=>x.remove());const sv=hb.querySelector(':scope>svg');if(sv)sv.outerHTML=STAR8('tabstar');else hb.insertAdjacentHTML('afterbegin',STAR8('tabstar'));const l=hb.querySelector('.tlab');if(l){l.textContent='زوّادة';l.classList.add('brandlab')}hb.setAttribute('aria-label','الرئيسية')}}
 
 }
 </script>
