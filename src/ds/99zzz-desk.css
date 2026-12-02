@@ -141,3 +141,18 @@ html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
 @keyframes zBlink{50%{opacity:0}to{opacity:0}}
 @keyframes zfIn{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#sbar .zlogo.sbl>b{animation:none!important}#sbar .zlogo.sbl>i.zcar{display:none}}
+/* اقتراحات البرامج */
+.psug{margin:10px 0 12px}
+.psug .psh{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--t2);font-size:14px}
+.psug .psh svg{width:17px;height:17px;color:var(--brand)}.psug .psh b{color:var(--t1)}.psug .psh .fmore{margin-inline-start:auto}
+.psug .psl{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.psug .psc{flex:0 0 150px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:18px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font:inherit;text-align:start;cursor:pointer;
+  box-shadow:inset 0 1px 0 var(--edge,transparent),0 10px 22px -16px rgba(0,0,0,.6);transition:transform .4s var(--spring,ease)}
+.psug .psc:hover{transform:translateY(-3px)}
+.psug .psi{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--c-sport,var(--brand)) 18%,var(--s2));color:var(--c-sport,var(--brand));margin-bottom:4px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.25),0 4px 10px -5px rgba(0,0,0,.5)}
+.psug .psi svg{width:20px;height:20px}
+.psug .psc b{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.psug .psc small{font-size:12px;color:var(--t3)}
+@media (min-width:1024px){.psug .psl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.psug .psc{flex:auto}}
+.psug .psh .fmore{border-radius:99px!important;padding:4px 12px!important;background:var(--s2)!important;border:0!important;color:var(--t2)!important;font-size:12px!important}

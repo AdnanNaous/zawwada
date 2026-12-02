@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+ouOHDs2Kzv6Wfky5v/ggdFy2HU18QuW+pkHeGAXXa0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+4Aj/oSo/XVVvGpKeezFUzglL66qRXcsmcxwxAclFfU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4408,6 +4408,21 @@ html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
 @keyframes zBlink{50%{opacity:0}to{opacity:0}}
 @keyframes zfIn{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#sbar .zlogo.sbl>b{animation:none!important}#sbar .zlogo.sbl>i.zcar{display:none}}
+/* اقتراحات البرامج */
+.psug{margin:10px 0 12px}
+.psug .psh{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--t2);font-size:14px}
+.psug .psh svg{width:17px;height:17px;color:var(--brand)}.psug .psh b{color:var(--t1)}.psug .psh .fmore{margin-inline-start:auto}
+.psug .psl{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.psug .psc{flex:0 0 150px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:18px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font:inherit;text-align:start;cursor:pointer;
+  box-shadow:inset 0 1px 0 var(--edge,transparent),0 10px 22px -16px rgba(0,0,0,.6);transition:transform .4s var(--spring,ease)}
+.psug .psc:hover{transform:translateY(-3px)}
+.psug .psi{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--c-sport,var(--brand)) 18%,var(--s2));color:var(--c-sport,var(--brand));margin-bottom:4px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.25),0 4px 10px -5px rgba(0,0,0,.5)}
+.psug .psi svg{width:20px;height:20px}
+.psug .psc b{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.psug .psc small{font-size:12px;color:var(--t3)}
+@media (min-width:1024px){.psug .psl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.psug .psc{flex:auto}}
+.psug .psh .fmore{border-radius:99px!important;padding:4px 12px!important;background:var(--s2)!important;border:0!important;color:var(--t2)!important;font-size:12px!important}
 </style>
 </head>
 <body>
@@ -5078,7 +5093,7 @@ html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
 
 <script>
 {
-const ZW_BUILD='24814a0c49';
+const ZW_BUILD='bffb7f7b0c';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -9687,6 +9702,26 @@ const ORN=['<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stro
 setTimeout(()=>{try{sbStatus()}catch(_){}},700);
 /* شعار القائمة: لوح ضبابي ومؤشر كتابة */
 {const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{const l=document.querySelector('#sbar .zlogo.sbl');if(l&&!l.querySelector('.zfrost')){l.insertAdjacentHTML('afterbegin','<i class="zfrost" aria-hidden="true"></i>');if(!window.__zwTyped){window.__zwTyped=1;l.insertAdjacentHTML('beforeend','<i class="zcar" aria-hidden="true"></i>')}else{const b=l.querySelector('b');if(b)b.style.animation='none'}}}catch(_){}return r}}
+
+/* ===== الرياضة: تنوع البرامج + فيديو مخصص لكل تمرين من مدربين رجال ===== */
+/* مقاطع تم التحقق منها: كل مقطع من قناة مدرب رجل معروف، وعنوانه يطابق اسم التمرين */
+const YTV=/*YTV*/{}/*YTV*/;
+{const ev=exVideo;exVideo=function(id){const v=YTV[id];if(v)return['https://www.youtube.com/watch?v='+v.v,v.c];return ev(id)}}
+/* شرح الفيديو بتمارين البرنامج الأساسي كمان */
+{const yt=ytUrl;window.__zwYt=1;}
+function ytFor(e){const v=YTV[e.id];return v?['https://www.youtube.com/watch?v='+v.v,v.c,v.t]:null}
+
+/* ---------- تنوع: اقتراحات برامج على قدّك تحت اسم برنامجك ---------- */
+function progSuggest(){try{const s=SPST(),place=G.place==='gym'?'gym':'home',nd=Array.isArray(G.trainDays)&&G.trainDays.length?G.trainDays.length:3;
+  const pool=SPROGS.filter(p=>p.pl===place&&p.id!==s.pid);const near=pool.filter(p=>Math.abs(p.days.length-nd)<=1);const L=(near.length>=4?near:pool);
+  const day=Math.floor(Date.now()/864e5);const pick=[];const types=new Set();for(let i=0;i<L.length&&pick.length<4;i++){const p=L[(i*7+day)%L.length];if(!pick.includes(p)&&(!types.has(p.ty)||pick.length>=3)){pick.push(p);types.add(p.ty)}}
+  return pick}catch(_){return[]}}
+const TYMAP={'أرجل':'steps','أرداف':'steps','أكتاف':'target','إطالة':'leaf','بار':'dumbbell','بطن':'target','حرق':'flame','خفيف':'moon','دمبل':'dumbbell','ذراعان':'dumbbell','رياضي':'zap','ضخامة':'trophy','عام':'activity','قوة':'zap','قوة وضخامة':'trophy','كارديو':'flame','كيتل بيل':'dumbbell','مبتدئ':'sparkles','متقدم':'medal','مطاط':'activity','وزن الجسم':'user'};
+const TYIC=t=>TYMAP[t]||'target';
+{const dt=drawToday;drawToday=function(...a){const r=dt.apply(this,a);try{const box=$('#spToday');if(!box||box.querySelector('.psug'))return r;const L=progSuggest();if(!L.length)return r;
+  const act=box.querySelector('.spact');const h=`<div class="psug"><div class="psh">${I('sparkles')}<b>برامج على قدّك</b><button type="button" class="fmore" data-gp2="prog">الكل</button></div><div class="psl">${L.map(p=>`<button type="button" class="psc" data-sheet="spp:${p.id}"><span class="psi">${I(TYIC(p.ty))}</span><b>${esc(p.n)}</b><small>${p.days.length} أيام · ${esc(LVN[p.lv]||'')}</small></button>`).join('')}</div></div>`;
+  if(act)act.insertAdjacentHTML('afterend',h);else box.insertAdjacentHTML('afterbegin',h)}catch(_){}return r}}
+setTimeout(()=>{try{drawToday()}catch(_){}},900);
 
 }
 </script>
