@@ -2,12 +2,13 @@
   "name": "zawwada-android",
   "version": "1.0.0",
   "private": true,
-  "description": "زوّادة لأندرويد (Capacitor)",
+  "description": "\u0632\u0648\u0651\u0627\u062f\u0629 \u0644\u0623\u0646\u062f\u0631\u0648\u064a\u062f (Capacitor)",
   "dependencies": {
     "@capacitor/android": "6.2.0",
     "@capacitor/core": "6.2.0",
     "@capacitor/filesystem": "6.0.2",
-    "@capacitor/local-notifications": "6.1.1"
+    "@capacitor/local-notifications": "6.1.1",
+    "@capacitor/browser": "6.0.4"
   },
   "devDependencies": {
     "@capacitor/assets": "3.0.5",

@@ -22,12 +22,21 @@ function createWindow() {
   win = new BrowserWindow({
     width: 1280, height: 840, minWidth: 380, minHeight: 600,
     title: 'زوّادة', backgroundColor: '#2a2927', icon: ICON, autoHideMenuBar: true, show: false,
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, backgroundThrottling: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, backgroundThrottling: false, webviewTag: true }
   });
   win.once('ready-to-show', () => { if (!process.argv.includes('--hidden')) win.show(); });
   win.loadURL('zw://app/index.html');
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:|^mailto:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('zw://')) { e.preventDefault(); if (/^https?:/.test(url)) shell.openExternal(url); } });
+  // المتصفح المدمج: صفحات الويب بمعزل تام عن التطبيق، وكوكيزها محفوظة بجلسة خاصة
+  win.webContents.on('will-attach-webview', (e, prefs, params) => {
+    delete prefs.preload; prefs.nodeIntegration = false; prefs.contextIsolation = true; prefs.sandbox = true;
+    if (!/^https?:/.test(params.src || '')) { e.preventDefault(); return; }
+    params.partition = 'persist:zw-browser';
+  });
+  win.webContents.on('did-attach-webview', (_e, wc) => {
+    wc.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) wc.loadURL(url); return { action: 'deny' }; });
+  });
   win.on('close', e => { if (!quitting) { e.preventDefault(); win.hide(); } });
 }
 
