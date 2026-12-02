@@ -68,3 +68,5 @@ const ORN=['<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stro
   let row=w.querySelector('.sbpr');if(!row){row=document.createElement('div');row.className='sbpr';w.appendChild(row)}
   row.innerHTML=PRK.map(k=>`<span class="${done(k)?'ok':''}${k===nx?' nx':''}" title="${PRN[k]} ${P0[k]!=null?fmt(P0[k]):''}"><i></i><small>${PRN[k]}</small></span>`).join('')}catch(_){}}}
 setTimeout(()=>{try{sbStatus()}catch(_){}},700);
+/* شعار القائمة: لوح ضبابي ومؤشر كتابة */
+{const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{const l=document.querySelector('#sbar .zlogo.sbl');if(l&&!l.querySelector('.zfrost')){l.insertAdjacentHTML('afterbegin','<i class="zfrost" aria-hidden="true"></i>');if(!window.__zwTyped){window.__zwTyped=1;l.insertAdjacentHTML('beforeend','<i class="zcar" aria-hidden="true"></i>')}else{const b=l.querySelector('b');if(b)b.style.animation='none'}}}catch(_){}return r}}

@@ -119,3 +119,25 @@ html:not(.rail-side) #wrail.inside{display:none}
 @keyframes pnx{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 25%,transparent)}}
 html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
 @media (prefers-reduced-motion:reduce){#sbar .sbst .sbo,#sbar .sbpr .nx i{animation:none}}
+/* شعار القائمة: بدون زخرفة، بارز بظلال وضبابية حوله، وكتابة متحركة */
+@media (min-width:1024px){
+  html body #sbar .zlogo.sbl{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--t1)!important;position:relative;padding:4px 10px 6px;isolation:isolate}
+  html body #sbar .zlogo.sbl::before,html body #sbar .zlogo.sbl::after{display:none!important}
+  html body #sbar .zlogo.sbl>b{position:relative;font:800 30px/1.15 var(--font)!important;color:var(--t1)!important;-webkit-text-fill-color:currentColor!important;background:none!important;padding:0!important;
+    text-shadow:0 1px 0 rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.28),0 3px 0 rgba(0,0,0,.2),0 8px 14px rgba(0,0,0,.45);
+    clip-path:inset(-20% -10% -40% -10%);animation:zwType 1.5s steps(14,end) .25s both}
+  html:not(.dark) body #sbar .zlogo.sbl>b{color:#2d2015!important;text-shadow:0 1px 0 #fff,0 2px 0 rgba(120,90,50,.25),0 3px 0 rgba(120,90,50,.18),0 8px 14px rgba(80,55,20,.25)}
+  /* ضبابية حول الاسم (مو توهج): لوح زجاجي ناعم خلفه */
+  html body #sbar .zlogo.sbl>i.zfrost{position:absolute;inset:-2px -6px;z-index:-1;border-radius:16px;background:color-mix(in srgb,var(--s2) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 0 var(--edge,transparent),0 10px 22px -12px rgba(0,0,0,.55);opacity:0;animation:zfIn .6s ease .1s both}
+  html:not(.dark) body #sbar .zlogo.sbl>i.zfrost{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 22px -14px rgba(80,55,20,.35)}
+  /* مؤشر الكتابة */
+  html body #sbar .zlogo.sbl>i.zcar{position:absolute;top:18%;bottom:20%;width:2px;border-radius:2px;background:var(--brand);right:8px;animation:zCar 1.5s steps(14,end) .25s both,zBlink .9s step-end 1.75s 3 forwards}
+  html.sb-mini body #sbar .zlogo.sbl>b{font-size:17px!important}
+  html.sb-mini body #sbar .zlogo.sbl>i.zcar{display:none}
+}
+@keyframes zwType{from{clip-path:inset(-20% -10% -40% 100%)}to{clip-path:inset(-20% -10% -40% -10%)}}
+@keyframes zCar{from{right:8px}to{right:calc(100% - 10px)}}
+@keyframes zBlink{50%{opacity:0}to{opacity:0}}
+@keyframes zfIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#sbar .zlogo.sbl>b{animation:none!important}#sbar .zlogo.sbl>i.zcar{display:none}}
