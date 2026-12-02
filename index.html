@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k807voHYFIB3dNsCMkWWin7j3ZiJzomuyrGqnIT3PMs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-D2hdtgpxCImCYZE02viaTrvd3RW8P+2I2rXod9w8K+M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3827,6 +3827,28 @@ html:not(.dark){--glassA:90%;--glassBlur:26px}
 html.dark{--glassA:80%}
 html:not(.dark) .tabind{background:color-mix(in srgb,var(--brand) 16%,var(--bg1,#fff))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(60,40,10,.12)}
 html.dark .tabind{background:color-mix(in srgb,var(--brand) 20%,transparent)!important}
+/* ===== إصلاح: الأغلفة الشفافة ما تاخد حافة وظل (كانت تبين كإطار يقصّ البلاطات) ===== */
+html body .glass.card:has(>#hub),html body .glass.card.menu5,html body .mgw:not(.menu5 .mgw){box-shadow:none!important;overflow:visible!important}
+@media (min-width:1024px){html body #v-more .menu5 .mgw{box-shadow:inset 0 1px 0 var(--edge),var(--card-sh,0 1px 2px rgba(0,0,0,.08))!important}}
+/* البلاطات نفسها: انبثاق واضح */
+#hub .hubt{box-shadow:inset 0 1px 0 var(--edge),0 1px 2px rgba(0,0,0,.06),0 10px 24px -16px rgba(0,0,0,.35)!important}
+html.dark #hub .hubt{box-shadow:inset 0 1px 0 var(--edge),0 12px 28px -18px rgba(0,0,0,.7)!important}
+@media (hover:hover){#hub .hubt:hover{transform:translateY(-3px)!important;box-shadow:inset 0 1px 0 var(--edge2),0 18px 36px -16px rgba(0,0,0,.4)!important}}
+/* الاختصارات بالكمبيوتر بلوحة خاصة فيها */
+@media (min-width:1024px){html #v-today #hub .hubs{margin-top:14px!important;padding:8px!important;border:0!important;border-radius:20px;background:var(--s1);box-shadow:inset 0 1px 0 var(--edge)}}
+
+/* ===== التمرير الأفقي بالكمبيوتر ===== */
+@media (min-width:1024px){
+  html body .fcats,html body #fCuis,html body .chips{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask:none!important;mask:none!important}
+}
+.hsc{cursor:grab;scrollbar-width:thin;scrollbar-color:transparent transparent;scroll-behavior:smooth}
+.hsc:hover{scrollbar-color:color-mix(in srgb,var(--t3) 60%,transparent) transparent}
+.hsc.hsc-drag{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.hsc.hsc-drag *{pointer-events:none}
+.hsc-btn{position:absolute;z-index:4;width:34px;height:34px;margin-top:-17px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--hair);background:color-mix(in srgb,var(--bg1,var(--bg)) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--t1);cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.35);opacity:0;transform:scale(.85);transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
+.hsc-btn.on{opacity:1;transform:none;pointer-events:auto}
+.hsc-btn svg{width:16px;height:16px}
+.hsc-btn.nx svg{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -8803,6 +8825,30 @@ const mo2=new MutationObserver(()=>{clearTimeout(armRv._t);armRv._t=setTimeout(a
 addEventListener('scroll',()=>{clearTimeout(armRv._s);armRv._s=setTimeout(armRv,120)},{passive:true});setTimeout(armRv,700);
 /* نبضة عند التعليم */
 document.addEventListener('click',e=>{const c=e.target.closest('.ck,.hubt');if(c&&fxOn()){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),520)}});}
+/* ===== التمرير الأفقي بالفأرة: سحب، عجلة، وأسهم (للأجهزة بدون لمس) ===== */
+{const FINE=matchMedia('(hover:hover) and (pointer:fine)');const SET=new Set();
+function scan(){if(!FINE.matches)return;document.querySelectorAll('main *,.sheet *').forEach(e=>{if(SET.has(e)||e.closest('.CodeMirror,textarea'))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<80)return;if(e.matches('#sbar,#sbar *,canvas'))return;enh(e)})}
+function enh(el){SET.add(el);el.classList.add('hsc');const par=el.parentElement;if(getComputedStyle(par).position==='static')par.style.position='relative';
+  const mk=cls=>{const b=document.createElement('button');b.type='button';b.className='hsc-btn '+cls;b.setAttribute('aria-label',cls==='nx'?'التالي':'السابق');b.innerHTML=I('chev');b.tabIndex=-1;par.appendChild(b);return b};
+  const pv=mk('pv'),nx=mk('nx');const rtl=getComputedStyle(el).direction==='rtl';
+  const pos=()=>{if(!el.isConnected){pv.remove();nx.remove();SET.delete(el);return}const max=el.scrollWidth-el.clientWidth;if(max<=4||!el.offsetWidth){pv.classList.remove('on');nx.classList.remove('on');return}
+    const s=Math.abs(el.scrollLeft);const top=el.offsetTop+el.offsetHeight/2,l=el.offsetLeft,r=l+el.offsetWidth;
+    /* RTL: البداية يمين، "التالي" يسار */
+    const startX=rtl?r-30:l-4,endX=rtl?l-4:r-30;pv.style.top=nx.style.top=top+'px';pv.style.left=startX+'px';nx.style.left=endX+'px';
+    pv.classList.toggle('on',s>6);nx.classList.toggle('on',s<max-6)};
+  const step=d=>{const k=el.clientWidth*.75*d*(rtl?-1:1);el.scrollBy({left:k,behavior:'smooth'})};
+  pv.addEventListener('click',e=>{e.stopPropagation();step(-1)});nx.addEventListener('click',e=>{e.stopPropagation();step(1)});
+  el.addEventListener('scroll',()=>requestAnimationFrame(pos),{passive:true});new ResizeObserver(()=>pos()).observe(el);pos();
+  /* العجلة: عمودي يتحول لأفقي فقط إذا في مجال للتمرير بهالاتجاه */
+  el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.ctrlKey)return;const max=el.scrollWidth-el.clientWidth,s=Math.abs(el.scrollLeft),d=e.deltaY*(rtl?-1:1);
+    if((d>0&&s<max-1&&!rtl)||(d<0&&s>1&&!rtl)||(rtl&&((e.deltaY>0&&s<max-1)||(e.deltaY<0&&s>1)))){e.preventDefault();el.style.scrollBehavior='auto';el.scrollLeft+=d;el.style.scrollBehavior=''}},{passive:false});
+  /* السحب بالفأرة */
+  let x0=0,s0=0,down=false,moved=false;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;el.classList.add('hsc-drag')}if(moved){el.scrollLeft=s0-dx}});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){el.classList.remove('hsc-drag');const stop=ev=>{ev.stopPropagation();ev.preventDefault()};el.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>el.removeEventListener('click',stop,{capture:true}),50)}})}
+const mo=new MutationObserver(()=>{clearTimeout(scan._t);scan._t=setTimeout(scan,150)});mo.observe(document.body,{subtree:true,childList:true});
+addEventListener('resize',()=>{clearTimeout(scan._r);scan._r=setTimeout(scan,200)});setTimeout(scan,800);}
 
 }
 </script>

@@ -99,3 +99,27 @@ const mo2=new MutationObserver(()=>{clearTimeout(armRv._t);armRv._t=setTimeout(a
 addEventListener('scroll',()=>{clearTimeout(armRv._s);armRv._s=setTimeout(armRv,120)},{passive:true});setTimeout(armRv,700);
 /* نبضة عند التعليم */
 document.addEventListener('click',e=>{const c=e.target.closest('.ck,.hubt');if(c&&fxOn()){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),520)}});}
+/* ===== التمرير الأفقي بالفأرة: سحب، عجلة، وأسهم (للأجهزة بدون لمس) ===== */
+{const FINE=matchMedia('(hover:hover) and (pointer:fine)');const SET=new Set();
+function scan(){if(!FINE.matches)return;document.querySelectorAll('main *,.sheet *').forEach(e=>{if(SET.has(e)||e.closest('.CodeMirror,textarea'))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<80)return;if(e.matches('#sbar,#sbar *,canvas'))return;enh(e)})}
+function enh(el){SET.add(el);el.classList.add('hsc');const par=el.parentElement;if(getComputedStyle(par).position==='static')par.style.position='relative';
+  const mk=cls=>{const b=document.createElement('button');b.type='button';b.className='hsc-btn '+cls;b.setAttribute('aria-label',cls==='nx'?'التالي':'السابق');b.innerHTML=I('chev');b.tabIndex=-1;par.appendChild(b);return b};
+  const pv=mk('pv'),nx=mk('nx');const rtl=getComputedStyle(el).direction==='rtl';
+  const pos=()=>{if(!el.isConnected){pv.remove();nx.remove();SET.delete(el);return}const max=el.scrollWidth-el.clientWidth;if(max<=4||!el.offsetWidth){pv.classList.remove('on');nx.classList.remove('on');return}
+    const s=Math.abs(el.scrollLeft);const top=el.offsetTop+el.offsetHeight/2,l=el.offsetLeft,r=l+el.offsetWidth;
+    /* RTL: البداية يمين، "التالي" يسار */
+    const startX=rtl?r-30:l-4,endX=rtl?l-4:r-30;pv.style.top=nx.style.top=top+'px';pv.style.left=startX+'px';nx.style.left=endX+'px';
+    pv.classList.toggle('on',s>6);nx.classList.toggle('on',s<max-6)};
+  const step=d=>{const k=el.clientWidth*.75*d*(rtl?-1:1);el.scrollBy({left:k,behavior:'smooth'})};
+  pv.addEventListener('click',e=>{e.stopPropagation();step(-1)});nx.addEventListener('click',e=>{e.stopPropagation();step(1)});
+  el.addEventListener('scroll',()=>requestAnimationFrame(pos),{passive:true});new ResizeObserver(()=>pos()).observe(el);pos();
+  /* العجلة: عمودي يتحول لأفقي فقط إذا في مجال للتمرير بهالاتجاه */
+  el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.ctrlKey)return;const max=el.scrollWidth-el.clientWidth,s=Math.abs(el.scrollLeft),d=e.deltaY*(rtl?-1:1);
+    if((d>0&&s<max-1&&!rtl)||(d<0&&s>1&&!rtl)||(rtl&&((e.deltaY>0&&s<max-1)||(e.deltaY<0&&s>1)))){e.preventDefault();el.style.scrollBehavior='auto';el.scrollLeft+=d;el.style.scrollBehavior=''}},{passive:false});
+  /* السحب بالفأرة */
+  let x0=0,s0=0,down=false,moved=false;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;el.classList.add('hsc-drag')}if(moved){el.scrollLeft=s0-dx}});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){el.classList.remove('hsc-drag');const stop=ev=>{ev.stopPropagation();ev.preventDefault()};el.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>el.removeEventListener('click',stop,{capture:true}),50)}})}
+const mo=new MutationObserver(()=>{clearTimeout(scan._t);scan._t=setTimeout(scan,150)});mo.observe(document.body,{subtree:true,childList:true});
+addEventListener('resize',()=>{clearTimeout(scan._r);scan._r=setTimeout(scan,200)});setTimeout(scan,800);}

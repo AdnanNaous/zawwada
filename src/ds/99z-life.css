@@ -75,3 +75,25 @@ html:not(.dark){--glassA:90%;--glassBlur:26px}
 html.dark{--glassA:80%}
 html:not(.dark) .tabind{background:color-mix(in srgb,var(--brand) 16%,var(--bg1,#fff))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(60,40,10,.12)}
 html.dark .tabind{background:color-mix(in srgb,var(--brand) 20%,transparent)!important}
+/* ===== إصلاح: الأغلفة الشفافة ما تاخد حافة وظل (كانت تبين كإطار يقصّ البلاطات) ===== */
+html body .glass.card:has(>#hub),html body .glass.card.menu5,html body .mgw:not(.menu5 .mgw){box-shadow:none!important;overflow:visible!important}
+@media (min-width:1024px){html body #v-more .menu5 .mgw{box-shadow:inset 0 1px 0 var(--edge),var(--card-sh,0 1px 2px rgba(0,0,0,.08))!important}}
+/* البلاطات نفسها: انبثاق واضح */
+#hub .hubt{box-shadow:inset 0 1px 0 var(--edge),0 1px 2px rgba(0,0,0,.06),0 10px 24px -16px rgba(0,0,0,.35)!important}
+html.dark #hub .hubt{box-shadow:inset 0 1px 0 var(--edge),0 12px 28px -18px rgba(0,0,0,.7)!important}
+@media (hover:hover){#hub .hubt:hover{transform:translateY(-3px)!important;box-shadow:inset 0 1px 0 var(--edge2),0 18px 36px -16px rgba(0,0,0,.4)!important}}
+/* الاختصارات بالكمبيوتر بلوحة خاصة فيها */
+@media (min-width:1024px){html #v-today #hub .hubs{margin-top:14px!important;padding:8px!important;border:0!important;border-radius:20px;background:var(--s1);box-shadow:inset 0 1px 0 var(--edge)}}
+
+/* ===== التمرير الأفقي بالكمبيوتر ===== */
+@media (min-width:1024px){
+  html body .fcats,html body #fCuis,html body .chips{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask:none!important;mask:none!important}
+}
+.hsc{cursor:grab;scrollbar-width:thin;scrollbar-color:transparent transparent;scroll-behavior:smooth}
+.hsc:hover{scrollbar-color:color-mix(in srgb,var(--t3) 60%,transparent) transparent}
+.hsc.hsc-drag{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.hsc.hsc-drag *{pointer-events:none}
+.hsc-btn{position:absolute;z-index:4;width:34px;height:34px;margin-top:-17px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--hair);background:color-mix(in srgb,var(--bg1,var(--bg)) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--t1);cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.35);opacity:0;transform:scale(.85);transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
+.hsc-btn.on{opacity:1;transform:none;pointer-events:auto}
+.hsc-btn svg{width:16px;height:16px}
+.hsc-btn.nx svg{transform:scaleX(-1)}
