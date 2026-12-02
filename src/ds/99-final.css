@@ -238,3 +238,8 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
 @media (min-width:1024px) and (max-width:1399.98px){html #v-today #hub .hubs{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 #pwt{width:150px!important;text-align:center}
 #bQ:placeholder-shown,#bUrl:placeholder-shown{direction:rtl}
+/* التابلت والفولد: الشريط السفلي بعرض مريح بالنص بدل ما يتمدد على كامل الشاشة */
+@media (min-width:700px) and (max-width:1023.98px){
+  html body .tabbar{left:50%!important;right:auto!important;width:min(620px,calc(100% - 32px))!important;translate:-50% 0;border-radius:24px 24px 0 0!important}
+  html body .view.on>.subnav,html body .view.on>.gpanes,html body .view.on>.hpanes{left:50%!important;right:auto!important;width:min(620px,calc(100% - 32px))!important;translate:-50% 0}
+}
