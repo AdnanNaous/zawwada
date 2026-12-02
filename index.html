@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-p3eYNv+0wcQGYyz5cE2de46RX936kyyh8BxkOv4uqNk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2msrLvRhSb0m6fwfzkEbnDDO6XLM62SODEUnH1ydOkk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4210,6 +4210,95 @@ html:not(.dark) .hi3d .w3{color:#3a2814;
 @media (max-width:1023.98px){
   html #v-today.on[data-hp=ov]>:not(#greet),html #v-today.on[data-hp=ov]>#greet>*{align-self:stretch!important;width:auto!important;max-width:none!important;margin-inline:0!important}
 }
+/* ===== الكمبيوتر كنظام ===== */
+#wrail{display:none}
+@media (min-width:1280px){
+  html.rail-on main.wrap{display:grid!important;grid-template-columns:300px minmax(0,1fr);column-gap:28px;align-items:start}
+  html.rail-on main.wrap>.view{grid-column:2;grid-row:1;min-width:0;max-width:none!important}
+  html.rail-on #wrail{display:flex;flex-direction:column;gap:14px;grid-column:1;grid-row:1;position:sticky;top:24px;animation:railIn2 .6s var(--spring,ease) both}
+}
+@keyframes railIn2{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
+#wrail .wg{position:relative;padding:14px 16px;border-radius:20px;background:var(--s1);border:1px solid var(--hair);box-shadow:inset 0 1px 0 var(--edge,transparent),0 10px 28px -18px rgba(0,0,0,.5);overflow:hidden;transition:transform .35s var(--spring,ease),box-shadow .35s}
+#wrail .wg:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--edge2,var(--edge)),0 18px 36px -18px rgba(0,0,0,.55)}
+#wrail .wg>*{animation:enter .5s var(--out,ease) both}
+#wrail header{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--t2);font-size:13px}
+#wrail header b{color:var(--t1);font-size:14px}
+#wrail header>svg{width:17px;height:17px;color:var(--brand)}
+#wrail .wbig{margin-inline-start:auto;font:800 20px/1 var(--font);color:var(--brand);font-variant-numeric:tabular-nums}
+/* الصلاة */
+#wrail .wpr ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#wrail .wpr li{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;color:var(--t2);font-size:14px}
+#wrail .wpr li i{width:10px;height:10px;border-radius:50%;border:2px solid var(--t3)}
+#wrail .wpr li.ok i{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+#wrail .wpr li.nx{background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--t1);font-weight:700}
+#wrail .wpr li.nx i{border-color:var(--brand)}
+#wrail .wpr time{font-variant-numeric:tabular-nums;font-size:13px}
+/* يومك */
+#wrail .wday{display:flex;align-items:center;gap:16px}
+#wrail .wring{--p:0;width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--s3) 0);position:relative;box-shadow:0 6px 18px -8px color-mix(in srgb,var(--brand) 60%,transparent)}
+#wrail .wring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--s1)}
+#wrail .wring b{position:relative;font:800 17px var(--font)}
+#wrail .wst{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+#wrail .wst span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:var(--s2);box-shadow:inset 0 1px 0 var(--edge,transparent)}
+#wrail .wst svg{width:18px;height:18px;color:var(--brand)}
+#wrail .wst b{font:800 17px var(--font)}#wrail .wst small{font-size:11px;color:var(--t3)}
+/* المثبّت: أيقونات أولاً */
+#wrail .wpgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#wrail .wpin{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border:0;background:none;color:var(--t2);font:inherit;cursor:pointer;min-width:0}
+#wrail .wpin .wpi{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:var(--s2);color:var(--t1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.25),0 6px 14px -6px rgba(0,0,0,.5);transition:transform .4s var(--spring,ease),box-shadow .3s,background .2s}
+html:not(.dark) #wrail .wpin .wpi{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,40,10,.08),0 6px 14px -7px rgba(60,40,10,.35)}
+#wrail .wpin .wpi svg{width:21px;height:21px}
+#wrail .wpin:hover .wpi{transform:translateY(-3px) scale(1.05);background:color-mix(in srgb,var(--brand) 16%,var(--s2));color:var(--brand)}
+#wrail .wpin small{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wrail .wpin.add .wpi{background:transparent;border:1.5px dashed var(--hair2,var(--hair));box-shadow:none;color:var(--t3)}
+/* ملاحظة سريعة */
+#wrail .wnote textarea{width:100%;resize:vertical;min-height:84px;border:1px solid var(--hair);border-radius:14px;background:var(--s2);color:var(--t1);font:inherit;font-size:14px;line-height:1.7;padding:10px 12px;box-shadow:inset 0 2px 6px rgba(0,0,0,.12)}
+#wrail .wnote textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+#wrail .wsv{margin-inline-start:auto;font-size:12px;color:var(--brand);opacity:0;transition:opacity .3s}#wrail .wsv.on{opacity:1}
+/* الحفظ */
+#wrail .wsave{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;font-size:13px;color:var(--t2)}
+#wrail .wsave b{color:var(--t1)}#wrail .wsave small{width:100%;font-size:12px;color:var(--t3);padding-inline-start:18px}
+#wrail .wdot{width:8px;height:8px;border-radius:50%;background:#5bbf7a;box-shadow:0 0 0 3px rgba(91,191,122,.2);animation:wdot 2.4s ease-in-out infinite}
+@keyframes wdot{50%{box-shadow:0 0 0 6px rgba(91,191,122,0)}}
+html.fx-off #wrail *,html.fx-off #wrail{animation:none!important}
+
+/* زر التثبيت جنب العنوان */
+.pgpin{display:none}
+@media (min-width:1024px){
+  html .view.on>.pgt{display:flex!important;align-items:center;gap:10px}
+  .pgpin{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;border:1px solid var(--hair);background:var(--s1);color:var(--t3);cursor:pointer;transition:transform .4s var(--spring,ease),color .2s,background .2s;box-shadow:inset 0 1px 0 var(--edge,transparent)}
+  .pgpin svg{width:17px;height:17px}
+  .pgpin:hover{color:var(--brand);transform:translateY(-2px)}
+  .pgpin.on{color:var(--brand);background:var(--brand-soft);transform:rotate(-20deg)}
+}
+
+/* أسفل القائمة الجانبية: أيقونات بارزة بدل كلام */
+@media (min-width:1024px){
+  html body #sbar .sbfoot.icons{display:flex!important;flex-direction:row!important;justify-content:center;gap:10px;padding-top:12px}
+  html body #sbar .sbfoot.icons>button{width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;justify-content:center!important;border-radius:14px!important;background:var(--s2)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.25),0 6px 14px -8px rgba(0,0,0,.5)!important;transition:transform .4s var(--spring,ease),color .2s!important}
+  html:not(.dark) body #sbar .sbfoot.icons>button{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,40,10,.08),0 6px 14px -8px rgba(60,40,10,.3)!important}
+  html body #sbar .sbfoot.icons>button>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  html body #sbar .sbfoot.icons>button:hover{transform:translateY(-2px);color:var(--brand)!important}
+  html body #sbar .sbfoot.icons>button svg{width:19px;height:19px;margin:0!important}
+}
+
+/* تأثيرات الكمبيوتر: توهج يتبع الماوس على البطاقات والصفوف */
+@media (hover:hover) and (min-width:1024px){
+  :is(.glass.card,.lgrp,.mgw,.hubt,.ycard,.spcard,.quests,.pnear){--mx:50%;--my:50%}
+  :is(.glass.card,.lgrp,.mgw,.ycard,.spcard,.quests):hover{background-image:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--brand) 7%,transparent),transparent 60%)!important}
+  .lrow{transition:background .2s,transform .35s var(--spring,ease)!important}
+  .lrow:hover{background:color-mix(in srgb,var(--brand) 6%,transparent)!important}
+  .lrow:hover .lic{transform:scale(1.08) rotate(-4deg)}
+  .lic,#hub .hi{transition:transform .45s var(--spring,ease)}
+  #sbar .sbi:hover svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand) 55%,transparent))}
+}
+@media (min-width:1280px){
+  html.rail-side #wrail.inside{display:flex;flex-direction:column;gap:14px;position:static;animation:railIn2 .6s var(--spring,ease) both}
+  html.rail-side #wrail.inside .wpr{display:none}
+}
+html:not(.rail-side) #wrail.inside{display:none}
 </style>
 </head>
 <body>
@@ -4880,7 +4969,7 @@ html:not(.dark) .hi3d .w3{color:#3a2814;
 
 <script>
 {
-const ZW_BUILD='cf09ee645c';
+const ZW_BUILD='209e5866a7';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -9404,6 +9493,60 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout
 function updCheck(){try{if(!NAT||typeof ZW_BUILD==='undefined')return;fetch(ZW_WEB+'version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===ZW_BUILD||document.querySelector('#updbar'))return;
   const b=document.createElement('button');b.type='button';b.id='updbar';b.innerHTML=`${I('download')}<span><b>نسخة أحدث من زوّادة جاهزة</b><small>اضغط وحمّلها، بياناتك بتضل</small></span>`;b.addEventListener('click',()=>{b.remove();openSheet('apps')});document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'))}).catch(()=>{})}catch(_){}}
 setTimeout(updCheck,4000);setInterval(updCheck,6*3600e3);
+
+/* ===== الكمبيوتر كنظام: لوحة جانبية حيّة، تثبيت، وقائمة بأيقونات ===== */
+const DESKQ2=matchMedia('(min-width:1280px)');
+const PRN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'},PRK=['fajr','dhuhr','asr','maghrib','isha'];
+/* آخر حفظ: نلتقط كل حفظ للإعدادات ولليوم */
+let LASTSAVE=Date.now();
+{const s0=saveG;saveG=function(...a){LASTSAVE=Date.now();return s0.apply(this,a)}}
+{const s1=save;save=function(...a){LASTSAVE=Date.now();return s1.apply(this,a)}}
+const agoTxt=t=>{const s=Math.round((Date.now()-t)/1000);return s<10?'الآن':s<60?'قبل '+s+' ثانية':s<3600?'قبل '+Math.round(s/60)+' د':'قبل '+Math.round(s/3600)+' س'};
+
+/* ---------- عناصر قابلة للتثبيت ---------- */
+const PINV=v=>{const k=(typeof SBALL!=='undefined'&&SBALL[v])?v:({gym:'health',food:'health',notes:'notes',hisn:'hisn'})[v]||v;const s=(typeof SBALL!=='undefined'&&SBALL[k])||null;return s?{k:'v:'+v,t:(typeof PGT!=='undefined'&&PGT[v])||s[0],ic:s[1]}:null};
+const pins=()=>Array.isArray(G.pins)?G.pins:(G.pins=[]);
+function togglePin(v){const p=PINV(v);if(!p)return;const L=pins(),i=L.findIndex(x=>x.k===p.k);if(i>=0){L.splice(i,1);toast('شلناها من المثبّت')}else{L.push(p);toast('ثبّتناها باللوحة')}saveG();drawRail();pinBtn()}
+function openPin(k){const [type,v]=k.split(':');if(type==='v')go(v);else if(type==='s')openSheet(v)}
+
+/* ---------- اللوحة الجانبية ---------- */
+function railShouldShow(){const v=curView();return DESKQ2.matches&&!['today','browse'].includes(v)}
+function ensureRail(){let r=$('#wrail');if(!r){r=document.createElement('aside');r.id='wrail';r.setAttribute('aria-label','لوحتك')}
+  const gs=$('#gSide'),inGym=curView()==='gym'&&gs&&getComputedStyle(gs).display!=='contents'&&gs.offsetWidth;const host=inGym?gs:(document.querySelector('main.wrap')||document.body);
+  if(r.parentElement!==host)host.appendChild(r);r.classList.toggle('inside',!!inGym);document.documentElement.classList.toggle('rail-side',!!inGym);return r}
+function drawRail(){const on=railShouldShow();if(!on){document.documentElement.classList.remove('rail-on','rail-side');return}const r=ensureRail();document.documentElement.classList.toggle('rail-on',!r.classList.contains('inside'));
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes();let P0={};try{P0=prayers(now)}catch(_){}
+  const nx=PRK.find(k=>P0[k]>nm);const mins=nx?P0[nx]-nm:null;const done=k=>typeof S!=='undefined'&&S.done&&(S.done.includes(k)||S.done.includes('q-'+k));
+  const pct=(()=>{const e=document.querySelector('#v-today .ring span,#ringV+div span');const n=parseInt((e&&e.textContent)||'0',10);return isNaN(n)?0:n})();
+  const sk=(streakInfo()||{}).n||0;const lv=(document.querySelector('#lvl>b')||{}).textContent||'1';
+  const L=pins();
+  r.innerHTML=`
+  <section class="wg wpr"><header>${I('mosque')}<b>${nx?PRN[nx]+' بعد':'الصلوات'}</b>${mins!=null?`<span class="wbig">${mins>=60?Math.floor(mins/60)+' س ':''}${mins%60} د</span>`:''}</header>
+    <ol>${PRK.map(k=>`<li class="${done(k)?'ok':''}${k===nx?' nx':''}"><i></i><span>${PRN[k]}</span><time>${P0[k]!=null?fmt(P0[k]):''}</time></li>`).join('')}</ol></section>
+  <section class="wg wday"><div class="wring" style="--p:${pct}"><b>${pct}%</b></div><div class="wst"><span>${I('flame')}<b>${sk}</b><small>سلسلة</small></span><span>${I('trophy')}<b>${esc(lv)}</b><small>مستوى</small></span></div></section>
+  <section class="wg wpins"><header>${I('pushpin')}<b>المثبّت</b></header>
+    <div class="wpgrid">${L.map(p=>`<button type="button" class="wpin" data-wpin="${esc(p.k)}" title="${esc(p.t)}"><span class="wpi">${I(p.ic)}</span><small>${esc(p.t)}</small></button>`).join('')}
+    ${L.length<8?`<button type="button" class="wpin add" data-wpadd title="ثبّت هالصفحة"><span class="wpi">${I('plus')}</span><small>${L.some(p=>p.k==='v:'+curView())?'مثبّتة':'ثبّت هون'}</small></button>`:''}</div></section>
+  <section class="wg wnote"><header>${I('note')}<b>ملاحظة سريعة</b><span class="wsv" id="wNoteSv"></span></header><textarea id="wNote" rows="4" placeholder="اكتب أي فكرة… تنحفظ لحالها" dir="auto"></textarea></section>
+  <section class="wg wsave"><span class="wdot"></span><span>محفوظ تلقائياً <b id="wSaved">${agoTxt(LASTSAVE)}</b></span><small>${G.lastBk?'نسخة يومية: '+(G.lastBk===todayKey()?'اليوم':esc(G.lastBk)):''}</small></section>`;
+  const ta=$('#wNote');try{ta.value=localStorage.getItem('zw:scratch')||''}catch(_){}}
+document.addEventListener('input',e=>{if(e.target.id!=='wNote')return;clearTimeout(drawRail._n);const v=e.target.value;drawRail._n=setTimeout(()=>{try{localStorage.setItem('zw:scratch',v);LASTSAVE=Date.now();const s=$('#wNoteSv');if(s){s.textContent='انحفظت';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),1200)}}catch(_){}},350)});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-wpin]');if(p){openPin(p.dataset.wpin);return}if(e.target.closest('[data-wpadd]')){togglePin(curView())}});
+{const g0=go;go=function(...a){const r=g0.apply(this,a);try{drawRail();pinBtn()}catch(_){}clearTimeout(go._dr);go._dr=setTimeout(()=>{try{drawRail();pinBtn()}catch(_){}},80);return r}}
+{const rt=renderToday;renderToday=function(){rt();try{if(railShouldShow()){const w=$('#wSaved');if(w)w.textContent=agoTxt(LASTSAVE)}}catch(_){}}}
+setInterval(()=>{try{if(railShouldShow()&&!(document.activeElement&&document.activeElement.id==='wNote'))drawRail()}catch(_){}},30000);
+setInterval(()=>{const w=$('#wSaved');if(w)w.textContent=agoTxt(LASTSAVE)},5000);
+DESKQ2.addEventListener('change',()=>{try{drawRail()}catch(_){}});setTimeout(()=>{try{drawRail();pinBtn()}catch(_){}},900);
+
+/* ---------- زر التثبيت جنب عنوان الصفحة ---------- */
+function pinBtn(){const v=curView(),el=document.getElementById('v-'+v),h=el&&el.querySelector(':scope>.pgt');document.querySelectorAll('.pgpin').forEach(b=>{if(!h||b.parentElement!==h)b.remove()});if(!h||!PINV(v))return;
+  let b=h.querySelector('.pgpin');if(!b){b=document.createElement('button');b.type='button';b.className='pgpin';h.appendChild(b)}const on=pins().some(p=>p.k==='v:'+v);b.classList.toggle('on',on);b.title=on?'شيلها من المثبّت':'ثبّت هالصفحة';b.setAttribute('aria-label',b.title);b.innerHTML=I('pushpin')}
+document.addEventListener('click',e=>{if(e.target.closest('.pgpin')){e.stopPropagation();togglePin(curView())}});
+
+/* ---------- القائمة الجانبية: أسفلها أيقونات بدل كلام، والمتصفح خيار أساسي ---------- */
+{const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{const f=document.querySelector('#sbar .sbfoot');if(f){f.classList.add('icons');f.querySelectorAll('button').forEach(b=>{const t=b.querySelector('span');if(t&&!b.title)b.title=t.textContent;if(t)b.setAttribute('aria-label',t.textContent)})}}catch(_){}return r}}
+try{const u=SBC();if(!u.sbBr){u.sbBr=1;let it=u.sbi.find(x=>x[0]==='browse');if(it){it[1]=1;u.sbi.splice(u.sbi.indexOf(it),1)}else it=['browse',1];const at=u.sbi.findIndex(x=>x[0]==='fatla');u.sbi.splice(at>=0?at+1:3,0,it);saveG();renderSb()}}catch(_){}
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('.lgrp,.mgw,.ycard,.spcard,.quests,.pnear,#wrail .wg');if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 
 }
 </script>
