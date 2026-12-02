@@ -27,11 +27,11 @@
   /* --- الرئيسية: لوحة قيادة --- */
   html #v-today.on[data-hp=ov]{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:20px 22px!important;max-width:1320px!important;align-items:stretch!important}
   html #v-today.on[data-hp=ov]>*{grid-column:1/-1;margin:0!important;max-width:none!important}
-  html #v-today.on[data-hp=ov]>#greet{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);grid-template-areas:"h ask" "s ask" "sug sug";align-items:center;column-gap:24px;text-align:start!important;padding:4px 0 0!important}
-  #v-today[data-hp=ov] #greet #grH{grid-area:h;font-size:34px!important;text-align:start}
-  #v-today[data-hp=ov] #greet #grS{grid-area:s;text-align:start}
-  #v-today[data-hp=ov] #greet .gask{grid-area:ask;margin:0!important;max-width:none!important}
-  #v-today[data-hp=ov] #greet .gsug{grid-area:sug;justify-content:flex-start!important;margin-top:12px}
+  html #v-today.on[data-hp]>#greet{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);grid-template-areas:"h ask" "s ask" "sug sug";align-items:center;column-gap:24px;text-align:start!important;padding:4px 0 0!important}
+  #v-today[data-hp] #greet #grH{grid-area:h;font-size:34px!important;text-align:start}
+  #v-today[data-hp] #greet #grS{grid-area:s;text-align:start}
+  #v-today[data-hp] #greet .gask{grid-area:ask;margin:0!important;max-width:none!important}
+  #v-today[data-hp] #greet .gsug{grid-area:sug;justify-content:flex-start!important;margin-top:12px}
   html #v-today.on[data-hp=ov]>#hPanes{grid-column:1/-1;justify-self:start;width:auto!important;display:inline-flex!important;gap:4px;padding:4px!important;border-radius:14px;background:var(--s1);border:1px solid var(--hair)}
   #v-today[data-hp=ov]>#hPanes>button{min-height:38px!important;padding:0 16px!important;flex-direction:row!important;font-size:14px!important}
   #v-today[data-hp=ov]>#hPanes>button.on::after{content:none!important}
@@ -142,6 +142,7 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
 }
 @media (min-width:1024px) and (max-width:1399.98px){
   html #v-today.on[data-hp=ov]>.glass.hero{grid-column:1/-1}
+  html #v-today.on[data-hp=ov]>#feed .feedl.feedl{grid-template-columns:repeat(3,minmax(0,1fr))}
   html #v-today.on[data-hp=ov]>.glass.card{grid-column:1/-1}
   html #v-today.on[data-hp=ov] .hubm{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   html #v-today.on[data-hp=ov]>#feed .feedl{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -243,3 +244,10 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   html body .tabbar{left:50%!important;right:auto!important;width:min(620px,calc(100% - 32px))!important;translate:-50% 0;border-radius:24px 24px 0 0!important}
   html body .view.on>.subnav,html body .view.on>.gpanes,html body .view.on>.hpanes{left:50%!important;right:auto!important;width:min(620px,calc(100% - 32px))!important;translate:-50% 0}
 }
+
+@media (min-width:1024px){
+  html #v-today.on{max-width:1320px!important;margin-inline:auto}
+  html #v-today.on:not([data-hp=ov])>#greet{margin-bottom:12px!important}
+  #v-fatla .fpanes{display:none!important}
+}
+@media (min-width:1024px){html #v-today.on>#greet,html #v-today.on>#hPanes{max-width:none!important;margin-inline:0!important;width:100%!important}}

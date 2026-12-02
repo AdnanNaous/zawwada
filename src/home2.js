@@ -24,7 +24,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   if(!cv){cv=document.createElement('canvas');cv.className='pmap';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const tag=document.createElement('div');tag.className='ploc';hero.prepend(tag)}
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
-  loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),dpr=Math.min(2,devicePixelRatio||1);
+  loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),zf=Math.max(1,(hero.getBoundingClientRect().width||W)/W),dpr=Math.min(3,(devicePixelRatio||1)*zf);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
     const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),mine=myCountry();
@@ -32,7 +32,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
     const own=G0.r.filter(g=>G0.c[g.fi]&&G0.c[g.fi][0]===mine&&g.bb[0]-12<lng&&g.bb[2]+12>lng&&g.bb[1]-12<lat&&g.bb[3]+12>lat);
     let bx0=lng-3,bx1=lng+3,by0=lat-3,by1=lat+3;for(const g of own){bx0=Math.min(bx0,g.bb[0]);bx1=Math.max(bx1,g.bb[2]);by0=Math.min(by0,g.bb[1]);by1=Math.max(by1,g.bb[3])}
     const maxSpan=22;if(bx1-bx0>maxSpan){bx0=Math.max(bx0,lng-maxSpan/2);bx1=Math.min(bx1,lng+maxSpan/2)}if(by1-by0>maxSpan*.8){by0=Math.max(by0,lat-maxSpan*.4);by1=Math.min(by1,lat+maxSpan*.4)}
-    const big=W>=640,boxW=big?W*.46:W*.62,boxH=H*.78,ox=big?W*.04:W*.02,oy=H*.11;
+    const prsE=hero.querySelector('.prs'),lim=prsE&&prsE.offsetTop>40?prsE.offsetTop-6:H*.89,big=W>=640,boxW=big?W*.46:W*.62,oy=H*.11,boxH=Math.min(H*.78,lim-oy),ox=big?W*.04:W*.02;
     const sc=Math.min(boxW/((bx1-bx0)*kx),boxH/(by1-by0)),mx=ox+(boxW-(bx1-bx0)*kx*sc)/2,my=oy+(boxH-(by1-by0)*sc)/2;
     const P=(lo,la)=>[mx+(lo-bx0)*kx*sc,my+(by1-la)*sc];
     const vx0=bx0-(mx/(kx*sc))-1,vx1=bx1+((W-mx)/(kx*sc))+1,vy0=by0-((H-my)/sc)-1,vy1=by1+(my/sc)+1;

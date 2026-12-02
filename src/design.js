@@ -41,3 +41,22 @@ setTimeout(()=>{try{gymSide()}catch(_){}},900);
 {let ro=null,lastW=0,lastH=0;function watchHero(){const h=document.querySelector('#v-today .glass.hero');if(!h||!window.ResizeObserver)return;if(ro)ro.disconnect();
   ro=new ResizeObserver(es=>{const r=es[0].contentRect;if(Math.abs(r.width-lastW)<2&&Math.abs(r.height-lastH)<2)return;lastW=r.width;lastH=r.height;clearTimeout(watchHero._t);watchHero._t=setTimeout(()=>{try{drawMap();ringSpot()}catch(_){}},120)});ro.observe(h)}
   setTimeout(watchHero,800);{const rt=renderToday;renderToday=function(){rt();const h=document.querySelector('#v-today .glass.hero');if(h&&!h.__zwro){h.__zwro=1;watchHero()}}}}
+/* ===== جولة الاختبار 4 ===== */
+/* عنوان الصفحة يبقى أول شي حتى لو انضاف شريط التبويبات بعده */
+{const mo=new MutationObserver(ms=>{for(const m of ms){const el=m.target,h=el.querySelector&&el.querySelector(':scope>.pgt');if(h&&el.firstElementChild!==h)el.prepend(h)}});
+  setTimeout(()=>{for(const v of Object.keys(PGT)){const el=$('#v-'+v);if(el)mo.observe(el,{childList:true})}},1000)}
+/* فتلة جزء من الرئيسية: تبويب «زوّادة» يبقى مضاء، وشريط الرئيسية الفرعي يبقى تحت */
+try{TABOF.fatla='today'}catch(_){}
+function fatlaPanes(){const v=$('#v-fatla'),hp=$('#hPanes');if(!v||!hp||v.querySelector(':scope>.fpanes'))return;const n=hp.cloneNode(true);n.removeAttribute('id');n.classList.add('fpanes');
+  n.querySelectorAll('[data-hpn]').forEach(b=>{const on=b.dataset.hpn==='fatla';b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});v.prepend(n)}
+document.addEventListener('click',e=>{const b=e.target.closest('#v-fatla .fpanes [data-hpn]');if(!b)return;e.stopPropagation();const k=b.dataset.hpn;if(k==='fatla')return;go('today');setHomePane(k);window.scrollTo({top:0})},true);
+setTimeout(()=>{try{fatlaPanes()}catch(_){}},1000);
+/* العنوان بشريط المتصفح يطابق الصفحة الحالية دائماً (حتى بعد فتلة) */
+{const g0=go;go=function(...a){const r=g0.apply(this,a);try{const now=curView();if(now&&location.hash.slice(1)!==now)history.replaceState(Object.assign({},history.state||{},{zw:1,v:now}),'','#'+now)}catch(_){}return r}}
+/* البحث (Ctrl+K) يلاقي كل أقسام التطبيق الرئيسية */
+{const c0=cmdIndex;cmdIndex=function(){const R=c0(),have=new Set(R.filter(x=>x.k==='صفحة').map(x=>x.t));const add=[];
+  try{for(const[k,[n,ic,fn]]of Object.entries(SBALL)){if(have.has(n))continue;add.push({k:'صفحة',t:n,i:I(ic),f:fn})}}catch(_){}
+  [['الإنجازات','trophy','stats'],['الحياة','moon','life'],['الصحة','activity','gym'],['فتلة','sparkles','fatla'],['المصحف','book','mushaf'],['الأكل','utensils','food'],['الملاحظات','pencil','notes']].forEach(([n,ic,v])=>{if(!have.has(n)&&!add.some(x=>x.t===n))add.push({k:'صفحة',t:n,i:I(ic),f:()=>go(v)})});
+  return add.concat(R)}}
+{const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fatlaPanes()}catch(_){}return r}}
+{const g0=go;go=function(...a){const r=g0.apply(this,a);if(a[0]==='fatla')setTimeout(()=>{try{fatlaPanes()}catch(_){}},30);return r}}

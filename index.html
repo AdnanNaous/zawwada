@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4onEN7hI8OCDlnuY8HkTmqkse9F78AwZtiNTiiVCYg4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WrTMNvp6r/F0z9bN5vsyrvtAVvOLL69jVWOAIgqCMHw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3483,11 +3483,11 @@ html.fx-lite #v-today .glass.hero .hrose{animation:none}
   /* --- الرئيسية: لوحة قيادة --- */
   html #v-today.on[data-hp=ov]{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:20px 22px!important;max-width:1320px!important;align-items:stretch!important}
   html #v-today.on[data-hp=ov]>*{grid-column:1/-1;margin:0!important;max-width:none!important}
-  html #v-today.on[data-hp=ov]>#greet{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);grid-template-areas:"h ask" "s ask" "sug sug";align-items:center;column-gap:24px;text-align:start!important;padding:4px 0 0!important}
-  #v-today[data-hp=ov] #greet #grH{grid-area:h;font-size:34px!important;text-align:start}
-  #v-today[data-hp=ov] #greet #grS{grid-area:s;text-align:start}
-  #v-today[data-hp=ov] #greet .gask{grid-area:ask;margin:0!important;max-width:none!important}
-  #v-today[data-hp=ov] #greet .gsug{grid-area:sug;justify-content:flex-start!important;margin-top:12px}
+  html #v-today.on[data-hp]>#greet{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);grid-template-areas:"h ask" "s ask" "sug sug";align-items:center;column-gap:24px;text-align:start!important;padding:4px 0 0!important}
+  #v-today[data-hp] #greet #grH{grid-area:h;font-size:34px!important;text-align:start}
+  #v-today[data-hp] #greet #grS{grid-area:s;text-align:start}
+  #v-today[data-hp] #greet .gask{grid-area:ask;margin:0!important;max-width:none!important}
+  #v-today[data-hp] #greet .gsug{grid-area:sug;justify-content:flex-start!important;margin-top:12px}
   html #v-today.on[data-hp=ov]>#hPanes{grid-column:1/-1;justify-self:start;width:auto!important;display:inline-flex!important;gap:4px;padding:4px!important;border-radius:14px;background:var(--s1);border:1px solid var(--hair)}
   #v-today[data-hp=ov]>#hPanes>button{min-height:38px!important;padding:0 16px!important;flex-direction:row!important;font-size:14px!important}
   #v-today[data-hp=ov]>#hPanes>button.on::after{content:none!important}
@@ -3598,6 +3598,7 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
 }
 @media (min-width:1024px) and (max-width:1399.98px){
   html #v-today.on[data-hp=ov]>.glass.hero{grid-column:1/-1}
+  html #v-today.on[data-hp=ov]>#feed .feedl.feedl{grid-template-columns:repeat(3,minmax(0,1fr))}
   html #v-today.on[data-hp=ov]>.glass.card{grid-column:1/-1}
   html #v-today.on[data-hp=ov] .hubm{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   html #v-today.on[data-hp=ov]>#feed .feedl{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -3699,6 +3700,13 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   html body .tabbar{left:50%!important;right:auto!important;width:min(620px,calc(100% - 32px))!important;translate:-50% 0;border-radius:24px 24px 0 0!important}
   html body .view.on>.subnav,html body .view.on>.gpanes,html body .view.on>.hpanes{left:50%!important;right:auto!important;width:min(620px,calc(100% - 32px))!important;translate:-50% 0}
 }
+
+@media (min-width:1024px){
+  html #v-today.on{max-width:1320px!important;margin-inline:auto}
+  html #v-today.on:not([data-hp=ov])>#greet{margin-bottom:12px!important}
+  #v-fatla .fpanes{display:none!important}
+}
+@media (min-width:1024px){html #v-today.on>#greet,html #v-today.on>#hPanes{max-width:none!important;margin-inline:0!important;width:100%!important}}
 </style>
 </head>
 <body>
@@ -7564,7 +7572,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   if(!cv){cv=document.createElement('canvas');cv.className='pmap';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const tag=document.createElement('div');tag.className='ploc';hero.prepend(tag)}
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
-  loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),dpr=Math.min(2,devicePixelRatio||1);
+  loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),zf=Math.max(1,(hero.getBoundingClientRect().width||W)/W),dpr=Math.min(3,(devicePixelRatio||1)*zf);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
     const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),mine=myCountry();
@@ -7572,7 +7580,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
     const own=G0.r.filter(g=>G0.c[g.fi]&&G0.c[g.fi][0]===mine&&g.bb[0]-12<lng&&g.bb[2]+12>lng&&g.bb[1]-12<lat&&g.bb[3]+12>lat);
     let bx0=lng-3,bx1=lng+3,by0=lat-3,by1=lat+3;for(const g of own){bx0=Math.min(bx0,g.bb[0]);bx1=Math.max(bx1,g.bb[2]);by0=Math.min(by0,g.bb[1]);by1=Math.max(by1,g.bb[3])}
     const maxSpan=22;if(bx1-bx0>maxSpan){bx0=Math.max(bx0,lng-maxSpan/2);bx1=Math.min(bx1,lng+maxSpan/2)}if(by1-by0>maxSpan*.8){by0=Math.max(by0,lat-maxSpan*.4);by1=Math.min(by1,lat+maxSpan*.4)}
-    const big=W>=640,boxW=big?W*.46:W*.62,boxH=H*.78,ox=big?W*.04:W*.02,oy=H*.11;
+    const prsE=hero.querySelector('.prs'),lim=prsE&&prsE.offsetTop>40?prsE.offsetTop-6:H*.89,big=W>=640,boxW=big?W*.46:W*.62,oy=H*.11,boxH=Math.min(H*.78,lim-oy),ox=big?W*.04:W*.02;
     const sc=Math.min(boxW/((bx1-bx0)*kx),boxH/(by1-by0)),mx=ox+(boxW-(bx1-bx0)*kx*sc)/2,my=oy+(boxH-(by1-by0)*sc)/2;
     const P=(lo,la)=>[mx+(lo-bx0)*kx*sc,my+(by1-la)*sc];
     const vx0=bx0-(mx/(kx*sc))-1,vx1=bx1+((W-mx)/(kx*sc))+1,vy0=by0-((H-my)/sc)-1,vy1=by1+(my/sc)+1;
@@ -8608,6 +8616,25 @@ setTimeout(()=>{try{gymSide()}catch(_){}},900);
 {let ro=null,lastW=0,lastH=0;function watchHero(){const h=document.querySelector('#v-today .glass.hero');if(!h||!window.ResizeObserver)return;if(ro)ro.disconnect();
   ro=new ResizeObserver(es=>{const r=es[0].contentRect;if(Math.abs(r.width-lastW)<2&&Math.abs(r.height-lastH)<2)return;lastW=r.width;lastH=r.height;clearTimeout(watchHero._t);watchHero._t=setTimeout(()=>{try{drawMap();ringSpot()}catch(_){}},120)});ro.observe(h)}
   setTimeout(watchHero,800);{const rt=renderToday;renderToday=function(){rt();const h=document.querySelector('#v-today .glass.hero');if(h&&!h.__zwro){h.__zwro=1;watchHero()}}}}
+/* ===== جولة الاختبار 4 ===== */
+/* عنوان الصفحة يبقى أول شي حتى لو انضاف شريط التبويبات بعده */
+{const mo=new MutationObserver(ms=>{for(const m of ms){const el=m.target,h=el.querySelector&&el.querySelector(':scope>.pgt');if(h&&el.firstElementChild!==h)el.prepend(h)}});
+  setTimeout(()=>{for(const v of Object.keys(PGT)){const el=$('#v-'+v);if(el)mo.observe(el,{childList:true})}},1000)}
+/* فتلة جزء من الرئيسية: تبويب «زوّادة» يبقى مضاء، وشريط الرئيسية الفرعي يبقى تحت */
+try{TABOF.fatla='today'}catch(_){}
+function fatlaPanes(){const v=$('#v-fatla'),hp=$('#hPanes');if(!v||!hp||v.querySelector(':scope>.fpanes'))return;const n=hp.cloneNode(true);n.removeAttribute('id');n.classList.add('fpanes');
+  n.querySelectorAll('[data-hpn]').forEach(b=>{const on=b.dataset.hpn==='fatla';b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});v.prepend(n)}
+document.addEventListener('click',e=>{const b=e.target.closest('#v-fatla .fpanes [data-hpn]');if(!b)return;e.stopPropagation();const k=b.dataset.hpn;if(k==='fatla')return;go('today');setHomePane(k);window.scrollTo({top:0})},true);
+setTimeout(()=>{try{fatlaPanes()}catch(_){}},1000);
+/* العنوان بشريط المتصفح يطابق الصفحة الحالية دائماً (حتى بعد فتلة) */
+{const g0=go;go=function(...a){const r=g0.apply(this,a);try{const now=curView();if(now&&location.hash.slice(1)!==now)history.replaceState(Object.assign({},history.state||{},{zw:1,v:now}),'','#'+now)}catch(_){}return r}}
+/* البحث (Ctrl+K) يلاقي كل أقسام التطبيق الرئيسية */
+{const c0=cmdIndex;cmdIndex=function(){const R=c0(),have=new Set(R.filter(x=>x.k==='صفحة').map(x=>x.t));const add=[];
+  try{for(const[k,[n,ic,fn]]of Object.entries(SBALL)){if(have.has(n))continue;add.push({k:'صفحة',t:n,i:I(ic),f:fn})}}catch(_){}
+  [['الإنجازات','trophy','stats'],['الحياة','moon','life'],['الصحة','activity','gym'],['فتلة','sparkles','fatla'],['المصحف','book','mushaf'],['الأكل','utensils','food'],['الملاحظات','pencil','notes']].forEach(([n,ic,v])=>{if(!have.has(n)&&!add.some(x=>x.t===n))add.push({k:'صفحة',t:n,i:I(ic),f:()=>go(v)})});
+  return add.concat(R)}}
+{const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fatlaPanes()}catch(_){}return r}}
+{const g0=go;go=function(...a){const r=g0.apply(this,a);if(a[0]==='fatla')setTimeout(()=>{try{fatlaPanes()}catch(_){}},30);return r}}
 
 }
 </script>
