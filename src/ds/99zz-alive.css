@@ -399,3 +399,18 @@ html:not(.dark) :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpane
   html.bar-compact body .tabbar>button[data-tab]>svg{width:26px!important;height:26px!important;padding:7px 18px!important}
 }
 @media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){html body .tabbar>button[data-tab]>svg{width:26px!important;height:26px!important;padding:7px 14px!important}}
+
+/* مجسّم التمرين: جسم رجل بعضلات وحدود */
+.fig.man .ol line,.fig.man .ol circle{stroke:rgba(0,0,0,.42)!important;fill:rgba(0,0,0,.42)!important;opacity:1;filter:none!important}
+html:not(.dark) .fig.man .ol line,html:not(.dark) .fig.man .ol circle{stroke:rgba(60,40,20,.38)!important;fill:rgba(60,40,20,.38)!important}
+.fig.man .lb:not(.hot){stroke:color-mix(in srgb,var(--t2) 88%,#fff 12%)}
+html:not(.dark) .fig.man .lb:not(.hot){stroke:#6d625a}
+.fig.man circle.dl{fill:color-mix(in srgb,var(--t2) 88%,#fff 12%);stroke:none}
+html:not(.dark) .fig.man circle.dl{fill:#6d625a}
+.fig.man .far .lb:not(.hot){stroke:var(--t3);opacity:.85}
+.fig.man .hd{fill:color-mix(in srgb,var(--t2) 88%,#fff 12%)}
+html:not(.dark) .fig.man .hd{fill:#6d625a}
+/* تبويبات فتلة (نسخة من تبويبات الرئيسية): الأيقونات ظاهرة */
+@media (max-width:1023.98px){html body #v-fatla.on>.fpanes>button>svg{display:block!important;width:21px!important;height:21px!important}}
+/* الأرقام المتدحرجة ما تنكسر أبداً */
+.rnum,.rd{display:inline!important;font-size:inherit!important;line-height:inherit!important}

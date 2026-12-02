@@ -46,7 +46,7 @@ new MutationObserver(()=>{clearTimeout(pearl._t);pearl._t=setTimeout(()=>pearl()
 document.addEventListener('pointermove',e=>{const a=e.target.closest&&e.target.closest('.ach.ok,.pnear');if(!a)return;const r=a.getBoundingClientRect();a.style.setProperty('--px',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');a.style.setProperty('--py',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')},{passive:true});
 
 /* ---------- 6) أرقام تتدحرج بدل ما تقفز ---------- */
-const ROLLSEL='#nxL,#fire>b,#lvl>b,#hub .hubt small,#hub .hubx small,.quests .qn,#prog .phero b';
+const ROLLSEL='#fire>b,#lvl>b,#hub .hubt small,#hub .hubx small,.quests .qn,#prog .phero b';
 const RPREV=new Map();
 const rkey=el=>{const h=el.closest('[data-hub]');return(h?'hub:'+h.dataset.hub+':'+el.tagName:'')||(el.id?'#'+el.id:'')||(el.parentElement&&el.parentElement.id?'#'+el.parentElement.id+'>'+el.tagName:'')||null};
 function rollOne(el,prev){const t=el.textContent;if(prev==null||prev===t)return;const E=c=>c.replace(/[<&>]/g,m=>({'<':'&lt;','&':'&amp;','>':'&gt;'})[m]);let h='',k=0,i=0;

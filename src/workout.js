@@ -175,6 +175,12 @@ function figure(e,anim,big){
   if(q.includes('stackL'))eq+='<rect class="eqp" x="22" y="-10" width="12" height="102" rx="2"/>';
   let cable='';if(e.cbl){const hk=e.cbl[2]||'wL';cable=`<line class="cbl" x1="${e.cbl[0]}" y1="${e.cbl[1]}" x2="${A[hk][0]}" y2="${A[hk][1]}">${an('x2',hk,0)}${an('y2',hk,1)}</line><circle class="eqp" cx="${e.cbl[0]}" cy="${e.cbl[1]}" r="3"/>`}
   const hand=k=>q.includes('bb')?dot(k,7.5,'plate')+dot(k,2.2,'hub'):q.includes('db')||q.includes('db1')?dot(k,4.2,'dbl'):dot(k,2.6,'hnd');
-  return`<svg viewBox="0 -24 120 120" class="fig${big?' big':''}" aria-hidden="true"><ellipse class="shd" cx="60" cy="93" rx="40" ry="3"/>${eq}${cable}
-  <g class="far">${seg('p','kR',9,'lb')}${seg('kR','fR',6.8,'lb')}${foot('fR')}${seg('n','eR',7,'lb')}${seg('eR','wR',5.4,'lb')}</g>
-  ${seg('n','p',15,'lb torso')}${neck()}${seg('p','kL',10,'lb')}${seg('kL','fL',7.4,'lb')}${foot('fL')}${seg('n','eL',7.4,'lb')}${seg('eL','wL',5.8,'lb')}${dot('h',7.4,'hd')}${hand('wL')}${q.includes('db')&&!q.includes('db1')?hand('wR'):''}</svg>`}
+  /* عضلات: جزء من العظمة بعرض أكبر (بطن العضلة) يتبع نفس الحركة */
+  const pt=(f,p,q,t)=>[f[p][0]+(f[q][0]-f[p][0])*t,f[p][1]+(f[q][1]-f[p][1])*t];
+  const part=(p,q,t0,t1,w,cls)=>{const a=pt(A,p,q,t0),b=pt(A,p,q,t1);const av=(t,i)=>FR.f.map(f=>pt(f,p,q,t)[i].toFixed(1)).join(';');
+    const A2=(at,t,i)=>anim?`<animate attributeName="${at}" values="${av(t,i)}" keyTimes="${KT}" dur="${dur}" repeatCount="indefinite"/>`:'';
+    return`<line class="${cls}${hot.includes(p+'-'+q)?' hot':''}" stroke-width="${w}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}">${A2('x1',t0,0)}${A2('y1',t0,1)}${A2('x2',t1,0)}${A2('y2',t1,1)}</line>`};
+  /* جسم رجل: أكتاف وصدر عريضين، خصر أضيق، باي وتراي، فخذ وسمانة */
+  const limbs=(sd,o)=>`${seg('p','k'+sd,10.2+o,'lb')}${part('p','k'+sd,.08,.62,12.6+o,'lb mu')}${seg('k'+sd,'f'+sd,6.6+o,'lb')}${part('k'+sd,'f'+sd,.12,.5,8.8+o,'lb mu')}${foot('f'+sd)}${seg('n','e'+sd,6.8+o,'lb')}${part('n','e'+sd,.12,.7,8.9+o,'lb mu')}${seg('e'+sd,'w'+sd,5.2+o,'lb')}${part('e'+sd,'w'+sd,.05,.45,6.6+o,'lb mu')}`;
+  const body=o=>`${seg('n','p',13+o,'lb torso')}${part('n','p',0,.46,19+o,'lb torso mu')}${part('n','p',.7,1,14.5+o,'lb torso')}${neck()}`;
+  return`<svg viewBox="0 -24 120 120" class="fig man${big?' big':''}" aria-hidden="true"><ellipse class="shd" cx="60" cy="93" rx="40" ry="3"/>${eq}${cable}<g class="far"><g class="ol">${limbs('R',2.4)}</g>${limbs('R',0)}</g><g class="ol">${body(2.4)}${limbs('L',2.4)}${dot('h',8.6,'hd')}</g>${body(0)}${dot('n',5.6,'lb dl')}${limbs('L',0)}${dot('h',7.2,'hd')}${hand('wL')}${q.includes('db')&&!q.includes('db1')?hand('wR'):''}</svg>`}
