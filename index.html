@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mRy7g5Xbmbs5xfgBUme86hoshsD5mjiXGqzWjNTmMKE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EAeF140PGnLK3Vyk0DK+QvWvDnvLFuCcr42kcfgQXpI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4059,6 +4059,53 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
 }
 @keyframes sbInL{from{transform:translate3d(-24px,0,0);opacity:0}to{transform:none;opacity:1}}
 @media (min-width:1024px){html body #sbar .sbi::before,html body #sbar .sbi.on::before,html body #sbar .sbi.on::after{content:none!important;display:none!important}}
+
+/* ===== الشريط السفلي: أحدث وأكثر انبثاقاً + تنقل بالسحب ===== */
+@media (max-width:1023.98px){
+  html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){touch-action:none;transition:bottom .45s var(--spring,ease),border-radius .3s,box-shadow .3s,transform .45s var(--spring,ease)!important}
+  html body .tabbar>button[data-tab]{transition:min-height .45s var(--spring,ease),height .45s var(--spring,ease)!important}
+  /* لمعة زجاجية على أعلى الجزيرة */
+  html body .tabbar::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 42%)}
+  html:not(.dark) body .tabbar::before{background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 46%)}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 50%)}
+  html:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)::before{background:linear-gradient(180deg,rgba(255,255,255,.65),transparent 50%)}
+  /* المؤشر بوهج */
+  .tabbar>.tabind{box-shadow:inset 0 1px 0 var(--edge,transparent),0 6px 16px -6px color-mix(in srgb,var(--brand) 55%,transparent)!important}
+  /* السحب: الشريط يبرز والعنصر تحت الإصبع يكبر */
+  .scrubbing{transform:scale(1.02)}
+  .scrubbing .tabind{transition:transform .28s var(--spring,ease),width .28s var(--spring,ease)!important}
+  .tabbar.scrubbing>button.hov>svg{transform:scale(1.18) translateY(-2px)!important}
+  .tabbar.scrubbing>button.hov,.scrubbing>button.hov{color:var(--brand)!important}
+  /* وضع مصغّر أثناء التمرير لتحت */
+  html.bar-compact{--dock-h:44px}
+  html.bar-compact body .tabbar>button .tlab{opacity:0;transform:translateY(6px) scale(.9);max-height:0;margin:0!important}
+  html body .tabbar>button .tlab{transition:opacity .25s,transform .35s var(--spring,ease),max-height .35s;max-height:20px}
+}
+
+/* ===== الجوال بالعرض: شريط عمودي جانبي (قريب من الإبهام) وتبويبات الصفحة كبسولة صغيرة ===== */
+@media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){
+  :root{--rail:76px;--railg:max(8px,env(safe-area-inset-right))}
+  html body .tabbar{top:8px!important;bottom:8px!important;right:var(--railg)!important;left:auto!important;width:var(--rail)!important;height:auto!important;translate:none!important;
+    display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;padding:8px 4px!important;border-radius:26px!important;border:1px solid var(--hair)!important;animation:railIn .6s var(--spring,ease) both!important}
+  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:26px!important;border-top:1px solid var(--hair)!important}
+  html body .tabbar>button[data-tab]{min-height:0!important;height:auto!important}
+  html body .tabbar>button .tlab{font-size:10.5px!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){left:calc(50% - var(--rail) / 2)!important;right:auto!important;width:auto!important;max-width:calc(100vw - var(--rail) - 48px)!important;translate:-50% 0!important;
+    bottom:max(8px,env(safe-area-inset-bottom))!important;border-radius:22px!important;border:1px solid var(--hair)!important;padding:4px 6px!important;display:flex!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{flex:0 0 auto!important;padding:0 14px!important;min-height:38px!important;font-size:13px!important}
+  html body main.wrap{margin-inline-start:calc(var(--rail) + var(--railg) + 12px)!important;padding-bottom:90px!important;max-width:none!important}
+  html.bar-compact{--dock-h:62px}
+  #bfade{height:80px!important}
+  #tfade{right:calc(var(--rail) + var(--railg) + 8px)}
+}
+@keyframes railIn{from{transform:translate3d(30px,0,0);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:1023.98px){
+  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar::before{display:none!important}
+  html:not(.fx-lite):not(.fx-off) body .tabbar,html:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 86%,transparent)!important}
+  html.dark:not(.fx-lite):not(.fx-off) body .tabbar,html.dark:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 80%,transparent)!important}
+}
+@media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){html body .tabbar::before{display:block!important}}
 </style>
 </head>
 <body>
@@ -9016,10 +9063,10 @@ addEventListener('scroll',()=>{if(fx.className)fx.className=''},{passive:true,ca
 /* مؤشّر منزلق للتبويبات (الشريط السفلي + التبويبات الفرعية) */
 function slideInd(bar,btn,pad){if(!bar||!btn)return;let ind=bar.querySelector(':scope>.tabind');if(!ind){ind=document.createElement('i');ind.className='tabind';ind.setAttribute('aria-hidden','true');bar.prepend(ind);if(getComputedStyle(bar).position==='static')bar.style.position='relative'}
   const tgt=pad==='svg'?btn.querySelector(':scope>svg')||btn:btn;const br=bar.getBoundingClientRect(),r=tgt.getBoundingClientRect();if(!r.width){ind.style.opacity='0';return}
-  const zx=br.width/(bar.offsetWidth||br.width)||1;const x=(r.left-br.left)/zx+bar.scrollLeft,y=(r.top-br.top)/zx,w=r.width/zx,h=r.height/zx;
-  const first=!ind._s;ind._s=1;if(first)ind.style.transition='none';ind.style.width=w+'px';ind.style.height=h+'px';ind.style.top=y+'px';ind.style.left='0';ind.style.transform=`translate3d(${x}px,0,0)`;ind.style.opacity='1';if(first){void ind.offsetWidth;ind.style.transition=''}}
-function syncInd(){try{if(innerWidth<1024){const tb=document.querySelector('.tabbar'),sel=tb&&tb.querySelector('button[data-tab][aria-selected=true]');if(sel){slideInd(tb,sel,'svg');document.documentElement.classList.add('has-tabind')}}
-  const sb=document.querySelector('.view.on>:is(.gpanes,.subnav,.hpanes)');const on=sb&&sb.querySelector(':scope>button.on');if(sb&&on&&innerWidth<1024){slideInd(sb,on,'btn');document.documentElement.classList.add('has-subind')}else document.documentElement.classList.remove('has-subind')}catch(_){}}
+  const zx=br.width/(bar.offsetWidth||br.width)||1;const x=(r.left-br.left)/zx+bar.scrollLeft-bar.clientLeft,y=(r.top-br.top)/zx-bar.clientTop,w=r.width/zx,h=r.height/zx;
+  const first=!ind._s;ind._s=1;if(first)ind.style.transition='none';ind.style.width=w+'px';ind.style.height=h+'px';ind.style.top='0';ind.style.left='0';ind.style.transform=`translate3d(${x}px,${y}px,0)`;ind.style.opacity='1';if(first){void ind.offsetWidth;ind.style.transition=''}}
+window.zwSlideInd=slideInd;function syncInd(){try{if(innerWidth<1024){const tb=document.querySelector('.tabbar'),sel=tb&&tb.querySelector('button[data-tab][aria-selected=true]');if(sel){slideInd(tb,sel,'svg');document.documentElement.classList.add('has-tabind')}}
+  const sb=[...document.querySelectorAll('.view.on>:is(.gpanes,.subnav,.hpanes)')].find(x=>getComputedStyle(x).display!=='none'&&x.offsetWidth);const on=sb&&sb.querySelector(':scope>button.on');if(sb&&on&&innerWidth<1024){slideInd(sb,on,'btn');document.documentElement.classList.add('has-subind')}else document.documentElement.classList.remove('has-subind')}catch(_){}}
 const mo=new MutationObserver(()=>{cancelAnimationFrame(syncInd._r);syncInd._r=requestAnimationFrame(syncInd)});
 mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','class']});
 addEventListener('resize',()=>{document.querySelectorAll('.tabind').forEach(i=>i._s=0);syncInd()});setTimeout(syncInd,600);
@@ -9186,6 +9233,27 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[d
   new MutationObserver(()=>{cancelAnimationFrame(place._r);place._r=requestAnimationFrame(place)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   addEventListener('resize',place);setTimeout(place,500);
   addEventListener('scroll',()=>{document.documentElement.classList.toggle('scrolled',scrollY>6)},{passive:true})}
+
+/* ---------- التنقل بالسحب على الشريط: المؤشر يتبع إصبعك، والإفلات يفتح القسم ---------- */
+function barScrub(bar,itemSel,mode){if(!bar||bar._scrub)return;bar._scrub=1;let st=null;
+  const pick=(x,y)=>{const r=bar.getBoundingClientRect();const items=[...bar.querySelectorAll(itemSel)].filter(b=>b.offsetParent);const vert=r.height>r.width*1.3;let best=null,bd=1e9;
+    for(const b of items){const q=b.getBoundingClientRect();const d=vert?Math.abs((q.top+q.bottom)/2-y):Math.abs((q.left+q.right)/2-x);if(d<bd){bd=d;best=b}}return best};
+  bar.addEventListener('pointerdown',e=>{if(e.button>0)return;st={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,hov:null}},{passive:true});
+  bar.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y,r=bar.getBoundingClientRect(),vert=r.height>r.width*1.3;
+    if(!st.on){if(Math.abs(vert?dy:dx)<10)return;st.on=true;bar.classList.add('scrubbing');try{bar.setPointerCapture(e.pointerId)}catch(_){}}
+    const b=pick(e.clientX,e.clientY);if(b&&b!==st.hov){if(st.hov)st.hov.classList.remove('hov');st.hov=b;b.classList.add('hov');try{window.zwSlideInd&&zwSlideInd(bar,b,mode)}catch(_){}try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}}},{passive:true});
+  const end=e=>{if(!st)return;const s=st;st=null;bar.classList.remove('scrubbing');if(s.hov)s.hov.classList.remove('hov');if(!s.on)return;
+    const cur=bar.querySelector(mode==='svg'?'[aria-selected=true]':'button.on');const stop=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault()};bar.addEventListener('click',stop,{capture:true});setTimeout(()=>bar.removeEventListener('click',stop,{capture:true}),80);
+    if(s.hov&&s.hov!==cur){setTimeout(()=>s.hov.click(),0)}else{try{cur&&window.zwSlideInd&&zwSlideInd(bar,cur,mode)}catch(_){}}};
+  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end)}
+function scrubBind(){if(innerWidth>=1024)return;barScrub(document.querySelector('.tabbar'),'button[data-tab]','svg');document.querySelectorAll('.view>:is(.subnav,.gpanes,.hpanes)').forEach(b=>barScrub(b,':scope>button','btn'))}
+new MutationObserver(()=>{clearTimeout(scrubBind._t);scrubBind._t=setTimeout(scrubBind,200)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});setTimeout(scrubBind,800);addEventListener('resize',scrubBind);
+
+/* ---------- الشريط يصغر مع التمرير لتحت ويرجع لما تطلع ---------- */
+{let ly=scrollY,acc=0;addEventListener('scroll',()=>{if(innerWidth>=1024)return;const y=scrollY,d=y-ly;ly=y;const root=document.documentElement;
+  const nearEnd=y+innerHeight>document.documentElement.scrollHeight-80;if(y<80||nearEnd){root.classList.remove('bar-compact');acc=0;return}
+  acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;if(acc>40)root.classList.add('bar-compact');else if(acc<-24)root.classList.remove('bar-compact')},{passive:true})}
+{const g0=go;go=function(...a){document.documentElement.classList.remove('bar-compact');return g0.apply(this,a)}}
 
 }
 </script>

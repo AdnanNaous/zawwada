@@ -208,3 +208,50 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
 }
 @keyframes sbInL{from{transform:translate3d(-24px,0,0);opacity:0}to{transform:none;opacity:1}}
 @media (min-width:1024px){html body #sbar .sbi::before,html body #sbar .sbi.on::before,html body #sbar .sbi.on::after{content:none!important;display:none!important}}
+
+/* ===== الشريط السفلي: أحدث وأكثر انبثاقاً + تنقل بالسحب ===== */
+@media (max-width:1023.98px){
+  html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){touch-action:none;transition:bottom .45s var(--spring,ease),border-radius .3s,box-shadow .3s,transform .45s var(--spring,ease)!important}
+  html body .tabbar>button[data-tab]{transition:min-height .45s var(--spring,ease),height .45s var(--spring,ease)!important}
+  /* لمعة زجاجية على أعلى الجزيرة */
+  html body .tabbar::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 42%)}
+  html:not(.dark) body .tabbar::before{background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 46%)}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 50%)}
+  html:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)::before{background:linear-gradient(180deg,rgba(255,255,255,.65),transparent 50%)}
+  /* المؤشر بوهج */
+  .tabbar>.tabind{box-shadow:inset 0 1px 0 var(--edge,transparent),0 6px 16px -6px color-mix(in srgb,var(--brand) 55%,transparent)!important}
+  /* السحب: الشريط يبرز والعنصر تحت الإصبع يكبر */
+  .scrubbing{transform:scale(1.02)}
+  .scrubbing .tabind{transition:transform .28s var(--spring,ease),width .28s var(--spring,ease)!important}
+  .tabbar.scrubbing>button.hov>svg{transform:scale(1.18) translateY(-2px)!important}
+  .tabbar.scrubbing>button.hov,.scrubbing>button.hov{color:var(--brand)!important}
+  /* وضع مصغّر أثناء التمرير لتحت */
+  html.bar-compact{--dock-h:44px}
+  html.bar-compact body .tabbar>button .tlab{opacity:0;transform:translateY(6px) scale(.9);max-height:0;margin:0!important}
+  html body .tabbar>button .tlab{transition:opacity .25s,transform .35s var(--spring,ease),max-height .35s;max-height:20px}
+}
+
+/* ===== الجوال بالعرض: شريط عمودي جانبي (قريب من الإبهام) وتبويبات الصفحة كبسولة صغيرة ===== */
+@media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){
+  :root{--rail:76px;--railg:max(8px,env(safe-area-inset-right))}
+  html body .tabbar{top:8px!important;bottom:8px!important;right:var(--railg)!important;left:auto!important;width:var(--rail)!important;height:auto!important;translate:none!important;
+    display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;padding:8px 4px!important;border-radius:26px!important;border:1px solid var(--hair)!important;animation:railIn .6s var(--spring,ease) both!important}
+  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:26px!important;border-top:1px solid var(--hair)!important}
+  html body .tabbar>button[data-tab]{min-height:0!important;height:auto!important}
+  html body .tabbar>button .tlab{font-size:10.5px!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){left:calc(50% - var(--rail) / 2)!important;right:auto!important;width:auto!important;max-width:calc(100vw - var(--rail) - 48px)!important;translate:-50% 0!important;
+    bottom:max(8px,env(safe-area-inset-bottom))!important;border-radius:22px!important;border:1px solid var(--hair)!important;padding:4px 6px!important;display:flex!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{flex:0 0 auto!important;padding:0 14px!important;min-height:38px!important;font-size:13px!important}
+  html body main.wrap{margin-inline-start:calc(var(--rail) + var(--railg) + 12px)!important;padding-bottom:90px!important;max-width:none!important}
+  html.bar-compact{--dock-h:62px}
+  #bfade{height:80px!important}
+  #tfade{right:calc(var(--rail) + var(--railg) + 8px)}
+}
+@keyframes railIn{from{transform:translate3d(30px,0,0);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:1023.98px){
+  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar::before{display:none!important}
+  html:not(.fx-lite):not(.fx-off) body .tabbar,html:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 86%,transparent)!important}
+  html.dark:not(.fx-lite):not(.fx-off) body .tabbar,html.dark:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 80%,transparent)!important}
+}
+@media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){html body .tabbar::before{display:block!important}}
