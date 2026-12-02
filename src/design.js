@@ -72,3 +72,30 @@ document.querySelectorAll('#prev,#next').forEach(b=>{b.innerHTML=I('chev');b.cla
 {const SCR={};let lastV=null;const g0=go;go=function(...a){const before=curView();SCR[before]=window.scrollY;const back=typeof NAV_POP!=='undefined'&&NAV_POP;
   const r=g0.apply(this,a);const now=curView();if(now!==before){const v=document.getElementById('v-'+now);if(v){v.classList.toggle('back',!!back)}
     const y=back?(SCR[now]||0):0;requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
+/* ===== طبقة الحياة (تفاعل) ===== */
+{const RMQ=matchMedia('(prefers-reduced-motion: reduce)');const fxOn=()=>!RMQ.matches&&!document.documentElement.classList.contains('fx-off');
+/* وهج اللمسة */
+const fx=document.createElement('div');fx.id='tapfx';fx.innerHTML='<i></i>';document.body.appendChild(fx);
+const TFX='button,.pill,a.pill,label.pill,.hubt,.hubx,.lrow,.ycard,.sucard,.spcard,[data-item],[data-sheet],[data-go]';
+document.addEventListener('pointerdown',e=>{if(!fxOn()||e.button>0)return;const t=e.target.closest(TFX);if(!t||t.disabled||t.closest('.tabbar')||t.matches('.tgl'))return;const r=t.getBoundingClientRect();if(r.width<24||r.height<20||r.width>innerWidth*1.2)return;
+  const cs=getComputedStyle(t);fx.className='';fx.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${cs.borderRadius};--x:${e.clientX-r.left}px;--y:${e.clientY-r.top}px;--d:${Math.max(r.width,r.height)*2.2}px`;void fx.offsetWidth;fx.className='go';
+  if(t.matches('.pill.pri,.gogo,.lgps,[data-susave]')){t.classList.remove('shine');void t.offsetWidth;t.classList.add('shine');setTimeout(()=>t.classList.remove('shine'),900)}},{passive:true});
+addEventListener('scroll',()=>{if(fx.className)fx.className=''},{passive:true,capture:true});
+/* مؤشّر منزلق للتبويبات (الشريط السفلي + التبويبات الفرعية) */
+function slideInd(bar,btn,pad){if(!bar||!btn)return;let ind=bar.querySelector(':scope>.tabind');if(!ind){ind=document.createElement('i');ind.className='tabind';ind.setAttribute('aria-hidden','true');bar.prepend(ind);if(getComputedStyle(bar).position==='static')bar.style.position='relative'}
+  const tgt=pad==='svg'?btn.querySelector(':scope>svg')||btn:btn;const br=bar.getBoundingClientRect(),r=tgt.getBoundingClientRect();if(!r.width){ind.style.opacity='0';return}
+  const zx=br.width/(bar.offsetWidth||br.width)||1;const x=(r.left-br.left)/zx+bar.scrollLeft,y=(r.top-br.top)/zx,w=r.width/zx,h=r.height/zx;
+  const first=!ind._s;ind._s=1;if(first)ind.style.transition='none';ind.style.width=w+'px';ind.style.height=h+'px';ind.style.top=y+'px';ind.style.left='0';ind.style.transform=`translate3d(${x}px,0,0)`;ind.style.opacity='1';if(first){void ind.offsetWidth;ind.style.transition=''}}
+function syncInd(){try{if(innerWidth<1024){const tb=document.querySelector('.tabbar'),sel=tb&&tb.querySelector('button[data-tab][aria-selected=true]');if(sel){slideInd(tb,sel,'svg');document.documentElement.classList.add('has-tabind')}}
+  const sb=document.querySelector('.view.on>:is(.gpanes,.subnav,.hpanes)');const on=sb&&sb.querySelector(':scope>button.on');if(sb&&on&&innerWidth<1024){slideInd(sb,on,'btn');document.documentElement.classList.add('has-subind')}else document.documentElement.classList.remove('has-subind')}catch(_){}}
+const mo=new MutationObserver(()=>{cancelAnimationFrame(syncInd._r);syncInd._r=requestAnimationFrame(syncInd)});
+mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','class']});
+addEventListener('resize',()=>{document.querySelectorAll('.tabind').forEach(i=>i._s=0);syncInd()});setTimeout(syncInd,600);
+/* الظهور مع التمرير */
+const RVSEL='.view.on .glass.card,.view.on .hubt,.view.on .ycard,.view.on .fpost,.view.on .lgrp,.view.on .mgw,.view.on .spcard,.view.on .quests,.view.on .pnear,.view.on .xrow,.view.on .nc';
+const io=new IntersectionObserver(es=>{let k=0;for(const en of es){if(en.isIntersecting){const el=en.target;el.style.setProperty('--rvd',String(Math.min(k++,6)));el.classList.add('rv-in');io.unobserve(el)}}},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+const SEEN=new WeakSet();function armRv(){if(!fxOn())return;document.documentElement.classList.add('rv-armed');document.querySelectorAll(RVSEL).forEach(el=>{if(SEEN.has(el))return;SEEN.add(el);if(el.closest('.sheet'))return;const r=el.getBoundingClientRect();if(r.top>innerHeight*.92&&r.height>0){el.classList.add('rv');io.observe(el)}})}
+const mo2=new MutationObserver(()=>{clearTimeout(armRv._t);armRv._t=setTimeout(armRv,60)});mo2.observe(document.querySelector('main')||document.body,{subtree:true,childList:true});
+addEventListener('scroll',()=>{clearTimeout(armRv._s);armRv._s=setTimeout(armRv,120)},{passive:true});setTimeout(armRv,700);
+/* نبضة عند التعليم */
+document.addEventListener('click',e=>{const c=e.target.closest('.ck,.hubt');if(c&&fxOn()){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),520)}});}

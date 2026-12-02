@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pFJMJiyWVJb0zd/129u8Zwsd7gt656TWb7Yw7WbyKBk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k807voHYFIB3dNsCMkWWin7j3ZiJzomuyrGqnIT3PMs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3750,6 +3750,83 @@ button,a,[role=tab],label.pill,.hubt,.hubx,.lrow{touch-action:manipulation}
 html #v-gym .gogo{flex-direction:row!important;align-items:center!important;gap:10px!important;line-height:1}
 html #v-gym .gogo>svg{display:block;flex:none;width:14px!important;height:14px!important;margin:0!important;position:relative;top:-2px}
 html #v-gym .gogo>span{display:block;line-height:1.2}
+/* ===== طبقة الحياة: انبثاق، لمعة، زجاج، ضبابية وتلاشي — للداكن والفاتح ===== */
+:root{--spring:cubic-bezier(.2,1.35,.35,1);--out:cubic-bezier(.22,1,.36,1);--glassA:78%;--glassBlur:20px}
+html.dark{--edge:rgba(255,255,255,.06);--edge2:rgba(255,255,255,.1);--glow:255 236 200}
+html:not(.dark){--edge:rgba(255,255,255,.75);--edge2:rgba(255,255,255,.9);--glow:176 120 40}
+
+/* 1) الضغط: انضغاط سريع ثم ارتداد نابض */
+:is(button,.pill,a.pill,label.pill,.hubt,.hubx,.lrow,.mgb>button,.ycard,.sucard,.spcard,.fpost .fbtn,[data-item]):not(:disabled){transition:transform .42s var(--spring),background-color .2s,box-shadow .25s,color .2s,opacity .2s}
+:is(button,.pill,a.pill,label.pill,.hubt,.hubx,.lrow,.mgb>button,.ycard,.sucard,.spcard,[data-item]):not(:disabled):active{transform:scale(.965)!important;transition-duration:.09s!important}
+.tabbar>button:active>svg{transform:scale(.86)!important}
+.sheet .pill.tgl:active{transform:none!important}
+
+/* 2) وهج اللمسة في مكان الإصبع */
+#tapfx{position:fixed;z-index:200;pointer-events:none;overflow:hidden;opacity:0;contain:strict}
+#tapfx i{position:absolute;left:var(--x);top:var(--y);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:radial-gradient(circle,rgb(var(--glow) / .32) 0,rgb(var(--glow) / .12) 40%,transparent 70%);transform:scale(.2)}
+#tapfx.go{animation:tfx .55s var(--out) forwards}#tapfx.go i{animation:tfxi .55s var(--out) forwards}
+@keyframes tfx{0%{opacity:1}60%{opacity:.9}100%{opacity:0}}
+@keyframes tfxi{to{transform:scale(1)}}
+
+/* 3) زجاج حقيقي على الأشرطة الثابتة (بالوضع الكامل فقط) */
+html:not(.fx-lite):not(.fx-off) body .tabbar,
+html:not(.fx-lite):not(.fx-off) body .view.on>.subnav,html:not(.fx-lite):not(.fx-off) body .view.on>.gpanes,html:not(.fx-lite):not(.fx-off) body .view.on>.hpanes{background:color-mix(in srgb,var(--bg1,var(--bg)) var(--glassA),transparent)!important;-webkit-backdrop-filter:blur(var(--glassBlur)) saturate(1.6)!important;backdrop-filter:blur(var(--glassBlur)) saturate(1.6)!important}
+@media (min-width:1024px){
+  html:not(.fx-lite):not(.fx-off) body .view.on>.subnav,html:not(.fx-lite):not(.fx-off) body .view.on>.gpanes,html:not(.fx-lite):not(.fx-off) body .view.on>#hPanes{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html:not(.fx-lite):not(.fx-off) #sbar{background:color-mix(in srgb,var(--bg1,var(--bg)) 84%,transparent)!important;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
+}
+html:not(.fx-lite):not(.fx-off) .sheet.on{-webkit-backdrop-filter:blur(calc(6px * var(--shk)));backdrop-filter:blur(calc(6px * var(--shk)))}
+.tabbar{box-shadow:inset 0 1px 0 var(--edge),0 -10px 30px rgba(0,0,0,.12)!important}
+
+/* 4) عمق: حافة ضوء رفيعة على البطاقات */
+.glass.card,.hubt,.ycard,.spcard,.fpost,.lgrp,.mgw,.hero{box-shadow:inset 0 1px 0 var(--edge),var(--card-sh,0 1px 2px rgba(0,0,0,.08))}
+html:not(.dark){--card-sh:0 1px 2px rgba(60,40,10,.06),0 8px 24px -12px rgba(60,40,10,.18)}
+@media (hover:hover){
+  .glass.card,.hubt,.hubx,.lrow,.ycard,.spcard,.fpost,.mgb>button{transition:transform .35s var(--out),box-shadow .35s var(--out),background-color .2s}
+  :is(.hubt,.ycard,.spcard,.fpost):hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--edge2),0 14px 34px -14px rgba(0,0,0,.35)}
+}
+
+/* 5) لمعة تمرّ على الأزرار الأساسية عند الضغط/المرور */
+:is(.pill.pri,.gogo,.lgps,[data-susave]){position:relative;overflow:hidden;isolation:isolate}
+:is(.pill.pri,.gogo,.lgps,[data-susave])::before{content:"";position:absolute;inset:0;z-index:-0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(120%);opacity:0}
+:is(.pill.pri,.gogo,.lgps,[data-susave]):is(:hover,.shine)::before{animation:sheen .9s var(--out)}
+@keyframes sheen{0%{transform:translateX(120%);opacity:1}100%{transform:translateX(-120%);opacity:0}}
+
+/* 6) مؤشّر منزلق للتبويبات */
+.tabind{position:absolute;z-index:0;pointer-events:none;border-radius:99px;background:var(--brand-soft);box-shadow:inset 0 1px 0 var(--edge);transition:transform .5s var(--spring),width .5s var(--spring),opacity .2s;will-change:transform}
+html.has-tabind .tabbar>button[data-tab][aria-selected=true]>svg{background:transparent!important}
+html.has-tabind .tabbar>button[data-tab]{position:relative;z-index:1}
+html.has-subind .view.on>:is(.gpanes,.subnav,.hpanes)>button.on{background:transparent!important;border-color:transparent!important}
+html.has-subind .view.on>:is(.gpanes,.subnav,.hpanes)>button{position:relative;z-index:1}
+
+/* 7) الظهور مع التمرير: تلاشٍ + ضبابية خفيفة + صعود */
+html.rv-armed .rv{opacity:0;transform:translate3d(0,18px,0) scale(.985);filter:blur(6px)}
+html.rv-armed .rv.rv-in{opacity:1;transform:none;filter:none;transition:opacity .6s var(--out),transform .7s var(--out),filter .6s var(--out);transition-delay:calc(var(--rvd,0) * 55ms)}
+/* دخول الصفحة: أول العناصر تنبثق من ضبابية */
+html:not(.fx-lite):not(.fx-off) .view.enter>*:nth-child(-n+3){animation-name:enterBlur!important}
+@keyframes enterBlur{from{opacity:0;transform:translate3d(0,10px,0);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+html:not(.fx-lite):not(.fx-off) .view.enter.back>*:nth-child(-n+3){animation-name:enterBack!important}
+
+/* 8) الأوراق تنبثق بنابض */
+html:not(.fx-off) .sheet.on>.glass{animation:shPop .5s var(--spring) both}
+@keyframes shPop{from{transform:translate3d(0,60px,0) scale(.98);opacity:.2}to{transform:none;opacity:1}}
+@media (min-width:720px){html:not(.fx-off) .sheet.on>.glass{animation:shPopD .38s var(--spring) both}@keyframes shPopD{from{transform:translate3d(0,14px,0) scale(.97);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}}
+.sheet.on>.glass>#shB>*{animation:enter .45s var(--out) both}
+.sheet.on>.glass>#shB>*:nth-child(2){animation-delay:40ms}.sheet.on>.glass>#shB>*:nth-child(3){animation-delay:80ms}.sheet.on>.glass>#shB>*:nth-child(n+4){animation-delay:110ms}
+
+/* 9) نبضة إنجاز عند تعليم مهمة */
+.ck.pop,.hubt.pop{animation:popOk .5s var(--spring)}
+@keyframes popOk{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* احترام تقليل الحركة وإعداد «بدون تأثيرات» */
+@media (prefers-reduced-motion:reduce){html *{animation-duration:.01ms!important;transition-duration:.01ms!important}html.rv-armed .rv{opacity:1;transform:none;filter:none}#tapfx{display:none}}
+html.fx-off #tapfx,html.fx-off .tabind{transition:none}
+html.fx-off.rv-armed .rv,html.fx-lite.rv-armed .rv{filter:none}
+html body .tabbar>i.tabind{display:block!important;position:absolute!important}
+html:not(.dark){--glassA:90%;--glassBlur:26px}
+html.dark{--glassA:80%}
+html:not(.dark) .tabind{background:color-mix(in srgb,var(--brand) 16%,var(--bg1,#fff))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(60,40,10,.12)}
+html.dark .tabind{background:color-mix(in srgb,var(--brand) 20%,transparent)!important}
 </style>
 </head>
 <body>
@@ -8699,6 +8776,33 @@ document.querySelectorAll('#prev,#next').forEach(b=>{b.innerHTML=I('chev');b.cla
 {const SCR={};let lastV=null;const g0=go;go=function(...a){const before=curView();SCR[before]=window.scrollY;const back=typeof NAV_POP!=='undefined'&&NAV_POP;
   const r=g0.apply(this,a);const now=curView();if(now!==before){const v=document.getElementById('v-'+now);if(v){v.classList.toggle('back',!!back)}
     const y=back?(SCR[now]||0):0;requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
+/* ===== طبقة الحياة (تفاعل) ===== */
+{const RMQ=matchMedia('(prefers-reduced-motion: reduce)');const fxOn=()=>!RMQ.matches&&!document.documentElement.classList.contains('fx-off');
+/* وهج اللمسة */
+const fx=document.createElement('div');fx.id='tapfx';fx.innerHTML='<i></i>';document.body.appendChild(fx);
+const TFX='button,.pill,a.pill,label.pill,.hubt,.hubx,.lrow,.ycard,.sucard,.spcard,[data-item],[data-sheet],[data-go]';
+document.addEventListener('pointerdown',e=>{if(!fxOn()||e.button>0)return;const t=e.target.closest(TFX);if(!t||t.disabled||t.closest('.tabbar')||t.matches('.tgl'))return;const r=t.getBoundingClientRect();if(r.width<24||r.height<20||r.width>innerWidth*1.2)return;
+  const cs=getComputedStyle(t);fx.className='';fx.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${cs.borderRadius};--x:${e.clientX-r.left}px;--y:${e.clientY-r.top}px;--d:${Math.max(r.width,r.height)*2.2}px`;void fx.offsetWidth;fx.className='go';
+  if(t.matches('.pill.pri,.gogo,.lgps,[data-susave]')){t.classList.remove('shine');void t.offsetWidth;t.classList.add('shine');setTimeout(()=>t.classList.remove('shine'),900)}},{passive:true});
+addEventListener('scroll',()=>{if(fx.className)fx.className=''},{passive:true,capture:true});
+/* مؤشّر منزلق للتبويبات (الشريط السفلي + التبويبات الفرعية) */
+function slideInd(bar,btn,pad){if(!bar||!btn)return;let ind=bar.querySelector(':scope>.tabind');if(!ind){ind=document.createElement('i');ind.className='tabind';ind.setAttribute('aria-hidden','true');bar.prepend(ind);if(getComputedStyle(bar).position==='static')bar.style.position='relative'}
+  const tgt=pad==='svg'?btn.querySelector(':scope>svg')||btn:btn;const br=bar.getBoundingClientRect(),r=tgt.getBoundingClientRect();if(!r.width){ind.style.opacity='0';return}
+  const zx=br.width/(bar.offsetWidth||br.width)||1;const x=(r.left-br.left)/zx+bar.scrollLeft,y=(r.top-br.top)/zx,w=r.width/zx,h=r.height/zx;
+  const first=!ind._s;ind._s=1;if(first)ind.style.transition='none';ind.style.width=w+'px';ind.style.height=h+'px';ind.style.top=y+'px';ind.style.left='0';ind.style.transform=`translate3d(${x}px,0,0)`;ind.style.opacity='1';if(first){void ind.offsetWidth;ind.style.transition=''}}
+function syncInd(){try{if(innerWidth<1024){const tb=document.querySelector('.tabbar'),sel=tb&&tb.querySelector('button[data-tab][aria-selected=true]');if(sel){slideInd(tb,sel,'svg');document.documentElement.classList.add('has-tabind')}}
+  const sb=document.querySelector('.view.on>:is(.gpanes,.subnav,.hpanes)');const on=sb&&sb.querySelector(':scope>button.on');if(sb&&on&&innerWidth<1024){slideInd(sb,on,'btn');document.documentElement.classList.add('has-subind')}else document.documentElement.classList.remove('has-subind')}catch(_){}}
+const mo=new MutationObserver(()=>{cancelAnimationFrame(syncInd._r);syncInd._r=requestAnimationFrame(syncInd)});
+mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','class']});
+addEventListener('resize',()=>{document.querySelectorAll('.tabind').forEach(i=>i._s=0);syncInd()});setTimeout(syncInd,600);
+/* الظهور مع التمرير */
+const RVSEL='.view.on .glass.card,.view.on .hubt,.view.on .ycard,.view.on .fpost,.view.on .lgrp,.view.on .mgw,.view.on .spcard,.view.on .quests,.view.on .pnear,.view.on .xrow,.view.on .nc';
+const io=new IntersectionObserver(es=>{let k=0;for(const en of es){if(en.isIntersecting){const el=en.target;el.style.setProperty('--rvd',String(Math.min(k++,6)));el.classList.add('rv-in');io.unobserve(el)}}},{rootMargin:'0px 0px -6% 0px',threshold:.06});
+const SEEN=new WeakSet();function armRv(){if(!fxOn())return;document.documentElement.classList.add('rv-armed');document.querySelectorAll(RVSEL).forEach(el=>{if(SEEN.has(el))return;SEEN.add(el);if(el.closest('.sheet'))return;const r=el.getBoundingClientRect();if(r.top>innerHeight*.92&&r.height>0){el.classList.add('rv');io.observe(el)}})}
+const mo2=new MutationObserver(()=>{clearTimeout(armRv._t);armRv._t=setTimeout(armRv,60)});mo2.observe(document.querySelector('main')||document.body,{subtree:true,childList:true});
+addEventListener('scroll',()=>{clearTimeout(armRv._s);armRv._s=setTimeout(armRv,120)},{passive:true});setTimeout(armRv,700);
+/* نبضة عند التعليم */
+document.addEventListener('click',e=>{const c=e.target.closest('.ck,.hubt');if(c&&fxOn()){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),520)}});}
 
 }
 </script>
