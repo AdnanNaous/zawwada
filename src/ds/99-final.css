@@ -251,3 +251,46 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   #v-fatla .fpanes{display:none!important}
 }
 @media (min-width:1024px){html #v-today.on>#greet,html #v-today.on>#hPanes{max-width:none!important;margin-inline:0!important;width:100%!important}}
+/* ===== محاذاة الأيقونة مع الاسم: قواعد عامة ===== */
+.gly{display:inline-flex;vertical-align:-.15em;margin-inline:.2em}
+.gly svg{width:1em!important;height:1em!important;stroke-width:2.4}
+.gogo,.gshare,.pill,.yt,.bbtn,.btab,.lnudge,.sulk,.dl,.ntlink{align-items:center}
+.gogo{display:inline-flex!important;justify-content:center;gap:8px}
+.gogo>svg,.gogo .gly svg{width:16px!important;height:16px!important;fill:currentColor;stroke:none}
+.pill.yt{display:inline-flex!important;gap:6px}.pill.yt>svg{width:13px!important;height:13px!important;fill:currentColor;stroke:none}
+html #gHero .gshare{display:inline-flex!important;align-items:center!important;gap:6px;line-height:1}
+.gshare svg{width:15px;height:15px;flex:none;position:relative;top:-2px}
+.dnav{direction:ltr}#prev.dnav svg{transform:scaleX(-1)}.dnav svg{width:16px;height:16px}
+/* المفاتيح: الدائرة بالنص تماماً */
+.sheet .pill.tgl.tgl{width:52px!important;min-width:52px!important;height:30px!important;min-height:30px!important;max-height:30px!important;align-self:center}
+.sheet .pill.tgl::after{top:50%!important;margin-top:-12px!important;inset-inline-start:3px!important;width:24px!important;height:24px!important}
+.sheet .pill.tgl.pri::after{transform:translateX(-22px)!important}
+[dir=ltr] .sheet .pill.tgl.pri::after{transform:translateX(22px)!important}
+.sheet .pill.tgl:active::after{width:24px!important}
+/* بلاطات الرئيسية بالكمبيوتر: العنوان بمحاذاة مركز الأيقونة */
+@media (min-width:1024px){html #v-today #hub .hubt{align-items:center!important}}
+#v-today #hub .hubt{align-content:center}
+.madeby .ii{vertical-align:-.18em}
+/* ===== الأوراق: سحب سلس يتبع الإصبع ===== */
+.sheet{--shk:1;background-color:rgb(0 0 0 / calc(.45 * var(--shk)))!important}
+html:not(.dark) .sheet{background-color:rgb(20 16 10 / calc(.32 * var(--shk)))!important}
+.sheet.closing2{--shk:0}
+.sheet>.glass{will-change:transform;contain:layout paint;overscroll-behavior:contain}
+.sheet>.glass{--shp:var(--sp4)}
+@media (min-width:720px){.sheet>.glass{--shp:var(--sp6)}}
+html body .sheet>.glass>.grab{position:sticky!important;top:calc(-1 * var(--sp2));z-index:3;height:24px!important;margin:calc(-1 * var(--sp2)) calc(-1 * var(--shp)) 0!important;width:auto!important;background:inherit!important;touch-action:none}
+html body .sheet>.glass>.grab::before{top:10px!important;transition:width .2s,opacity .2s,margin .2s}
+html body .sheet.dragging>.glass>.grab::before{width:54px!important;margin-left:-27px!important;opacity:.85!important}
+html body .sheet>.glass>.shd{position:sticky;top:16px;z-index:2;background:inherit;margin-inline:calc(-1 * var(--shp));padding-inline:var(--shp);touch-action:none}
+.sheet.dragging>.glass{cursor:grabbing;user-select:none}
+.sheet.dragging>.glass *{pointer-events:none}
+@media (min-width:720px){.sheet>.glass>.grab{display:none}}
+/* الرجوع: دخول هادئ من الجهة المعاكسة بدل القفزة */
+.view.enter.back>*{animation-name:enterBack!important}
+@keyframes enterBack{from{opacity:0;transform:translate3d(-14px,0,0)}to{opacity:1;transform:none}}
+html{-webkit-tap-highlight-color:transparent}
+button,a,[role=tab],label.pill,.hubt,.hubx,.lrow{touch-action:manipulation}
+.ghmeta>i{font-style:normal;white-space:nowrap}
+html #v-gym .gogo{flex-direction:row!important;align-items:center!important;gap:10px!important;line-height:1}
+html #v-gym .gogo>svg{display:block;flex:none;width:14px!important;height:14px!important;margin:0!important;position:relative;top:-2px}
+html #v-gym .gogo>span{display:block;line-height:1.2}

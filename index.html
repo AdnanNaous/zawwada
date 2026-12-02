@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WrTMNvp6r/F0z9bN5vsyrvtAVvOLL69jVWOAIgqCMHw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pFJMJiyWVJb0zd/129u8Zwsd7gt656TWb7Yw7WbyKBk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3707,6 +3707,49 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   #v-fatla .fpanes{display:none!important}
 }
 @media (min-width:1024px){html #v-today.on>#greet,html #v-today.on>#hPanes{max-width:none!important;margin-inline:0!important;width:100%!important}}
+/* ===== محاذاة الأيقونة مع الاسم: قواعد عامة ===== */
+.gly{display:inline-flex;vertical-align:-.15em;margin-inline:.2em}
+.gly svg{width:1em!important;height:1em!important;stroke-width:2.4}
+.gogo,.gshare,.pill,.yt,.bbtn,.btab,.lnudge,.sulk,.dl,.ntlink{align-items:center}
+.gogo{display:inline-flex!important;justify-content:center;gap:8px}
+.gogo>svg,.gogo .gly svg{width:16px!important;height:16px!important;fill:currentColor;stroke:none}
+.pill.yt{display:inline-flex!important;gap:6px}.pill.yt>svg{width:13px!important;height:13px!important;fill:currentColor;stroke:none}
+html #gHero .gshare{display:inline-flex!important;align-items:center!important;gap:6px;line-height:1}
+.gshare svg{width:15px;height:15px;flex:none;position:relative;top:-2px}
+.dnav{direction:ltr}#prev.dnav svg{transform:scaleX(-1)}.dnav svg{width:16px;height:16px}
+/* المفاتيح: الدائرة بالنص تماماً */
+.sheet .pill.tgl.tgl{width:52px!important;min-width:52px!important;height:30px!important;min-height:30px!important;max-height:30px!important;align-self:center}
+.sheet .pill.tgl::after{top:50%!important;margin-top:-12px!important;inset-inline-start:3px!important;width:24px!important;height:24px!important}
+.sheet .pill.tgl.pri::after{transform:translateX(-22px)!important}
+[dir=ltr] .sheet .pill.tgl.pri::after{transform:translateX(22px)!important}
+.sheet .pill.tgl:active::after{width:24px!important}
+/* بلاطات الرئيسية بالكمبيوتر: العنوان بمحاذاة مركز الأيقونة */
+@media (min-width:1024px){html #v-today #hub .hubt{align-items:center!important}}
+#v-today #hub .hubt{align-content:center}
+.madeby .ii{vertical-align:-.18em}
+/* ===== الأوراق: سحب سلس يتبع الإصبع ===== */
+.sheet{--shk:1;background-color:rgb(0 0 0 / calc(.45 * var(--shk)))!important}
+html:not(.dark) .sheet{background-color:rgb(20 16 10 / calc(.32 * var(--shk)))!important}
+.sheet.closing2{--shk:0}
+.sheet>.glass{will-change:transform;contain:layout paint;overscroll-behavior:contain}
+.sheet>.glass{--shp:var(--sp4)}
+@media (min-width:720px){.sheet>.glass{--shp:var(--sp6)}}
+html body .sheet>.glass>.grab{position:sticky!important;top:calc(-1 * var(--sp2));z-index:3;height:24px!important;margin:calc(-1 * var(--sp2)) calc(-1 * var(--shp)) 0!important;width:auto!important;background:inherit!important;touch-action:none}
+html body .sheet>.glass>.grab::before{top:10px!important;transition:width .2s,opacity .2s,margin .2s}
+html body .sheet.dragging>.glass>.grab::before{width:54px!important;margin-left:-27px!important;opacity:.85!important}
+html body .sheet>.glass>.shd{position:sticky;top:16px;z-index:2;background:inherit;margin-inline:calc(-1 * var(--shp));padding-inline:var(--shp);touch-action:none}
+.sheet.dragging>.glass{cursor:grabbing;user-select:none}
+.sheet.dragging>.glass *{pointer-events:none}
+@media (min-width:720px){.sheet>.glass>.grab{display:none}}
+/* الرجوع: دخول هادئ من الجهة المعاكسة بدل القفزة */
+.view.enter.back>*{animation-name:enterBack!important}
+@keyframes enterBack{from{opacity:0;transform:translate3d(-14px,0,0)}to{opacity:1;transform:none}}
+html{-webkit-tap-highlight-color:transparent}
+button,a,[role=tab],label.pill,.hubt,.hubx,.lrow{touch-action:manipulation}
+.ghmeta>i{font-style:normal;white-space:nowrap}
+html #v-gym .gogo{flex-direction:row!important;align-items:center!important;gap:10px!important;line-height:1}
+html #v-gym .gogo>svg{display:block;flex:none;width:14px!important;height:14px!important;margin:0!important;position:relative;top:-2px}
+html #v-gym .gogo>span{display:block;line-height:1.2}
 </style>
 </head>
 <body>
@@ -5654,12 +5697,12 @@ function suggestKg(e){const l=lastSession(e.id);if(!l)return null;const done=l.w
 const JV={ua1:['https://www.youtube.com/watch?v=SzcSrpVr0GA','Athlean-X'],ua2:['https://www.youtube.com/watch?v=axoeDmW0oAY','Jeff Nippard'],ua3:['https://www.youtube.com/watch?v=Gu1t7X2yq4M','Athlean-X'],ua4:['https://www.youtube.com/watch?v=q5sNYB1Q6aM','Athlean-X'],ua5:['https://www.youtube.com/watch?v=jjnJHhzZUUM','Jeremy Ethier'],la1:['https://www.youtube.com/watch?v=gCESNsDsbqk','BuiltLean'],la2:['https://www.youtube.com/watch?v=_oyxCn2iSjU','Jeff Nippard'],la3:['https://www.youtube.com/watch?v=u_zSfK5ZFU4','BuiltLean'],la4:['https://www.youtube.com/watch?v=xDmFkJxPzeM','Jeff Nippard'],la6:['https://www.youtube.com/watch?v=ZyWEXjdAGCQ','Athlean-X'],ub2:['https://www.youtube.com/watch?v=djKXLt7kv7Q','Jeff Nippard'],ub3:['https://www.youtube.com/watch?v=_RlRDWO2jfg','Jeff Nippard'],ub4:['https://www.youtube.com/watch?v=3eOFjmSM9s8','Athlean-X'],lb1:['https://www.youtube.com/watch?v=VL5Ab0T07e4','Jeff Nippard'],lb2:['https://www.youtube.com/watch?v=hiLF_pF3EJM','Athlean-X'],lb4:['https://www.youtube.com/watch?v=tl6xvm4-Qk0','Squat University'],g1:['https://www.youtube.com/watch?v=bEv6CCg2BC8','Jeff Nippard'],g2:['https://www.youtube.com/watch?v=vcBig73ojpE','Jeff Nippard'],g3:['https://www.youtube.com/watch?v=Hdc7Mw6BIEE','Jeff Nippard'],g4:['https://www.youtube.com/watch?v=SALxEARiMkw','Athlean-X'],g7:['https://www.youtube.com/watch?v=ljO4jkwv8wQ','Jeff Nippard'],g11:['https://www.youtube.com/watch?v=7R88yqmcGrw','Athlean-X'],g12:['https://www.youtube.com/watch?v=ljgqer1ZpXg','Athlean-X'],g13:['https://www.youtube.com/watch?v=yN6Q1UI_xkE','Jeff Nippard'],g17:['https://www.youtube.com/watch?v=Pr1ieGZ5atk','Athlean-X'],h1:['https://www.youtube.com/watch?v=-WXc4E-zcao','FitnessFAQs'],h2:['https://www.youtube.com/watch?v=DG-NcMnfZ_0','FitnessFAQs'],h4:['https://www.youtube.com/watch?v=Ydpy886udzo','Buff Dudes']};
 const JN={g2:'جيف: اضبط قوس ظهرك أولاً، وأمسك البار بعرض يقارب مرة ونصف عرض كتفيك.',ua1:'جيف: قواعد البنش نفسها: قوس مريح في الظهر، ولوحا الكتف مضمومان.',ub1:'جيف: الضغط المائل كان أكثر تمرين كبّر صدره خلال سنة، والميل 30-45 درجة يركّز على أعلى الصدر.',ua6:'جيف: تمرين الترايسبس فوق الرأس كبّر العضلة أكثر من الدفع للأسفل في دراسة اعتمد عليها.',g11:'جيف: إذا أردت أكبر نمو للترايسبس، فاختر التمارين فوق الرأس (مثل ترايسبس خلف الرأس).',g16:'جيف: الرفرفة الجانبية تستهدف الكتف الجانبي تقريباً فقط، وهو ما يمنحك العرض.',g1:'شاهد فيديو جيف المخصص للسكوات (الرابط الأحمر).'};
 const ytUrl=(e,ch)=>ch===2?'https://www.youtube.com/@ScottHermanFitness/search?query='+encodeURIComponent(e.en):ch&&JV[e.id]?JV[e.id][0]:ch?'https://www.youtube.com/@BuffDudes/search?query='+encodeURIComponent(e.en):'https://www.youtube.com/results?search_query='+encodeURIComponent(e.en+' proper form tutorial');
-function ytLinks(e){return`${JN[e.id]?`<div class="jn">${JN[e.id]}</div>`:''}<div class="jn">قاعدة جيف في كل تمرين: مدى حركة كامل، وتحكّم في النزول.</div><div class="chips" style="justify-content:center"><a class="pill yt" href="${ytUrl(e,1)}" target="_blank" rel="noopener">▶ ${JV[e.id]?'شرح '+JV[e.id][1]:'شرح Buff Dudes'}</a>${JV[e.id]&&JV[e.id][1]!=='Jeff Nippard'?`<a class="pill" href="https://www.youtube.com/@JeffNippard/search?query=${encodeURIComponent(e.en)}" target="_blank" rel="noopener">▶ Jeff Nippard</a>`:`<a class="pill" href="${ytUrl(e,2)}" target="_blank" rel="noopener">▶ Scott Herman</a>`}</div><p class="note" style="text-align:center;margin-top:0">كل الروابط لمدربين رجال. إذا لم تجد فيديو عند جيف (خاصة للأجهزة)، جرّب قناة سكوت هيرمان: لديه شرح «How To» لأغلب التمارين.</p>`}
+function ytLinks(e){return`${JN[e.id]?`<div class="jn">${JN[e.id]}</div>`:''}<div class="jn">قاعدة جيف في كل تمرين: مدى حركة كامل، وتحكّم في النزول.</div><div class="chips" style="justify-content:center"><a class="pill yt" href="${ytUrl(e,1)}" target="_blank" rel="noopener">${I('play')}${JV[e.id]?'شرح '+JV[e.id][1]:'شرح Buff Dudes'}</a>${JV[e.id]&&JV[e.id][1]!=='Jeff Nippard'?`<a class="pill" href="https://www.youtube.com/@JeffNippard/search?query=${encodeURIComponent(e.en)}" target="_blank" rel="noopener">${I('play')}Jeff Nippard</a>`:`<a class="pill" href="${ytUrl(e,2)}" target="_blank" rel="noopener">${I('play')}Scott Herman</a>`}</div><p class="note" style="text-align:center;margin-top:0">كل الروابط لمدربين رجال. إذا لم تجد فيديو عند جيف (خاصة للأجهزة)، جرّب قناة سكوت هيرمان: لديه شرح «How To» لأغلب التمارين.</p>`}
 function renderGym(){
   const gv=GV||S.wt,pr=prog().find(p=>p.id===gv),T0=targets(),anim=!matchMedia('(prefers-reduced-motion: reduce)').matches,pw=progWeek();
   $('#gPlace').innerHTML=Object.entries({home:'في البيت',gym:'في الجيم'}).map(([k,v])=>`<button data-place="${k}" class="${(G.place||'home')===k?'on':''}">${v}</button>`).join('');
   {const ex0=dayEx(gv),dn=ex0.reduce((a,x)=>a+Math.min(x.sets,(S.w[x.id]||[]).filter(s=>s&&s.d).length),0),tot=ex0.reduce((a,x)=>a+x.sets,0),mins=Math.round(ex0.reduce((a,x)=>a+x.sets*(x.rest+45),0)/60);
-   $('#gHero').innerHTML=`<div class="ghfig">${figure(ex0[0],anim,false)}</div><div class="ghtx"><small>${pr.dn} · ${G.place==='gym'?'في الجيم':'في البيت'}</small><h2>تمرين ${pr.n}</h2><span>${ex0.length} تمارين · ${tot} مجموعة · حوالي ${mins} دقيقة</span><div class="xpbar"><i style="width:${tot?dn/tot*100:0}%"></i></div><button class="gogo" id="liveGo">${dn?(dn>=tot?'تم ✓ اعرض الملخص':'أكمل التمرين ▶'):'ابدأ التمرين ▶'}</button></div>`}
+   $('#gHero').innerHTML=`<div class="ghfig">${figure(ex0[0],anim,false)}</div><div class="ghtx"><small>${pr.dn} · ${G.place==='gym'?'في الجيم':'في البيت'}</small><h2>تمرين ${pr.n}</h2><span class="ghmeta"><i>${ex0.length} تمارين</i>&nbsp;· <i>${tot} مجموعة</i>&nbsp;· <i>حوالي ${mins} دقيقة</i></span><div class="xpbar"><i style="width:${tot?dn/tot*100:0}%"></i></div><button class="gogo" id="liveGo">${dn?(dn>=tot?I('check')+'<span>تم · اعرض الملخص</span>':I('play')+'<span>أكمل التمرين</span>'):I('play')+'<span>ابدأ التمرين</span>'}</button></div>`}
   $('#gTitle').textContent='تمرين '+pr.n;$('#gSub').textContent=pr.dn+' · '+pr.sub;
   $('#gDay').innerHTML=prog().map(p=>`<button data-gv="${p.id}" class="${p.id===gv?'on':''}">${p.n}</button>`).join('');
   $('#gPhase').innerHTML=`<b>الأسبوع ${pw.w} من 12 · مرحلة ${pw.ph[2]}</b><span>${pw.ph[3]}${pw.blk>1?' · الدورة '+pw.blk:''}</span><div class="xpbar sm"><i style="width:${pw.w/12*100}%"></i></div>`;
@@ -5667,7 +5710,7 @@ function renderGym(){
   $('#gShare').classList.toggle('hide',!dayEx(gv).some(e=>(S.w[e.id]||[]).some(s=>s&&s.d)));
   $('#gEx').innerHTML=dayEx(gv).map(e=>{const sg=suggestKg(e),w=S.w[e.id]||[],low=(/(\d+)/.exec(e.rep)||[])[1]||'',p=prOf(e.id,VK);
     const rows=Array.from({length:e.sets},(_,i)=>{const s=w[i]||{};return`<div class="set"><span>${i+1}</span><input type="number" inputmode="decimal" step="0.5" data-ex="${e.id}" data-i="${i}" data-f="k" value="${s.k??''}" placeholder="${sg?sg.k:'كغ'}" aria-label="الوزن"><input type="number" inputmode="numeric" data-ex="${e.id}" data-i="${i}" data-f="r" value="${s.r??''}" placeholder="${low||'عدّة'}" aria-label="العدّات"><button class="ck${s.d?' on':''}" data-set="${e.id}" data-i="${i}" data-rest="${e.rest}" aria-label="أنهيت المجموعة"></button></div>`}).join('');
-    return`<div class="ex"><button class="figb" data-exv="${e.id}" aria-label="اعرض الحركة مكبّرة">${figure(e,anim)}</button><div><h4>${e.ar}</h4><span class="en">${e.en}</span><div class="meta">${e.sets} × ${e.rep} · راحة ${e.rest>=120?e.rest/60+' د':e.rest+' ث'} · ${MUS[e.m]}</div>${sg?`<div class="sg">${sg.up?'زد الوزن اليوم: '+sg.k+' كغ':'الوزن نفسه ('+sg.k+' كغ) وحاول زيادة عدّة'}</div>`:'<div class="sg">أول مرة: اختر وزناً تؤدي به الحد الأدنى من العدّات بأداء سليم</div>'}${p?`<div class="prl"><i class="ii ii-trophy"></i> أفضل رقم: ${p.best.k} كغ × ${p.best.r}</div>`:''}<div class="chips" style="margin-top:6px"><button class="pill sm" data-swap="${gv}:${e.slot}">بدّل التمرين</button><a class="pill sm yt" href="${ytUrl(e,1)}" target="_blank" rel="noopener">▶ ${JV[e.id]?'فيديو الشرح · '+JV[e.id][1]:'شرح بالفيديو'}</a></div></div><div class="sets"><div class="set"><span>#</span><span>كغ</span><span>عدّات</span><span></span></div>${rows}</div></div>`}).join('');
+    return`<div class="ex"><button class="figb" data-exv="${e.id}" aria-label="اعرض الحركة مكبّرة">${figure(e,anim)}</button><div><h4>${e.ar}</h4><span class="en">${e.en}</span><div class="meta">${e.sets} × ${e.rep} · راحة ${e.rest>=120?e.rest/60+' د':e.rest+' ث'} · ${MUS[e.m]}</div>${sg?`<div class="sg">${sg.up?'زد الوزن اليوم: '+sg.k+' كغ':'الوزن نفسه ('+sg.k+' كغ) وحاول زيادة عدّة'}</div>`:'<div class="sg">أول مرة: اختر وزناً تؤدي به الحد الأدنى من العدّات بأداء سليم</div>'}${p?`<div class="prl"><i class="ii ii-trophy"></i> أفضل رقم: ${p.best.k} كغ × ${p.best.r}</div>`:''}<div class="chips" style="margin-top:6px"><button class="pill sm" data-swap="${gv}:${e.slot}">بدّل التمرين</button><a class="pill sm yt" href="${ytUrl(e,1)}" target="_blank" rel="noopener">${I('play')}${JV[e.id]?'فيديو الشرح · '+JV[e.id][1]:'شرح بالفيديو'}</a></div></div><div class="sets"><div class="set"><span>#</span><span>كغ</span><span>عدّات</span><span></span></div>${rows}</div></div>`}).join('');
   if(T0){const sg=stepGoal(VK);$('#gPlan').innerHTML=`<div><b>${T0.kcal}</b><span>سعرة باليوم</span></div><div><b>${T0.prot}</b><span>غ بروتين</span></div><div><b>${(sg/1000).toFixed(0)}k</b><span>خطوة هذا الأسبوع</span></div>`;
     $('#gPlanN').textContent='مؤشر كتلة الجسم '+T0.bmi.toFixed(1)+'. '+[T0.bmi>=25?'هدفك تنشيف وبناء العضل: حديد ثقيل مع التدرّج في الأوزان، وبروتين عالٍ، وعجز سعرات خفيف، وخطوات تزيد كل أسبوع. قد ينزل الميزان ببطء لكن الخصر ينزل بوضوح أكبر، فقِسه كل أسبوع.':'هدفك تنشيف خفيف مع الحفاظ على العضل: بروتين عالٍ، وحديد ثقيل، وعجز سعرات بسيط.','هدفك الثبات: السعرات نفسها تقريباً، وركّز على قوتك في التمارين.','هدفك زيادة العضل: فائض سعرات بسيط (حوالي 250)، وبروتين عالٍ، وزد أوزانك كل أسبوع. إذا كان الخصر يكبر بسرعة، فقلّل الفائض.'][G.prof.g||0];$('#gPlanT').textContent=['تنشيف وعضل','ثبات','زيادة عضل'][G.prof.g||0]}
   $('#stepG').textContent='الهدف '+stepGoal(VK);$('#stepIn').value=S.c.steps??'';$('#bwIn').value=S.c.bw??'';$('#waistIn').value=S.c.waist??'';
@@ -6010,7 +6053,7 @@ $('#fCam').addEventListener('change',e=>{const f=e.target.files&&e.target.files[
 function xpFloat(x,y,t){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const s=document.createElement('span');s.className='xpf';s.textContent=t;s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}
 /* ---------- events ---------- */
 const TAPSEL='button,[data-item],[data-open],[data-sheet],[data-go],label.pill,.subl li,a.pill';
-document.addEventListener('pointerdown',e=>{const t=e.target.closest(TAPSEL);if(!t||t.disabled)return;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}},{passive:true});
+document.addEventListener('click',e=>{const t=e.target.closest(TAPSEL);if(!t||t.disabled)return;try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}},{passive:true});
 document.addEventListener('click',e=>{const t=e.target;
   const tb=t.closest('.tabbar button[data-tab]');if(tb){go(tb.dataset.tab);return}
   const wc=t.closest('[data-wc]');if(wc){WC=wc.dataset.wc;renderWiki();return}
@@ -7988,10 +8031,12 @@ setTimeout(()=>{try{renderTeaser()}catch(e){}},600);
 const SHEET=$('#sheet'),SHG=SHEET&&SHEET.querySelector('.glass');
 /* إغلاق بحركة: تنزل الورقة ثم تُغلق فعلاً */
 let SH_CLOSING=false;
-function dismissSheet(){if(!SH||SH_CLOSING)return;SH_CLOSING=true;const g=SHG;
+function dismissSheet(v){if(!SH||SH_CLOSING)return;SH_CLOSING=true;const g=SHG;
   if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches){SH_CLOSING=false;closeSheet();return}
-  g.style.transition='transform .26s cubic-bezier(.3,0,.8,.15),opacity .26s';g.style.transform='translateY(105%)';SHEET.classList.add('closing');
-  setTimeout(()=>{closeSheet();g.style.transition='';g.style.transform='';SHEET.classList.remove('closing');SH_CLOSING=false},250)}
+  const cur=new DOMMatrix(getComputedStyle(g).transform).m42||0,h=g.offsetHeight||600,left=Math.max(0,h-cur),ms=Math.round(Math.min(320,Math.max(160,v?left/Math.max(v,.8):260)));
+  g.style.animation='none';g.style.transform=`translate3d(0,${cur}px,0)`;void g.offsetHeight;
+  g.style.transition=`transform ${ms}ms cubic-bezier(.32,.72,0,1)`;g.style.transform='translate3d(0,100%,0)';SHEET.style.transition=`background-color ${ms}ms linear`;SHEET.classList.add('closing2');SHEET.style.setProperty('--shk','0');
+  setTimeout(()=>{closeSheet();g.style.transition='';g.style.transform='';g.style.animation='';SHEET.style.transition='';SHEET.classList.remove('closing2');SHEET.style.removeProperty('--shk');SH_CLOSING=false},ms)}
 
 /* زر رجوع الجوال (وزر الرجوع بالمتصفح): يغلق الورقة المفتوحة، أو يرجع للصفحة السابقة */
 let NAV_POP=false,BACK_PENDING=false,QUEUED=null;
@@ -8010,18 +8055,25 @@ addEventListener('popstate',e=>{if(BACK_PENDING){BACK_PENDING=false;if(QUEUED){c
   try{if(SH){dismissSheet();return}if(st.v&&st.v!==curView())go(st.v)}finally{setTimeout(()=>NAV_POP=false,300)}});
 
 /* السحب للأسفل من الشريط الرمادي أو من أعلى المحتوى */
-if(SHG){let y0=0,dy=0,drag=false,fromTop=false,t0=0;
-  const start=(y,onHandle)=>{y0=y;dy=0;t0=Date.now();fromTop=onHandle||SHG.scrollTop<=0;drag=false};
-  const move=(y,ev)=>{dy=y-y0;if(!fromTop)return;if(!drag&&dy>6){drag=true;SHG.style.transition='none'}
-    if(drag){if(ev&&ev.cancelable)ev.preventDefault();SHG.style.transform=`translateY(${Math.max(0,dy)}px)`}};
-  const end=()=>{if(!drag)return;drag=false;const v=dy/Math.max(1,Date.now()-t0);
-    if(dy>110||v>.6){dismissSheet()}else{SHG.style.transition='transform .32s cubic-bezier(.2,1.2,.4,1)';SHG.style.transform='';setTimeout(()=>SHG.style.transition='',330)}};
-  SHG.addEventListener('touchstart',e=>{const onH=!!e.target.closest('.grab,.shd');start(e.touches[0].clientY,onH)},{passive:true});
-  SHG.addEventListener('touchmove',e=>move(e.touches[0].clientY,e),{passive:false});
+if(SHG){let y0=0,dy=0,drag=false,armed=false,raf=0,samples=[],h=1;
+  const RM2=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paint=()=>{raf=0;const d=dy>0?dy:-Math.pow(-dy,.7);SHG.style.transform=`translate3d(0,${d}px,0)`;SHEET.style.setProperty('--shk',String(Math.max(0,1-Math.max(0,dy)/h)))};
+  const begin=y=>{y0=y;dy=0;samples=[{y,t:performance.now()}];armed=true;drag=false};
+  const startDrag=()=>{drag=true;h=SHG.offsetHeight||600;SHG.style.animation='none';SHG.style.transition='none';SHEET.classList.add('dragging');try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}};
+  const move=(y,ev,force)=>{if(!armed)return;dy=y-y0;const now=performance.now();samples.push({y,t:now});while(samples.length>2&&now-samples[0].t>90)samples.shift();
+    if(!drag){if(Math.abs(dy)<4)return;if(dy>0&&(force||SHG.scrollTop<=0))startDrag();else{armed=false;return}}
+    if(ev&&ev.cancelable)ev.preventDefault();if(!raf)raf=requestAnimationFrame(paint)};
+  const end=()=>{if(!armed)return;armed=false;if(!drag)return;drag=false;SHEET.classList.remove('dragging');if(raf){cancelAnimationFrame(raf);raf=0}paint();
+    const a=samples[0],z=samples[samples.length-1],v=(z.y-a.y)/Math.max(1,z.t-a.t);
+    if(dy>h*.28||(v>.45&&dy>24)){dismissSheet(Math.max(v,.8))}
+    else{SHG.style.transition=RM2()?'none':'transform .42s cubic-bezier(.2,.9,.25,1.12)';SHG.style.transform='translate3d(0,0,0)';SHEET.style.transition='background-color .3s';SHEET.style.setProperty('--shk','1');
+      setTimeout(()=>{if(!drag){SHG.style.transition='';SHG.style.transform='';SHEET.style.transition=''}},440)}};
+  SHG.addEventListener('touchstart',e=>{if(e.touches.length>1){armed=false;return}const onH=!!e.target.closest('.grab,.shd');if(e.target.closest('input,textarea,select,[contenteditable],.lclist,.hscroll'))return;begin(e.touches[0].clientY);SHG._force=onH},{passive:true});
+  SHG.addEventListener('touchmove',e=>move(e.touches[0].clientY,e,SHG._force),{passive:false});
   SHG.addEventListener('touchend',end);SHG.addEventListener('touchcancel',end);
-  /* بالفأرة على الكمبيوتر: من الشريط الرمادي فقط */
-  SHG.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||!e.target.closest('.grab'))return;start(e.clientY,true);
-    const mm=ev=>move(ev.clientY,ev),mu=()=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',mu);end()};
+  /* بالفأرة: من الشريط أو العنوان */
+  SHG.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||!e.target.closest('.grab,.shd')||e.target.closest('button'))return;begin(e.clientY);
+    const mm=ev=>move(ev.clientY,ev,true),mu=()=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',mu);end()};
     addEventListener('pointermove',mm);addEventListener('pointerup',mu)})}
 /* الضغط خارج الورقة يغلقها بحركة، وEsc على الكمبيوتر */
 if(SHEET)SHEET.addEventListener('click',e=>{if(e.target===SHEET){e.stopImmediatePropagation();dismissSheet()}},true);
@@ -8635,6 +8687,18 @@ setTimeout(()=>{try{fatlaPanes()}catch(_){}},1000);
   return add.concat(R)}}
 {const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fatlaPanes()}catch(_){}return r}}
 {const g0=go;go=function(...a){const r=g0.apply(this,a);if(a[0]==='fatla')setTimeout(()=>{try{fatlaPanes()}catch(_){}},30);return r}}
+/* رموز نصية (✓ ▶ ★) تتحول لأيقونات زوّادة الهندسية بنفس حجم السطر ومحاذاته */
+const GLY={'✓':'check','✔':'check','▶':'play','►':'play'};const GLYR=/[✓✔▶►]/;
+function deglyph(root){if(!root||!root.querySelectorAll)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>GLYR.test(n.nodeValue)&&!n.parentElement.closest('textarea,script,style,[contenteditable],.CodeMirror,input,svg,title')?1:3});const ns=[];let n;while(n=w.nextNode())ns.push(n);
+  for(const t of ns){const f=document.createDocumentFragment();for(const part of t.nodeValue.split(/([✓✔▶►])/)){if(!part)continue;if(GLY[part]){const s=document.createElement('span');s.className='gly';s.innerHTML=I(GLY[part]);f.appendChild(s)}else f.appendChild(document.createTextNode(part.replace(/^\s+(?=\S)/,' ')))}t.replaceWith(f)}}
+{let q=new Set(),tm=0;const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){m.target.parentElement&&q.add(m.target.parentElement)}else m.addedNodes.forEach(x=>q.add(x.nodeType===3?x.parentElement:x))}if(!tm)tm=requestAnimationFrame(()=>{tm=0;const a=[...q];q.clear();a.forEach(x=>{try{x&&x.isConnected&&deglyph(x)}catch(_){}})})});
+  mo.observe(document.body,{subtree:true,childList:true,characterData:true});setTimeout(()=>deglyph(document.body),300)}
+/* الصوت الثانوي: محاذاة الصفوف */
+document.querySelectorAll('#prev,#next').forEach(b=>{b.innerHTML=I('chev');b.classList.add('dnav')});
+/* ===== تنقّل سلس: كل صفحة تتذكر مكان التمرير، والرجوع يرجّعك لنفس المكان ===== */
+{const SCR={};let lastV=null;const g0=go;go=function(...a){const before=curView();SCR[before]=window.scrollY;const back=typeof NAV_POP!=='undefined'&&NAV_POP;
+  const r=g0.apply(this,a);const now=curView();if(now!==before){const v=document.getElementById('v-'+now);if(v){v.classList.toggle('back',!!back)}
+    const y=back?(SCR[now]||0):0;requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
 
 }
 </script>

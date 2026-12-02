@@ -2,10 +2,12 @@
 const SHEET=$('#sheet'),SHG=SHEET&&SHEET.querySelector('.glass');
 /* إغلاق بحركة: تنزل الورقة ثم تُغلق فعلاً */
 let SH_CLOSING=false;
-function dismissSheet(){if(!SH||SH_CLOSING)return;SH_CLOSING=true;const g=SHG;
+function dismissSheet(v){if(!SH||SH_CLOSING)return;SH_CLOSING=true;const g=SHG;
   if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches){SH_CLOSING=false;closeSheet();return}
-  g.style.transition='transform .26s cubic-bezier(.3,0,.8,.15),opacity .26s';g.style.transform='translateY(105%)';SHEET.classList.add('closing');
-  setTimeout(()=>{closeSheet();g.style.transition='';g.style.transform='';SHEET.classList.remove('closing');SH_CLOSING=false},250)}
+  const cur=new DOMMatrix(getComputedStyle(g).transform).m42||0,h=g.offsetHeight||600,left=Math.max(0,h-cur),ms=Math.round(Math.min(320,Math.max(160,v?left/Math.max(v,.8):260)));
+  g.style.animation='none';g.style.transform=`translate3d(0,${cur}px,0)`;void g.offsetHeight;
+  g.style.transition=`transform ${ms}ms cubic-bezier(.32,.72,0,1)`;g.style.transform='translate3d(0,100%,0)';SHEET.style.transition=`background-color ${ms}ms linear`;SHEET.classList.add('closing2');SHEET.style.setProperty('--shk','0');
+  setTimeout(()=>{closeSheet();g.style.transition='';g.style.transform='';g.style.animation='';SHEET.style.transition='';SHEET.classList.remove('closing2');SHEET.style.removeProperty('--shk');SH_CLOSING=false},ms)}
 
 /* زر رجوع الجوال (وزر الرجوع بالمتصفح): يغلق الورقة المفتوحة، أو يرجع للصفحة السابقة */
 let NAV_POP=false,BACK_PENDING=false,QUEUED=null;
@@ -24,18 +26,25 @@ addEventListener('popstate',e=>{if(BACK_PENDING){BACK_PENDING=false;if(QUEUED){c
   try{if(SH){dismissSheet();return}if(st.v&&st.v!==curView())go(st.v)}finally{setTimeout(()=>NAV_POP=false,300)}});
 
 /* السحب للأسفل من الشريط الرمادي أو من أعلى المحتوى */
-if(SHG){let y0=0,dy=0,drag=false,fromTop=false,t0=0;
-  const start=(y,onHandle)=>{y0=y;dy=0;t0=Date.now();fromTop=onHandle||SHG.scrollTop<=0;drag=false};
-  const move=(y,ev)=>{dy=y-y0;if(!fromTop)return;if(!drag&&dy>6){drag=true;SHG.style.transition='none'}
-    if(drag){if(ev&&ev.cancelable)ev.preventDefault();SHG.style.transform=`translateY(${Math.max(0,dy)}px)`}};
-  const end=()=>{if(!drag)return;drag=false;const v=dy/Math.max(1,Date.now()-t0);
-    if(dy>110||v>.6){dismissSheet()}else{SHG.style.transition='transform .32s cubic-bezier(.2,1.2,.4,1)';SHG.style.transform='';setTimeout(()=>SHG.style.transition='',330)}};
-  SHG.addEventListener('touchstart',e=>{const onH=!!e.target.closest('.grab,.shd');start(e.touches[0].clientY,onH)},{passive:true});
-  SHG.addEventListener('touchmove',e=>move(e.touches[0].clientY,e),{passive:false});
+if(SHG){let y0=0,dy=0,drag=false,armed=false,raf=0,samples=[],h=1;
+  const RM2=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paint=()=>{raf=0;const d=dy>0?dy:-Math.pow(-dy,.7);SHG.style.transform=`translate3d(0,${d}px,0)`;SHEET.style.setProperty('--shk',String(Math.max(0,1-Math.max(0,dy)/h)))};
+  const begin=y=>{y0=y;dy=0;samples=[{y,t:performance.now()}];armed=true;drag=false};
+  const startDrag=()=>{drag=true;h=SHG.offsetHeight||600;SHG.style.animation='none';SHG.style.transition='none';SHEET.classList.add('dragging');try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}};
+  const move=(y,ev,force)=>{if(!armed)return;dy=y-y0;const now=performance.now();samples.push({y,t:now});while(samples.length>2&&now-samples[0].t>90)samples.shift();
+    if(!drag){if(Math.abs(dy)<4)return;if(dy>0&&(force||SHG.scrollTop<=0))startDrag();else{armed=false;return}}
+    if(ev&&ev.cancelable)ev.preventDefault();if(!raf)raf=requestAnimationFrame(paint)};
+  const end=()=>{if(!armed)return;armed=false;if(!drag)return;drag=false;SHEET.classList.remove('dragging');if(raf){cancelAnimationFrame(raf);raf=0}paint();
+    const a=samples[0],z=samples[samples.length-1],v=(z.y-a.y)/Math.max(1,z.t-a.t);
+    if(dy>h*.28||(v>.45&&dy>24)){dismissSheet(Math.max(v,.8))}
+    else{SHG.style.transition=RM2()?'none':'transform .42s cubic-bezier(.2,.9,.25,1.12)';SHG.style.transform='translate3d(0,0,0)';SHEET.style.transition='background-color .3s';SHEET.style.setProperty('--shk','1');
+      setTimeout(()=>{if(!drag){SHG.style.transition='';SHG.style.transform='';SHEET.style.transition=''}},440)}};
+  SHG.addEventListener('touchstart',e=>{if(e.touches.length>1){armed=false;return}const onH=!!e.target.closest('.grab,.shd');if(e.target.closest('input,textarea,select,[contenteditable],.lclist,.hscroll'))return;begin(e.touches[0].clientY);SHG._force=onH},{passive:true});
+  SHG.addEventListener('touchmove',e=>move(e.touches[0].clientY,e,SHG._force),{passive:false});
   SHG.addEventListener('touchend',end);SHG.addEventListener('touchcancel',end);
-  /* بالفأرة على الكمبيوتر: من الشريط الرمادي فقط */
-  SHG.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||!e.target.closest('.grab'))return;start(e.clientY,true);
-    const mm=ev=>move(ev.clientY,ev),mu=()=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',mu);end()};
+  /* بالفأرة: من الشريط أو العنوان */
+  SHG.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||!e.target.closest('.grab,.shd')||e.target.closest('button'))return;begin(e.clientY);
+    const mm=ev=>move(ev.clientY,ev,true),mu=()=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',mu);end()};
     addEventListener('pointermove',mm);addEventListener('pointerup',mu)})}
 /* الضغط خارج الورقة يغلقها بحركة، وEsc على الكمبيوتر */
 if(SHEET)SHEET.addEventListener('click',e=>{if(e.target===SHEET){e.stopImmediatePropagation();dismissSheet()}},true);

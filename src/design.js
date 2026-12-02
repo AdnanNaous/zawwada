@@ -60,3 +60,15 @@ setTimeout(()=>{try{fatlaPanes()}catch(_){}},1000);
   return add.concat(R)}}
 {const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fatlaPanes()}catch(_){}return r}}
 {const g0=go;go=function(...a){const r=g0.apply(this,a);if(a[0]==='fatla')setTimeout(()=>{try{fatlaPanes()}catch(_){}},30);return r}}
+/* رموز نصية (✓ ▶ ★) تتحول لأيقونات زوّادة الهندسية بنفس حجم السطر ومحاذاته */
+const GLY={'✓':'check','✔':'check','▶':'play','►':'play'};const GLYR=/[✓✔▶►]/;
+function deglyph(root){if(!root||!root.querySelectorAll)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>GLYR.test(n.nodeValue)&&!n.parentElement.closest('textarea,script,style,[contenteditable],.CodeMirror,input,svg,title')?1:3});const ns=[];let n;while(n=w.nextNode())ns.push(n);
+  for(const t of ns){const f=document.createDocumentFragment();for(const part of t.nodeValue.split(/([✓✔▶►])/)){if(!part)continue;if(GLY[part]){const s=document.createElement('span');s.className='gly';s.innerHTML=I(GLY[part]);f.appendChild(s)}else f.appendChild(document.createTextNode(part.replace(/^\s+(?=\S)/,' ')))}t.replaceWith(f)}}
+{let q=new Set(),tm=0;const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){m.target.parentElement&&q.add(m.target.parentElement)}else m.addedNodes.forEach(x=>q.add(x.nodeType===3?x.parentElement:x))}if(!tm)tm=requestAnimationFrame(()=>{tm=0;const a=[...q];q.clear();a.forEach(x=>{try{x&&x.isConnected&&deglyph(x)}catch(_){}})})});
+  mo.observe(document.body,{subtree:true,childList:true,characterData:true});setTimeout(()=>deglyph(document.body),300)}
+/* الصوت الثانوي: محاذاة الصفوف */
+document.querySelectorAll('#prev,#next').forEach(b=>{b.innerHTML=I('chev');b.classList.add('dnav')});
+/* ===== تنقّل سلس: كل صفحة تتذكر مكان التمرير، والرجوع يرجّعك لنفس المكان ===== */
+{const SCR={};let lastV=null;const g0=go;go=function(...a){const before=curView();SCR[before]=window.scrollY;const back=typeof NAV_POP!=='undefined'&&NAV_POP;
+  const r=g0.apply(this,a);const now=curView();if(now!==before){const v=document.getElementById('v-'+now);if(v){v.classList.toggle('back',!!back)}
+    const y=back?(SCR[now]||0):0;requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
