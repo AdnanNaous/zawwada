@@ -150,3 +150,61 @@ html body #edge>span{display:flex;align-items:center;gap:10px;min-width:0}
 html body #edge>span>svg{width:20px;height:20px;flex:none;color:var(--brand)}
 html body #edge>span em{font-style:normal;font-size:15px;line-height:1.6;color:var(--t1);overflow-wrap:anywhere;text-wrap:balance}
 .rnum{unicode-bidi:isolate;direction:ltr;display:inline}
+
+/* ===== حواف ناعمة بدل القصّ الحاد ===== */
+/* 1) الصفوف الأفقية: تتلاشى عند الحافة اللي وراها محتوى */
+.hfade{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)!important;mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)!important;transition:--fl .25s,--fr .25s}
+.hfade.fl{--fl:36px}.hfade.fr{--fr:36px}
+@property --fl{syntax:'<length>';inherits:false;initial-value:0px}
+@property --fr{syntax:'<length>';inherits:false;initial-value:0px}
+
+/* 2) منطقة ضبابية متدرجة فوق الشريط وتحت حافة الشاشة العليا */
+#bfade,#tfade{position:fixed;left:0;right:0;z-index:22;pointer-events:none;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+#bfade{bottom:0;height:var(--fadeH,140px);background:linear-gradient(to top,color-mix(in srgb,var(--bg) 72%,transparent) 0,color-mix(in srgb,var(--bg) 40%,transparent) 55%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to top,#000 0,#000 calc(100% - 64px),transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 calc(100% - 64px),transparent 100%)}
+#tfade{top:0;height:calc(env(safe-area-inset-top) + 30px);opacity:0;transition:opacity .3s;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 75%,transparent),transparent);
+  -webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+html.scrolled #tfade{opacity:1}
+@media (min-width:1024px){#bfade{display:none}#tfade{inset-inline-start:calc(var(--side,240px) + 24px);height:34px}}
+html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 3) الجوال: الشريطان جزيرة واحدة طافية */
+@media (max-width:1023.98px){
+  :root{--isl:10px}
+  html body .tabbar{bottom:calc(var(--isl) + env(safe-area-inset-bottom))!important;padding:6px 6px 6px!important;border-radius:28px!important;border:1px solid var(--hair)!important;
+    box-shadow:inset 0 1px 0 var(--edge,transparent),0 20px 50px -12px rgba(0,0,0,.55),0 4px 14px -6px rgba(0,0,0,.3)!important}
+  html:not(.dark) body .tabbar{box-shadow:inset 0 1px 0 var(--edge,transparent),0 20px 44px -14px rgba(70,45,10,.32),0 4px 12px -6px rgba(70,45,10,.18)!important}
+  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:0 0 28px 28px!important;border-top:0!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){bottom:calc(var(--dock-h) + 12px + var(--isl) + env(safe-area-inset-bottom))!important;border-radius:28px 28px 0 0!important;border:1px solid var(--hair)!important;border-bottom:0!important;box-shadow:inset 0 1px 0 var(--edge,transparent),0 -10px 30px -16px rgba(0,0,0,.4)!important}
+  main.wrap{padding-bottom:calc(var(--dock-h) + 60px + var(--isl) + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:699.98px){
+  html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){left:var(--isl)!important;right:var(--isl)!important;width:auto!important}
+}
+/* الشريط يطلع لما تفتح الصفحة */
+@media (max-width:1023.98px){html:not(.fx-off) body .tabbar{animation:barIn .7s var(--spring,ease) both}}
+@keyframes barIn{from{transform:translate3d(0,30px,0);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:700px) and (max-width:1023.98px){html:not(.fx-off) body .tabbar{animation-name:barInC}@keyframes barInC{from{translate:-50% 30px;opacity:0}to{translate:-50% 0;opacity:1}}}
+
+/* 4) الكمبيوتر: القائمة الجانبية لوحة طافية */
+@media (min-width:1024px){
+  :root{--sbi:12px}
+  html body #sbar{top:var(--sbi)!important;bottom:var(--sbi)!important;inset-inline-start:var(--sbi)!important;border-radius:24px!important;border:1px solid var(--hair)!important;
+    box-shadow:inset 0 1px 0 var(--edge,transparent),0 24px 60px -20px rgba(0,0,0,.55),0 4px 16px -8px rgba(0,0,0,.3)!important;overflow:hidden auto}
+  html:not(.dark) body #sbar{box-shadow:inset 0 1px 0 var(--edge,transparent),0 24px 50px -22px rgba(70,45,10,.3),0 4px 14px -8px rgba(70,45,10,.16)!important}
+  html body main.wrap{margin-inline-start:calc(var(--side) + var(--sbi) * 2)!important}
+  html.sb-hidden body main.wrap{margin-inline-start:0!important}
+  html.sb-hidden body #sbar{translate:calc(100% + var(--sbi) * 2) 0}
+  html.pc-ltr.sb-hidden body #sbar{translate:calc(-100% - var(--sbi) * 2) 0}
+  html:not(.fx-off) body #sbar{animation:sbIn .7s var(--spring,ease) both}
+}
+@keyframes sbIn{from{transform:translate3d(24px,0,0);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:1024px){
+  html.pc-ltr body #sbar{left:var(--sbi)!important;right:auto!important;inset-inline-start:auto!important}
+  html.pc-ltr body main.wrap{margin-left:calc(var(--side) + var(--sbi) * 2)!important;margin-right:0!important;margin-inline-start:0!important}
+  html.pc-ltr.sb-hidden body main.wrap{margin-left:0!important}
+  html.pc-ltr #tfade{inset-inline-start:0;left:calc(var(--side,240px) + 24px);right:0}
+  html.pc-ltr:not(.fx-off) body #sbar{animation-name:sbInL}
+}
+@keyframes sbInL{from{transform:translate3d(-24px,0,0);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:1024px){html body #sbar .sbi::before,html body #sbar .sbi.on::before,html body #sbar .sbi.on::after{content:none!important;display:none!important}}

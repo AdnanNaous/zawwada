@@ -115,3 +115,16 @@ addEventListener('resize',edgePlace);setTimeout(edgePlace,600);
 /* علامة الصلاة: نلتقطها قبل ما يوقفها التطبيق */
 document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[data-prt]');if(!b||b.disabled)return;const p=b.dataset.p||b.dataset.prt;const was=typeof S!=='undefined'&&S.done&&(S.done.includes(p)||S.done.includes('q-'+p));
   setTimeout(()=>{const now=typeof S!=='undefined'&&S.done&&(S.done.includes(p)||S.done.includes('q-'+p));if(now&&!was)khatamAt(b,true)},70)},true);
+
+/* ---------- حواف ناعمة: تلاشي الصفوف الأفقية، وضباب فوق الشريط وأعلى الشاشة ---------- */
+{const HF=new Set();function hfScan(){document.querySelectorAll('main *,.sheet *').forEach(e=>{if(HF.has(e))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<120||e.closest('#sbar'))return;HF.add(e);e.classList.add('hfade');
+    const upd=()=>{if(!e.isConnected){HF.delete(e);return}const max=e.scrollWidth-e.clientWidth,s=Math.abs(e.scrollLeft),rtl=getComputedStyle(e).direction==='rtl';const atStart=s<=2,atEnd=s>=max-2;
+      /* RTL: البداية يمين */e.classList.toggle(rtl?'fr':'fl',!atStart&&max>4);e.classList.toggle(rtl?'fl':'fr',!atEnd&&max>4)};
+    e.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});new ResizeObserver(upd).observe(e);upd()})}
+  new MutationObserver(()=>{clearTimeout(hfScan._t);hfScan._t=setTimeout(hfScan,120)}).observe(document.body,{subtree:true,childList:true});addEventListener('resize',()=>{clearTimeout(hfScan._r);hfScan._r=setTimeout(hfScan,150)});setTimeout(hfScan,700)}
+{const bf=document.createElement('div');bf.id='bfade';bf.setAttribute('aria-hidden','true');const tf=document.createElement('div');tf.id='tfade';tf.setAttribute('aria-hidden','true');document.body.append(bf,tf);
+  const place=()=>{let top=innerHeight;document.querySelectorAll('.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes').forEach(b=>{const s=getComputedStyle(b);if(s.position!=='fixed'||s.display==='none')return;const r=b.getBoundingClientRect();if(r.height&&r.top>innerHeight*.5)top=Math.min(top,r.top)});
+    document.documentElement.style.setProperty('--fadeH',Math.round(innerHeight-top+44)+'px')};
+  new MutationObserver(()=>{cancelAnimationFrame(place._r);place._r=requestAnimationFrame(place)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',place);setTimeout(place,500);
+  addEventListener('scroll',()=>{document.documentElement.classList.toggle('scrolled',scrollY>6)},{passive:true})}
