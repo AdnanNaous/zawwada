@@ -149,3 +149,18 @@ new MutationObserver(()=>{clearTimeout(scrubBind._t);scrubBind._t=setTimeout(scr
   const nearEnd=y+innerHeight>document.documentElement.scrollHeight-80;if(y<80||nearEnd){root.classList.remove('bar-compact');acc=0;return}
   acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;if(acc>40)root.classList.add('bar-compact');else if(acc<-24)root.classList.remove('bar-compact')},{passive:true})}
 {const g0=go;go=function(...a){document.documentElement.classList.remove('bar-compact');return g0.apply(this,a)}}
+
+/* ---------- الجزيرة: خلفية واحدة تغطي الصفين بدون خط فاصل قبيح ---------- */
+{const bg=document.createElement('div');bg.id='islandBg';bg.setAttribute('aria-hidden','true');document.body.appendChild(bg);
+  const setC=(el,c,on)=>{if(el.classList.contains(c)!==!!on)el.classList.toggle(c,!!on)};let last='';
+  const place=()=>{const root=document.documentElement;const tb=document.querySelector('.tabbar');if(!tb||innerWidth>=1024||matchMedia('(orientation:landscape) and (max-height:560px)').matches){setC(root,'has-island',false);return}
+    const sub=[...document.querySelectorAll('.view.on>:is(.subnav,.gpanes,.hpanes)')].find(x=>getComputedStyle(x).display!=='none'&&x.offsetWidth);
+    const a=tb.getBoundingClientRect();let top=a.top,left=a.left,right=a.right;if(sub){const s=sub.getBoundingClientRect();top=Math.min(top,s.top);left=Math.min(left,s.left);right=Math.max(right,s.right)}
+    const key=[top,left,right,a.bottom,!!sub].map(v=>typeof v==='number'?Math.round(v):v).join(',');if(key!==last){last=key;bg.style.top=top+'px';bg.style.left=left+'px';bg.style.width=(right-left)+'px';bg.style.height=(a.bottom-top)+'px';bg.style.setProperty('--isep',(a.top-top)+'px')}
+    setC(bg,'two',!!sub);setC(root,'has-island',true)};
+  let raf=0,until=0;const tick=()=>{place();if(performance.now()<until)raf=requestAnimationFrame(tick);else raf=0};
+  const kick=ms=>{until=Math.max(until,performance.now()+(ms||0));if(!raf)raf=requestAnimationFrame(tick)};
+  new MutationObserver(ms=>{if(ms.every(m=>m.target===bg||(m.target===document.documentElement&&m.attributeName==='class'&&!/bar-compact|scrolled|sb-|rv-armed/.test(m.oldValue||'')&&false)))return;kick(650)})
+    .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
+  new MutationObserver(()=>kick(650)).observe(document.documentElement,{attributes:true,attributeFilter:['data-sday']});
+  addEventListener('scroll',()=>kick(650),{passive:true});addEventListener('resize',()=>kick(300));setTimeout(()=>kick(800),300)}

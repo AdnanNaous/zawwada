@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EAeF140PGnLK3Vyk0DK+QvWvDnvLFuCcr42kcfgQXpI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L0kEP4j5hajI/XRqHxDyCcHsbjG4fktuYrOxu1e1BQU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4106,6 +4106,53 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
   html.dark:not(.fx-lite):not(.fx-off) body .tabbar,html.dark:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 80%,transparent)!important}
 }
 @media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){html body .tabbar::before{display:block!important}}
+
+/* ===== الجزيرة: خلفية واحدة خلف الصفّين + فاصل ناعم ===== */
+#islandBg{position:fixed;z-index:23;pointer-events:none;display:none;border-radius:28px;border:1px solid var(--hair);
+  background:color-mix(in srgb,var(--bg1,var(--bg)) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  box-shadow:inset 0 1px 0 var(--edge,transparent),0 20px 50px -12px rgba(0,0,0,.55),0 4px 14px -6px rgba(0,0,0,.3);transition:top .45s var(--spring,ease),height .45s var(--spring,ease)}
+html:not(.dark) #islandBg{background:color-mix(in srgb,var(--bg1,var(--bg)) 90%,transparent);box-shadow:inset 0 1px 0 var(--edge,transparent),0 20px 44px -14px rgba(70,45,10,.32),0 4px 12px -6px rgba(70,45,10,.18)}
+#islandBg::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%)}
+html:not(.dark) #islandBg::before{background:linear-gradient(180deg,rgba(255,255,255,.75),transparent 40%)}
+/* الفاصل: خط رفيع بالنص يتلاشى عند الطرفين */
+#islandBg::after{content:"";position:absolute;left:14%;right:14%;top:var(--isep,50%);height:1px;opacity:0;transition:opacity .3s;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--t1) 16%,transparent) 30%,color-mix(in srgb,var(--t1) 16%,transparent) 70%,transparent)}
+#islandBg.two::after{opacity:1}
+@media (max-width:1023.98px){
+  html.has-island #islandBg{display:block}
+  html.has-island body .tabbar,html.has-island body .view.on>:is(.subnav,.gpanes,.hpanes){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:transparent!important;box-shadow:none!important}
+  html.has-island body .tabbar::before,html.has-island body .view.on>:is(.subnav,.gpanes,.hpanes)::before{display:none!important}
+  html.has-island body .tabbar,html.has-island body .view.on>:is(.subnav,.gpanes,.hpanes){z-index:24!important}
+}
+
+/* ===== بروز دائم للأيقونات والأسماء بكل الواجهة ===== */
+/* حاويات الأيقونات: نقش بارز (ضوء من فوق وظل خفيف تحت) */
+:is(#hub .hi,.lic,.mfi,.sday .sdi,.lchead .lpin,.sucard .suic,.dl>span:first-child,.prm>i,.ntit>i){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.25),0 4px 10px -4px rgba(0,0,0,.45)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.06))!important}
+html:not(.dark) :is(#hub .hi,.lic,.mfi,.sday .sdi,.lchead .lpin,.sucard .suic,.dl>span:first-child,.prm>i,.ntit>i){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,40,10,.08),0 4px 10px -5px rgba(60,40,10,.3)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))!important}
+/* الأيقونات نفسها: خط أوضح وظل رفيع يعطيها عمق */
+:is(.tabbar>button,#sbar .sbi,.mgb>button,.view.on>:is(.gpanes,.subnav,.hpanes)>button,.lrow,.hubx,.fbtn,.setm>button,#shB .menu button)>svg,
+:is(#hub .hi,.lic,.mfi,.sdi,.lpin,.suic)>svg{stroke-width:1.9;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+html:not(.dark) :is(.tabbar>button,#sbar .sbi,.mgb>button,.view.on>:is(.gpanes,.subnav,.hpanes)>button,.lrow,.hubx,.fbtn,.setm>button,#shB .menu button)>svg,
+html:not(.dark) :is(#hub .hi,.lic,.mfi,.sdi,.lpin,.suic)>svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+/* الأسماء: تباين أعلى ووزن أوضح حتى لو مو مختارة */
+@media (max-width:1023.98px){
+  html body .tabbar>button[data-tab]:not([aria-selected=true]){color:color-mix(in srgb,var(--t1) 72%,var(--t3))!important}
+  html body .tabbar>button[data-tab] .tlab{font-weight:650!important;letter-spacing:0;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+  html:not(.dark) body .tabbar>button[data-tab] .tlab{text-shadow:0 1px 0 rgba(255,255,255,.85)}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on){color:color-mix(in srgb,var(--t1) 72%,var(--t3))!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{font-weight:650!important;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+  html:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)>button{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on{font-weight:750!important}
+}
+@media (min-width:1024px){
+  html body #sbar .sbi:not(.on){color:color-mix(in srgb,var(--t1) 78%,var(--t3))!important}
+  html body #sbar .sbi span{font-weight:600}
+  html body #sbar .sbi.on span{font-weight:750}
+}
 </style>
 </head>
 <body>
@@ -9254,6 +9301,21 @@ new MutationObserver(()=>{clearTimeout(scrubBind._t);scrubBind._t=setTimeout(scr
   const nearEnd=y+innerHeight>document.documentElement.scrollHeight-80;if(y<80||nearEnd){root.classList.remove('bar-compact');acc=0;return}
   acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;if(acc>40)root.classList.add('bar-compact');else if(acc<-24)root.classList.remove('bar-compact')},{passive:true})}
 {const g0=go;go=function(...a){document.documentElement.classList.remove('bar-compact');return g0.apply(this,a)}}
+
+/* ---------- الجزيرة: خلفية واحدة تغطي الصفين بدون خط فاصل قبيح ---------- */
+{const bg=document.createElement('div');bg.id='islandBg';bg.setAttribute('aria-hidden','true');document.body.appendChild(bg);
+  const setC=(el,c,on)=>{if(el.classList.contains(c)!==!!on)el.classList.toggle(c,!!on)};let last='';
+  const place=()=>{const root=document.documentElement;const tb=document.querySelector('.tabbar');if(!tb||innerWidth>=1024||matchMedia('(orientation:landscape) and (max-height:560px)').matches){setC(root,'has-island',false);return}
+    const sub=[...document.querySelectorAll('.view.on>:is(.subnav,.gpanes,.hpanes)')].find(x=>getComputedStyle(x).display!=='none'&&x.offsetWidth);
+    const a=tb.getBoundingClientRect();let top=a.top,left=a.left,right=a.right;if(sub){const s=sub.getBoundingClientRect();top=Math.min(top,s.top);left=Math.min(left,s.left);right=Math.max(right,s.right)}
+    const key=[top,left,right,a.bottom,!!sub].map(v=>typeof v==='number'?Math.round(v):v).join(',');if(key!==last){last=key;bg.style.top=top+'px';bg.style.left=left+'px';bg.style.width=(right-left)+'px';bg.style.height=(a.bottom-top)+'px';bg.style.setProperty('--isep',(a.top-top)+'px')}
+    setC(bg,'two',!!sub);setC(root,'has-island',true)};
+  let raf=0,until=0;const tick=()=>{place();if(performance.now()<until)raf=requestAnimationFrame(tick);else raf=0};
+  const kick=ms=>{until=Math.max(until,performance.now()+(ms||0));if(!raf)raf=requestAnimationFrame(tick)};
+  new MutationObserver(ms=>{if(ms.every(m=>m.target===bg||(m.target===document.documentElement&&m.attributeName==='class'&&!/bar-compact|scrolled|sb-|rv-armed/.test(m.oldValue||'')&&false)))return;kick(650)})
+    .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
+  new MutationObserver(()=>kick(650)).observe(document.documentElement,{attributes:true,attributeFilter:['data-sday']});
+  addEventListener('scroll',()=>kick(650),{passive:true});addEventListener('resize',()=>kick(300));setTimeout(()=>kick(800),300)}
 
 }
 </script>
