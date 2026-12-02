@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+Mo6/P2r0RJM22QuBtkc/VB9ZfmBGogVopfghiTcMBQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T5zkYXwcDsM0Z5UAlDfl/N3mYXG3v2rWUwDYqYB9rI0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3604,6 +3604,35 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
 }
 @media (min-width:1800px){
   main.wrap>.view,html #v-today.on[data-hp=ov]{max-width:1480px!important}
+}
+/* الجوال: الحلقة بزاوية البطاقة مكان الساعة (ساعة الجوال موجودة أصلاً) حتى ما تغطي مدينتك */
+@media (max-width:1023.98px){
+  html #v-today .glass.hero{position:relative}
+  html #v-today .glass.hero .gbar .clk{visibility:hidden}
+  html #v-today .glass.hero .heroin{grid-template-columns:minmax(0,1fr)!important;position:static!important;container-type:normal!important}
+  html #v-today .glass.hero .heroin>.ring{position:absolute!important;top:var(--ringtop,52px);left:16px;width:68px!important;height:68px!important;z-index:2;border-radius:50%;background:color-mix(in srgb,var(--bg1) 72%,transparent);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--hair)}
+  html #v-today .glass.hero .heroin>.ring svg{width:68px!important;height:68px!important}
+  html #v-today .glass.hero .heroin>.ring b{font-size:15px!important}
+  html #v-today .glass.hero .heroin>.ring small{font-size:9px!important}
+  /* الصحة/اليوم: التمرين أولاً، والأدوات بعده (وزر الأدوات العائم يوصلك لها) */
+  html #v-gym.on[data-pane=today]{display:flex!important;flex-direction:column}
+  html #v-gym.on[data-pane=today] .sptop.sptop[data-pane],html #v-gym.on[data-pane=today]>.grid2.grid2,html #v-gym.on[data-pane=today]>.grid2>div{display:contents!important}
+  html #v-gym.on[data-pane=today] #spToday{order:1}html #v-gym.on[data-pane=today] #spFin{order:2}html #v-gym.on[data-pane=today] #gHero{order:3}
+  html #v-gym.on[data-pane=today] #spTools{order:4;margin:0 0 14px!important}html #v-gym.on[data-pane=today] .grid2 .glass.card{order:5}
+  html #v-gym.on[data-pane=today]>#gPanes{order:0}
+}
+/* --- الإنجازات بالكمبيوتر: لوحة بعمودين --- */
+@media (min-width:1024px){
+  html #v-stats.on #prog{display:grid!important;grid-template-columns:minmax(0,1fr) 380px;gap:16px 24px;align-items:start}
+  html #v-stats.on #prog>*{margin:0!important}
+  html #v-stats.on #prog>.phero{grid-column:1;grid-row:1}
+  html #v-stats.on #prog>#whyBox{grid-column:2;grid-row:1;align-self:stretch;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+  html #v-stats.on #prog>h3.sttl:nth-of-type(1){grid-column:1;grid-row:2}
+  html #v-stats.on #prog>.quests{grid-column:1;grid-row:3/span 3}
+  html #v-stats.on #prog>h3.sttl:nth-of-type(2){grid-column:2;grid-row:2}
+  html #v-stats.on #prog>.pnear{grid-column:2;grid-row:3}
+  html #v-stats.on #prog>.pall{grid-column:2;grid-row:4;width:100%}
+  html #v-stats.on>.sttl{margin-top:36px!important}
 }
 </style>
 </head>
@@ -8495,6 +8524,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fsha
 document.addEventListener('click',e=>{const c=e.target.closest('#cele.on');if(c){c.classList.remove('on','epic')}},true);
 /* زر تثبيت الكمبيوتر بالويب: إذا المتصفح ما بيدعم، يفتح شرح التثبيت */
 document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof DESK!=='undefined'&&DESK)){e.stopPropagation();openSheet('install')}},true);
+/* مكان الحلقة بالجوال: بنفس سطر شارات المستوى */
+function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.getBoundingClientRect().top-h.getBoundingClientRect().top;if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
+{const rt=renderToday;renderToday=function(){rt();try{ringSpot()}catch(_){}}}
+addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
 
 }
 </script>

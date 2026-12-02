@@ -22,3 +22,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fsha
 document.addEventListener('click',e=>{const c=e.target.closest('#cele.on');if(c){c.classList.remove('on','epic')}},true);
 /* زر تثبيت الكمبيوتر بالويب: إذا المتصفح ما بيدعم، يفتح شرح التثبيت */
 document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof DESK!=='undefined'&&DESK)){e.stopPropagation();openSheet('install')}},true);
+/* مكان الحلقة بالجوال: بنفس سطر شارات المستوى */
+function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.getBoundingClientRect().top-h.getBoundingClientRect().top;if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
+{const rt=renderToday;renderToday=function(){rt();try{ringSpot()}catch(_){}}}
+addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
