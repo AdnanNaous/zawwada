@@ -194,3 +194,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout
 function updCheck(){try{if(!NAT||typeof ZW_BUILD==='undefined')return;fetch(ZW_WEB+'version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===ZW_BUILD||document.querySelector('#updbar'))return;
   const b=document.createElement('button');b.type='button';b.id='updbar';b.innerHTML=`${I('download')}<span><b>نسخة أحدث من زوّادة جاهزة</b><small>اضغط وحمّلها، بياناتك بتضل</small></span>`;b.addEventListener('click',()=>{b.remove();openSheet('apps')});document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('on'))}).catch(()=>{})}catch(_){}}
 setTimeout(updCheck,4000);setInterval(updCheck,6*3600e3);
+
+/* ---------- أقل كلام: أيقونة لكل تبويب، والاسم للمختار فقط ---------- */
+const SUBIC={gym:'dumbbell',food:'utensils',life:'moon',notes:'note',plan:'listcheck'};
+function iconTabs(){document.querySelectorAll('.view>.subnav>button[data-sub]').forEach(b=>{if(b.querySelector('svg'))return;const ic=SUBIC[b.dataset.sub];if(!ic)return;const t=b.textContent.trim();b.innerHTML=I(ic)+`<span>${esc(t)}</span>`;b.title=t;b.setAttribute('aria-label',t)});
+  document.querySelectorAll('.view>:is(.gpanes,.hpanes)>button,.tabbar>button[data-tab]').forEach(b=>{const s=b.querySelector('span,.tlab');if(s&&!b.getAttribute('aria-label'))b.setAttribute('aria-label',s.textContent.trim());if(s&&!b.title)b.title=s.textContent.trim()})}
+new MutationObserver(()=>{clearTimeout(iconTabs._t);iconTabs._t=setTimeout(iconTabs,60)}).observe(document.querySelector('main')||document.body,{subtree:true,childList:true});setTimeout(iconTabs,500);

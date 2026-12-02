@@ -51,3 +51,20 @@ document.addEventListener('click',e=>{if(e.target.closest('.pgpin')){e.stopPropa
 {const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{const f=document.querySelector('#sbar .sbfoot');if(f){f.classList.add('icons');f.querySelectorAll('button').forEach(b=>{const t=b.querySelector('span');if(t&&!b.title)b.title=t.textContent;if(t)b.setAttribute('aria-label',t.textContent)})}}catch(_){}return r}}
 try{const u=SBC();if(!u.sbBr){u.sbBr=1;let it=u.sbi.find(x=>x[0]==='browse');if(it){it[1]=1;u.sbi.splice(u.sbi.indexOf(it),1)}else it=['browse',1];const at=u.sbi.findIndex(x=>x[0]==='fatla');u.sbi.splice(at>=0?at+1:3,0,it);saveG();renderSb()}}catch(_){}
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('.lgrp,.mgw,.ycard,.spcard,.quests,.pnear,#wrail .wg');if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+
+/* ---------- القائمة الجانبية: مجموعات مرتبة بفواصل هندسية ---------- */
+const SBGRP={today:0,health:0,life:0,stats:0,fatla:1,browse:1,mushaf:1,hisn:1,notes:1,wiki:1,guide:1,links:1,more:2,search:2,notif:2,apps:2,settings:2};
+{const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{const sb=document.querySelector('#sbar');let prev=null;sb.querySelectorAll('.sbsep').forEach(x=>x.remove());
+  sb.querySelectorAll('.sbi[data-sbk]').forEach(b=>{const g=SBGRP[b.dataset.sbk]??1;if(prev!=null&&g!==prev){const s=document.createElement('i');s.className='sbsep';s.setAttribute('aria-hidden','true');b.before(s)}prev=g})}catch(_){}return r}}
+
+/* ---------- ودجت الصلاة أسفل القائمة: الساعة + الصلوات الخمس + زخرفة شامية متحركة ---------- */
+const ORN=['<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1"><rect x="25" y="25" width="70" height="70"/><rect x="25" y="25" width="70" height="70" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="14"/><circle cx="60" cy="60" r="52"/></g></svg>',
+ '<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1">'+[0,30,60].map(r=>`<rect x="32" y="32" width="56" height="56" transform="rotate(${r} 60 60)"/>`).join('')+'<circle cx="60" cy="60" r="8"/></g></svg>',
+ '<svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="1">'+[0,45,90,135].map(r=>`<ellipse cx="60" cy="60" rx="50" ry="18" transform="rotate(${r} 60 60)"/>`).join('')+'<circle cx="60" cy="60" r="10"/></g></svg>'];
+{const st=sbStatus;sbStatus=function(){st();try{const w=document.querySelector('#sbar .sbst');if(!w)return;
+  if(!w.querySelector('.sbo')){w.insertAdjacentHTML('afterbegin',`<i class="sbo a">${ORN[0]}</i><i class="sbo b">${ORN[1]}</i><i class="sbo c">${ORN[2]}</i>`)}
+  let P0={};try{P0=prayers(new Date())}catch(_){}const nm=new Date().getHours()*60+new Date().getMinutes(),nx=PRK.find(k=>P0[k]>nm);
+  const done=k=>typeof S!=='undefined'&&S.done&&(S.done.includes(k)||S.done.includes('q-'+k));
+  let row=w.querySelector('.sbpr');if(!row){row=document.createElement('div');row.className='sbpr';w.appendChild(row)}
+  row.innerHTML=PRK.map(k=>`<span class="${done(k)?'ok':''}${k===nx?' nx':''}" title="${PRN[k]} ${P0[k]!=null?fmt(P0[k]):''}"><i></i><small>${PRN[k]}</small></span>`).join('')}catch(_){}}}
+setTimeout(()=>{try{sbStatus()}catch(_){}},700);

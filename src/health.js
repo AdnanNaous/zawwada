@@ -3,7 +3,7 @@
    البرنامج: خطتك ومرحلتك وحجم العمل لكل عضلة والبرنامج الكامل
    المكتبة: كل التمارين
    الجسم: الخطوات والوزن والخصر */
-const GPANES=[['today','اليوم','dumbbell'],['prog','البرنامج','cal'],['lib','المكتبة','book'],['body','الجسم','activity'],['food','الأكل','utensils']];
+const GPANES=[['today','اليوم','dumbbell'],['prog','البرنامج','cal'],['lib','المكتبة','book'],['body','الجسم','scale'],['food','الأكل','utensils']];
 const EXOPEN=new Set();
 function gymPane(){const p=UI().gp;return GPANES.some(x=>x[0]===p)&&p!=='food'?p:'today'}
 function setGymPane(p){UI().gp=p;try{saveG()}catch(e){}const v=$('#v-gym');if(v)v.dataset.pane=p;

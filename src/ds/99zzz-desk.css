@@ -87,3 +87,35 @@ html.fx-off #wrail *,html.fx-off #wrail{animation:none!important}
   html.rail-side #wrail.inside .wpr{display:none}
 }
 html:not(.rail-side) #wrail.inside{display:none}
+/* القائمة: مجموعات */
+@media (min-width:1024px){
+  #sbar .sbsep{display:block;height:14px;margin:4px 14px;flex:none;background:linear-gradient(var(--hair),var(--hair)) right center/calc(50% - 14px) 1px no-repeat,linear-gradient(var(--hair),var(--hair)) left center/calc(50% - 14px) 1px no-repeat;position:relative}
+  #sbar .sbsep::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--brand);opacity:.55;-webkit-mask:var(--star8) center/contain no-repeat;mask:var(--star8) center/contain no-repeat}
+  html.sb-mini #sbar .sbsep{margin:4px 8px}
+  #sbar .sbi{transition:transform .35s var(--spring,ease),color .2s!important}
+  #sbar .sbi:not(.on):hover{color:var(--t1)!important}
+}
+/* ودجت الصلاة */
+@media (min-width:1024px){
+  html body #sbar .sbst{position:relative;overflow:hidden;isolation:isolate;border-radius:20px!important;padding:14px 14px 12px!important;
+    background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 14%,var(--s1)),var(--s1) 70%)!important;border:1px solid color-mix(in srgb,var(--brand) 22%,var(--hair))!important;box-shadow:inset 0 1px 0 var(--edge,transparent),0 12px 30px -18px rgba(0,0,0,.6)!important}
+  #sbar .sbst .sbo{position:absolute;z-index:-1;color:var(--brand);pointer-events:none;filter:blur(.8px);opacity:.38}
+  #sbar .sbst .sbo svg{width:100%;height:100%}
+  #sbar .sbst .sbo.a{width:150px;height:150px;top:-50px;left:-46px;animation:orbA 60s linear infinite}
+  #sbar .sbst .sbo.b{width:90px;height:90px;bottom:-34px;right:-26px;opacity:.26;filter:blur(2px);animation:orbB 44s linear infinite reverse}
+  #sbar .sbst .sbo.c{width:70px;height:70px;top:20px;right:40%;opacity:.1;filter:blur(3px);animation:orbC 14s ease-in-out infinite}
+  #sbar .sbst::after{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);background:radial-gradient(120% 90% at 100% 0,transparent,color-mix(in srgb,var(--s1) 55%,transparent))}
+  #sbar .sbpr{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:10px;padding-top:10px;border-top:1px solid var(--hair)}
+  #sbar .sbpr span{display:flex;flex-direction:column;align-items:center;gap:4px}
+  #sbar .sbpr i{width:10px;height:10px;border-radius:50%;border:2px solid var(--t3);transition:all .4s var(--spring,ease)}
+  #sbar .sbpr .ok i{background:var(--brand);border-color:var(--brand);box-shadow:0 0 8px color-mix(in srgb,var(--brand) 60%,transparent)}
+  #sbar .sbpr .nx i{border-color:var(--brand);animation:pnx 2s ease-in-out infinite}
+  #sbar .sbpr small{font-size:10.5px;color:var(--t3);white-space:nowrap}
+  #sbar .sbpr .nx small{color:var(--brand);font-weight:700}
+  html.sb-mini #sbar .sbpr,html.sb-mini #sbar .sbst .sbo{display:none}
+}
+@keyframes orbA{to{transform:rotate(360deg)}}@keyframes orbB{to{transform:rotate(360deg)}}
+@keyframes orbC{50%{transform:translateY(-8px) rotate(22.5deg) scale(1.1)}}
+@keyframes pnx{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 25%,transparent)}}
+html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
+@media (prefers-reduced-motion:reduce){#sbar .sbst .sbo,#sbar .sbpr .nx i{animation:none}}
