@@ -53,11 +53,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SH&&!document.querySelector(
 {const os=openSheet;openSheet=function(k){os(k);setTimeout(()=>{if(SH&&SHG){SHG.setAttribute('tabindex','-1');SHG.focus({preventScroll:true})}},40)}}
 
 /* بطاقة الذكر: بلا زر ×، تُغلق بالضغط أو بالسحب جانباً */
-{const fix=()=>{const el=$('#edge');if(!el)return false;
-  let x0=0,dx=0;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;dx=0;el.style.transition='none'},{passive:true});
-  el.addEventListener('touchmove',e=>{dx=e.touches[0].clientX-x0;el.style.transform=`translate(calc(-50% + ${dx}px),0)`;el.style.opacity=String(1-Math.min(1,Math.abs(dx)/200))},{passive:true});
-  el.addEventListener('touchend',()=>{el.style.transition='';if(Math.abs(dx)>80){el.classList.remove('on')}el.style.transform='';el.style.opacity=''});return true};
- if(!fix()){const t=setInterval(()=>{if(fix())clearInterval(t)},3000)}}
+/* السحب الجانبي صار بطبقة alive.js */
 
 /* «فتلة» أول شيء في «المزيد» (المساحة السورية وجَرد صارت داخل «روابط مهمة» فقط) */
 {const mv=$('#v-more');if(mv&&!mv.querySelector('.mfatla')){
