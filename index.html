@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QnlOIr7WfI15s9bF+Zh2owq4mIvj6jdOrnFAu9NVtGM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DofpA1woS52zlzuaoQUo91FDaCPufFmlVrPN3kB2GVo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5256,7 +5256,7 @@ html:not(.dark) .bkc .bki svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 4px
 
 <script>
 {
-const ZW_BUILD='1828c283fb';
+const ZW_BUILD='93d477c1d8';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -10007,7 +10007,7 @@ function smartActs(){const out=[];try{if(VK!==todayKey())return out;const n=nowM
   const ft=(typeof foodTot==='function'&&foodTot())||{k:0};if(n>=13*60&&n<16*60&&!(ft.k>0))out.push({ic:'utensils',t:'سجّل الغدا',s:'بلمسة من المحفوظ',f:()=>go('food')});
   }catch(_){}return out.slice(0,4)}
 function smartRow(){const v=$('#v-today');if(!v)return;let r=$('#smartRow');const A=smartActs();if(!A.length){if(r)r.remove();return}
-  if(!r){r=document.createElement('div');r.id='smartRow';r.className='smartrow';const h=v.querySelector('.glass.hero');(h||v.firstElementChild).after(r)}
+  if(!r){r=document.createElement('div');r.id='smartRow';r.className='smartrow'}const h=v.querySelector('.glass.hero');if(h){if(innerWidth>=1024){if(r.nextElementSibling!==h)h.before(r)}else if(h.nextElementSibling!==r)h.after(r)}else if(!r.isConnected)v.prepend(r);
   r._a=A;r.innerHTML=A.map((a,i)=>`<button type="button" class="sma" data-sma="${i}"><span class="smi">${I(a.ic)}</span><span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span></button>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sma]');if(!b)return;const r=$('#smartRow'),a=r&&r._a&&r._a[+b.dataset.sma];if(!a)return;b.classList.add('done');setTimeout(()=>{try{a.f()}catch(_){}smartRow()},180)});
 {const rt=renderToday;renderToday=function(){rt();try{smartRow()}catch(_){}}}

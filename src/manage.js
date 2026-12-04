@@ -97,7 +97,7 @@ function smartActs(){const out=[];try{if(VK!==todayKey())return out;const n=nowM
   const ft=(typeof foodTot==='function'&&foodTot())||{k:0};if(n>=13*60&&n<16*60&&!(ft.k>0))out.push({ic:'utensils',t:'سجّل الغدا',s:'بلمسة من المحفوظ',f:()=>go('food')});
   }catch(_){}return out.slice(0,4)}
 function smartRow(){const v=$('#v-today');if(!v)return;let r=$('#smartRow');const A=smartActs();if(!A.length){if(r)r.remove();return}
-  if(!r){r=document.createElement('div');r.id='smartRow';r.className='smartrow';const h=v.querySelector('.glass.hero');(h||v.firstElementChild).after(r)}
+  if(!r){r=document.createElement('div');r.id='smartRow';r.className='smartrow'}const h=v.querySelector('.glass.hero');if(h){if(innerWidth>=1024){if(r.nextElementSibling!==h)h.before(r)}else if(h.nextElementSibling!==r)h.after(r)}else if(!r.isConnected)v.prepend(r);
   r._a=A;r.innerHTML=A.map((a,i)=>`<button type="button" class="sma" data-sma="${i}"><span class="smi">${I(a.ic)}</span><span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span></button>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sma]');if(!b)return;const r=$('#smartRow'),a=r&&r._a&&r._a[+b.dataset.sma];if(!a)return;b.classList.add('done');setTimeout(()=>{try{a.f()}catch(_){}smartRow()},180)});
 {const rt=renderToday;renderToday=function(){rt();try{smartRow()}catch(_){}}}
