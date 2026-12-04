@@ -5,7 +5,7 @@ const ZSH_PAL={
   today:{c:['#2b4fb8','#8fb4ff','#c9b8ff'],m:0},
   gym:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},food:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},
   life:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},notes:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},
-  stats:{c:['#2c5fd6','#9f8cff','#ff6f91'],m:0},fatla:{c:['#b03a78','#ff7fb0','#ffb38a'],m:1},
+  stats:{c:['#2c5fd6','#9f8cff','#ff6f91'],m:0},fatla:{c:['#6e685e','#b8b2a6','#d9d4ca'],m:1},
   mushaf:{c:['#8a6a45','#c9a97e','#efe3cf'],m:0},hisn:{c:['#8a6a45','#c9a97e','#efe3cf'],m:0},
   more:{c:['#2f6f8f','#8fd0e6','#c9b8ff'],m:1}
 };
@@ -41,7 +41,7 @@ const ZHT={
   life:{s:2,a:15,c:7,k:['#C9CBF2','#7B7FE0','#3A3DB8','#12133D']},
   notes:{s:3,a:0,c:8,k:['#E2DFD8','#9A9A9A','#3D3D3D','#111111']},
   stats:{s:6,a:0,c:8,k:['#FFD38A','#F59E3B','#C2410C','#3B1305']},
-  fatla:{s:4,a:30,c:8,k:['#F5C6CC','#E07C8B','#A33A52','#3A0F1C']},
+  fatla:{s:4,a:30,c:8,k:['#ECE7DE','#B8B2A6','#6E685E','#2A2722']},
   mushaf:{s:1,a:0,c:7,k:['#EFE3CF','#C9A97E','#8A6A45','#3B2A1A']},hisn:{s:1,a:0,c:7,k:['#EFE3CF','#C9A97E','#8A6A45','#3B2A1A']},
   more:{s:7,a:45,c:7,k:['#DCC8EE','#A985D6','#6A43A8','#24123F']}};
 const ZSH_FS3=`#ifdef GL_FRAGMENT_PRECISION_HIGH

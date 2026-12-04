@@ -9,7 +9,7 @@ function inkOrb(cv,o){if(!cv||cv._ink)return;cv._ink=o;const rm=matchMedia('(pre
   function draw(now){if(!cv.isConnected)return;if(!cv.offsetParent){setTimeout(()=>requestAnimationFrame(draw),700);return}
     const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width),H=Math.round(r.height);if(!W||!H){requestAnimationFrame(draw);return}
     if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-    const t=(now-t0)/1000,dark=document.documentElement.classList.contains('dark'),P=INKO[o.sec]||INKO.today,K=(dark?P.k.slice().reverse():P.k).map(inkHex);
+    const t=(now-t0)/1000,dark=document.documentElement.classList.contains('dark'),P=INKO[o.sec]||INKO.today,K=(dark&&!o.onDark?P.k.slice().reverse():P.k).map(inkHex);
     const tgt=Math.max(0,Math.min(1,typeof o.fill==='function'?o.fill():o.fill||0));f+=(tgt-f)*(rm?1:.06);
     const cx=W/2,cy=H/2,R=Math.min(W,H)/2-1,c=o.cell||5,lv=cy+R-f*2*R;
     for(let gy=0;gy*c<H;gy++)for(let gx=0;gx*c<W;gx++){const px=gx*c+c/2,py=gy*c+c/2,d=Math.hypot(px-cx,py-cy)/R;if(d>1)continue;
@@ -32,7 +32,7 @@ function inkHome(){const ring=document.querySelector('#v-today .heroin .ring');i
 /* المصحف: كرة الختمة جنب «صفحة N» */
 function inkMushaf(){const h=document.querySelector('.mshf .mhero');if(!h||h.querySelector('.inko'))return;
   const cv=document.createElement('canvas');cv.className='inko inko-m';cv.setAttribute('aria-hidden','true');h.appendChild(cv);
-  inkOrb(cv,{sec:'faith',cell:6,fill:()=>{try{const k=MU().k;return Math.min(1,(k.done||0)/604)}catch(_){return 0}}})}
+  inkOrb(cv,{sec:'faith',cell:6,onDark:1,fill:()=>{try{const k=MU().k;return Math.min(1,(k.done||0)/604)}catch(_){return 0}}})}
 {const g0=go;go=function(...a){const r=g0.apply(this,a);setTimeout(()=>{try{inkHome();inkMushaf()}catch(_){}},60);return r}}
 {const r0=renderMushaf;renderMushaf=function(...a){const r=r0.apply(this,a);try{inkMushaf()}catch(_){}return r}}
 setTimeout(()=>{try{inkHome();inkMushaf()}catch(_){}},900);

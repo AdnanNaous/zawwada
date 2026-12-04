@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vyYIkxS2DZjymp8qV5IqAXVBox3jAoMqilpnjJjddSA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Mpnd+F/I8gB+Zx3bYt7s57IOqJFHopbVENE5UCHTjpk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5069,14 +5069,14 @@ body[data-sec=health]{--sec:#ff7f57;--sec2:#f8c9ae}
 body[data-sec=life]{--sec:#9a9df2;--sec2:#c9cbf2}
 body[data-sec=stats]{--sec:#f5a54a;--sec2:#ffd38a}
 body[data-sec=faith]{--sec:#d4b48a;--sec2:#efe3cf}
-body[data-sec=fatla]{--sec:#ec8fa0;--sec2:#f5c6cc}
+body[data-sec=fatla]{--sec:#cfc8bb;--sec2:#e6e0d4}
 body[data-sec=more]{--sec:#b79be2;--sec2:#dcc8ee}
 html:not(.dark) body{--sec:#2f5bd0;--sec2:#7fa0ea}
 html:not(.dark) body[data-sec=health]{--sec:#cf3a10;--sec2:#f07a4a}
 html:not(.dark) body[data-sec=life]{--sec:#3a3db8;--sec2:#7b7fe0}
 html:not(.dark) body[data-sec=stats]{--sec:#b8410e;--sec2:#f59e3b}
 html:not(.dark) body[data-sec=faith]{--sec:#8a6a45;--sec2:#c9a97e}
-html:not(.dark) body[data-sec=fatla]{--sec:#a33a52;--sec2:#e07c8b}
+html:not(.dark) body[data-sec=fatla]{--sec:#4a453d;--sec2:#7a7366}
 html:not(.dark) body[data-sec=more]{--sec:#6a43a8;--sec2:#a985d6}
 body{--brand:var(--sec);--acc:var(--sec);--brand-soft:color-mix(in srgb,var(--sec) 13%,transparent);--warn:var(--sec)}
 /* الأيقونات تاخذ لون القسم: فاتح فوق، أغمق تحت (بدون أصفر) */
@@ -5612,7 +5612,10 @@ body{font-variant-numeric:tabular-nums}
 
 /* ٥) القراءة أولاً: هالة بلون الورق حول كل حرف (النقاط تختفي حوالين الكلام مثل الطباعة المفرّغة)،
    والنص الثانوي أثقل وأوضح */
-html body main{text-shadow:0 0 1px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg)}
+html body main{--halo:0 0 1px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg);text-shadow:var(--halo)}
+/* أي شي إله سطح (زر، شريحة، كبسولة، حقل) ما بياخد هالة — كانت تعمل لطخة حول الكلام */
+html body main :is(button,a,label,kbd,.chip,.pill,[role=tab],[aria-pressed],[aria-selected]){text-shadow:none}
+html body main :is(.lgrp>.lrow,.mgw>.mgb>button,.menu5 .mgb>button,.fspec .psr){text-shadow:var(--halo)}
 html body main :is(input,textarea,select,canvas,svg){text-shadow:none}
 html.dark body main{--t2:color-mix(in srgb,var(--t1) 84%,var(--bg));--t3:color-mix(in srgb,var(--t1) 74%,var(--bg));--mut:color-mix(in srgb,var(--t1) 74%,var(--bg))}
 html:not(.dark) body main{--t2:color-mix(in srgb,var(--t1) 80%,var(--bg));--t3:color-mix(in srgb,var(--t1) 70%,var(--bg));--mut:color-mix(in srgb,var(--t1) 70%,var(--bg))}
@@ -5624,12 +5627,29 @@ html body .view .glass.card.menu5{background:transparent!important;border:0!impo
 #v-today .heroin .ring{position:relative}
 #v-today .heroin .ring>.inko{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 #v-today .heroin .ring>svg{opacity:0!important}
-#v-today .heroin .ring>div{position:relative;z-index:1}
+#v-today .heroin .ring>div{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;z-index:1;margin:0!important;transform:none!important}
+#v-today .heroin .ring>div>span{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+/* مكان الكرة: بنص كتلة «الآن» على اليسار — بعيد عن الساعة والكبسولات */
+html #v-today .glass.hero .heroin{position:relative!important}
+html #v-today .glass.hero .heroin>.ring{position:absolute!important;top:50%!important;left:0!important;right:auto!important;bottom:auto!important;transform:translateY(-50%)!important;width:88px!important;height:88px!important;margin:0!important}
+@media (min-width:1024px){html #v-today .glass.hero .heroin>.ring{width:112px!important;height:112px!important}}
 #v-today .heroin .ring{background:none!important;box-shadow:none!important}
 .mshf .mhero{position:relative}
-.mshf .mhero>.inko-m{position:absolute;inset-inline-end:18px;top:18px;width:112px;height:112px;z-index:0;pointer-events:none}
-.mshf .mhero>.mh-t{position:relative;z-index:1}
-@media (min-width:1024px){.mshf .mhero>.inko-m{width:150px;height:150px}}
+/* بطاقة المصحف على شبكة: [العنوان | الكرة] ثم زر القراءة ثم [رجوع | الحقل | قرأت] ثم العلامة — كل الارتفاعات 48 والفراغات 8/16 */
+html body .mshf .mhero{display:grid!important;grid-template-columns:minmax(0,1fr) 96px;column-gap:16px;row-gap:16px;padding:20px!important;align-items:center}
+html body .mshf .mhero>.mh-t{grid-column:1;grid-row:1;min-width:0;margin:0!important;padding:0!important}
+html body .mshf .mhero>.mh-t h2{margin:4px 0!important;line-height:1.1!important}
+html body .mshf .mhero>.inko-m{position:static!important;grid-column:2;grid-row:1;width:96px!important;height:96px!important;justify-self:end}
+html body .mshf .mhero>.mopen{grid-column:1/-1;grid-row:2;height:48px!important;margin:0!important;width:100%!important;box-sizing:border-box}
+html body .mshf .mhero>.mstep{grid-column:1/-1;grid-row:3;display:grid!important;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:8px!important;align-items:end!important;margin:0!important}
+html body .mshf .mhero>.mstep>button{height:48px!important;min-height:0!important;margin:0!important;padding:0 12px!important;width:100%!important;justify-content:center!important;box-sizing:border-box}
+html body .mshf .mhero>.mstep>label{display:flex!important;flex-direction:column!important;gap:4px!important;margin:0!important;min-width:0}
+html body .mshf .mhero>.mstep>label>span{font-size:12px!important;line-height:16px!important;text-align:center}
+html body .mshf .mhero>.mstep>label>input{height:48px!important;width:100%!important;box-sizing:border-box;margin:0!important;text-align:center}
+html body .mshf .mhero :is(.mopen,.mstep>button,.mstep input,.mmark){border-radius:12px!important}
+html body .mshf .mhero :is(.mstep>button,.mmark){background:color-mix(in srgb,#fff 6%,transparent)!important;border:1px solid color-mix(in srgb,#fff 22%,transparent)!important;box-shadow:none!important}
+html body .mshf .mhero>.mmark{grid-column:1/-1;grid-row:4;height:40px!important;margin:0!important;width:100%!important;justify-content:center!important;box-sizing:border-box}
+@media (min-width:1024px){html body .mshf .mhero{grid-template-columns:minmax(0,1fr) 128px;padding:24px!important}html body .mshf .mhero>.inko-m{width:128px!important;height:128px!important}}
 /* الهالة بس للنص اللي فوق الخلفية مباشرة؛ البطاقات إلها سطحها الخاص */
 html body main :is(.glass,.card,.mhero,.sptools,.kcard,.hubt,.pill,.rhero,.khero,.dcard,.sday){text-shadow:none}
 
@@ -5656,18 +5676,63 @@ html body #v-fatla .fpost cite{font-size:11.5px;color:var(--t3)}
 html body #v-fatla .fpost.kf{border-top-color:var(--sec)!important;border-top-width:2px!important}
 html body #v-fatla :is(.fneed,.fq){background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-inline:0!important}
 html body #v-fatla .fneed{border-top:1px solid color-mix(in srgb,var(--t1) 80%,transparent)!important;border-radius:0!important;padding-top:12px!important}
-/* كمبيوتر: لوحة جانبية ثابتة + عمود قراءة */
+/* كمبيوتر: عمود قراءة واحد بالنص (حتى 720)، وفوقه شريط من عمودين متساويين: البطل+المواصفات | «إذا احتجت»+التصنيفات.
+   إذا الشاشة ≥1720 (يعني مساحة الوسط ≥1100): لوحة جانبية ثابتة 320 + عمود القراءة. كل المسافات من شبكة 8. */
 @media (min-width:1024px){
-  html body #v-fatla .fatla{display:grid!important;grid-template-columns:minmax(300px,360px) minmax(0,680px);gap:0 48px;align-items:start;justify-content:center}
-  html body #v-fatla .fatla>.fhd{grid-column:1/-1}
-  html body #v-fatla .fside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:none}
-  html body #v-fatla .fside::-webkit-scrollbar{display:none}
-  html body #v-fatla .fmain{min-width:0}
-  html body #v-fatla .fh2-n b{font-size:84px}
+  html body #v-fatla .fatla{display:block!important;max-width:760px;margin-inline:auto}
+  html body #v-fatla .fside{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start;margin-bottom:32px}
+  html body #v-fatla .fside>.fhero2{grid-column:1;grid-row:1;margin:0}
+  html body #v-fatla .fside>.fq{grid-column:1;grid-row:2;margin-top:16px!important}
+  html body #v-fatla .fside>.fneed{grid-column:2;grid-row:1;margin-top:0!important}
+  html body #v-fatla .fside>.fcats{grid-column:2;grid-row:2;margin-top:16px!important}
+  html body #v-fatla .fside>:is(.fneed,.fcats,.fq){min-width:0;max-width:100%;margin-inline:0!important}
+  html body #v-fatla .fside .fcats{flex-wrap:wrap!important;overflow:visible!important;padding-inline:0!important}
+  html body #v-fatla .fmain{max-width:720px;margin-inline:auto}
+  html body #v-fatla .fh2-n b{font-size:80px}
   html body #v-fatla .fpost .fb{font-size:19px}
-  html body #v-fatla .fpost .fb.qr{font-size:24px}}
+  html body #v-fatla .fpost .fb.qr{font-size:24px}
+}
+@media (min-width:1720px){
+    html body #v-fatla .fatla{display:grid!important;grid-template-columns:320px minmax(0,680px);gap:0 48px;max-width:none;justify-content:center;align-items:start}
+    html body #v-fatla .fatla>.fhd{grid-column:1/-1}
+    html body #v-fatla .fside{display:block;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:none;margin:0}
+    html body #v-fatla .fside>*+*{margin-top:24px!important}
+    html body #v-fatla .fmain{margin:0}}
+html body #v-fatla .fpost::before,html body #v-fatla .fpost::after{display:none!important}
+html body #v-fatla .fpost cite,html body #v-fatla .fpost .fsrc{overflow-wrap:anywhere}
 html body #v-fatla .fhd .fcnt{display:none!important}
 html body #v-fatla .fmain>#fatlaL{display:block!important;columns:auto!important;grid-template-columns:none!important}
+
+/* ٨) الشريط الجانبي (كمبيوتر): شبكة 8 — كل سطر 40، فراغات 8/16/24، بلا توهج ولا ظلال على الكلام */
+@media (min-width:1024px){
+  html body #sbar{padding:24px 16px 16px!important;gap:0!important}
+  html body #sbar *{text-shadow:none!important}
+  html body #sbar .sbtop{height:40px!important;min-height:0!important;margin:0 0 16px!important;padding:0 4px!important;align-items:center!important}
+  html body #sbar .zlogo.sbl b{font-size:24px!important;line-height:40px!important;filter:none!important}
+  html body #sbar .zlogo .zfrost{display:none!important}
+  html body #sbar .zlogo,html body #sbar .zlogo *{filter:none!important;box-shadow:none!important}
+  html:is(.dark,:not(.dark)) body #sbar .zlogo.sbl>b{text-shadow:none!important;color:var(--t1)!important}
+  html body #sbar .sbday #dlab{background:none!important;box-shadow:none!important;border:0!important}
+  html body #sbar .sbm{width:32px!important;height:32px!important;border-radius:8px!important}
+  html body #sbar .sbday{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important}
+  html body #sbar .sbday .daynav{height:40px!important;min-height:0!important;padding:0 4px!important;border-radius:0!important;background:none!important;box-shadow:none!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--t1) 80%,transparent)!important;border-bottom:1px solid var(--line)!important}
+  html body #sbar .sbday .dnav{width:32px!important;height:32px!important;border-radius:8px!important;background:none!important}
+  html body #sbar .sbday #dayTitle{font-size:14px!important;font-weight:800!important}
+  html body #sbar .sbi{height:40px!important;min-height:0!important;margin:0!important;padding:0 12px!important;gap:12px!important;border-radius:8px!important;background:none!important;box-shadow:none!important;border:0!important;color:var(--t2)!important;font-size:14.5px!important;font-weight:600!important;transform:none!important}
+  html body #sbar .sbi>svg{width:18px!important;height:18px!important;color:var(--t3)!important;flex:none!important}
+  html body #sbar .sbi:hover{background:color-mix(in srgb,var(--t1) 6%,transparent)!important;color:var(--t1)!important}
+  html body #sbar .sbi.on{background:color-mix(in srgb,var(--t1) 9%,transparent)!important;color:var(--t1)!important;font-weight:800!important}
+  html body #sbar .sbi.on>svg{color:var(--t1)!important}
+  html body #sbar .sbsearch{margin:8px 0 16px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--t1) 4%,transparent)!important;color:var(--t3)!important}
+  html body #sbar .sbsearch kbd{margin-inline-start:auto!important;font-size:11px!important;padding:2px 6px!important;border-radius:6px!important}
+  html body #sbar .sbnav{gap:4px!important;display:flex!important;flex-direction:column!important}
+  html body #sbar .sbind{display:none!important}
+  html body #sbar .sbsep{display:block!important;height:1px!important;margin:8px 12px!important;background:var(--line)!important;border:0!important;width:auto!important}
+  html body #sbar .sbsep::before,html body #sbar .sbsep::after{display:none!important}
+  html body #sbar .sbfoot{margin-top:auto!important;padding-top:12px!important;border-top:1px solid var(--line)!important;gap:8px!important;justify-content:center!important}
+  html body #sbar .sbfoot .sbi{width:40px!important;padding:0!important;justify-content:center!important}
+  html.sb-mini body #sbar .sbi{padding:0!important;justify-content:center!important}
+}
 </style>
 </head>
 <body>
@@ -6338,7 +6403,7 @@ html body #v-fatla .fmain>#fatlaL{display:block!important;columns:auto!important
 
 <script>
 {
-const ZW_BUILD='b5dc611d5b';
+const ZW_BUILD='d7ad2e0286';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -11632,7 +11697,7 @@ const ZSH_PAL={
   today:{c:['#2b4fb8','#8fb4ff','#c9b8ff'],m:0},
   gym:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},food:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},
   life:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},notes:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},
-  stats:{c:['#2c5fd6','#9f8cff','#ff6f91'],m:0},fatla:{c:['#b03a78','#ff7fb0','#ffb38a'],m:1},
+  stats:{c:['#2c5fd6','#9f8cff','#ff6f91'],m:0},fatla:{c:['#6e685e','#b8b2a6','#d9d4ca'],m:1},
   mushaf:{c:['#8a6a45','#c9a97e','#efe3cf'],m:0},hisn:{c:['#8a6a45','#c9a97e','#efe3cf'],m:0},
   more:{c:['#2f6f8f','#8fd0e6','#c9b8ff'],m:1}
 };
@@ -11668,7 +11733,7 @@ const ZHT={
   life:{s:2,a:15,c:7,k:['#C9CBF2','#7B7FE0','#3A3DB8','#12133D']},
   notes:{s:3,a:0,c:8,k:['#E2DFD8','#9A9A9A','#3D3D3D','#111111']},
   stats:{s:6,a:0,c:8,k:['#FFD38A','#F59E3B','#C2410C','#3B1305']},
-  fatla:{s:4,a:30,c:8,k:['#F5C6CC','#E07C8B','#A33A52','#3A0F1C']},
+  fatla:{s:4,a:30,c:8,k:['#ECE7DE','#B8B2A6','#6E685E','#2A2722']},
   mushaf:{s:1,a:0,c:7,k:['#EFE3CF','#C9A97E','#8A6A45','#3B2A1A']},hisn:{s:1,a:0,c:7,k:['#EFE3CF','#C9A97E','#8A6A45','#3B2A1A']},
   more:{s:7,a:45,c:7,k:['#DCC8EE','#A985D6','#6A43A8','#24123F']}};
 const ZSH_FS3=`#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -12117,7 +12182,7 @@ function inkOrb(cv,o){if(!cv||cv._ink)return;cv._ink=o;const rm=matchMedia('(pre
   function draw(now){if(!cv.isConnected)return;if(!cv.offsetParent){setTimeout(()=>requestAnimationFrame(draw),700);return}
     const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width),H=Math.round(r.height);if(!W||!H){requestAnimationFrame(draw);return}
     if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-    const t=(now-t0)/1000,dark=document.documentElement.classList.contains('dark'),P=INKO[o.sec]||INKO.today,K=(dark?P.k.slice().reverse():P.k).map(inkHex);
+    const t=(now-t0)/1000,dark=document.documentElement.classList.contains('dark'),P=INKO[o.sec]||INKO.today,K=(dark&&!o.onDark?P.k.slice().reverse():P.k).map(inkHex);
     const tgt=Math.max(0,Math.min(1,typeof o.fill==='function'?o.fill():o.fill||0));f+=(tgt-f)*(rm?1:.06);
     const cx=W/2,cy=H/2,R=Math.min(W,H)/2-1,c=o.cell||5,lv=cy+R-f*2*R;
     for(let gy=0;gy*c<H;gy++)for(let gx=0;gx*c<W;gx++){const px=gx*c+c/2,py=gy*c+c/2,d=Math.hypot(px-cx,py-cy)/R;if(d>1)continue;
@@ -12140,7 +12205,7 @@ function inkHome(){const ring=document.querySelector('#v-today .heroin .ring');i
 /* المصحف: كرة الختمة جنب «صفحة N» */
 function inkMushaf(){const h=document.querySelector('.mshf .mhero');if(!h||h.querySelector('.inko'))return;
   const cv=document.createElement('canvas');cv.className='inko inko-m';cv.setAttribute('aria-hidden','true');h.appendChild(cv);
-  inkOrb(cv,{sec:'faith',cell:6,fill:()=>{try{const k=MU().k;return Math.min(1,(k.done||0)/604)}catch(_){return 0}}})}
+  inkOrb(cv,{sec:'faith',cell:6,onDark:1,fill:()=>{try{const k=MU().k;return Math.min(1,(k.done||0)/604)}catch(_){return 0}}})}
 {const g0=go;go=function(...a){const r=g0.apply(this,a);setTimeout(()=>{try{inkHome();inkMushaf()}catch(_){}},60);return r}}
 {const r0=renderMushaf;renderMushaf=function(...a){const r=r0.apply(this,a);try{inkMushaf()}catch(_){}return r}}
 setTimeout(()=>{try{inkHome();inkMushaf()}catch(_){}},900);

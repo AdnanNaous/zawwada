@@ -10,14 +10,14 @@ body[data-sec=health]{--sec:#ff7f57;--sec2:#f8c9ae}
 body[data-sec=life]{--sec:#9a9df2;--sec2:#c9cbf2}
 body[data-sec=stats]{--sec:#f5a54a;--sec2:#ffd38a}
 body[data-sec=faith]{--sec:#d4b48a;--sec2:#efe3cf}
-body[data-sec=fatla]{--sec:#ec8fa0;--sec2:#f5c6cc}
+body[data-sec=fatla]{--sec:#cfc8bb;--sec2:#e6e0d4}
 body[data-sec=more]{--sec:#b79be2;--sec2:#dcc8ee}
 html:not(.dark) body{--sec:#2f5bd0;--sec2:#7fa0ea}
 html:not(.dark) body[data-sec=health]{--sec:#cf3a10;--sec2:#f07a4a}
 html:not(.dark) body[data-sec=life]{--sec:#3a3db8;--sec2:#7b7fe0}
 html:not(.dark) body[data-sec=stats]{--sec:#b8410e;--sec2:#f59e3b}
 html:not(.dark) body[data-sec=faith]{--sec:#8a6a45;--sec2:#c9a97e}
-html:not(.dark) body[data-sec=fatla]{--sec:#a33a52;--sec2:#e07c8b}
+html:not(.dark) body[data-sec=fatla]{--sec:#4a453d;--sec2:#7a7366}
 html:not(.dark) body[data-sec=more]{--sec:#6a43a8;--sec2:#a985d6}
 body{--brand:var(--sec);--acc:var(--sec);--brand-soft:color-mix(in srgb,var(--sec) 13%,transparent);--warn:var(--sec)}
 /* الأيقونات تاخذ لون القسم: فاتح فوق، أغمق تحت (بدون أصفر) */
