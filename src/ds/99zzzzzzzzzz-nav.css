@@ -26,8 +26,6 @@ html.dk.dk.dk body nav.tabbar>button>svg,html.dk.dk.dk body nav.tabbar>button[ar
 html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg{filter:none!important}
 html.dk.dk.dk body nav.tabbar>button[aria-selected=true],
 html.dk.dk.dk body nav.tabbar>button.on{color:var(--key)!important}
-html.dk.dk.dk body nav.tabbar>button[aria-selected=true]{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 4px 14px -6px rgba(0,0,0,.5)!important}
-html.dk.dk.dk:not(.dark) body nav.tabbar>button[aria-selected=true]{background:linear-gradient(180deg,#fff,rgba(255,255,255,.72))!important;box-shadow:inset 0 1px 0 #fff,0 4px 14px -6px rgba(40,30,15,.25)!important}
 html.dk.dk.dk body nav.tabbar>button[aria-selected=true] *{color:var(--key)!important}
 html.dk.dk.dk body nav.tabbar>button:not([aria-selected=true]){background:transparent!important;box-shadow:none!important}
 html.dk.dk.dk body nav.tabbar>button:not([aria-selected=true])>svg{opacity:.78}
@@ -71,8 +69,6 @@ html.zw-in body main .view.on>:not(.subnav):not(.gpanes):not(.hpanes):not(.fab){
 html.dk.dk.dk.zw-nav body nav.tabbar>button[data-tab]:not(.zw-pick),
 html.dk.dk.dk.zw-nav body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.zw-pick){background:transparent!important;box-shadow:none!important;color:inherit!important}
 html.dk.dk.dk.zw-nav body nav.tabbar>button[data-tab]:not(.zw-pick) *{color:inherit!important}
-html.dk.dk.dk.zw-nav body :is(nav.tabbar>button[data-tab],.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button).zw-pick{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px -6px rgba(0,0,0,.5)!important;color:var(--key)!important}
-html.dk.dk.dk.zw-nav:not(.dark) body :is(nav.tabbar>button[data-tab],.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button).zw-pick{background:linear-gradient(180deg,#fff,rgba(255,255,255,.72))!important;box-shadow:inset 0 1px 0 #fff,0 4px 14px -6px rgba(40,30,15,.25)!important}
 html.dk.dk.dk.zw-nav body .zw-pick *{color:var(--key)!important}
 html.dk.dk.dk.zw-nav body .zw-pick>svg{opacity:1!important}
 /* صف التمرين: أيقونة | (الاسم / الإنجليزي · النوع · العضلة) — الاسم إله عرض الصف كامل */
@@ -136,3 +132,22 @@ html body main .tpls>.zw-ico{min-height:56px!important}
   html body main.wrap .view.view>.subnav.subnav>button.on *{color:var(--key)!important}
   html body main.wrap .view.view>.subnav.subnav{background:transparent!important;border:0!important;box-shadow:none!important}
 }
+
+/* ===== الشريط السفلي بالجوال: بلا لمعات بيضاء =====
+   زجاج غامق هادي، حافة رفيعة خافتة، والمحدد مجرد لون القسم (بلا تدرّج أبيض ولا خط ضوء فوقه) */
+html.dk.dk.dk body nav.tabbar::before,html.dk.dk.dk body nav.tabbar::after{content:none!important;display:none!important}
+html.dk.dk.dk.dark body nav.tabbar{background:rgba(26,26,26,.74)!important;border:1px solid rgba(255,255,255,.07)!important;
+  box-shadow:inset 0 -18px 30px -26px var(--kglow),0 18px 40px -18px rgba(0,0,0,.7)!important}
+html.dk.dk.dk:not(.dark) body nav.tabbar{background:rgba(250,248,244,.82)!important;border:1px solid rgba(40,30,15,.08)!important;
+  box-shadow:0 16px 36px -20px rgba(40,30,15,.28)!important}
+html.dk.dk.dk body nav.tabbar>button[aria-selected=true],html.dk.dk.dk body nav.tabbar>button.on,
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on,
+html.dk.dk.dk.zw-nav body :is(nav.tabbar>button[data-tab],.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button).zw-pick{
+  background:color-mix(in srgb,var(--key) 17%,transparent)!important;box-shadow:none!important;color:var(--key)!important}
+html.dk.dk.dk:not(.dark) body nav.tabbar>button[aria-selected=true],html.dk.dk.dk:not(.dark) body nav.tabbar>button.on,
+html.dk.dk.dk:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on,
+html.dk.dk.dk.zw-nav:not(.dark) body :is(nav.tabbar>button[data-tab],.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button).zw-pick{
+  background:color-mix(in srgb,var(--key) 13%,transparent)!important;box-shadow:none!important}
+/* الصف الفوقاني (تبويبات القسم) نفس الهدوء */
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes){box-shadow:none!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)::before,html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)::after{background:none!important;box-shadow:none!important}

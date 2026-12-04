@@ -19,7 +19,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 R;uniform float T,A,L,PX,SD;uniform vec3 G[8];uniform vec3 KD;
+uniform vec2 R;uniform float T,A,L,PX,SD;uniform vec3 G[8];uniform vec3 KD;uniform vec3 HT;uniform float HA;
 float bd(float d,float w){return exp(-d*d/(w*w));}
 float sq(vec2 p,float h){vec2 d=abs(p)-h;return length(max(d,0.))+min(max(d.x,d.y),0.);}
 float star(vec2 p,float h){float c=.70710678;return min(sq(p,h),sq(mat2(c,-c,c,c)*p,h));}
@@ -52,20 +52,45 @@ float fldP(float k,vec2 p,float t){float I=0.;
   else{vec2 m=p-vec2(.12,.8);float moon=smoothstep(.13,.11,length(m))-smoothstep(.12,.1,length(m-vec2(.05,.03)));I+=max(moon,0.)*.9+bd(length(m)-.13,.05)*.25;
     for(int j=0;j<7;j++){float fj=float(j);vec2 c=vec2(.03+.25*h1(fj+11.),.15+.6*h1(fj+13.));float tw=.5+.5*sin(t*(.6+.5*h1(fj))+fj*3.);I+=bd(star(p-c,.006),.006)*tw*.9;}}
   return clamp(I,0.,1.2);}
+/* الهاف‌تون القديم (أشكال كل قسم) — نفس المجال بس مرسوم بنقاط/خطوط */
+float B2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}
+float B4(vec2 a){return B2(.5*a)*.25+B2(a);}
+float tri(vec2 p,float r){const float k=1.7320508;p.x=abs(p.x)-r;p.y=p.y+r/k;if(p.x+k*p.y>0.)p=vec2(p.x-k*p.y,-k*p.x-p.y)/2.;p.x-=clamp(p.x,-2.*r,0.);return -length(p)*sign(p.y);}
+float shp(float s,vec2 l,float t,vec2 id){float r=sqrt(t);
+  if(s<.5)return length(l)-r*.6;
+  if(s<1.5)return abs(l.y)-t*.5;
+  if(s<2.5)return max(abs(l.x),abs(l.y))-r*.5;
+  if(s<3.5)return min(max(abs(l.x)-.45*r,abs(l.y)-.13*r),max(abs(l.y)-.45*r,abs(l.x)-.13*r));
+  if(s<4.5)return abs(length(l)-(.1+.27*r))-(.025+.11*t);
+  if(s<5.5)return t>B4(id)+.02?max(abs(l.x),abs(l.y))-.38:1.;
+  if(s<6.5)return abs(l.x)+abs(l.y)-r*.72;
+  if(s<7.5)return abs(l.y)-t*.46;
+  return tri(vec2(l.x,l.y+.06),r*.4);}
 vec3 rmp(float t){t=clamp(t,0.,1.)*7.;vec3 c=mix(G[0],G[1],clamp(t,0.,1.));c=mix(c,G[2],clamp(t-1.,0.,1.));c=mix(c,G[3],clamp(t-2.,0.,1.));
   c=mix(c,G[4],clamp(t-3.,0.,1.));c=mix(c,G[5],clamp(t-4.,0.,1.));c=mix(c,G[6],clamp(t-5.,0.,1.));return mix(c,G[7],clamp(t-6.,0.,1.));}
 float hw(vec2 l){return min(abs(star(l,.21)),abs(abs(l.x)+abs(l.y)-.5));}
-void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;float t=T;
-  float sx=SD>.5?1.-uv.x:uv.x;float I,m;
-  if(asp>1.2){vec2 pp=vec2(sx*asp,uv.y);I=fldP(KD.x,pp,t);if(KD.z>.001)I=mix(I,fldP(KD.y,pp,t),KD.z);
+float fAt(vec2 uv,float asp){float sx=SD>.5?1.-uv.x:uv.x;float I;
+  if(asp>1.2){vec2 pp=vec2(sx*asp,uv.y);I=fldP(KD.x,pp,T);if(KD.z>.001)I=mix(I,fldP(KD.y,pp,T),KD.z);
     /* الكمبيوتر: بس ورا الشريط الجانبي، أخفت، وبلا وهج تحت */
-    m=smoothstep(.21,.04,sx);I*=m*.78;}
-  else{I=fld(KD.x,uv,asp,t);if(KD.z>.001)I=mix(I,fld(KD.y,uv,asp,t),KD.z);
-    /* الجوال: أسفل الشاشة (يلمع من ورا زجاج الشريط) + أعلى خافت */
-    m=smoothstep(.21,.02,uv.y)+smoothstep(.9,1.,uv.y)*.3;I*=mix(.04,1.,clamp(m,0.,1.));}
+    return I*smoothstep(.21,.04,sx)*.78;}
+  I=fld(KD.x,uv,asp,T);if(KD.z>.001)I=mix(I,fld(KD.y,uv,asp,T),KD.z);
+  /* الجوال: أسفل الشاشة (يلمع من ورا زجاج الشريط) + أعلى خافت */
+  float m=smoothstep(.21,.02,uv.y)+smoothstep(.9,1.,uv.y)*.3;return I*mix(.04,1.,clamp(m,0.,1.));}
+void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;
+  if(asp>1.2&&(SD>.5?1.-uv.x:uv.x)>.25){gl_FragColor=vec4(0.);return;}
+  float I=fAt(uv,asp);
+  /* ١) الوهج الملوّن الجديد: خافت ورا */
   float cell=96.*PX;vec2 g=gl_FragCoord.xy/cell;vec2 l=fract(g)-.5;float ln=smoothstep(1.4/cell,0.,hw(l));
   float tt=L>.5?.22+.78*I:I;vec3 col=rmp(tt);col=mix(col,G[7],ln*smoothstep(.25,.9,I)*.45);
-  float a=(L>.5?smoothstep(.16,.5,I)*.72:smoothstep(.02,.18,I))*A;gl_FragColor=vec4(col*a,a);}`;
+  float ga=(L>.5?smoothstep(.16,.5,I)*.72:smoothstep(.02,.18,I))*mix(1.,.5,HA);
+  /* ٢) الهاف‌تون القديم فوقه: كل خلية بتاخد شدّة المجال بمركزها وبترسم شكل القسم بحجم الشدّة */
+  vec2 fc=gl_FragCoord.xy/PX;float an=radians(HT.y);mat2 M=mat2(cos(an),-sin(an),sin(an),cos(an));
+  vec2 hg=M*fc/HT.z,id=floor(hg),hl=fract(hg)-.5;vec2 c=((id+.5)*HT.z)*M;
+  float t=clamp(fAt(c*PX/R,asp)*1.1,0.,1.);float d=shp(HT.x,hl,t,id);
+  float da=clamp(.5-d*HT.z*PX,0.,1.)*smoothstep(.03,.14,t)*HA*(L>.5?.85:.95);
+  vec3 dc=L>.5?rmp(.78-.62*t):rmp(.25+.75*t);
+  vec3 o=col*ga*(1.-da)+dc*da;float a=(ga+da*(1.-ga))*A;
+  gl_FragColor=vec4(o*A,a);}`;
 function zwrCfg(){let v='today';try{v=curView()}catch(_){}return ZWR[v]||ZWR.more}
 function zwrDraw(S,ts){if(S.lost)return;const gl=S.gl;if(!S.W){const pr=gl.getParameter(gl.CURRENT_PROGRAM);S.W={G:gl.getUniformLocation(pr,'G'),KD:gl.getUniformLocation(pr,'KD'),L:gl.getUniformLocation(pr,'L'),PX:gl.getUniformLocation(pr,'PX'),R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),A:gl.getUniformLocation(pr,'A'),SD:gl.getUniformLocation(pr,'SD')}}
   const c0=zwrCfg(),pc=S.cv.width>S.cv.height*1.2,c={g:c0.g,k:pc?c0.p:c0.k},dark=document.documentElement.classList.contains('dark'),tg=ZRAMP[c.g].map(zshHex);
@@ -73,12 +98,17 @@ function zwrDraw(S,ts){if(S.lost)return;const gl=S.gl;if(!S.W){const pr=gl.getPa
   for(let i=0;i<8;i++)for(let j=0;j<3;j++)S.g[i][j]+=(tg[i][j]-S.g[i][j])*.05;
   const kd=S.kd;if(c.k!==kd.b&&kd.m===0){kd.b=c.k}if(kd.b!==kd.a){kd.m=Math.min(1,kd.m+.03);if(kd.m>=1){kd.a=kd.b;kd.m=0}}
   S.al=(S.al==null?0:S.al)+(((dark?.88:1))-(S.al||0))*.05;
+  if(!S.W.HT){const pr=gl.getParameter(gl.CURRENT_PROGRAM);S.W.HT=gl.getUniformLocation(pr,'HT');S.W.HA=gl.getUniformLocation(pr,'HA')}
+  {let v='today';try{v=curView()}catch(_){}const h=(typeof ZHT!=='undefined'&&(ZHT[v]||ZHT.more))||{s:0,a:45,c:7};
+   /* تبديل الشكل: يخفت الهاف‌تون ثم يرجع بالشكل الجديد */
+   if(S.hs==null){S.hs=h;S.ha=0}if(S.hs!==h){S.ha-=.08;if(S.ha<=0){S.hs=h;S.ha=0}}else S.ha=Math.min(1,S.ha+.05);
+   gl.uniform3f(S.W.HT,S.hs.s,S.hs.a,S.hs.c);gl.uniform1f(S.W.HA,S.ha)}
   const W=S.W;gl.uniform2f(W.R,S.cv.width,S.cv.height);gl.uniform1f(W.T,(ts-S.t0)/1000);gl.uniform1f(W.A,S.al);gl.uniform1f(W.L,dark?0:1);{const sb=document.getElementById('sbar'),r=sb&&sb.offsetWidth?sb.getBoundingClientRect():null;gl.uniform1f(W.SD,r&&r.left>innerWidth/2?1:0)}
   gl.uniform1f(W.PX,S.cv.width/Math.max(1,S.cv.getBoundingClientRect().width));gl.uniform3fv(W.G,new Float32Array(S.g.flat()));gl.uniform3f(W.KD,kd.a,kd.b,kd.m);gl.drawArrays(gl.TRIANGLES,0,3)}
 {const d0=zshDraw;zshDraw=function(S,ts){if(S.o&&S.o.wr)return zwrDraw(S,ts);return d0(S,ts)}}
 /* الخلفية صارت المجال الحراري بدل الهاف‌تون */
 zshInit=function(){if(ZSH||zshOff())return;const cv=document.createElement('canvas');cv.id='zsh';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
-  ZSH=zshAdd(cv,{scale:Math.min(.6,(devicePixelRatio||1)*.4),wr:1,fs:ZSH_FS4});if(ZSH)document.documentElement.classList.add('zsh-on');else cv.remove()};
+  ZSH=zshAdd(cv,{scale:Math.min(1.25,devicePixelRatio||1),wr:1,fs:ZSH_FS4});if(ZSH)document.documentElement.classList.add('zsh-on');else cv.remove()};
 /* الحبيبات: طبقة وحدة ثابتة */
 function zwrGrain(){if(document.getElementById('zgrain'))return;const g=document.createElement('div');g.id='zgrain';g.setAttribute('aria-hidden','true');const z=document.getElementById('zsh');if(z)z.after(g);else document.body.prepend(g)}
 /* لون القسم على <html> كمان (وهج الأطراف والزجاج بيقروه من هون) */
