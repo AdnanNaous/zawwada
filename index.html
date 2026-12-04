@@ -2,12 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FzmYHdyQkthXGU3CuWWuCok5V1JDDE8ClTqixMTOkJ4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0ejP4ypxJpuJ3sDJrBtf2omWa9XN/ls5HIKUosb5C30='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="زوّادة">
-<meta name="theme-color" content="#2a2927">
+<meta name="theme-color" content="#1c1c1c">
 <title>زوّادة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="word-48.png" sizes="48x48"><link rel="icon" href="word-192.png" sizes="192x192">
@@ -5745,6 +5745,259 @@ html body main .view>:is(.glass.card,.glass.hero):not(:last-child),html body mai
 html body main .view>:is(.glass.card,.glass.hero)+:is(.glass.card,.glass.hero),html body main .view .grid2>div>.glass.card+.glass.card{margin-top:0!important}
 @media (min-width:1024px){
   html body main .view>:is(.glass.card,.glass.hero):not(:last-child),html body main .view .grid2>div>.glass.card:not(:last-child){margin-bottom:24px!important}}
+/* العدّاد ما بيدخل تحت الحلقة: خانة محجوزة بعرض الحلقة + 16 */
+html #v-today .glass.hero .heroin .nxt{padding-left:84px!important;box-sizing:border-box}
+html #v-today .glass.hero .heroin .nxt>b{font-size:clamp(30px,9vw,52px)!important;white-space:nowrap}
+@media (min-width:1024px){html #v-today .glass.hero .heroin .nxt{padding-left:136px!important}html #v-today .glass.hero .heroin .nxt>b{font-size:72px!important}}
+@media (max-width:1023px){html #v-today .glass.hero .heroin>.ring{width:72px!important;height:72px!important}}
+/* ===== «لفّة السنة» × زخرفة شامية — الطبقة الأخيرة (تغلب كل اللي قبلها) =====
+   ١ أرضية غامقة واحدة #1c1c1c · ٢ لون مفتاح واحد لكل قسم: العناوين والنص والأرقام والخطوط كلها بلونه ·
+   ٣ الأبيض للإطار بس (الشريط، الأزرار الأساسية، السطر النشط) · ٤ الفن على الأطراف والوسط فاضي للكلام ·
+   ٥ الأشياء بتوصل ثم بتثبت (بلا ارتداد). القواعد التفصيلية بـ DESIGN.md */
+
+/* ── ١) لون المفتاح لكل قسم (غامق / فاتح) ── */
+html{--key:#968ef1;--kglow:#422e8e;--krest:#2e2454;--on-key:#1c1c1c}
+html[data-sec=health]{--key:#eb7d81;--kglow:#8f3842;--krest:#382124}
+html[data-sec=life]{--key:#f4a259;--kglow:#7a3d12;--krest:#3a2210}
+html[data-sec=stats]{--key:#8fdcff;--kglow:#1d5a8a;--krest:#13283a}
+html[data-sec=fatla]{--key:#a1bcf8;--kglow:#3a4fb8;--krest:#22284a}
+html[data-sec=faith]{--key:#e3c976;--kglow:#7a4a1c;--krest:#33240f}
+html[data-sec=more]{--key:#dcd7cf;--kglow:#4a4845;--krest:#262524}
+html:not(.dark){--key:#4a3fc2;--on-key:#ffffff;--kglow:#c9c3ff;--krest:#e4e0ff}
+html:not(.dark)[data-sec=health]{--key:#b3343b;--kglow:#ffc6c2;--krest:#fbe3df}
+html:not(.dark)[data-sec=life]{--key:#a24f0c;--kglow:#ffd9b0;--krest:#fbeee0}
+html:not(.dark)[data-sec=stats]{--key:#0f6390;--kglow:#bfe6fb;--krest:#e3f2fb}
+html:not(.dark)[data-sec=fatla]{--key:#2d52b5;--kglow:#c5d4fb;--krest:#e4ebfc}
+html:not(.dark)[data-sec=faith]{--key:#7a5a12;--kglow:#f1dfa8;--krest:#f6ecd2}
+html:not(.dark)[data-sec=more]{--key:#3d3934;--kglow:#dcd6cc;--krest:#efebe4}
+html body,html body[data-sec]{--sec:var(--key)!important;--sec2:color-mix(in srgb,var(--key) 55%,#fff)!important}
+
+/* ── ٢) الأرضية والنص: كل الكلام بلون المفتاح، الثانوي أبيض خافت ── */
+html.dark{background:#1c1c1c!important}html:not(.dark){background:#f1eee8!important}
+html body{background:transparent!important}
+html.dark body main{--t1:var(--key);--t2:color-mix(in srgb,var(--key) 84%,#1c1c1c);--t3:rgba(255,255,255,.62);--mut:rgba(255,255,255,.62);--line:color-mix(in srgb,var(--key) 20%,transparent);--hair:color-mix(in srgb,var(--key) 16%,transparent)}
+html:not(.dark) body main{--t1:var(--key);--t2:color-mix(in srgb,var(--key) 82%,#f1eee8);--t3:#5a564f;--mut:#5a564f;--line:color-mix(in srgb,var(--key) 22%,transparent);--hair:color-mix(in srgb,var(--key) 18%,transparent)}
+html body main{color:var(--t1)}
+/* الهالة ما عاد إلها لزوم: الفن بالأطراف والكلام على الأرضية */
+html body main,html body main *{text-shadow:none!important}
+
+/* ── ٣) العناوين: ثقيلة وكبيرة بلون المفتاح، ونجمة شامية بدل النقطة ── */
+html body .view.on>.pgt{color:var(--key)!important;font-weight:800!important;letter-spacing:-.015em}
+html body :is(#grH,.view.on>.pgt,#shT)::after{display:none!important}
+html body .view.on>.pgt::before{content:"";flex:none;width:.62em;height:.62em;margin-inline-end:10px;background:var(--key);display:inline-block;vertical-align:.05em;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 64.6 14.6H85.4V35.4L100 50 85.4 64.6V85.4H64.6L50 100 35.4 85.4H14.6V64.6L0 50 14.6 35.4V14.6H35.4Z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 64.6 14.6H85.4V35.4L100 50 85.4 64.6V85.4H64.6L50 100 35.4 85.4H14.6V64.6L0 50 14.6 35.4V14.6H35.4Z'/%3E%3C/svg%3E") center/contain no-repeat}
+html body main :is(.sttl,h2,h3){color:var(--key)}
+
+/* ── ٤) البطاقات: سطح صلب واحد، حافة رفيعة، زوايا 16، بلا ظل ولا ضبابية ── */
+html.dark body main .view :is(.glass.card,.glass.hero,.hubt,.kcard,.sptools){background:#232323!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:16px!important}
+html:not(.dark) body main .view :is(.glass.card,.glass.hero,.hubt,.kcard,.sptools){background:#fbfaf7!important;border:1px solid rgba(0,0,0,.07)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:16px!important}
+html body main .view .glass.card.menu5{background:transparent!important;border:0!important}
+/* بطاقة المصحف: نفس السطح بلون الذهب */
+html body .mshf .mhero{background:#232323!important;border:1px solid rgba(255,255,255,.07)!important}
+html:not(.dark) body .mshf .mhero{background:#fbfaf7!important;border-color:rgba(0,0,0,.07)!important}
+html body .mshf .mhero :is(small,h2,span,label){color:var(--key)!important}
+html body .mshf .mhero::before,html body .mshf .mhero::after{opacity:.18!important}
+
+/* ── ٥) الأزرار: الأساسي أبيض (إطار)، الثانوي لوح داكن، المختار معبّى بالمفتاح ── */
+html.dark body main.wrap .view :is(button,a).pill.pri{background:#fff!important;color:#1c1c1c!important;border:0!important;box-shadow:none!important}
+html:not(.dark) body main.wrap .view :is(button,a).pill.pri{background:#1c1c1c!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html.dark body main.wrap .view :is(button,a).pill:not(.pri){background:rgba(255,255,255,.07)!important;color:var(--key)!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:none!important}
+html:not(.dark) body main.wrap .view :is(button,a).pill:not(.pri){background:rgba(0,0,0,.04)!important;color:var(--key)!important;border:1px solid rgba(0,0,0,.09)!important;box-shadow:none!important}
+html body main.wrap .view :is(.fcats>button,.chips>button,.seg>button,.hsc>button):is(.on,[aria-pressed=true],[aria-selected=true]){background:var(--key)!important;color:var(--on-key)!important;border-color:transparent!important;box-shadow:none!important}
+html body main.wrap .view :is(.fcats>button,.chips>button,.seg>button,.hsc>button):is(.on,[aria-pressed=true],[aria-selected=true]) *{color:inherit!important}
+html.dark body main.wrap .view :is(input,textarea,select){background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;color:var(--key)!important}
+html:not(.dark) body main.wrap .view :is(input,textarea,select){background:#fff!important;border:1px solid rgba(0,0,0,.1)!important;color:var(--key)!important}
+html body main.wrap .view :is(input,textarea)::placeholder{color:var(--t3)!important;opacity:1}
+html body main :is(.lic,.lgrp>.lrow svg:first-child){color:var(--key)!important}
+html body main progress,html body main input[type=range]{accent-color:var(--key)}
+
+/* ── ٦) الحبيبات: ضجيج أحادي فوق الفن بـ12 إطار بالثانية ── */
+#zgrain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:220px 220px;animation:zgr 1s steps(12) infinite}
+@keyframes zgr{to{background-position:1320px 836px}}
+html:not(.dark) #zgrain{opacity:.28;mix-blend-mode:multiply}
+html:is(.fx-off,.fx-lite) #zgrain{animation:none}
+html.fx-off #zgrain{display:none}
+@media (prefers-reduced-motion:reduce){#zgrain{animation:none}}
+
+/* ── ٧) وهج الأطراف بلون القسم: هادي، ويشتد لحظة تغيير القسم ── */
+html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  box-shadow:inset 0 -40px 70px -44px var(--krest),inset 18px 0 60px -46px var(--krest),inset -18px 0 60px -46px var(--krest);transition:box-shadow .9s cubic-bezier(.2,.8,.2,1)}
+html.zw-pulse::after{box-shadow:inset 0 -46px 90px -36px var(--kglow),inset 22px 0 80px -40px var(--kglow),inset -22px 0 80px -40px var(--kglow);transition-duration:.25s}
+html.fx-off::after{display:none}
+
+/* ── ٨) زجاج سائل (مثل iOS): الشريط السفلي، الشريط الجانبي، والأدوات العائمة ── */
+html.dk.dk.dk.dark body nav.tabbar,html.dark body #sbar{
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 55%,rgba(255,255,255,.05)),rgba(28,28,28,.46)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.9) brightness(1.06)!important;backdrop-filter:blur(22px) saturate(1.9) brightness(1.06)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 22px 34px -26px rgba(255,255,255,.28),inset 0 -18px 30px -24px var(--kglow),0 22px 48px -18px rgba(0,0,0,.7)!important}
+html.dk.dk.dk:not(.dark) body nav.tabbar,html:not(.dark) body #sbar{
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.42) 55%,rgba(255,255,255,.55))!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important;
+  border:1px solid rgba(255,255,255,.85)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.05),inset 0 -18px 30px -24px var(--kglow),0 22px 48px -20px rgba(40,30,15,.28)!important}
+/* حافة لامعة منحنية (انعكاس الضوء على الزجاج) */
+html.dk.dk.dk body nav.tabbar::after,html body #sbar::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;border-radius:inherit!important;padding:1.5px!important;pointer-events:none!important;z-index:3!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,rgba(255,255,255,.4))!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important;opacity:.55}
+html body #sbar{position:fixed}
+/* التبويب النشط: عدسة زجاج أفتح، والأيقونة بلون المفتاح */
+html.dk.dk.dk body nav.tabbar>button.on{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),0 4px 14px -6px rgba(0,0,0,.5)!important;color:var(--key)!important}
+html.dk.dk.dk:not(.dark) body nav.tabbar>button.on{background:linear-gradient(180deg,#fff,rgba(255,255,255,.7))!important;box-shadow:inset 0 1px 0 #fff,0 4px 14px -6px rgba(40,30,15,.25)!important}
+html.dk.dk.dk body nav.tabbar>button.on *{color:var(--key)!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px -6px rgba(0,0,0,.5)!important;color:var(--key)!important}
+html.dk.dk.dk:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on{background:#fff!important;box-shadow:inset 0 1px 0 #fff,0 4px 14px -6px rgba(40,30,15,.2)!important}
+
+/* ── ٩) الشريط الجانبي (كمبيوتر): السطر النشط بلون المفتاح، الباقي أبيض خافت ── */
+@media (min-width:1024px){
+  html.dark body #sbar .sbi{color:rgba(255,255,255,.66)!important}
+  html.dark body #sbar .sbi>svg{color:rgba(255,255,255,.5)!important}
+  html body #sbar .sbi.on{color:var(--key)!important;background:color-mix(in srgb,var(--key) 13%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important}
+  html body #sbar .sbi.on>svg{color:var(--key)!important}
+  html body #sbar .zlogo.sbl>b,html:is(.dark,:not(.dark)) body #sbar .zlogo.sbl>b{color:var(--key)!important}
+  html.dark body #sbar .sbday .daynav{border-top-color:rgba(255,255,255,.5)!important;border-bottom-color:rgba(255,255,255,.1)!important}
+  html.dark body #sbar .sbsearch{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.1)!important}
+  html.dark body #sbar .sbsep,html.dark body #sbar .sbfoot{border-color:rgba(255,255,255,.1)!important}
+  html.dark body #sbar .sbsep{background:rgba(255,255,255,.1)!important}
+  /* اللوحة اليمنى بالكمبيوتر: نفس سطح البطاقات */
+}
+
+/* ── ١٠) الإنجازات (المرجع): نجمة ثمانية شامية تدور ببطء خلف الشعلة ── */
+#prog .pfh-v::after{content:"";position:absolute;left:50%;bottom:-6px;width:230px;height:230px;translate:-50% 22%;z-index:-1;pointer-events:none;background:var(--key);opacity:.16;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate(45 100 100)'/%3E%3Crect x='62' y='62' width='76' height='76'/%3E%3Crect x='62' y='62' width='76' height='76' transform='rotate(45 100 100)'/%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate(45 100 100)'/%3E%3Crect x='62' y='62' width='76' height='76'/%3E%3Crect x='62' y='62' width='76' height='76' transform='rotate(45 100 100)'/%3E%3Ccircle cx='100' cy='100' r='96'/%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:zstar 90s linear infinite}
+@keyframes zstar{to{rotate:360deg}}
+@media (min-width:1024px){#prog .pfh-v::after{width:300px;height:300px}}
+@media (prefers-reduced-motion:reduce){#prog .pfh-v::after{animation:none}}
+html body #prog .pfh-n b{color:var(--key)!important}
+
+/* ── ١١) بلاطات الرئيسية: سطح واحد، الأيقونة بلون المفتاح (بلا ألوان لكل بلاطة) ── */
+html.dark body main .view:not(#_z) .hubt{background:#232323!important;background-image:none!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+html:not(.dark) body main .view:not(#_z) .hubt{background:#fbfaf7!important;background-image:none!important;border:1px solid rgba(0,0,0,.07)!important;box-shadow:none!important}
+html body main .view:not(#_z) .hubt :is(svg,.hi){color:var(--key)!important}
+html body main .view:not(#_z) .hubt .hi{background:color-mix(in srgb,var(--key) 12%,transparent)!important;box-shadow:none!important}
+html body main .view:not(#_z) .hubt .hr circle{stroke:color-mix(in srgb,var(--key) 22%,transparent)!important}
+html body main .view:not(#_z) .hubt .hr circle.hv{stroke:var(--key)!important}
+html body main .view:not(#_z) .hubt :is(b,strong,.ht){color:var(--key)!important}
+html body main .view:not(#_z) .hubt :is(small,em,span:not(.hi)){color:var(--t3)!important}
+html body main .view:not(#_z) :is(.hubs,.hubx,.hubm) :is(svg){color:var(--key)!important}
+html body main .view:not(#_z) .hubt .hi{position:relative!important;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;border-radius:50%!important;flex:none}
+html body main .view:not(#_z) .hubt .hi>svg.hr{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;transform:rotate(-90deg)}
+html body main .view:not(#_z) .hubt .hi>svg.hr circle{fill:none!important;stroke-width:2.5px!important}
+html body main .view:not(#_z) .hubt .hi>svg:not(.hr){width:20px!important;height:20px!important;stroke:var(--key)!important;margin:0!important}
+/* ألوان الفئات القديمة (صلاة، ماء، خطوات…) كلها صارت لون مفتاح القسم: لون واحد بالصفحة */
+html body main,html:is(.dark,:not(.dark)) body main{--c-ach:var(--key);--c-dhikr:var(--key);--c-food:var(--key);--c-health:var(--key);--c-note:var(--key);--c-pray:var(--key);--c-quran:var(--key);--c-sport:var(--key);--c-steps:var(--key);--c-study:var(--key);--c-water:var(--key)}
+/* ===== التنقّل: أيقونات بس، ثابتة، بلا قفزات =====
+   - الصفّين (الرئيسي والفرعي) أيقونات فقط: الاسم بيطلع كتلميح (aria-label/title) مش كنص بيتمدّد.
+   - كل زر بالصف نفس العرض (flex 1 1 0) فما في شي بيغيّر حجمه وقت الاختيار → ما في إعادة تخطيط.
+   - المحدد = عدسة زجاجية بمكانها + أيقونة بلون القسم. ما في مؤشر منزلق.
+   - انتقال الصفحة: تلاشي سريع للمحتوى (مش للشريط) ثم ظهور واحد هادي، بدل تتابع حركات لكل بطاقة. */
+
+/* ---------- الصفّين: أيقونات بس ---------- */
+html.dk.dk.dk body nav.tabbar>button[data-tab]>:is(span,.tlab),
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>:is(span,.tlab,small,b){display:none!important}
+html.dk.dk.dk body :is(nav.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes)>:is(.tabind,.tind){display:none!important}
+html.dk.dk.dk body nav.tabbar>button[data-tab],
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not([hidden]){
+  flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;
+  display:grid!important;place-items:center!important;padding:0!important;gap:0!important;
+  transition:background-color .18s ease,box-shadow .18s ease,color .18s ease!important;
+  animation:none!important;transform:none!important}
+/* مقاسات ثابتة على شبكة 8: الرئيسي 56، الفرعي 48 */
+html.dk.dk.dk body nav.tabbar>button[data-tab]{height:56px!important;border-radius:18px!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button{height:44px!important;border-radius:14px!important}
+html.dk.dk.dk body nav.tabbar>button[data-tab]>svg{width:28px!important;height:28px!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0!important;transform:none!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg{width:26px!important;height:26px!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0!important;transform:none!important}
+html.dk.dk.dk body nav.tabbar>button[data-tab]>svg *,
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg *{transition:none!important;animation:none!important}
+/* بلا توهّج ولا نطّة على الأيقونة المحددة: لون القسم بس */
+html.dk.dk.dk body nav.tabbar>button>svg,html.dk.dk.dk body nav.tabbar>button[aria-selected=true]>svg,
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg{filter:none!important}
+html.dk.dk.dk body nav.tabbar>button[aria-selected=true],
+html.dk.dk.dk body nav.tabbar>button.on{color:var(--key)!important}
+html.dk.dk.dk body nav.tabbar>button[aria-selected=true]{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 4px 14px -6px rgba(0,0,0,.5)!important}
+html.dk.dk.dk:not(.dark) body nav.tabbar>button[aria-selected=true]{background:linear-gradient(180deg,#fff,rgba(255,255,255,.72))!important;box-shadow:inset 0 1px 0 #fff,0 4px 14px -6px rgba(40,30,15,.25)!important}
+html.dk.dk.dk body nav.tabbar>button[aria-selected=true] *{color:var(--key)!important}
+html.dk.dk.dk body nav.tabbar>button:not([aria-selected=true]){background:transparent!important;box-shadow:none!important}
+html.dk.dk.dk body nav.tabbar>button:not([aria-selected=true])>svg{opacity:.78}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on){background:transparent!important;box-shadow:none!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on)>svg{opacity:.78}
+/* لمسة فورية: الزر بينضغط لحظياً (مش حركة طويلة) */
+html.dk.dk.dk body :is(nav.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes)>button:active>svg{transform:scale(.9)!important;transition:transform .08s ease!important}
+/* الصف الفرعي ثابت مكانه: ما بيدخل مع حركة الصفحة */
+html body .view>:is(.subnav,.gpanes,.hpanes){animation:none!important;transition:none!important}
+
+/* ---------- انتقال الصفحات ---------- */
+/* شيل كل حركات الدخول المتتابعة (كل بطاقة لحالها + ضبابية) */
+html body .view.enter>*,html body #v-today.view.enter>*,
+html body .view.enter #hub :is(.hubt,.hubx){animation:none!important}
+/* حركة وحدة للمحتوى: شفافية + 6px — بدون transform على .view نفسها (كان بيكسر الأشياء الثابتة جوّاها) */
+@keyframes zwIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+html body main .view.enter>:not(.subnav):not(.gpanes):not(.hpanes):not(.fab){animation:zwIn .24s cubic-bezier(.2,.7,.2,1) both!important}
+/* أثناء التبديل: المحتوى بيختفي بسرعة (الشريط بيضل) */
+html.zw-nav body main .view.on>:not(.subnav):not(.gpanes):not(.hpanes):not(.fab){opacity:0!important;transition:opacity .09s linear!important;animation:none!important}
+/* مؤشر تحميل هادي: بيبين بس إذا التبديل طوّل أكتر من 160ms */
+#zwload{position:fixed;left:50%;top:42%;width:28px;height:28px;margin:-14px 0 0 -14px;z-index:60;pointer-events:none;opacity:0;
+  background:var(--key,#968ef1);-webkit-mask:var(--star8m) center/contain no-repeat;mask:var(--star8m) center/contain no-repeat}
+html.zw-nav #zwload{animation:zwl .9s linear .16s infinite,zwlo .2s ease .16s forwards}
+@keyframes zwl{to{transform:rotate(90deg)}}@keyframes zwlo{to{opacity:.7}}
+:root{--star8m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l3.2 4.3 5.3-.8-.8 5.3L24 12l-4.3 3.2.8 5.3-5.3-.8L12 24l-3.2-4.3-5.3.8.8-5.3L0 12l4.3-3.2-.8-5.3 5.3.8z'/%3E%3C/svg%3E")}
+
+/* ---------- الظهور مع التمرير: أخف ---------- */
+/* بلا ضبابية (غالية على الجوال) وأقصر */
+html.rv-armed body .rv{filter:none!important;transform:translate3d(0,10px,0)!important}
+html.rv-armed body .rv.rv-in{transform:none!important;transition:opacity .32s ease-out,transform .36s cubic-bezier(.2,.7,.2,1)!important;transition-delay:calc(var(--rvd,0) * 30ms)!important}
+@media (prefers-reduced-motion:reduce){html.zw-nav body main .view.on>*{opacity:1!important}#zwload{display:none}}
+
+/* ---------- نصوص طويلة: ما تطلع برّا مكانها ---------- */
+/* أسماء التمارين: الاسم العربي يلفّ لسطرين بالكثير، الإنجليزي سطر واحد بنقاط */
+html body main :is(.ex,.lst>li) :is(b,strong){overflow-wrap:anywhere}
+html body main .ex :is(small,.en,i):not(svg *){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+html body main input::placeholder{text-overflow:ellipsis}
+/* بعد التبديل: ظهور واحد */
+html.zw-in body main .view.on>:not(.subnav):not(.gpanes):not(.hpanes):not(.fab){animation:zwIn .24s cubic-bezier(.2,.7,.2,1) both!important}
+/* الاختيار الفوري أثناء التبديل: العدسة بتنتقل للزر المضغوط لحظياً */
+html.dk.dk.dk.zw-nav body nav.tabbar>button[data-tab]:not(.zw-pick),
+html.dk.dk.dk.zw-nav body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.zw-pick){background:transparent!important;box-shadow:none!important;color:inherit!important}
+html.dk.dk.dk.zw-nav body nav.tabbar>button[data-tab]:not(.zw-pick) *{color:inherit!important}
+html.dk.dk.dk.zw-nav body :is(nav.tabbar>button[data-tab],.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button).zw-pick{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px -6px rgba(0,0,0,.5)!important;color:var(--key)!important}
+html.dk.dk.dk.zw-nav:not(.dark) body :is(nav.tabbar>button[data-tab],.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button).zw-pick{background:linear-gradient(180deg,#fff,rgba(255,255,255,.72))!important;box-shadow:inset 0 1px 0 #fff,0 4px 14px -6px rgba(40,30,15,.25)!important}
+html.dk.dk.dk.zw-nav body .zw-pick *{color:var(--key)!important}
+html.dk.dk.dk.zw-nav body .zw-pick>svg{opacity:1!important}
+/* صف التمرين: أيقونة | (الاسم / الإنجليزي · النوع · العضلة) — الاسم إله عرض الصف كامل */
+html body main .xrow{display:grid!important;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:12px;min-height:56px;padding:8px 4px!important}
+html body main .xrow .xi{width:40px!important;height:40px!important;border-radius:12px!important}
+html body main .xrow .xt{min-width:0;display:flex;flex-direction:column;gap:2px}
+html body main .xrow .xt b{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+html body main .xrow .xt small{direction:rtl!important;text-align:right!important;font-size:12px;line-height:1.4;white-space:normal!important;overflow:visible!important}
+html body main .xrow .xt small bdi{direction:ltr;unicode-bidi:isolate}
+html body main .xrow .xm{display:none!important}
+/* السحب على الشريط: العدسة بس، بلا اسم بيكبر */
+html body #zScrub .zs-lab{display:none!important}
+/* عنوان بطاقة الفتلة: يلف لسطرين بدل ما ينقص */
+html body .fpost>header{align-items:flex-start!important}
+html body .fpost>header small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45}
+/* حقل بحث بأيقونة: الإطار للحاوية بس، والحقل جوّاها شفاف (كان في إطارين فوق بعض) */
+html body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){display:flex!important;align-items:center;gap:8px;min-height:44px;padding:0 12px!important;border-radius:12px!important;box-sizing:border-box}
+html.dark body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important}
+html:not(.dark) body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){background:#fff!important;border:1px solid rgba(0,0,0,.1)!important}
+html body main.wrap .view:not(#_z) :is(div,label):has(>svg,>span>svg)>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]){flex:1;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;min-height:42px!important;height:42px!important;padding:0!important;border-radius:0!important;outline:0}
+/* زخرفة بطاقة المصحف: نجمة صغيرة بتأطّر الكرة بخانتها، مش فوق الأزرار */
+html body .mshf .mhero{position:relative}
+html body .mshf .mhero>*{position:relative;z-index:1}
+html body .mshf .mhero::after{inset:auto!important;left:var(--orbx,5px)!important;top:var(--orby,5px)!important;width:var(--orbs,128px)!important;height:var(--orbs,128px)!important;opacity:.16!important;z-index:0!important;background:var(--key)!important}
+@media (min-width:1024px){html body .mshf .mhero{--orbs:168px}}
+/* نجمة الإنجازات: متمركزة على الشعلة وبقدّ خانتها — ما بتنزل على الرقم */
+html body #prog .pfh-v::after{top:50%!important;bottom:auto!important;left:50%!important;translate:-50% -50%!important;width:184px!important;height:184px!important}
+@media (min-width:1024px){html body #prog .pfh-v::after{width:236px!important;height:236px!important}}
+/* أنواع الوجبات: أربع خانات متساوية تملى البطاقة — ما بتطلع برّاها */
+html body main .seg.mtype{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important;width:100%;box-sizing:border-box}
+html body main .seg.mtype>button{min-width:0!important;padding:0 6px!important;justify-content:center!important;white-space:nowrap}
+@media (max-width:520px){html body main .seg.mtype>button>svg{display:none!important}}
 </style>
 </head>
 <body>
@@ -5816,7 +6069,7 @@ html body main .view>:is(.glass.card,.glass.hero)+:is(.glass.card,.glass.hero),h
     <div class="glass card"><h3>أكل اليوم</h3><div class="fring"><div id="fRing"></div><div class="bars" id="fTot"></div></div><p class="note" id="fHint"></p>
       <div class="phs hide" id="fPh"></div><label class="scan"><input type="file" id="fCam" accept="image/*" capture="environment" class="hide"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg><span><b>صوّر وجبتك</b><small>احفظها في السجل، أو حلّلها بأداة الذكاء الاصطناعي التي تفضّلها</small></span></label></div>
     <div class="glass card"><h3>أضف وجبة</h3>
-      <input class="in" id="fSearch" type="search" placeholder="ابحث: بيض، كبسة، فراخ، قهوة، بروتين…" autocomplete="off" style="width:100%;margin-bottom:8px">
+      <input class="in" id="fSearch" type="search" placeholder="ابحث عن أكلة" autocomplete="off" style="width:100%;margin-bottom:8px">
       <div class="foods" id="fList"></div>
       <h3 style="font-size:15px;margin:14px 0 8px">أو أدخلها يدوياً</h3>
       <div class="addf"><input id="fn" placeholder="اسم الوجبة"><input id="fk" type="number" inputmode="numeric" placeholder="سعرات"><input id="fp" type="number" inputmode="decimal" placeholder="بروتين غ"></div><div class="addf" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px"><input id="fc" type="number" inputmode="decimal" placeholder="كربوهيدرات غ (اختياري)"><input id="ff" type="number" inputmode="decimal" placeholder="دهون غ (اختياري)"></div>
@@ -6415,7 +6668,7 @@ html body main .view>:is(.glass.card,.glass.hero)+:is(.glass.card,.glass.hero),h
 
 <script>
 {
-const ZW_BUILD='4644b712bc';
+const ZW_BUILD='23a5b6e6d7';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -8243,8 +8496,8 @@ try{if(typeof D!=='undefined'&&D)P=prayers(D)}catch(_){}
 /* ---------- الشكل: ألوان، خط، أرقام، حجم ---------- */
 /* هويتان فقط: «جوز» داكن و«صدف» فاتح، مستوحاتان من الموزاييك الدمشقي (خشب الجوز، الصدف، النحاس) */
 const THEMES={
-  dark:['داكن',{'--bg1':'#2a2927','--bg2':'#232220','--ink':'#e8e4dc','--mut':'#a29d93','--pri':'#e8e4dc','--pri2':'#ffffff','--acc':'#d9a75e','--ok':'#68bf93'},1],
-  light:['فاتح',{'--bg1':'#e9e5dc','--bg2':'#e1dcd2','--ink':'#2d2a25','--mut':'#706a60','--pri':'#2d2a25','--pri2':'#45413a','--acc':'#a8641f','--ok':'#2b7a52'},0]};
+  dark:['داكن',{'--bg1':'#1c1c1c','--bg2':'#161616','--ink':'#f2f0ee','--mut':'#9e9b97','--pri':'#f2f0ee','--pri2':'#ffffff','--acc':'#d9a75e','--ok':'#68bf93'},1],
+  light:['فاتح',{'--bg1':'#f1eee8','--bg2':'#e8e4dc','--ink':'#1c1c1c','--mut':'#66625b','--pri':'#1c1c1c','--pri2':'#3a3a3a','--acc':'#a8641f','--ok':'#2b7a52'},0]};
 const THMAP=t=>({comet:'dark',layl:'dark',kawni:'dark',fahmi:'dark',sahra:'dark',dark:'dark'})[t]||(t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):(t==='light'||!t?'light':'light'));
 const FONTS={alx:['Alexandria','Alexandria:wght@400;500;600;700']};
 const SIZES={sm:['صغير',.92],md:['عادي',1],lg:['كبير',1.12],xl:['كبير جداً',1.28]};
@@ -9065,7 +9318,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#gPlanGo');if(!b
 /* الأكل: تصنيف المطابخ العربية فوق القائمة */
 {const fs=$('#fSearch');if(fs&&!$('#fCuis')){const c=document.createElement('div');c.className='fcats';c.id='fCuis';c.style.margin='8px -16px 6px';
   c.innerHTML=CUIS.map(([k,n])=>`<button type="button" data-cu="${k}" class="${(UI().cuis||'all')===k?'on':''}"><span>${n}</span></button>`).join('');fs.after(c);
-  const note=document.createElement('p');note.className='note';note.style.margin='0 0 6px';note.textContent='السعرات تقريبية لحصة معتادة، وتختلف حسب طريقة الطبخ والكمية.';c.after(note)}}
+  const note=document.createElement('p');note.className='note';note.style.margin='12px 0 8px';note.textContent='السعرات تقريبية لحصة معتادة، وتختلف حسب طريقة الطبخ والكمية.';c.after(note)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#fCuis [data-cu]');if(!b)return;UI().cuis=b.dataset.cu;saveG();document.querySelectorAll('#fCuis [data-cu]').forEach(x=>x.classList.toggle('on',x===b));try{renderFood()}catch(_){}});
 /* زر مشاركة واضح في بطاقة تمرين اليوم */
 function gymShareBtn(){const h=$('#gHero .ghtx');if(!h||h.querySelector('.gshare'))return;const b=document.createElement('button');b.type='button';b.className='gshare';b.setAttribute('aria-label','شارك تمرينك');b.innerHTML=I('share')+'<span>شارك</span>';h.appendChild(b)}
@@ -9529,13 +9782,17 @@ document.addEventListener('input',e=>{if(!BLD)return;const id=e.target.id;if(id=
 
 /* ========== كل التمارين ========== */
 let XC='all',XQ='';
-function drawExAll(){const box=$('#spAll');if(!box)return;const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
+function exRows(){const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
+  return L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small><bdi>${esc(e.en)}</bdi> · ${EXCAT[e.cat]} · ${EXMUS[e.m]}</small></span></button>`).join('')||'<p class="note">لا نتائج.</p>'}
+/* الإطار (العنوان + البحث + الشرائح) بيترسم مرة؛ الفلترة بتبدّل القائمة بس — فما بيقفز شريط الشرائح ولا بيضيع التركيز من البحث */
+function drawExAll(){const box=$('#spAll');if(!box)return;const lst=box.querySelector(':scope>.xlist');
+  if(lst){lst.innerHTML=exRows();box.querySelectorAll('[data-xc]').forEach(b=>b.classList.toggle('on',b.dataset.xc===XC));return}
   box.innerHTML=`<div class="sph"><h3>كل التمارين <small>${Object.keys(EXDB).length} تمرين</small></h3></div>
-  <input class="in" id="xQ" placeholder="ابحث بالعربي أو English: squat، صدر، دمبل…" value="${esc(XQ)}" style="width:100%">
+  <input class="in" id="xQ" type="search" placeholder="ابحث عن تمرين أو عضلة" value="${esc(XQ)}" style="width:100%">
   <div class="fcats">${[['all','الكل'],...Object.entries(EXCAT),...Object.entries(EXMUS).filter(([k])=>!['cardio','mob','full'].includes(k))].map(([k,n])=>`<button type="button" data-xc="${k}" class="${XC===k?'on':''}"><span>${n}</span></button>`).join('')}</div>
-  <div class="xlist">${L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small>${esc(e.en)}</small></span><span class="xm">${EXCAT[e.cat]} · ${EXMUS[e.m]}</span></button>`).join('')||'<p class="note">لا نتائج.</p>'}</div>`}
+  <div class="xlist">${exRows()}</div>`}
 document.addEventListener('click',e=>{const x=e.target.closest('[data-xc]');if(x){XC=x.dataset.xc;drawExAll()}});
-document.addEventListener('input',e=>{if(e.target.id==='xQ'){XQ=e.target.value;clearTimeout(drawExAll._t);drawExAll._t=setTimeout(()=>{const c=e.target.selectionStart;drawExAll();const n=$('#xQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}},200)}});
+document.addEventListener('input',e=>{if(e.target.id==='xQ'){XQ=e.target.value;clearTimeout(drawExAll._t);drawExAll._t=setTimeout(drawExAll,160)}});
 function drawExSheet(B,id){const e=EXDB[id];if(!e){closeSheet();return}$('#shT').textContent=e.ar;const f=EXFIG[id]&&EXL[EXFIG[id]],v=exVideo(id);
   B.innerHTML=`<p class="xen">${esc(e.en)}</p><p class="note">${EXCAT[e.cat]} · ${EXMUS[e.m]}</p>${f?`<div class="bigfig">${figure(f,true,true)}</div>`:''}
   ${f&&f.tips?`<ol class="steps">${f.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${f.err?`<p class="note"><b>خطأ شائع:</b> ${esc(f.err)}</p>`:''}`:''}
@@ -10301,7 +10558,7 @@ if(NAT==='android'){
     const r=await GE.getCurrentPosition({enableHighAccuracy:false,timeout:(o&&o.timeout)||12000,maximumAge:(o&&o.maximumAge)||0});ok&&ok(r)}catch(e){err&&err({code:1,message:String(e&&e.message||e)})}})()}})}catch(_){}
   /* شريط الحالة بلون الثيم */
   const SB=CP('StatusBar');if(SB){const lum=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(h).trim());if(!m)return .1;const n=parseInt(m[1],16);return(.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255};
-    const apply=()=>{try{const c=(document.querySelector('meta[name=theme-color]')||{}).content||'#2a2927';SB.setBackgroundColor({color:/^#[0-9a-f]{6}$/i.test(c)?c:'#2a2927'});SB.setStyle({style:lum(c)<.5?'DARK':'LIGHT'})}catch(_){}};
+    const apply=()=>{try{const c=(document.querySelector('meta[name=theme-color]')||{}).content||'#1c1c1c';SB.setBackgroundColor({color:/^#[0-9a-f]{6}$/i.test(c)?c:'#2a2927'});SB.setStyle({style:lum(c)<.5?'DARK':'LIGHT'})}catch(_){}};
     apply();const m=document.querySelector('meta[name=theme-color]');if(m)new MutationObserver(apply).observe(m,{attributes:true})}
   /* زر الرجوع: يسكّر اللي فوق، يرجع للرئيسية، وبالرئيسية يصغّر التطبيق بدل ما يسكّره */
   const AP=CP('App');if(AP){AP.addListener('backButton',({canGoBack})=>{try{if(document.querySelector('#qr.on')){qrClose();return}if(document.querySelector('#cmdk.on,#ck.on')){cmdClose();return}if(SH){dismissSheet();return}
@@ -10316,7 +10573,7 @@ function bAdd(url,title){if(!/^https?:/.test(url))return;const h=bHist().filter(
 const toURL=q=>{q=String(q||'').trim();if(!q)return'';if(/^https?:\/\//i.test(q))return q;if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(q)&&!/\s/.test(q))return'https://'+q;return'https://www.google.com/search?q='+encodeURIComponent(q)};
 function bOpen(q){const u=toURL(q);if(!u)return;
   if(NAT==='desktop'){go('browse');bTabNew(u);return}
-  bAdd(u);if(NAT==='android'&&Capacitor.Plugins.Browser){Capacitor.Plugins.Browser.open({url:u,toolbarColor:'#2a2927',presentationStyle:'popover'}).catch(()=>window.open(u,'_blank'));return}
+  bAdd(u);if(NAT==='android'&&Capacitor.Plugins.Browser){Capacitor.Plugins.Browser.open({url:u,toolbarColor:'#1c1c1c',presentationStyle:'popover'}).catch(()=>window.open(u,'_blank'));return}
   window.open(u,'_blank','noopener')}
 /* واجهة المتصفح (صفحة كاملة بالكمبيوتر، وصفحة بداية بالجوال والويب) */
 let BT=[],BA=0;
@@ -12255,6 +12512,113 @@ document.addEventListener('keydown',e=>{if(!document.querySelector('#v-fatla.on'
   const y=innerHeight*.28;let i=P.findIndex(p=>p.getBoundingClientRect().bottom>y);if(i<0)i=P.length-1;
   if(k==='s'){const b=P[i].querySelector('[data-fsave]');if(b)b.click();e.preventDefault();return}
   const n=P[Math.max(0,Math.min(P.length-1,i+(k==='j'?1:-1)))];n.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#fatlaL>.fpost.kf').forEach(x=>x.classList.remove('kf'));n.classList.add('kf');e.preventDefault()});
+
+/* ===== زوّادة «لفّة السنة»: أرضية غامقة واحدة + لون مفتاح لكل قسم + فن حراري على الأطراف + زخرفة شامية =====
+   تطبيق خاص فينا مبني على قواعد موثّقة (مش منسوخ): الفن مجال شدّة ناعم ينرسم بدقة منخفضة (الضبابية جزء من الشكل)
+   ويمرّ على سلّم ٨ ألوان؛ الوسط فاضي للكلام؛ الحركة بطيئة على ساعتها الخاصة وما بتتفاعل مع اللمس.
+   فوقه: شبكة نجمة ثمانية شامية محفورة بس داخل الضوء. وحبيبات أحادية بـ12 إطار بالثانية (CSS). */
+const ZRAMP={/* كل سلّم من عيلة لون القسم، ونواته الأسخن لون مكمّل فاتح — بلا أخضر */
+  lilac:['#2b234b','#5138c7','#6a82df','#968ef1','#bdb8ff','#e8dbf7','#f3e6c4','#e3c976'],
+  coral:['#4f262a','#a03936','#d0574f','#eb7d81','#f4a39a','#ffcf9e','#ffe6c8','#fff4e6'],
+  tang:['#3a2210','#7a3d12','#c4621e','#f4a259','#ffc48a','#ffe0b8','#fff1dc','#fffaf2'],
+  ice:['#13283a','#1d5a8a','#2f8fd0','#5fbdf0','#8fdcff','#c9efff','#e8dbf7','#ffffff'],
+  peri:['#22284a','#3a4fb8','#4891ee','#6a82df','#a1bcf8','#cfdcff','#e8dbf7','#ffffff'],
+  gold:['#33240f','#7a4a1c','#b76038','#c9a97e','#e3c976','#efe3cf','#fff3d6','#fffaf0'],
+  silver:['#262524','#4a4845','#77736d','#a29d95','#cfcac2','#e6e2da','#f3f0ea','#ffffff']};
+/* الأشكال: 0 أقواس · 1 حلقات · 2 بقع · 3 مروحة · 4 نجمة شامية (بوابة) */
+const ZWR={today:{k:4,g:'lilac'},gym:{k:1,g:'coral'},food:{k:1,g:'coral'},life:{k:2,g:'tang'},notes:{k:3,g:'tang'},
+  stats:{k:0,g:'ice'},fatla:{k:3,g:'peri'},mushaf:{k:4,g:'gold'},hisn:{k:4,g:'gold'},more:{k:0,g:'silver'}};
+const ZSH_FS4=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R;uniform float T,A,L,PX;uniform vec3 G[8];uniform vec3 KD;
+float bd(float d,float w){return exp(-d*d/(w*w));}
+float sq(vec2 p,float h){vec2 d=abs(p)-h;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+float star(vec2 p,float h){float c=.70710678;return min(sq(p,h),sq(mat2(c,-c,c,c)*p,h));}
+float fld(float k,vec2 uv,float asp,float t){vec2 p=vec2(uv.x*asp,uv.y);float I=0.;
+  if(k<.5){for(int i=0;i<2;i++){vec2 c=vec2(asp*.5,i==0?1.3:-.3);float d=length(p-c);
+      I+=bd(d-.36,.075)*.72;for(int j=0;j<3;j++){float a=fract(t*.035+float(j)/3.);I+=bd(d-.36-a*.3,.045)*(1.-a)*.5;}}}
+  else if(k<1.5){vec2 c=vec2(asp*.5,1.32);float R0=.62+.025*sin(t*.25);I+=bd(length(p-c)-R0,.1)+.55*bd(length(p-c)-R0-.13,.05);
+    vec2 c2=vec2(asp*.9,-.1);float d2=length(p-c2)*(1.+.05*sin(t*.33));I+=smoothstep(.5,0.,d2);}
+  else if(k<2.5){vec2 c1=vec2(asp*.12+.04*sin(t*.2),.98+.03*cos(t*.17)),c2=vec2(asp*.9+.04*cos(t*.19),.04+.03*sin(t*.23));
+    vec2 q1=(p-c1)*mat2(.8,.6,-.6,.8)*vec2(1.,1.9),q2=(p-c2)*mat2(.8,.6,-.6,.8)*vec2(1.,1.9);
+    I+=exp(-dot(q1,q1)*7.)*(1.+.12*sin(length(q1)*20.-t*.6))+exp(-dot(q2,q2)*7.)*(1.+.12*sin(length(q2)*20.-t*.5));}
+  else if(k<3.5){float y=uv.y;float lean=p.x+(y)*.45;float pet=pow(.5+.5*cos(lean*6.2831/.25-t*.25),3.);
+    I+=smoothstep(.36,.0,y)*(.35+.75*pet)+smoothstep(.72,1.05,y)*.55*(.4+.6*pow(.5+.5*cos((p.x-(1.-y)*.45)*6.2831/.3+t*.2),3.));}
+  else{vec2 q=(p-vec2(asp*.5,.5))/vec2(min(asp,1.)*.5,.5);float s=star(q,.74);
+    float ph=atan(q.y,q.x);float w=.82+.18*sin(ph*4.-t*.5);I+=(bd(s,.065)+.5*bd(s-.14,.045)+.25*bd(s-.26,.04))*w*.92;}
+  return clamp(I,0.,1.2);}
+vec3 rmp(float t){t=clamp(t,0.,1.)*7.;vec3 c=mix(G[0],G[1],clamp(t,0.,1.));c=mix(c,G[2],clamp(t-1.,0.,1.));c=mix(c,G[3],clamp(t-2.,0.,1.));
+  c=mix(c,G[4],clamp(t-3.,0.,1.));c=mix(c,G[5],clamp(t-4.,0.,1.));c=mix(c,G[6],clamp(t-5.,0.,1.));return mix(c,G[7],clamp(t-6.,0.,1.));}
+float hw(vec2 l){return min(abs(star(l,.21)),abs(abs(l.x)+abs(l.y)-.5));}
+void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;float t=T;
+  float I=fld(KD.x,uv,asp,t);if(KD.z>.001)I=mix(I,fld(KD.y,uv,asp,t),KD.z);
+  /* مكان الفن: أسفل الشاشة (يلمع من ورا زجاج الشريط)، وعلى الكمبيوتر بالأطراف ورا اللوحات الزجاجية، وفوق خافت جداً. الكلام ما بيقعد فوق فن */
+  float m=asp>1.2?max(smoothstep(.19,.02,uv.x),smoothstep(.79,.98,uv.x))+smoothstep(.12,.0,uv.y)*.35+smoothstep(.92,1.,uv.y)*.25
+                 :smoothstep(.21,.02,uv.y)+smoothstep(.9,1.,uv.y)*.3;
+  I*=mix(.04,1.,clamp(m,0.,1.));
+  float cell=96.*PX;vec2 g=gl_FragCoord.xy/cell;vec2 l=fract(g)-.5;float ln=smoothstep(1.4/cell,0.,hw(l));
+  float tt=L>.5?.22+.78*I:I;vec3 col=rmp(tt);col=mix(col,G[7],ln*smoothstep(.25,.9,I)*.45);
+  float a=(L>.5?smoothstep(.16,.5,I)*.72:smoothstep(.02,.18,I))*A;gl_FragColor=vec4(col*a,a);}`;
+function zwrCfg(){let v='today';try{v=curView()}catch(_){}return ZWR[v]||ZWR.more}
+function zwrDraw(S,ts){if(S.lost)return;const gl=S.gl;if(!S.W){const pr=gl.getParameter(gl.CURRENT_PROGRAM);S.W={G:gl.getUniformLocation(pr,'G'),KD:gl.getUniformLocation(pr,'KD'),L:gl.getUniformLocation(pr,'L'),PX:gl.getUniformLocation(pr,'PX'),R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),A:gl.getUniformLocation(pr,'A')}}
+  const c=zwrCfg(),dark=document.documentElement.classList.contains('dark'),tg=ZRAMP[c.g].map(zshHex);
+  if(!S.g){S.g=tg.map(x=>x.slice());S.kd={a:c.k,b:c.k,m:0}}
+  for(let i=0;i<8;i++)for(let j=0;j<3;j++)S.g[i][j]+=(tg[i][j]-S.g[i][j])*.05;
+  const kd=S.kd;if(c.k!==kd.b&&kd.m===0){kd.b=c.k}if(kd.b!==kd.a){kd.m=Math.min(1,kd.m+.03);if(kd.m>=1){kd.a=kd.b;kd.m=0}}
+  S.al=(S.al==null?0:S.al)+(((dark?.88:1))-(S.al||0))*.05;
+  const W=S.W;gl.uniform2f(W.R,S.cv.width,S.cv.height);gl.uniform1f(W.T,(ts-S.t0)/1000);gl.uniform1f(W.A,S.al);gl.uniform1f(W.L,dark?0:1);
+  gl.uniform1f(W.PX,S.cv.width/Math.max(1,S.cv.getBoundingClientRect().width));gl.uniform3fv(W.G,new Float32Array(S.g.flat()));gl.uniform3f(W.KD,kd.a,kd.b,kd.m);gl.drawArrays(gl.TRIANGLES,0,3)}
+{const d0=zshDraw;zshDraw=function(S,ts){if(S.o&&S.o.wr)return zwrDraw(S,ts);return d0(S,ts)}}
+/* الخلفية صارت المجال الحراري بدل الهاف‌تون */
+zshInit=function(){if(ZSH||zshOff())return;const cv=document.createElement('canvas');cv.id='zsh';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+  ZSH=zshAdd(cv,{scale:Math.min(.6,(devicePixelRatio||1)*.4),wr:1,fs:ZSH_FS4});if(ZSH)document.documentElement.classList.add('zsh-on');else cv.remove()};
+/* الحبيبات: طبقة وحدة ثابتة */
+function zwrGrain(){if(document.getElementById('zgrain'))return;const g=document.createElement('div');g.id='zgrain';g.setAttribute('aria-hidden','true');const z=document.getElementById('zsh');if(z)z.after(g);else document.body.prepend(g)}
+/* لون القسم على <html> كمان (وهج الأطراف والزجاج بيقروه من هون) */
+function zwrSec(){const s=document.body.dataset.sec||'today';if(document.documentElement.dataset.sec!==s)document.documentElement.dataset.sec=s}
+new MutationObserver(zwrSec).observe(document.body,{attributes:true,attributeFilter:['data-sec']});zwrSec();
+/* وهج الأطراف: يشتد لحظة تغيير القسم ثم يهدى */
+function zwrPulse(){const r=document.documentElement;r.classList.remove('zw-pulse');void r.offsetWidth;r.classList.add('zw-pulse');clearTimeout(zwrPulse._t);zwrPulse._t=setTimeout(()=>r.classList.remove('zw-pulse'),900)}
+{const g0=go;go=function(...a){const prev=document.body.dataset.sec;const r=g0.apply(this,a);setTimeout(()=>{if(document.body.dataset.sec!==prev)zwrPulse()},30);return r}}
+setTimeout(()=>{try{zshInit()}catch(_){}zwrGrain()},250);
+
+/* ===== تنقّل ناعم =====
+   المشكلة: الضغط على الشريط كان يبدّل الصفحة ويرسمها ويحرّك كل بطاقة بنفس الإطار → تقطيع وتأخير.
+   الحل: الزر يتحدد فوراً (رد فعل لحظي)، المحتوى يتلاشى بسرعة، وبعد ~100ms يصير التبديل الثقيل
+   والمحتوى مخفي، ثم يظهر مرة وحدة بحركة هادية. إذا طوّل التبديل بتطلع نجمة تحميل صغيرة.
+   وكمان: الفن الخلفي يوقف رسمه وقت التمرير والتبديل (الزجاج ما يضطر يعيد الضبابية كل إطار). */
+{const root=document.documentElement;let pass=false,busy=0;
+  const SUB=':is(.subnav,.gpanes,.hpanes)';
+  const ld=document.createElement('i');ld.id='zwload';ld.setAttribute('aria-hidden','true');document.body.appendChild(ld);
+  window.ZWNAV={pause:0};
+  function hold(ms){ZWNAV.pause=Math.max(ZWNAV.pause,performance.now()+ms)}
+  function finish(){document.querySelectorAll('.zw-pick').forEach(x=>x.classList.remove('zw-pick'));root.classList.remove('zw-nav');root.classList.remove('zw-in');void root.offsetWidth;root.classList.add('zw-in');clearTimeout(finish._t);finish._t=setTimeout(()=>root.classList.remove('zw-in'),320)}
+  window.addEventListener('click',e=>{
+    if(pass||!root.classList.contains('dk')||e.defaultPrevented)return;
+    const b=e.target.closest('nav.tabbar>button[data-tab],.view.on>'+SUB+'>button');if(!b||b.disabled)return;
+    const main=b.closest('nav.tabbar');
+    /* نفس الزر المحدد: خليه يشتغل عادي (مثلاً رجوع لليوم أو بحث بالضغط المزدوج) */
+    if(main?b.getAttribute('aria-selected')==='true':b.classList.contains('on'))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(busy)return;busy=1;
+    /* رد فعل فوري على الزر نفسه */
+    /* (كلاس شكلي بس — ما منلمس aria-selected ولا .on لأن معالجات الأقسام بتقراهم) */
+    document.querySelectorAll('.zw-pick').forEach(x=>x.classList.remove('zw-pick'));b.classList.add('zw-pick');
+    try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}
+    hold(600);root.classList.add('zw-nav');
+    setTimeout(()=>{pass=true;try{b.click()}finally{pass=false}
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{finish();busy=0}))},100)},true);
+  /* إيقاف الفن وقت التمرير */
+  addEventListener('scroll',()=>hold(220),{passive:true,capture:true});
+  addEventListener('touchmove',()=>hold(220),{passive:true});
+  /* حماية: ما يضل المحتوى مخفي لو صار خطأ */
+  setInterval(()=>{if(root.classList.contains('zw-nav')&&!busy)root.classList.remove('zw-nav')},1500)}
+/* الفن الخلفي: ما يرسم وقت الإيقاف، وعلى الجوال 24 إطار كفاية لحركة بطيئة */
+{const d1=zshDraw;zshDraw=function(S,ts){if(S.o&&S.o.wr&&performance.now()<ZWNAV.pause)return;return d1(S,ts)}
+  if(innerWidth<1024)try{zshFps=24}catch(_){}}
 
 }
 </script>

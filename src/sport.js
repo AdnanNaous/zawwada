@@ -118,13 +118,17 @@ document.addEventListener('input',e=>{if(!BLD)return;const id=e.target.id;if(id=
 
 /* ========== كل التمارين ========== */
 let XC='all',XQ='';
-function drawExAll(){const box=$('#spAll');if(!box)return;const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
+function exRows(){const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
+  return L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small><bdi>${esc(e.en)}</bdi> · ${EXCAT[e.cat]} · ${EXMUS[e.m]}</small></span></button>`).join('')||'<p class="note">لا نتائج.</p>'}
+/* الإطار (العنوان + البحث + الشرائح) بيترسم مرة؛ الفلترة بتبدّل القائمة بس — فما بيقفز شريط الشرائح ولا بيضيع التركيز من البحث */
+function drawExAll(){const box=$('#spAll');if(!box)return;const lst=box.querySelector(':scope>.xlist');
+  if(lst){lst.innerHTML=exRows();box.querySelectorAll('[data-xc]').forEach(b=>b.classList.toggle('on',b.dataset.xc===XC));return}
   box.innerHTML=`<div class="sph"><h3>كل التمارين <small>${Object.keys(EXDB).length} تمرين</small></h3></div>
-  <input class="in" id="xQ" placeholder="ابحث بالعربي أو English: squat، صدر، دمبل…" value="${esc(XQ)}" style="width:100%">
+  <input class="in" id="xQ" type="search" placeholder="ابحث عن تمرين أو عضلة" value="${esc(XQ)}" style="width:100%">
   <div class="fcats">${[['all','الكل'],...Object.entries(EXCAT),...Object.entries(EXMUS).filter(([k])=>!['cardio','mob','full'].includes(k))].map(([k,n])=>`<button type="button" data-xc="${k}" class="${XC===k?'on':''}"><span>${n}</span></button>`).join('')}</div>
-  <div class="xlist">${L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small>${esc(e.en)}</small></span><span class="xm">${EXCAT[e.cat]} · ${EXMUS[e.m]}</span></button>`).join('')||'<p class="note">لا نتائج.</p>'}</div>`}
+  <div class="xlist">${exRows()}</div>`}
 document.addEventListener('click',e=>{const x=e.target.closest('[data-xc]');if(x){XC=x.dataset.xc;drawExAll()}});
-document.addEventListener('input',e=>{if(e.target.id==='xQ'){XQ=e.target.value;clearTimeout(drawExAll._t);drawExAll._t=setTimeout(()=>{const c=e.target.selectionStart;drawExAll();const n=$('#xQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}},200)}});
+document.addEventListener('input',e=>{if(e.target.id==='xQ'){XQ=e.target.value;clearTimeout(drawExAll._t);drawExAll._t=setTimeout(drawExAll,160)}});
 function drawExSheet(B,id){const e=EXDB[id];if(!e){closeSheet();return}$('#shT').textContent=e.ar;const f=EXFIG[id]&&EXL[EXFIG[id]],v=exVideo(id);
   B.innerHTML=`<p class="xen">${esc(e.en)}</p><p class="note">${EXCAT[e.cat]} · ${EXMUS[e.m]}</p>${f?`<div class="bigfig">${figure(f,true,true)}</div>`:''}
   ${f&&f.tips?`<ol class="steps">${f.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${f.err?`<p class="note"><b>خطأ شائع:</b> ${esc(f.err)}</p>`:''}`:''}

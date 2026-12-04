@@ -6,7 +6,7 @@ function bAdd(url,title){if(!/^https?:/.test(url))return;const h=bHist().filter(
 const toURL=q=>{q=String(q||'').trim();if(!q)return'';if(/^https?:\/\//i.test(q))return q;if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(q)&&!/\s/.test(q))return'https://'+q;return'https://www.google.com/search?q='+encodeURIComponent(q)};
 function bOpen(q){const u=toURL(q);if(!u)return;
   if(NAT==='desktop'){go('browse');bTabNew(u);return}
-  bAdd(u);if(NAT==='android'&&Capacitor.Plugins.Browser){Capacitor.Plugins.Browser.open({url:u,toolbarColor:'#2a2927',presentationStyle:'popover'}).catch(()=>window.open(u,'_blank'));return}
+  bAdd(u);if(NAT==='android'&&Capacitor.Plugins.Browser){Capacitor.Plugins.Browser.open({url:u,toolbarColor:'#1c1c1c',presentationStyle:'popover'}).catch(()=>window.open(u,'_blank'));return}
   window.open(u,'_blank','noopener')}
 /* واجهة المتصفح (صفحة كاملة بالكمبيوتر، وصفحة بداية بالجوال والويب) */
 let BT=[],BA=0;

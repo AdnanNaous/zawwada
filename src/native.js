@@ -107,7 +107,7 @@ if(NAT==='android'){
     const r=await GE.getCurrentPosition({enableHighAccuracy:false,timeout:(o&&o.timeout)||12000,maximumAge:(o&&o.maximumAge)||0});ok&&ok(r)}catch(e){err&&err({code:1,message:String(e&&e.message||e)})}})()}})}catch(_){}
   /* شريط الحالة بلون الثيم */
   const SB=CP('StatusBar');if(SB){const lum=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(h).trim());if(!m)return .1;const n=parseInt(m[1],16);return(.2126*(n>>16&255)+.7152*(n>>8&255)+.0722*(n&255))/255};
-    const apply=()=>{try{const c=(document.querySelector('meta[name=theme-color]')||{}).content||'#2a2927';SB.setBackgroundColor({color:/^#[0-9a-f]{6}$/i.test(c)?c:'#2a2927'});SB.setStyle({style:lum(c)<.5?'DARK':'LIGHT'})}catch(_){}};
+    const apply=()=>{try{const c=(document.querySelector('meta[name=theme-color]')||{}).content||'#1c1c1c';SB.setBackgroundColor({color:/^#[0-9a-f]{6}$/i.test(c)?c:'#2a2927'});SB.setStyle({style:lum(c)<.5?'DARK':'LIGHT'})}catch(_){}};
     apply();const m=document.querySelector('meta[name=theme-color]');if(m)new MutationObserver(apply).observe(m,{attributes:true})}
   /* زر الرجوع: يسكّر اللي فوق، يرجع للرئيسية، وبالرئيسية يصغّر التطبيق بدل ما يسكّره */
   const AP=CP('App');if(AP){AP.addListener('backButton',({canGoBack})=>{try{if(document.querySelector('#qr.on')){qrClose();return}if(document.querySelector('#cmdk.on,#ck.on')){cmdClose();return}if(SH){dismissSheet();return}

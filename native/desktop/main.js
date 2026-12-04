@@ -51,7 +51,7 @@ function createWindow() {
   const st = readState(), b = onScreen(st.bounds) ? st.bounds : null;
   win = new BrowserWindow({
     width: b ? b.width : 1280, height: b ? b.height : 840, x: b ? b.x : undefined, y: b ? b.y : undefined, minWidth: 380, minHeight: 600,
-    title: 'زوّادة', backgroundColor: '#2a2927', icon: ICON, autoHideMenuBar: true, show: false,
+    title: 'زوّادة', backgroundColor: '#1c1c1c', icon: ICON, autoHideMenuBar: true, show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, backgroundThrottling: false, webviewTag: true }
   });
   if (st.max) win.maximize();

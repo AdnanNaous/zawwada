@@ -48,7 +48,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#gPlanGo');if(!b
 /* الأكل: تصنيف المطابخ العربية فوق القائمة */
 {const fs=$('#fSearch');if(fs&&!$('#fCuis')){const c=document.createElement('div');c.className='fcats';c.id='fCuis';c.style.margin='8px -16px 6px';
   c.innerHTML=CUIS.map(([k,n])=>`<button type="button" data-cu="${k}" class="${(UI().cuis||'all')===k?'on':''}"><span>${n}</span></button>`).join('');fs.after(c);
-  const note=document.createElement('p');note.className='note';note.style.margin='0 0 6px';note.textContent='السعرات تقريبية لحصة معتادة، وتختلف حسب طريقة الطبخ والكمية.';c.after(note)}}
+  const note=document.createElement('p');note.className='note';note.style.margin='12px 0 8px';note.textContent='السعرات تقريبية لحصة معتادة، وتختلف حسب طريقة الطبخ والكمية.';c.after(note)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#fCuis [data-cu]');if(!b)return;UI().cuis=b.dataset.cu;saveG();document.querySelectorAll('#fCuis [data-cu]').forEach(x=>x.classList.toggle('on',x===b));try{renderFood()}catch(_){}});
 /* زر مشاركة واضح في بطاقة تمرين اليوم */
 function gymShareBtn(){const h=$('#gHero .ghtx');if(!h||h.querySelector('.gshare'))return;const b=document.createElement('button');b.type='button';b.className='gshare';b.setAttribute('aria-label','شارك تمرينك');b.innerHTML=I('share')+'<span>شارك</span>';h.appendChild(b)}

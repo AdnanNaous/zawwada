@@ -178,3 +178,8 @@ html body main .view>:is(.glass.card,.glass.hero):not(:last-child),html body mai
 html body main .view>:is(.glass.card,.glass.hero)+:is(.glass.card,.glass.hero),html body main .view .grid2>div>.glass.card+.glass.card{margin-top:0!important}
 @media (min-width:1024px){
   html body main .view>:is(.glass.card,.glass.hero):not(:last-child),html body main .view .grid2>div>.glass.card:not(:last-child){margin-bottom:24px!important}}
+/* العدّاد ما بيدخل تحت الحلقة: خانة محجوزة بعرض الحلقة + 16 */
+html #v-today .glass.hero .heroin .nxt{padding-left:84px!important;box-sizing:border-box}
+html #v-today .glass.hero .heroin .nxt>b{font-size:clamp(30px,9vw,52px)!important;white-space:nowrap}
+@media (min-width:1024px){html #v-today .glass.hero .heroin .nxt{padding-left:136px!important}html #v-today .glass.hero .heroin .nxt>b{font-size:72px!important}}
+@media (max-width:1023px){html #v-today .glass.hero .heroin>.ring{width:72px!important;height:72px!important}}
