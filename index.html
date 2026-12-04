@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cdAnIrN4Ywl94sYIoeu7jd9hFx7Iws32MKI+iaFTFBc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SgZ2MFWA+ghvwkdEcmPj+kgSb8E1nsSDlNQDj7ofqt4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6009,6 +6009,26 @@ html body main .ttabs>.zw-ico{min-height:44px!important;padding:0!important}
 html body main #vaultBar:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
 html body main .tpls:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
 html body main .tpls>.zw-ico{min-height:56px!important}
+/* ---------- المصحف بالكمبيوتر: صفحتين متقابلتين ---------- */
+#qr.qspr .qspread{flex:0 0 auto;display:flex;justify-content:center;align-items:stretch;height:calc(100% - 30px);width:100%;gap:0;align-self:center}
+#qr.qspr .qspread>.qsheet{height:100%!important;aspect-ratio:.68;width:auto!important;max-width:calc(50% - 4px)!important;flex:0 1 auto!important;margin:0!important;align-self:stretch}
+#qr.qspr .qspread>.qsheet::before{inset:14px 0 -4px}
+/* الكعب بالنص: الصفحة اليمين زاويتها الداخلية يسار، واليسار زاويتها الداخلية يمين */
+#qr.qspr .qspread>.qsheet:not(.ev) .qpaper{border-radius:10px 3px 3px 10px!important}
+#qr.qspr .qspread>.qsheet.ev .qpaper{border-radius:3px 10px 10px 3px!important}
+#qr.qspr .qrpg.inn .qspread .qpaper,#qr.qspr .qrpg.inp .qspread .qpaper{animation:none}
+#qr.qspr .qrpg.inn .qspread,#qr.qspr .qrpg.inp .qspread{animation:zwIn .26s cubic-bezier(.2,.7,.2,1) both}
+/* ---------- الكمبيوتر: الصفحة تملى عمودها، والقوائم الطويلة عمودين (مثل صفحتين) ---------- */
+@media (min-width:1024px){
+  html.rail-on body main.wrap>.view{margin-inline:0!important;width:100%!important;justify-self:stretch!important}
+  html body main #v-hisn #hList,html body main .xlist,html body main #v-notes ol.lst.nl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:32px!important;align-items:start}
+  html body main .bzl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start}
+  html body main .bzl>.bzi{margin:0!important}
+  /* التبويبات الفرعية فوق الصفحة: خط تحت المحدد بكل الأقسام (مش مربع معبّى بقسم ومخطط بقسم) */
+  html body main.wrap .view.view>.subnav.subnav>button.on,html body main.wrap .view.view>.subnav.subnav>button[aria-selected=true]{background:transparent!important;color:var(--key)!important;box-shadow:inset 0 -2px 0 var(--key)!important;border-radius:0!important}
+  html body main.wrap .view.view>.subnav.subnav>button.on *{color:var(--key)!important}
+  html body main.wrap .view.view>.subnav.subnav{background:transparent!important;border:0!important;box-shadow:none!important}
+}
 </style>
 </head>
 <body>
@@ -6679,7 +6699,7 @@ html body main .tpls>.zw-ico{min-height:56px!important}
 
 <script>
 {
-const ZW_BUILD='2fab12f554';
+const ZW_BUILD='290a453461';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -11868,8 +11888,13 @@ function qrDraw(dir){const el=$('#qr');if(!el)return;const m=MU(),p=m.p,pg=$('#q
   el.querySelector('.qrno').textContent=qAr(p);el.querySelector('[data-qrn="-1"]').disabled=p<=1;el.querySelector('[data-qrn="1"]').disabled=p>=604;
   el.style.setProperty('--qfs',qrFs()+'px');
   if(!QRT){pg.innerHTML='<div class="qload"><span></span><b>نجهّز المصحف…</b></div>';qrLoad().then(()=>qrDraw()).catch(()=>{pg.innerHTML='<div class="qload"><b>ما قدرنا نفتح المصحف</b><small>افتح زوّادة مرة وإنت متصل بالإنترنت، وبعدها بيشتغل بدون نت.</small><button type="button" class="pill" data-qrretry>جرّب مرة ثانية</button></div>'});return}
-  pg.className='qrpg'+(p<=2?' qopen':'')+(dir?' in'+(dir>0?'n':'p'):'');
-  pg.innerHTML=`<div class="qsheet${p%2?'':' ev'}"><div class="qpaper${p%2?'':' ev'}">${qMarked(p)?'<i class="qrib" aria-hidden="true"></i>':''}<i class="qshade" aria-hidden="true"></i><div class="qin">${qrHtml(p)}</div><div class="qfoot"><span>${qAr(p)}</span></div></div></div><p class="qsrc">النص من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> · الرسم العثماني، رواية حفص · ترقيم مصحف المدينة</p>`;
+  const sheet=q=>`<div class="qsheet${q%2?'':' ev'}"><div class="qpaper${q%2?'':' ev'}">${qMarked(q)?'<i class="qrib" aria-hidden="true"></i>':''}<i class="qshade" aria-hidden="true"></i><div class="qin">${qrHtml(q)}</div><div class="qfoot"><span>${qAr(q)}</span></div></div></div>`;
+  /* الكمبيوتر: صفحتين متقابلتين مثل المصحف الورقي — الفردية يمين والزوجية يسار */
+  const sp=qSpread(),r0=sp?(p%2?p:p-1):p,r1=Math.min(604,r0+1);
+  if(sp){el.querySelector('.qrt small').textContent='الجزء '+qAr(hd.j)+' · صفحة '+qAr(r0)+' – '+qAr(r1);el.querySelector('.qrno').textContent=qAr(r0)+' – '+qAr(r1);el.querySelector('[data-qrn="1"]').disabled=r1>=604}
+  el.classList.toggle('qspr',sp);
+  pg.className='qrpg'+(r0<=2?' qopen':'')+(dir?' in'+(dir>0?'n':'p'):'');
+  pg.innerHTML=(sp?`<div class="qspread">${sheet(r0)}${r1!==r0?sheet(r1):''}</div>`:sheet(p))+`<p class="qsrc">النص من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> · الرسم العثماني، رواية حفص · ترقيم مصحف المدينة</p>`;
   pg.scrollTop=0;$('#qrMk')&&$('#qrMk').remove()}
 function qrOpen(p){if(p)setPage(p,true,true);let el=$('#qr');
   if(!el){el=document.createElement('div');el.id='qr';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','المصحف');
@@ -11884,9 +11909,10 @@ function qrOpen(p){if(p)setPage(p,true,true);let el=$('#qr');
 function qrClose(fromPop){const el=$('#qr');if(!el||!el.classList.contains('on'))return;el.classList.remove('on');document.documentElement.classList.remove('qr-on');
   if(!fromPop&&history.state&&history.state.qr){try{history.back()}catch(_){}}
   try{if(curView()==='mushaf')renderMushaf();renderToday()}catch(_){}}
-function qrTurn(d){const m=MU();if((d>0&&m.p>=604)||(d<0&&m.p<=1))return;const pg=$('#qrPg'),P=pg&&pg.querySelector('.qpaper');if(!P||matchMedia('(prefers-reduced-motion: reduce)').matches){qrStep(d);return}
+function qSpread(){return innerWidth>=1024&&innerWidth>innerHeight*1.1}
+function qrTurn(d){const m=MU();if((d>0&&m.p>=604)||(d<0&&m.p<=1))return;if(qSpread()){const r0=m.p%2?m.p:m.p-1;if(d>0&&r0+1>=604)return;qrStep(d);return}const pg=$('#qrPg'),P=pg&&pg.querySelector('.qpaper');if(!P||matchMedia('(prefers-reduced-motion: reduce)').matches){qrStep(d);return}
   P.classList.add('out');P.style.transform=`rotateY(${-d*70}deg) translateX(${d*40}px)`;pg.style.setProperty('--qin',(d*22)+'deg');setTimeout(()=>qrStep(d),190)}
-function qrStep(d){const m=MU(),p=Math.max(1,Math.min(604,m.p+d));if(p===m.p)return;setPage(p,true);qrDraw(d);if(d>0&&!(p%5))toast('صفحة '+p+' · تقبّل الله')}
+function qrStep(d){const m=MU(),sp=qSpread(),b=sp?(m.p%2?m.p:m.p-1):m.p;let p=Math.max(1,Math.min(604,b+(sp?2*d:d)));if(sp&&p===603)p=604;if(p===m.p)return;setPage(p,true);qrDraw(d);if(d>0&&!(p%5))toast('صفحة '+p+' · تقبّل الله')}
 addEventListener('popstate',()=>{const el=$('#qr');if(el&&el.classList.contains('on')&&!(history.state&&history.state.qr))qrClose(true)});
 /* السحب: بالمصحف الورقي الصفحة الجاية على اليسار، فسحب الإصبع لليمين يقلب للأمام */
 function qrSwipe(pg){let x0=0,y0=0,on=false,dx=0,lock=0,W=1;
@@ -11900,7 +11926,7 @@ function qrSwipe(pg){let x0=0,y0=0,on=false,dx=0,lock=0,W=1;
     P.classList.add('out');P.style.transform=`rotateY(${-d*60}deg) translateX(${d*Math.round(W*.5)}px)`;pg.style.setProperty('--qin',(d*22)+'deg');setTimeout(()=>qrStep(d),190)};
   pg.addEventListener('pointerup',end);pg.addEventListener('pointercancel',end)}
 /* علامات متعددة: علامة على الصفحة أو على آية بعينها، وكلها بقائمة وحدة */
-function qMarkAdd(p,s,a){const m=MU();const nm=MS[(s||qPage(p)[0][0])-1][0];m.marks.push({id:Date.now().toString(36),p,s:s||0,a:a||0,t:nm+(a?' · آية '+a:'')+' · ص '+p});saveG()}
+function qMarkAdd(p,s,a){if(s&&a)p=pageOf(s,a);const m=MU();const nm=MS[(s||qPage(p)[0][0])-1][0];m.marks.push({id:Date.now().toString(36),p,s:s||0,a:a||0,t:nm+(a?' · آية '+a:'')+' · ص '+p});saveG()}
 function qrList(){const m=MU(),el=$('#qr');let box=$('#qrL');if(box){box.remove();return}
   box=document.createElement('div');box.id='qrL';box.className='qrl';
   box.innerHTML=`<div class="qrl-in"><div class="qrlh"><b>الفهرس والعلامات</b><button type="button" class="qib" data-qrlx aria-label="إغلاق">${I('plus')}</button></div><div class="seg qrlt"><button type="button" data-qlt="marks" class="on">علاماتي ${m.marks.length?'· '+m.marks.length:''}</button><button type="button" data-qlt="sura">السور</button><button type="button" data-qlt="juz">الأجزاء</button></div><div class="qrl-b"></div></div>`;
@@ -11919,7 +11945,7 @@ const qTxt=({s,a})=>`${qAya(s,a).replace(QRB+' ','')} ﴿${MS[s-1][0]}: ${a}﴾`
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#qr'))return;
   if(t.closest('[data-qrx]')){qrClose();return}
   const n=t.closest('[data-qrn]');if(n){qrTurn(+n.dataset.qrn);return}
-  if(t.closest('[data-qrsz]')){G.qfs=((G.qfs==null?1:G.qfs)+1)%5;saveG();$('#qr').style.setProperty('--qfs',qrFs()+'px');toast('حجم الخط '+(G.qfs+1)+' من 5');return}
+  if(t.closest('[data-qrsz]')){G.qfs=((G.qfs==null?1:G.qfs)+1)%5;saveG();$('#qr').style.setProperty('--qfs',qrFs()+'px');try{qrFit()}catch(_){}toast('حجم الخط '+(G.qfs+1)+' من 5');return}
   if(t.closest('[data-qrmk]')){const m=MU(),x=qMarked(m.p);if(x){m.marks=m.marks.filter(y=>y!==x);saveG();toast('شلنا العلامة')}else{qMarkAdd(m.p);toast('حفظنا الصفحة '+m.p+' بعلاماتك')}qrDraw();return}
   if(t.closest('[data-qrlist]')){qrList();return}
   const lt=t.closest('[data-qlt]');if(lt){qrListTab(lt.dataset.qlt);return}
@@ -11969,6 +11995,12 @@ async function qShareImg({s,a}){const W=1080,H=1350,c=document.createElement('ca
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:qTxt({s,a})});return}}catch(e){if(e&&e.name==='AbortError')return}
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('حفظنا الصورة')}
 if(!ICONS.image)ICONS.image='<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>';
+/* الكمبيوتر: الصفحة ارتفاعها ثابت (مثل الورق)، فالخط بيصغر بس قد ما يلزم لتدخل الصفحتين كاملتين */
+function qrFit(){const el=$('#qr');if(!el||!el.classList.contains('on')||innerWidth<1024)return;
+  const P=[...el.querySelectorAll('.qpaper')];if(!P.length)return;const ov=()=>P.some(x=>x.scrollHeight>x.clientHeight+1);
+  let f=qrFs(),n=0;el.style.setProperty('--qfs',f+'px');while(ov()&&f>13&&n++<24){f-=.5;el.style.setProperty('--qfs',f+'px')}}
+{const d0=qrDraw;qrDraw=function(...a){const r=d0.apply(this,a);requestAnimationFrame(qrFit);try{document.fonts.ready.then(()=>requestAnimationFrame(qrFit))}catch(_){}return r}}
+{let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const el=$('#qr');if(el&&el.classList.contains('on'))qrDraw()},150)})}
 
 /* ===== ضوء متموّج بألوان قزحية (شيدر WebGL) — خلفية الصفحة، فراغ الأوراق، وبطاقة اليوم =====
    محرك واحد يرسم بأكثر من مكان: دقة منخفضة (الضوء ناعم أصلاً)، 30 إطار كحد أقصى، يوقف لما تختفي الصفحة أو العنصر،
@@ -12544,7 +12576,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 R;uniform float T,A,L,PX;uniform vec3 G[8];uniform vec3 KD;
+uniform vec2 R;uniform float T,A,L,PX,SD;uniform vec3 G[8];uniform vec3 KD;
 float bd(float d,float w){return exp(-d*d/(w*w));}
 float sq(vec2 p,float h){vec2 d=abs(p)-h;return length(max(d,0.))+min(max(d.x,d.y),0.);}
 float star(vec2 p,float h){float c=.70710678;return min(sq(p,h),sq(mat2(c,-c,c,c)*p,h));}
@@ -12566,21 +12598,21 @@ vec3 rmp(float t){t=clamp(t,0.,1.)*7.;vec3 c=mix(G[0],G[1],clamp(t,0.,1.));c=mix
 float hw(vec2 l){return min(abs(star(l,.21)),abs(abs(l.x)+abs(l.y)-.5));}
 void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;float t=T;
   float I=fld(KD.x,uv,asp,t);if(KD.z>.001)I=mix(I,fld(KD.y,uv,asp,t),KD.z);
-  /* مكان الفن: أسفل الشاشة (يلمع من ورا زجاج الشريط)، وعلى الكمبيوتر بالأطراف ورا اللوحات الزجاجية، وفوق خافت جداً. الكلام ما بيقعد فوق فن */
-  float m=asp>1.2?max(smoothstep(.19,.02,uv.x),smoothstep(.79,.98,uv.x))+smoothstep(.12,.0,uv.y)*.35+smoothstep(.92,1.,uv.y)*.25
+  /* مكان الفن: أسفل الشاشة (يلمع من ورا زجاج الشريط)، وعلى الكمبيوتر ورا الشريط الجانبي الزجاجي بس + أسفل خافت. الكلام والعناوين ما بيقعدوا فوق فن */
+  float sx=SD>.5?1.-uv.x:uv.x;float m=asp>1.2?smoothstep(.2,.02,sx)+smoothstep(.12,.0,uv.y)*.3
                  :smoothstep(.21,.02,uv.y)+smoothstep(.9,1.,uv.y)*.3;
   I*=mix(.04,1.,clamp(m,0.,1.));
   float cell=96.*PX;vec2 g=gl_FragCoord.xy/cell;vec2 l=fract(g)-.5;float ln=smoothstep(1.4/cell,0.,hw(l));
   float tt=L>.5?.22+.78*I:I;vec3 col=rmp(tt);col=mix(col,G[7],ln*smoothstep(.25,.9,I)*.45);
   float a=(L>.5?smoothstep(.16,.5,I)*.72:smoothstep(.02,.18,I))*A;gl_FragColor=vec4(col*a,a);}`;
 function zwrCfg(){let v='today';try{v=curView()}catch(_){}return ZWR[v]||ZWR.more}
-function zwrDraw(S,ts){if(S.lost)return;const gl=S.gl;if(!S.W){const pr=gl.getParameter(gl.CURRENT_PROGRAM);S.W={G:gl.getUniformLocation(pr,'G'),KD:gl.getUniformLocation(pr,'KD'),L:gl.getUniformLocation(pr,'L'),PX:gl.getUniformLocation(pr,'PX'),R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),A:gl.getUniformLocation(pr,'A')}}
+function zwrDraw(S,ts){if(S.lost)return;const gl=S.gl;if(!S.W){const pr=gl.getParameter(gl.CURRENT_PROGRAM);S.W={G:gl.getUniformLocation(pr,'G'),KD:gl.getUniformLocation(pr,'KD'),L:gl.getUniformLocation(pr,'L'),PX:gl.getUniformLocation(pr,'PX'),R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),A:gl.getUniformLocation(pr,'A'),SD:gl.getUniformLocation(pr,'SD')}}
   const c=zwrCfg(),dark=document.documentElement.classList.contains('dark'),tg=ZRAMP[c.g].map(zshHex);
   if(!S.g){S.g=tg.map(x=>x.slice());S.kd={a:c.k,b:c.k,m:0}}
   for(let i=0;i<8;i++)for(let j=0;j<3;j++)S.g[i][j]+=(tg[i][j]-S.g[i][j])*.05;
   const kd=S.kd;if(c.k!==kd.b&&kd.m===0){kd.b=c.k}if(kd.b!==kd.a){kd.m=Math.min(1,kd.m+.03);if(kd.m>=1){kd.a=kd.b;kd.m=0}}
   S.al=(S.al==null?0:S.al)+(((dark?.88:1))-(S.al||0))*.05;
-  const W=S.W;gl.uniform2f(W.R,S.cv.width,S.cv.height);gl.uniform1f(W.T,(ts-S.t0)/1000);gl.uniform1f(W.A,S.al);gl.uniform1f(W.L,dark?0:1);
+  const W=S.W;gl.uniform2f(W.R,S.cv.width,S.cv.height);gl.uniform1f(W.T,(ts-S.t0)/1000);gl.uniform1f(W.A,S.al);gl.uniform1f(W.L,dark?0:1);{const sb=document.getElementById('sbar'),r=sb&&sb.offsetWidth?sb.getBoundingClientRect():null;gl.uniform1f(W.SD,r&&r.left>innerWidth/2?1:0)}
   gl.uniform1f(W.PX,S.cv.width/Math.max(1,S.cv.getBoundingClientRect().width));gl.uniform3fv(W.G,new Float32Array(S.g.flat()));gl.uniform3f(W.KD,kd.a,kd.b,kd.m);gl.drawArrays(gl.TRIANGLES,0,3)}
 {const d0=zshDraw;zshDraw=function(S,ts){if(S.o&&S.o.wr)return zwrDraw(S,ts);return d0(S,ts)}}
 /* الخلفية صارت المجال الحراري بدل الهاف‌تون */
