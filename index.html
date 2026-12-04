@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UjQM2WirlnWLeA69jsSrqLRs32y95g+HDE/5kL2Cm9k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OrMKnWSX9AdkIDaG1kPErxnhofPQ5lsu7kNrcCPZurY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4682,6 +4682,22 @@ html #v-gym.spx:has(#spToday .pempty) #spFin{display:none!important}
 .pvc>span:last-child{display:flex;flex-direction:column;min-width:0}.pvc b{font-size:14px;line-height:1.4;direction:ltr;text-align:start;unicode-bidi:plaintext}.pvc small{font-size:12px;color:var(--t3)}
 .pvlib{margin-top:18px}.qchips button.on svg{color:inherit}
 @media (min-width:1024px){.pvl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pvl .pvc{margin:0}}
+/* فتلة: إذا احتجت */
+.fneed{margin:0 0 14px;padding:14px;border-radius:20px;background:var(--s1);border:1px solid var(--hair);box-shadow:inset 0 1px 0 var(--edge,transparent)}
+.fnh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.fnh svg{width:20px;height:20px;color:var(--brand)}.fnh b{font-size:16px}.fnh small{margin-inline-start:auto;font-size:12px;color:var(--t3)}
+.fnq{display:flex;align-items:center;gap:8px;padding:0 12px;margin-bottom:10px;border-radius:14px;background:var(--s2);border:1px solid var(--hair)}
+.fnq svg{width:18px;height:18px;color:var(--t3)}.fnq input{flex:1;min-width:0;border:0;background:transparent;color:var(--t1);font:inherit;font-size:15px;padding:11px 0;outline:0}
+.fngrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media (max-width:520px){.fngrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fngrid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px;border:0;border-radius:14px;background:transparent;color:var(--t2);font:inherit;font-size:12px;cursor:pointer;transition:background .2s,transform .3s var(--spring,ease)}
+.fngrid button svg{width:24px;height:24px;color:var(--t1);filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+html:not(.dark) .fngrid button svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 5px rgba(80,55,20,.25))}
+.fngrid button:active{transform:scale(.93)}.fngrid button.on{background:var(--brand-soft);color:var(--brand)}.fngrid button.on svg{color:var(--brand)}
+.fnres{margin-top:12px}.fnrh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.fnrh .fmore{display:inline-flex;align-items:center;gap:6px}.fnrh svg{width:14px;height:14px}
+#v-fatla.needon .feed,#v-fatla.needon .fcats,#v-fatla.needon #fatlaQ,#v-fatla.needon .flist,#v-fatla.needon .fatla>*:not(.fneed):not(.fhd){display:none!important}
+.fngrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.fngrid button span{font-size:12px;line-height:1.3;text-align:center}
+.fnrh .fmore{border:0!important;border-radius:99px!important;padding:6px 12px!important;background:var(--s2)!important;color:var(--t2)!important;font:600 13px var(--font)!important;cursor:pointer}
 /* ===== الشريط ثابت تماماً: بدون حركة مع التمرير ===== */
 @media (max-width:1023.98px){
   html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){transition:none!important;animation:none!important;will-change:auto;transform:none!important}
@@ -5366,7 +5382,7 @@ html #v-gym.spx:has(#spToday .pempty) #spFin{display:none!important}
 
 <script>
 {
-const ZW_BUILD='83d0d4c8b3';
+const ZW_BUILD='00a6613e32';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -10388,6 +10404,29 @@ function mealFilter(){const L=$('#fList');if(!L)return;const c=L.closest('.glass
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mtype]');if(!b)return;UI().mtype=b.dataset.mtype;saveG();mealFilter()});
 {const rf=renderFood;renderFood=function(...a){const r=rf.apply(this,a);try{mealFilter()}catch(_){}return r}}
 setTimeout(()=>{try{mealFilter()}catch(_){}},900);
+
+/* ===== فتلة: «إذا احتجت» — معلومة على قدّ حاجتك ===== */
+const NEEDS=[['sleep','نوم','bed',['نوم','أرق','السهر','النعاس','قيلولة','الاستيقاظ']],['focus','تركيز','brain',['تركيز','مذاكرة','دراسة','الذاكرة','حفظ','التشتت','تعلم']],
+ ['calm','قلق وضيق','heart',['قلق','ضيق','حزن','هم','توتر','الصبر','الكرب','اكتئاب']],['fast','صيام','moon',['صيام','صوم','رمضان','الإفطار','السحور']],['eat','أكل صحي','salad',['بروتين','سعرات','الخضار','السكر','الألياف','وجبة','الماء']],
+ ['move','حركة وظهر','activity',['الظهر','المشي','التمرين','الركبة','الرقبة','الجلوس','إطالة']],['money','مال وشغل','wallet',['المال','الدين','الادخار','العمل','الرزق','الإنفاق','الوظيفة']],
+ ['family','الأهل','users',['الوالدين','الأهل','الزوج','الأبناء','صلة الرحم','الجار','الأصدقاء']],['prayer','خشوع','mosque',['الخشوع','الصلاة','الوضوء','السنن','المسجد']],['phone','الجوال','phone',['الجوال','الشاشة','الإدمان','وسائل التواصل','العادة']]];
+let NEEDSEL=null,FQS='';
+const NEEDPOOL={sleep:['health','med','dhikr'],focus:['mind','life'],calm:['dhikr','faith','mind'],fast:['faith','food','health'],eat:['food','health'],move:['fit','health','med'],money:['life','faith'],family:['life','faith'],prayer:['faith','dhikr'],phone:['mind','life']};
+function fNeedResults(){const P=feedPools();const all=[];for(const k in P)for(const x of P[k])all.push([x,k]);const pref=NEEDSEL?NEEDPOOL[NEEDSEL]||[]:[];
+  const n=s=>String(s||'').replace(/[ًٌٍَُِّْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  const words=NEEDSEL?NEEDS.find(x=>x[0]===NEEDSEL)[3].map(n):FQS.trim().split(/\s+/).filter(w=>w.length>1).map(n);if(!words.length)return[];
+  const seen=new Set();return all.map(([x,k])=>{const h=n((x.b||'')+' '+(x.t||'')+' '+(x.lab||''));let sc=0;for(const w of words)if(h.includes(w))sc+=(n(x.t||'').includes(w)?3:1);if(sc&&pref.length){const i=pref.indexOf(k);sc+=i===0?6:i>0?3-i:0}return[x,sc]}).filter(z=>z[1]>0&&!seen.has(z[0].id)&&seen.add(z[0].id)).sort((a,b)=>b[1]-a[1]).slice(0,24).map(z=>z[0])}
+function fNeedBox(){const v=$('#v-fatla'),fc=v&&v.querySelector('.fcats');if(!fc)return;let box=v.querySelector('.fneed');if(!box){box=document.createElement('section');box.className='fneed';fc.before(box)}
+  const R=(NEEDSEL||FQS.trim())?fNeedResults():null;R&&R.forEach(x=>FCACHE[x.id]=x);
+  box.innerHTML=`<div class="fnh">${I('aid')}<b>إذا احتجت</b><small>اختار شو بدك، أو ابحث</small></div>
+   <div class="fnq"><span>${I('search')}</span><input id="fnQ" type="search" placeholder="ابحث بفتلة: نوم، قلق، بروتين…" value="${esc(FQS)}" autocomplete="off"></div>
+   <div class="fngrid">${NEEDS.map(([k,t,ic])=>`<button type="button" data-need="${k}" class="${NEEDSEL===k?'on':''}">${I(ic)}<span>${t}</span></button>`).join('')}</div>
+   ${R?`<div class="fnres"><div class="fnrh"><b>${R.length?R.length+' منشور يفيدك':'ما لقينا شي، جرّب كلمة تانية'}</b><button type="button" class="fmore" data-needx>${I('undo')}<span>رجوع للفتلة</span></button></div>${R.map(fCard).join('')}</div>`:''}`;
+  v.classList.toggle('needon',!!R)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(b){NEEDSEL=NEEDSEL===b.dataset.need?null:b.dataset.need;FQS='';fNeedBox();if(NEEDSEL)$('.fneed').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('[data-needx]')){NEEDSEL=null;FQS='';fNeedBox()}});
+document.addEventListener('input',e=>{if(e.target.id!=='fnQ')return;FQS=e.target.value;NEEDSEL=null;clearTimeout(fNeedBox._t);fNeedBox._t=setTimeout(()=>{const c=e.target.selectionStart;fNeedBox();const n=$('#fnQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}},300)});
+{const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fNeedBox()}catch(_){}return r}}
 
 }
 </script>

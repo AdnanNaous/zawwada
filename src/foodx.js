@@ -84,3 +84,26 @@ function mealFilter(){const L=$('#fList');if(!L)return;const c=L.closest('.glass
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mtype]');if(!b)return;UI().mtype=b.dataset.mtype;saveG();mealFilter()});
 {const rf=renderFood;renderFood=function(...a){const r=rf.apply(this,a);try{mealFilter()}catch(_){}return r}}
 setTimeout(()=>{try{mealFilter()}catch(_){}},900);
+
+/* ===== فتلة: «إذا احتجت» — معلومة على قدّ حاجتك ===== */
+const NEEDS=[['sleep','نوم','bed',['نوم','أرق','السهر','النعاس','قيلولة','الاستيقاظ']],['focus','تركيز','brain',['تركيز','مذاكرة','دراسة','الذاكرة','حفظ','التشتت','تعلم']],
+ ['calm','قلق وضيق','heart',['قلق','ضيق','حزن','هم','توتر','الصبر','الكرب','اكتئاب']],['fast','صيام','moon',['صيام','صوم','رمضان','الإفطار','السحور']],['eat','أكل صحي','salad',['بروتين','سعرات','الخضار','السكر','الألياف','وجبة','الماء']],
+ ['move','حركة وظهر','activity',['الظهر','المشي','التمرين','الركبة','الرقبة','الجلوس','إطالة']],['money','مال وشغل','wallet',['المال','الدين','الادخار','العمل','الرزق','الإنفاق','الوظيفة']],
+ ['family','الأهل','users',['الوالدين','الأهل','الزوج','الأبناء','صلة الرحم','الجار','الأصدقاء']],['prayer','خشوع','mosque',['الخشوع','الصلاة','الوضوء','السنن','المسجد']],['phone','الجوال','phone',['الجوال','الشاشة','الإدمان','وسائل التواصل','العادة']]];
+let NEEDSEL=null,FQS='';
+const NEEDPOOL={sleep:['health','med','dhikr'],focus:['mind','life'],calm:['dhikr','faith','mind'],fast:['faith','food','health'],eat:['food','health'],move:['fit','health','med'],money:['life','faith'],family:['life','faith'],prayer:['faith','dhikr'],phone:['mind','life']};
+function fNeedResults(){const P=feedPools();const all=[];for(const k in P)for(const x of P[k])all.push([x,k]);const pref=NEEDSEL?NEEDPOOL[NEEDSEL]||[]:[];
+  const n=s=>String(s||'').replace(/[ًٌٍَُِّْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  const words=NEEDSEL?NEEDS.find(x=>x[0]===NEEDSEL)[3].map(n):FQS.trim().split(/\s+/).filter(w=>w.length>1).map(n);if(!words.length)return[];
+  const seen=new Set();return all.map(([x,k])=>{const h=n((x.b||'')+' '+(x.t||'')+' '+(x.lab||''));let sc=0;for(const w of words)if(h.includes(w))sc+=(n(x.t||'').includes(w)?3:1);if(sc&&pref.length){const i=pref.indexOf(k);sc+=i===0?6:i>0?3-i:0}return[x,sc]}).filter(z=>z[1]>0&&!seen.has(z[0].id)&&seen.add(z[0].id)).sort((a,b)=>b[1]-a[1]).slice(0,24).map(z=>z[0])}
+function fNeedBox(){const v=$('#v-fatla'),fc=v&&v.querySelector('.fcats');if(!fc)return;let box=v.querySelector('.fneed');if(!box){box=document.createElement('section');box.className='fneed';fc.before(box)}
+  const R=(NEEDSEL||FQS.trim())?fNeedResults():null;R&&R.forEach(x=>FCACHE[x.id]=x);
+  box.innerHTML=`<div class="fnh">${I('aid')}<b>إذا احتجت</b><small>اختار شو بدك، أو ابحث</small></div>
+   <div class="fnq"><span>${I('search')}</span><input id="fnQ" type="search" placeholder="ابحث بفتلة: نوم، قلق، بروتين…" value="${esc(FQS)}" autocomplete="off"></div>
+   <div class="fngrid">${NEEDS.map(([k,t,ic])=>`<button type="button" data-need="${k}" class="${NEEDSEL===k?'on':''}">${I(ic)}<span>${t}</span></button>`).join('')}</div>
+   ${R?`<div class="fnres"><div class="fnrh"><b>${R.length?R.length+' منشور يفيدك':'ما لقينا شي، جرّب كلمة تانية'}</b><button type="button" class="fmore" data-needx>${I('undo')}<span>رجوع للفتلة</span></button></div>${R.map(fCard).join('')}</div>`:''}`;
+  v.classList.toggle('needon',!!R)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(b){NEEDSEL=NEEDSEL===b.dataset.need?null:b.dataset.need;FQS='';fNeedBox();if(NEEDSEL)$('.fneed').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('[data-needx]')){NEEDSEL=null;FQS='';fNeedBox()}});
+document.addEventListener('input',e=>{if(e.target.id!=='fnQ')return;FQS=e.target.value;NEEDSEL=null;clearTimeout(fNeedBox._t);fNeedBox._t=setTimeout(()=>{const c=e.target.selectionStart;fNeedBox();const n=$('#fnQ');if(n){n.focus();try{n.setSelectionRange(c,c)}catch(_){}}},300)});
+{const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fNeedBox()}catch(_){}return r}}
