@@ -102,3 +102,13 @@ function smartRow(){const v=$('#v-today');if(!v)return;let r=$('#smartRow');cons
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sma]');if(!b)return;const r=$('#smartRow'),a=r&&r._a&&r._a[+b.dataset.sma];if(!a)return;b.classList.add('done');setTimeout(()=>{try{a.f()}catch(_){}smartRow()},180)});
 {const rt=renderToday;renderToday=function(){rt();try{smartRow()}catch(_){}}}
 setInterval(()=>{try{smartRow()}catch(_){}},60000);setTimeout(()=>{try{smartRow()}catch(_){}},700);
+
+/* ---------- الأكل: أكلاتك المتكررة بلمسة ---------- */
+function frequentFoods(){const c={};try{for(const k of Object.keys(ALL).filter(isDay).sort().slice(-30)){for(const f of (ALL[k].food||[])){if(!f||!f.n||Array.isArray(f))continue;const key=f.n;(c[key]=c[key]||{o:f,n:0}).n++}}}catch(_){}
+  return Object.values(c).sort((a,b)=>b.n-a.n).slice(0,10).map(x=>x.o)}
+function foodQuick(){const s=$('#fSearch');if(!s)return;const card=s.closest('.glass.card');if(!card)return;let r=card.querySelector('.fquick');const L=frequentFoods();
+  if(!L.length){if(r)r.remove();return}if(!r){r=document.createElement('div');r.className='fquick';s.before(r)}
+  r._L=L;r.innerHTML=`<div class="fqh">${I('swap')}<b>أكلاتك المتكررة</b><small>لمسة وحدة</small></div><div class="qchips">${L.map((f,i)=>`<button type="button" data-fq="${i}">${I('plus')}${esc(f.n)}<small>${Math.round(f.k||0)}</small></button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(!b)return;const r=b.closest('.fquick'),f=r&&r._L&&r._L[+b.dataset.fq];if(!f)return;const o=Object.assign({},f);delete o.q;o.t=Date.now();addFood(o);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),600)});
+{const rf=renderFood;renderFood=function(...a){const r=rf.apply(this,a);try{foodQuick()}catch(_){}return r}}
+setTimeout(()=>{try{foodQuick()}catch(_){}},900);

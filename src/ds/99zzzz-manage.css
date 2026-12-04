@@ -56,3 +56,5 @@ html:not(.dark) .bkc .bki svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 4px
 .sma>span:last-child{display:flex;flex-direction:column}.sma b{font-size:14px;white-space:nowrap}.sma small{font-size:12px;color:var(--t3);white-space:nowrap}
 @media (min-width:1024px){html #v-today.on[data-hp]>#smartRow{grid-column:1/-1;margin:0!important;flex-wrap:wrap;overflow:visible}}
 @media (max-width:1023.98px){html #v-today.on[data-hp=ov]>#smartRow{order:4}}
+.fquick{margin:0 0 12px}.fquick .fqh{display:flex;align-items:center;gap:8px;color:var(--t2);font-size:13px}.fquick .fqh svg{width:16px;height:16px;color:var(--brand)}.fquick .fqh b{color:var(--t1)}.fquick .fqh small{margin-inline-start:auto;color:var(--t3)}
+.fquick .qchips button small{color:var(--t3);font-size:11px;margin-inline-start:2px}
