@@ -14,7 +14,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 JS_ORDER = ['icons.js', 'prayer.js', 'surah.js', 'hisn.js', 'workout.js', 'T.js', 'food.js', 'wiki1.js', 'wiki2.js',
             'game.js', 'app.js', 'loc.js', 'extra.js', 'notes.js', 'os.js', 'security.js', 'ui5.js', 'home.js', 'system.js',
-            'role.js', 'nutri.js', 'notif.js', 'health.js', 'exdb.js', 'sportprog.js', 'sport.js', 'home2.js', 'faith.js', 'planner.js', 'glow.js', 'mushaf-data.js', 'mushaf.js', 'year.js', 'feedx.js', 'feed.js', 'fixes.js', 'shell2.js', 'native.js', 'browser.js', 'vault.js', 'focus.js', 'polish.js', 'setup.js', 'life.js', 'design.js', 'alive.js', 'desk.js', 'gymx.js', 'look.js', 'manage.js']
+            'role.js', 'nutri.js', 'notif.js', 'health.js', 'exdb.js', 'sportprog.js', 'sport.js', 'home2.js', 'faith.js', 'planner.js', 'glow.js', 'mushaf-data.js', 'mushaf.js', 'year.js', 'feedx.js', 'feed.js', 'fixes.js', 'shell2.js', 'native.js', 'browser.js', 'vault.js', 'focus.js', 'polish.js', 'setup.js', 'life.js', 'design.js', 'alive.js', 'desk.js', 'gymx.js', 'look.js', 'manage.js', 'plans.js']
 
 
 def rd(name):
