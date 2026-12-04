@@ -1,0 +1,26 @@
+/* ===== البحث من جديد + انترو التطبيق ===== */
+
+/* ---------- البحث: شاشة زجاجية، شبكة أقسام بأيقونات وقت الفراغ، ونتائج مرتبة ---------- */
+const CKQUICK=['today','health','life','stats','fatla','mushaf','browse','notes','hisn','more','settings','notif'];
+function ckQuick(){const out=[];try{for(const k of CKQUICK){const s=SBALL[k];if(!s)continue;out.push({t:s[0],ic:s[1],f:s[2]})}}catch(_){}return out}
+{const cd=cmdDraw;cmdDraw=function(){const ul=$('#ckr'),q=($('#ckq')||{}).value||'';if(!ul)return cd();
+  if(!q.trim()){const Q=ckQuick();ul.className='ckgrid';ul.innerHTML=Q.map((r,i)=>`<li data-ckq="${i}"><span class="cki">${I(r.ic)}</span><b>${esc(r.t)}</b></li>`).join('');ul._q=Q;return}
+  ul.className='';cd();ul.querySelectorAll('li[data-ci]').forEach(li=>{const em=li.querySelector('em');const sp=li.querySelector(':scope>span');if(em&&sp){const k=em.textContent;em.remove();const sm=sp.querySelector('small');sp.insertAdjacentHTML('beforeend',`<small class="ckk">${esc(k)}${sm?' · '+sm.textContent:''}</small>`);if(sm)sm.remove()}const i=li.querySelector(':scope>i');if(i)i.className='cki'})}}
+document.addEventListener('click',e=>{const li=e.target.closest('#ckr [data-ckq]');if(!li)return;const ul=$('#ckr'),r=ul&&ul._q&&ul._q[+li.dataset.ckq];if(!r)return;e.stopPropagation();cmdClose();try{r.f()}catch(_){}},true);
+{const co=cmdOpen;cmdOpen=function(){co();try{const o=$('#cmdk');if(o&&!o.querySelector('.ckx')){const box=o.querySelector('.ck-in');box.insertAdjacentHTML('beforeend','<button type="button" class="ckx" aria-label="إغلاق">'+I('chev')+'</button>');box.querySelector('.ckx').addEventListener('click',cmdClose);
+  const kb=box.querySelector('kbd');if(kb)kb.remove();const inp=$('#ckq');if(inp)inp.placeholder='ابحث بكل زوّادة…'}cmdDraw()}catch(_){}}}
+
+/* ---------- انترو: الاسم ينكتب، التحية تطلع، ثم يذوب لداخل التطبيق ---------- */
+function introPlay(){try{if(!G.onb)return;const k=todayKey();let seen='';try{seen=localStorage.getItem('zw:hi')||''}catch(_){}if(seen===k)return;try{localStorage.setItem('zw:hi',k)}catch(_){}
+  const h=new Date().getHours(),nm=(G.name||'').trim();let line='',sub='';try{const p=prayers(new Date()),n=h*60+new Date().getMinutes(),K=['fajr','dhuhr','asr','maghrib','isha'],N={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};const nx=K.find(x=>p[x]>n);
+    if(nx){const m=p[nx]-n;line=N[nx];sub=(m>=60?Math.floor(m/60)+' س ':'')+(m%60)+' د'}}catch(_){}
+  const sd=typeof specialDay==='function'?specialDay():null;const sk=(streakInfo()||{}).n||0;
+  const el=document.createElement('div');el.id='intro';el.setAttribute('role','status');
+  el.innerHTML=`<div class="inb"></div><div class="inc"><div class="inw"><span>زوّادة</span></div><b class="ing">${esc(greetWord(h)+(nm?'، '+nm:''))}</b>
+    <div class="inr">${line?`<span>${I('mosque')}<b>${esc(line)}</b><small>بعد ${esc(sub)}</small></span>`:''}${sd?`<span>${I(sd.i)}<b>${esc(sd.t)}</b></span>`:''}${sk>1?`<span>${I('flame')}<b>${sk}</b><small>يوم</small></span>`:''}</div></div>`;
+  document.body.appendChild(el);document.querySelector('#dayhi')?.remove();
+  const end=()=>{if(!el.isConnected||el.classList.contains('out'))return;el.classList.add('out');document.documentElement.classList.add('intro-out');setTimeout(()=>{el.remove();document.documentElement.classList.remove('intro-out')},700)};
+  el.addEventListener('pointerdown',end);setTimeout(end,2600)}catch(_){}}
+/* يحل محل الترحيب اليومي السابق */
+try{dayHello=function(){introPlay()}}catch(_){}
+setTimeout(()=>{if(!SH&&!document.querySelector('#intro'))introPlay()},300);

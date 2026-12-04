@@ -179,7 +179,7 @@ function dayHello(force){try{if(!G.onb)return;const k=todayKey();let seen='';try
     ${sd?`<span class="dhs">${esc(sd.t)}</span>`:''}${line?`<span class="dhp">${I('mosque')}${esc(line)}</span>`:''}${sk>1?`<span class="dhk">${sk} يوم ورا بعض، كمّل</span>`:''}</div>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));const close=()=>{if(!el.isConnected)return;el.classList.remove('on');el.classList.add('off');setTimeout(()=>el.remove(),450)};
   el.addEventListener('pointerdown',close);setTimeout(close,2800)}catch(_){}}
-setTimeout(()=>{if(!SH)dayHello()},900);
+/* الترحيب اليومي صار انترو بـ look.js */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!SH)dayHello()},400)});
 
 /* ---------- تحديث التطبيقات المثبّتة: إذا في نسخة أحدث على GitHub نعرض شريط تحميل ---------- */

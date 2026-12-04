@@ -1,0 +1,60 @@
+/* ===== البحث من جديد ===== */
+html body #cmdk{background:color-mix(in srgb,var(--bg) 55%,transparent)!important;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);padding:calc(env(safe-area-inset-top) + 10vh) 16px 16px!important}
+html body #cmdk .ck-box{width:min(640px,100%);max-height:78dvh;display:flex;flex-direction:column;border-radius:26px!important;border:1px solid var(--hair)!important;overflow:hidden;
+  background:color-mix(in srgb,var(--bg1,var(--bg)) 90%,transparent)!important;box-shadow:inset 0 1px 0 var(--edge,transparent),0 30px 70px -20px rgba(0,0,0,.6)!important;transform:translateY(-10px) scale(.98);transition:transform .45s var(--spring,ease)}
+html body #cmdk.on .ck-box{transform:none}
+html body #cmdk .ck-in{display:flex;align-items:center;gap:12px;padding:14px 16px!important;border-bottom:1px solid var(--hair)!important;background:transparent!important}
+html body #cmdk .ck-in>svg{width:22px;height:22px;flex:none;color:var(--brand);stroke:currentColor;fill:none;stroke-width:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+html body #cmdk #ckq{flex:1;min-width:0;border:0!important;background:transparent!important;outline:0!important;box-shadow:none!important;font:600 18px/1.5 var(--font)!important;color:var(--t1)!important;padding:4px 0!important}
+html body #cmdk #ckq::placeholder{color:var(--t3);font-weight:500}
+html body #cmdk .ckx{flex:none;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--s2);color:var(--t2);cursor:pointer}
+html body #cmdk .ckx svg{width:18px;height:18px;transform:rotate(90deg)}
+html body #cmdk #ckr{list-style:none;margin:0;padding:8px!important;overflow:auto;overscroll-behavior:contain}
+/* النتائج */
+html body #cmdk #ckr li[data-ci]{display:flex!important;align-items:center;gap:12px;padding:10px 12px!important;border-radius:14px!important;cursor:pointer;border:0!important;background:transparent;transition:background .15s}
+html body #cmdk #ckr li[data-ci].on,html body #cmdk #ckr li[data-ci]:hover{background:color-mix(in srgb,var(--brand) 12%,transparent)!important}
+html body #cmdk #ckr li .cki{width:24px;height:24px;flex:none;display:grid;place-items:center;color:var(--brand);background:none!important;border:0!important;font-style:normal}
+html body #cmdk #ckr li .cki :is(svg,.ii){width:22px!important;height:22px!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+html:not(.dark) body #cmdk #ckr li .cki :is(svg,.ii){filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 3px rgba(80,55,20,.25))}
+html body #cmdk #ckr li>span{display:flex;flex-direction:column;min-width:0;flex:1}
+html body #cmdk #ckr li>span>b{font-size:15px;font-weight:650;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #cmdk #ckr li .ckk{font-size:12px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #cmdk #ckr li.empty{padding:28px 12px!important;text-align:center;color:var(--t3)}
+/* الفراغ: شبكة أقسام بأيقونات بارزة */
+html body #cmdk #ckr.ckgrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px!important}
+html body #cmdk #ckr.ckgrid li{display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:14px 4px!important;border-radius:18px!important;cursor:pointer;background:transparent;border:0!important;transition:background .2s,transform .35s var(--spring,ease);animation:enter .4s var(--out,ease) both}
+html body #cmdk #ckr.ckgrid li:hover{background:var(--s2)!important;transform:translateY(-2px)}
+html body #cmdk #ckr.ckgrid li:active{transform:scale(.95)}
+html body #cmdk #ckr.ckgrid li .cki{width:30px;height:30px;color:var(--t1);background:none}
+html body #cmdk #ckr.ckgrid li .cki svg{width:28px;height:28px;stroke-width:1.9;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+html:not(.dark) body #cmdk #ckr.ckgrid li .cki svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 4px 6px rgba(80,55,20,.28))}
+html body #cmdk #ckr.ckgrid li b{font-size:12.5px;font-weight:600;color:var(--t2);text-align:center;line-height:1.3}
+html body #cmdk #ckr.ckgrid li:nth-child(2){animation-delay:20ms}html body #cmdk #ckr.ckgrid li:nth-child(3){animation-delay:40ms}html body #cmdk #ckr.ckgrid li:nth-child(4){animation-delay:60ms}html body #cmdk #ckr.ckgrid li:nth-child(n+5){animation-delay:80ms}
+@media (max-width:599px){html body #cmdk{padding:calc(env(safe-area-inset-top) + 12px) 12px 12px!important}html body #cmdk .ck-box{max-height:calc(100dvh - 24px)}}
+
+/* ===== انترو التطبيق ===== */
+#intro{position:fixed;inset:0;z-index:500;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro .inb{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);transition:opacity .6s ease,backdrop-filter .6s ease}
+#intro .inc{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .5s ease,filter .5s ease}
+/* الاسم ينكتب من اليمين لليسار */
+#intro .inw span{display:block;font:800 clamp(64px,19vw,96px)/1.15 var(--font);color:var(--t1);
+  text-shadow:0 1px 0 rgba(255,255,255,.06),0 2px 0 rgba(0,0,0,.45),0 3px 0 rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.25),0 14px 26px rgba(0,0,0,.5);
+  clip-path:inset(-20% 100% -40% -10%);animation:inType 1s steps(16,end) .1s forwards}
+html:not(.dark) #intro .inw span{color:#2d2015;text-shadow:0 1px 0 #fff,0 2px 0 #d9c7a8,0 3px 0 #cbb48e,0 4px 0 #bda176,0 14px 24px rgba(80,55,20,.28)}
+@keyframes inType{from{clip-path:inset(-20% -10% -40% 100%)}to{clip-path:inset(-20% -10% -40% -10%)}}
+#intro .ing{font-size:24px;font-weight:800;color:var(--t1);opacity:0;animation:inUp .6s var(--out,ease) .95s both}
+#intro .inr{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#intro .inr span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:color-mix(in srgb,var(--s2) 80%,transparent);box-shadow:inset 0 1px 0 var(--edge,transparent),0 10px 22px -14px rgba(0,0,0,.6);opacity:0;animation:inUp .55s var(--out,ease) both}
+#intro .inr span:nth-child(1){animation-delay:1.15s}#intro .inr span:nth-child(2){animation-delay:1.28s}#intro .inr span:nth-child(3){animation-delay:1.4s}
+#intro .inr svg{width:18px;height:18px;color:var(--brand);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#intro .inr b{font-size:15px;color:var(--t1)}#intro .inr small{font-size:13px;color:var(--t2)}
+@keyframes inUp{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* الخروج: المحتوى يكبر ويذوب، والضباب ينزاح */
+#intro.out .inc{transform:scale(1.08);opacity:0;filter:blur(8px)}
+#intro.out .inb{opacity:0}
+html.intro-out main.wrap{animation:inMain .7s var(--out,ease) both}
+@keyframes inMain{from{transform:scale(.985);filter:blur(3px)}to{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#intro .inw span,#intro .ing,#intro .inr span{animation:none;opacity:1;clip-path:none}html.intro-out main.wrap{animation:none}}
+html body #cmdk #ckr li .cki .ii{background:var(--brand)!important;opacity:1}
+html body #cmdk #ckr li .cki svg{color:var(--brand)}
+html body #cmdk .ckx svg{transform:rotate(-90deg)}

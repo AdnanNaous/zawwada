@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oqB74MWyjYAS7r7jpPKvI9pCwuzYfme9qmqS4NyrV0c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rnF3g9BpaKjoaVS5oBHF/rSTDEVmN0ZZ7szdElR0qII='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4448,6 +4448,66 @@ html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
   html body #sbar .daynav button svg,html body #sbar .daynav button{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 }
 @media (min-width:1024px){html:not(.dark) body #sbar .sbfoot.icons>button,html.dark body #sbar .sbfoot.icons>button{background:none!important;box-shadow:none!important;border:0!important}}
+/* ===== البحث من جديد ===== */
+html body #cmdk{background:color-mix(in srgb,var(--bg) 55%,transparent)!important;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);padding:calc(env(safe-area-inset-top) + 10vh) 16px 16px!important}
+html body #cmdk .ck-box{width:min(640px,100%);max-height:78dvh;display:flex;flex-direction:column;border-radius:26px!important;border:1px solid var(--hair)!important;overflow:hidden;
+  background:color-mix(in srgb,var(--bg1,var(--bg)) 90%,transparent)!important;box-shadow:inset 0 1px 0 var(--edge,transparent),0 30px 70px -20px rgba(0,0,0,.6)!important;transform:translateY(-10px) scale(.98);transition:transform .45s var(--spring,ease)}
+html body #cmdk.on .ck-box{transform:none}
+html body #cmdk .ck-in{display:flex;align-items:center;gap:12px;padding:14px 16px!important;border-bottom:1px solid var(--hair)!important;background:transparent!important}
+html body #cmdk .ck-in>svg{width:22px;height:22px;flex:none;color:var(--brand);stroke:currentColor;fill:none;stroke-width:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+html body #cmdk #ckq{flex:1;min-width:0;border:0!important;background:transparent!important;outline:0!important;box-shadow:none!important;font:600 18px/1.5 var(--font)!important;color:var(--t1)!important;padding:4px 0!important}
+html body #cmdk #ckq::placeholder{color:var(--t3);font-weight:500}
+html body #cmdk .ckx{flex:none;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--s2);color:var(--t2);cursor:pointer}
+html body #cmdk .ckx svg{width:18px;height:18px;transform:rotate(90deg)}
+html body #cmdk #ckr{list-style:none;margin:0;padding:8px!important;overflow:auto;overscroll-behavior:contain}
+/* النتائج */
+html body #cmdk #ckr li[data-ci]{display:flex!important;align-items:center;gap:12px;padding:10px 12px!important;border-radius:14px!important;cursor:pointer;border:0!important;background:transparent;transition:background .15s}
+html body #cmdk #ckr li[data-ci].on,html body #cmdk #ckr li[data-ci]:hover{background:color-mix(in srgb,var(--brand) 12%,transparent)!important}
+html body #cmdk #ckr li .cki{width:24px;height:24px;flex:none;display:grid;place-items:center;color:var(--brand);background:none!important;border:0!important;font-style:normal}
+html body #cmdk #ckr li .cki :is(svg,.ii){width:22px!important;height:22px!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+html:not(.dark) body #cmdk #ckr li .cki :is(svg,.ii){filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 3px rgba(80,55,20,.25))}
+html body #cmdk #ckr li>span{display:flex;flex-direction:column;min-width:0;flex:1}
+html body #cmdk #ckr li>span>b{font-size:15px;font-weight:650;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #cmdk #ckr li .ckk{font-size:12px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #cmdk #ckr li.empty{padding:28px 12px!important;text-align:center;color:var(--t3)}
+/* الفراغ: شبكة أقسام بأيقونات بارزة */
+html body #cmdk #ckr.ckgrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px!important}
+html body #cmdk #ckr.ckgrid li{display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:14px 4px!important;border-radius:18px!important;cursor:pointer;background:transparent;border:0!important;transition:background .2s,transform .35s var(--spring,ease);animation:enter .4s var(--out,ease) both}
+html body #cmdk #ckr.ckgrid li:hover{background:var(--s2)!important;transform:translateY(-2px)}
+html body #cmdk #ckr.ckgrid li:active{transform:scale(.95)}
+html body #cmdk #ckr.ckgrid li .cki{width:30px;height:30px;color:var(--t1);background:none}
+html body #cmdk #ckr.ckgrid li .cki svg{width:28px;height:28px;stroke-width:1.9;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5)) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+html:not(.dark) body #cmdk #ckr.ckgrid li .cki svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 4px 6px rgba(80,55,20,.28))}
+html body #cmdk #ckr.ckgrid li b{font-size:12.5px;font-weight:600;color:var(--t2);text-align:center;line-height:1.3}
+html body #cmdk #ckr.ckgrid li:nth-child(2){animation-delay:20ms}html body #cmdk #ckr.ckgrid li:nth-child(3){animation-delay:40ms}html body #cmdk #ckr.ckgrid li:nth-child(4){animation-delay:60ms}html body #cmdk #ckr.ckgrid li:nth-child(n+5){animation-delay:80ms}
+@media (max-width:599px){html body #cmdk{padding:calc(env(safe-area-inset-top) + 12px) 12px 12px!important}html body #cmdk .ck-box{max-height:calc(100dvh - 24px)}}
+
+/* ===== انترو التطبيق ===== */
+#intro{position:fixed;inset:0;z-index:500;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro .inb{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);transition:opacity .6s ease,backdrop-filter .6s ease}
+#intro .inc{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .5s ease,filter .5s ease}
+/* الاسم ينكتب من اليمين لليسار */
+#intro .inw span{display:block;font:800 clamp(64px,19vw,96px)/1.15 var(--font);color:var(--t1);
+  text-shadow:0 1px 0 rgba(255,255,255,.06),0 2px 0 rgba(0,0,0,.45),0 3px 0 rgba(0,0,0,.35),0 4px 0 rgba(0,0,0,.25),0 14px 26px rgba(0,0,0,.5);
+  clip-path:inset(-20% 100% -40% -10%);animation:inType 1s steps(16,end) .1s forwards}
+html:not(.dark) #intro .inw span{color:#2d2015;text-shadow:0 1px 0 #fff,0 2px 0 #d9c7a8,0 3px 0 #cbb48e,0 4px 0 #bda176,0 14px 24px rgba(80,55,20,.28)}
+@keyframes inType{from{clip-path:inset(-20% -10% -40% 100%)}to{clip-path:inset(-20% -10% -40% -10%)}}
+#intro .ing{font-size:24px;font-weight:800;color:var(--t1);opacity:0;animation:inUp .6s var(--out,ease) .95s both}
+#intro .inr{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#intro .inr span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:color-mix(in srgb,var(--s2) 80%,transparent);box-shadow:inset 0 1px 0 var(--edge,transparent),0 10px 22px -14px rgba(0,0,0,.6);opacity:0;animation:inUp .55s var(--out,ease) both}
+#intro .inr span:nth-child(1){animation-delay:1.15s}#intro .inr span:nth-child(2){animation-delay:1.28s}#intro .inr span:nth-child(3){animation-delay:1.4s}
+#intro .inr svg{width:18px;height:18px;color:var(--brand);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#intro .inr b{font-size:15px;color:var(--t1)}#intro .inr small{font-size:13px;color:var(--t2)}
+@keyframes inUp{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* الخروج: المحتوى يكبر ويذوب، والضباب ينزاح */
+#intro.out .inc{transform:scale(1.08);opacity:0;filter:blur(8px)}
+#intro.out .inb{opacity:0}
+html.intro-out main.wrap{animation:inMain .7s var(--out,ease) both}
+@keyframes inMain{from{transform:scale(.985);filter:blur(3px)}to{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#intro .inw span,#intro .ing,#intro .inr span{animation:none;opacity:1;clip-path:none}html.intro-out main.wrap{animation:none}}
+html body #cmdk #ckr li .cki .ii{background:var(--brand)!important;opacity:1}
+html body #cmdk #ckr li .cki svg{color:var(--brand)}
+html body #cmdk .ckx svg{transform:rotate(-90deg)}
 /* ===== الشريط ثابت تماماً: بدون حركة مع التمرير ===== */
 @media (max-width:1023.98px){
   html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){transition:none!important;animation:none!important;will-change:auto;transform:none!important}
@@ -5132,7 +5192,7 @@ html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
 
 <script>
 {
-const ZW_BUILD='1f23b211e2';
+const ZW_BUILD='fcb1141eb7';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -9647,7 +9707,7 @@ function dayHello(force){try{if(!G.onb)return;const k=todayKey();let seen='';try
     ${sd?`<span class="dhs">${esc(sd.t)}</span>`:''}${line?`<span class="dhp">${I('mosque')}${esc(line)}</span>`:''}${sk>1?`<span class="dhk">${sk} يوم ورا بعض، كمّل</span>`:''}</div>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));const close=()=>{if(!el.isConnected)return;el.classList.remove('on');el.classList.add('off');setTimeout(()=>el.remove(),450)};
   el.addEventListener('pointerdown',close);setTimeout(close,2800)}catch(_){}}
-setTimeout(()=>{if(!SH)dayHello()},900);
+/* الترحيب اليومي صار انترو بـ look.js */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!SH)dayHello()},400)});
 
 /* ---------- تحديث التطبيقات المثبّتة: إذا في نسخة أحدث على GitHub نعرض شريط تحميل ---------- */
@@ -9755,6 +9815,33 @@ const TYIC=t=>TYMAP[t]||'target';
 setTimeout(()=>{try{drawToday()}catch(_){}},900);
 /* البرنامج الأساسي: إذا ما في مقطع موثّق قديم، نحط المقطع المخصص اللي لقيناه */
 {const yl=ytLinks;ytLinks=function(e){let h=yl(e);try{const v=YTV[e.id];if(v&&!JV[e.id]){h=h.replace(/<a class="pill yt" href="[^"]*"([^>]*)>([\s\S]*?)<\/a>/,`<a class="pill yt" href="https://www.youtube.com/watch?v=${v.v}"$1>${I('play')}شرح ${esc(v.c)}</a>`)}}catch(_){}return h}}
+
+/* ===== البحث من جديد + انترو التطبيق ===== */
+
+/* ---------- البحث: شاشة زجاجية، شبكة أقسام بأيقونات وقت الفراغ، ونتائج مرتبة ---------- */
+const CKQUICK=['today','health','life','stats','fatla','mushaf','browse','notes','hisn','more','settings','notif'];
+function ckQuick(){const out=[];try{for(const k of CKQUICK){const s=SBALL[k];if(!s)continue;out.push({t:s[0],ic:s[1],f:s[2]})}}catch(_){}return out}
+{const cd=cmdDraw;cmdDraw=function(){const ul=$('#ckr'),q=($('#ckq')||{}).value||'';if(!ul)return cd();
+  if(!q.trim()){const Q=ckQuick();ul.className='ckgrid';ul.innerHTML=Q.map((r,i)=>`<li data-ckq="${i}"><span class="cki">${I(r.ic)}</span><b>${esc(r.t)}</b></li>`).join('');ul._q=Q;return}
+  ul.className='';cd();ul.querySelectorAll('li[data-ci]').forEach(li=>{const em=li.querySelector('em');const sp=li.querySelector(':scope>span');if(em&&sp){const k=em.textContent;em.remove();const sm=sp.querySelector('small');sp.insertAdjacentHTML('beforeend',`<small class="ckk">${esc(k)}${sm?' · '+sm.textContent:''}</small>`);if(sm)sm.remove()}const i=li.querySelector(':scope>i');if(i)i.className='cki'})}}
+document.addEventListener('click',e=>{const li=e.target.closest('#ckr [data-ckq]');if(!li)return;const ul=$('#ckr'),r=ul&&ul._q&&ul._q[+li.dataset.ckq];if(!r)return;e.stopPropagation();cmdClose();try{r.f()}catch(_){}},true);
+{const co=cmdOpen;cmdOpen=function(){co();try{const o=$('#cmdk');if(o&&!o.querySelector('.ckx')){const box=o.querySelector('.ck-in');box.insertAdjacentHTML('beforeend','<button type="button" class="ckx" aria-label="إغلاق">'+I('chev')+'</button>');box.querySelector('.ckx').addEventListener('click',cmdClose);
+  const kb=box.querySelector('kbd');if(kb)kb.remove();const inp=$('#ckq');if(inp)inp.placeholder='ابحث بكل زوّادة…'}cmdDraw()}catch(_){}}}
+
+/* ---------- انترو: الاسم ينكتب، التحية تطلع، ثم يذوب لداخل التطبيق ---------- */
+function introPlay(){try{if(!G.onb)return;const k=todayKey();let seen='';try{seen=localStorage.getItem('zw:hi')||''}catch(_){}if(seen===k)return;try{localStorage.setItem('zw:hi',k)}catch(_){}
+  const h=new Date().getHours(),nm=(G.name||'').trim();let line='',sub='';try{const p=prayers(new Date()),n=h*60+new Date().getMinutes(),K=['fajr','dhuhr','asr','maghrib','isha'],N={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};const nx=K.find(x=>p[x]>n);
+    if(nx){const m=p[nx]-n;line=N[nx];sub=(m>=60?Math.floor(m/60)+' س ':'')+(m%60)+' د'}}catch(_){}
+  const sd=typeof specialDay==='function'?specialDay():null;const sk=(streakInfo()||{}).n||0;
+  const el=document.createElement('div');el.id='intro';el.setAttribute('role','status');
+  el.innerHTML=`<div class="inb"></div><div class="inc"><div class="inw"><span>زوّادة</span></div><b class="ing">${esc(greetWord(h)+(nm?'، '+nm:''))}</b>
+    <div class="inr">${line?`<span>${I('mosque')}<b>${esc(line)}</b><small>بعد ${esc(sub)}</small></span>`:''}${sd?`<span>${I(sd.i)}<b>${esc(sd.t)}</b></span>`:''}${sk>1?`<span>${I('flame')}<b>${sk}</b><small>يوم</small></span>`:''}</div></div>`;
+  document.body.appendChild(el);document.querySelector('#dayhi')?.remove();
+  const end=()=>{if(!el.isConnected||el.classList.contains('out'))return;el.classList.add('out');document.documentElement.classList.add('intro-out');setTimeout(()=>{el.remove();document.documentElement.classList.remove('intro-out')},700)};
+  el.addEventListener('pointerdown',end);setTimeout(end,2600)}catch(_){}}
+/* يحل محل الترحيب اليومي السابق */
+try{dayHello=function(){introPlay()}}catch(_){}
+setTimeout(()=>{if(!SH&&!document.querySelector('#intro'))introPlay()},300);
 
 }
 </script>
