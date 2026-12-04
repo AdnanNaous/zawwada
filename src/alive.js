@@ -98,10 +98,6 @@ function sbInd(){const sb=document.querySelector('#sbar');if(!sb||innerWidth<102
 {const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{requestAnimationFrame(sbInd)}catch(_){}return r}}
 addEventListener('resize',()=>{const i=document.querySelector('#sbar>.sbind');if(i)i._s=0;sbInd()});setTimeout(sbInd,700);
 
-/* ---------- 12) الشريط السفلي (جوال): الأيقونة تقفز بنعومة عند الاختيار ---------- */
-new MutationObserver(ms=>{for(const m of ms){const b=m.target;if(b.matches&&b.matches('.tabbar>button[data-tab]')&&b.getAttribute('aria-selected')==='true'&&alOn()){b.classList.remove('tpop');void b.offsetWidth;b.classList.add('tpop');setTimeout(()=>b.classList.remove('tpop'),600)}}})
-  .observe(document.querySelector('.tabbar')||document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
-
 /* ---------- إشعار الذكر: مكانه محسوب فوق الأشرطة وبنص المحتوى، والسحب الجانبي يسكّره ---------- */
 function edgePlace(){const el=document.querySelector('#edge');if(!el)return;const H=innerHeight;let top=H;
   document.querySelectorAll('.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes,#restFab').forEach(b=>{const s=getComputedStyle(b);if(s.position!=='fixed'||s.display==='none')return;const r=b.getBoundingClientRect();if(r.height&&r.top>H*.5)top=Math.min(top,r.top)});
@@ -123,39 +119,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[d
     e.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});new ResizeObserver(upd).observe(e);upd()})}
   new MutationObserver(()=>{clearTimeout(hfScan._t);hfScan._t=setTimeout(hfScan,120)}).observe(document.body,{subtree:true,childList:true});addEventListener('resize',()=>{clearTimeout(hfScan._r);hfScan._r=setTimeout(hfScan,150)});setTimeout(hfScan,700)}
 {const bf=document.createElement('div');bf.id='bfade';bf.setAttribute('aria-hidden','true');const tf=document.createElement('div');tf.id='tfade';tf.setAttribute('aria-hidden','true');document.body.append(bf,tf);
-  const place=()=>{let top=innerHeight;document.querySelectorAll('.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes').forEach(b=>{const s=getComputedStyle(b);if(s.position!=='fixed'||s.display==='none')return;const r=b.getBoundingClientRect();if(r.height&&r.top>innerHeight*.5)top=Math.min(top,r.top)});
-    document.documentElement.style.setProperty('--fadeH',Math.round(innerHeight-top+44)+'px')};
-  new MutationObserver(()=>{cancelAnimationFrame(place._r);place._r=requestAnimationFrame(place)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
-  addEventListener('resize',place);setTimeout(place,500);
   addEventListener('scroll',()=>{document.documentElement.classList.toggle('scrolled',scrollY>6)},{passive:true})}
 
-/* ---------- التنقل بالسحب على الشريط: المؤشر يتبع إصبعك، والإفلات يفتح القسم ---------- */
-function barScrub(bar,itemSel,mode){if(!bar||bar._scrub)return;bar._scrub=1;let st=null;
-  const pick=(x,y)=>{const r=bar.getBoundingClientRect();const items=[...bar.querySelectorAll(itemSel)].filter(b=>b.offsetParent);const vert=r.height>r.width*1.3;let best=null,bd=1e9;
-    for(const b of items){const q=b.getBoundingClientRect();const d=vert?Math.abs((q.top+q.bottom)/2-y):Math.abs((q.left+q.right)/2-x);if(d<bd){bd=d;best=b}}return best};
-  bar.addEventListener('pointerdown',e=>{if(e.button>0)return;st={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,hov:null}},{passive:true});
-  bar.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y,r=bar.getBoundingClientRect(),vert=r.height>r.width*1.3;
-    if(!st.on){const main=Math.abs(vert?dy:dx),cross=Math.abs(vert?dx:dy);if(main<18||main<cross*1.6)return;st.on=true;bar.classList.add('scrubbing');try{bar.setPointerCapture(e.pointerId)}catch(_){}}
-    const b=pick(e.clientX,e.clientY);if(b&&b!==st.hov){if(st.hov)st.hov.classList.remove('hov');st.hov=b;b.classList.add('hov');try{window.zwSlideInd&&zwSlideInd(bar,b,mode)}catch(_){}try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}}},{passive:true});
-  const end=e=>{if(!st)return;const s=st;st=null;bar.classList.remove('scrubbing');if(s.hov)s.hov.classList.remove('hov');if(!s.on)return;
-    const cur=bar.querySelector(mode==='svg'?'[aria-selected=true]':'button.on');const stop=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault()};bar.addEventListener('click',stop,{capture:true});setTimeout(()=>bar.removeEventListener('click',stop,{capture:true}),80);
-    if(s.hov&&s.hov!==cur){setTimeout(()=>s.hov.click(),0)}else{try{cur&&window.zwSlideInd&&zwSlideInd(bar,cur,mode)}catch(_){}}};
-  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end)}
-function scrubBind(){if(innerWidth>=1024)return;barScrub(document.querySelector('.tabbar'),'button[data-tab]','svg');document.querySelectorAll('.view>:is(.subnav,.gpanes,.hpanes)').forEach(b=>barScrub(b,':scope>button','btn'))}
-new MutationObserver(()=>{clearTimeout(scrubBind._t);scrubBind._t=setTimeout(scrubBind,200)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});setTimeout(scrubBind,800);addEventListener('resize',scrubBind);
-
 /* (الشريط ثابت الحجم: التصغير مع التمرير كان يحرّكه تحت الإصبع) */
-
-/* ---------- الجزيرة: خلفية واحدة ثابتة خلف الصفّين (تُحسب من الأحجام لا من مكان الشاشة) ---------- */
-{const bg=document.createElement('div');bg.id='islandBg';bg.setAttribute('aria-hidden','true');document.body.appendChild(bg);
-  const place=()=>{const root=document.documentElement,tb=document.querySelector('.tabbar');if(!tb||innerWidth>=1024||matchMedia('(orientation:landscape) and (max-height:560px)').matches){root.classList.remove('has-island');return}
-    const sub=[...document.querySelectorAll('.view.on>:is(.subnav,.gpanes,.hpanes)')].find(x=>getComputedStyle(x).display!=='none'&&x.offsetWidth);
-    const th=tb.offsetHeight,sh=sub?sub.offsetHeight:0,cs=getComputedStyle(tb);
-    bg.style.left=cs.left;bg.style.right=cs.right;bg.style.width=cs.width==='auto'?'':cs.width;bg.style.translate=cs.translate;bg.style.bottom=cs.bottom;bg.style.height=(th+sh)+'px';bg.style.setProperty('--isep',sh+'px');
-    bg.classList.toggle('two',!!sub);root.classList.add('has-island')};
-  let t=0;const q=()=>{clearTimeout(t);t=setTimeout(place,30)};
-  new MutationObserver(ms=>{if(ms.some(m=>m.target!==bg&&m.target.id!=='islandBg'))q()}).observe(document.querySelector('main')||document.body,{subtree:true,attributes:true,attributeFilter:['class']});
-  addEventListener('resize',q);setTimeout(place,400);{const g0=go;go=function(...a){const r=g0.apply(this,a);q();return r}}}
 
 /* ---------- ترحيب أول مرة: اسم زوّادة بارز ثلاثي الأبعاد، وخياران صغيران ---------- */
 {const ds=drawSheet;drawSheet=function(){ds();try{if(SH!=='onb'||(ONB||0)!==0)return;const B=$('#shB');if(!B||B.querySelector('.hi3d'))return;

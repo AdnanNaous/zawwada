@@ -88,9 +88,7 @@ function slideInd(bar,btn,pad){if(!bar||!btn)return;let ind=bar.querySelector(':
   const first=!ind._s;ind._s=1;if(first)ind.style.transition='none';ind.style.width=w+'px';ind.style.height=h+'px';ind.style.top='0';ind.style.left='0';ind.style.transform=`translate3d(${x}px,${y}px,0)`;ind.style.opacity='1';if(first){void ind.offsetWidth;ind.style.transition=''}}
 window.zwSlideInd=slideInd;function syncInd(){try{if(innerWidth<1024){const tb=document.querySelector('.tabbar'),sel=tb&&tb.querySelector('button[data-tab][aria-selected=true]');if(sel){slideInd(tb,sel,'svg');document.documentElement.classList.add('has-tabind')}}
   const sb=[...document.querySelectorAll('.view.on>:is(.gpanes,.subnav,.hpanes)')].find(x=>getComputedStyle(x).display!=='none'&&x.offsetWidth);const on=sb&&sb.querySelector(':scope>button.on');if(sb&&on&&innerWidth<1024){slideInd(sb,on,'btn');document.documentElement.classList.add('has-subind')}else document.documentElement.classList.remove('has-subind')}catch(_){}}
-const mo=new MutationObserver(()=>{cancelAnimationFrame(syncInd._r);syncInd._r=requestAnimationFrame(syncInd)});
-mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','class']});
-addEventListener('resize',()=>{document.querySelectorAll('.tabind').forEach(i=>i._s=0);syncInd()});setTimeout(syncInd,600);
+/* (المؤشر المنزلق انشال: الاختيار يبان بالتوهّج فقط، وما في مراقب على كل الصفحة) */
 /* الظهور مع التمرير */
 const RVSEL='.view.on .glass.card,.view.on .hubt,.view.on .ycard,.view.on .fpost,.view.on .lgrp,.view.on .mgw,.view.on .spcard,.view.on .quests,.view.on .pnear,.view.on .xrow,.view.on .nc';
 const io=new IntersectionObserver(es=>{let k=0;for(const en of es){if(en.isIntersecting){const el=en.target;el.style.setProperty('--rvd',String(Math.min(k++,6)));el.classList.add('rv-in');io.unobserve(el)}}},{rootMargin:'0px 0px -6% 0px',threshold:.06});
