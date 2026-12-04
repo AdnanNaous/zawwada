@@ -15,7 +15,7 @@ const ZDUR={1:3400,2:4400,3:5600,4:7000};
 function zPower(msg,a){const m=String(msg||'');
   if(a){if(/^(s100|s66|khatma)$/.test(a.id))return 4;if(/^(s30|gym40|sets200|quran100|study20|jobs30)$/.test(a.id))return 3;return a.max>1?2:1}
   if(/ختمت/.test(m))return 4;if(/رقم قياسي|المستوى/.test(m))return 2;return 1}
-function zFlameRun(cv,P){cancelAnimationFrame(ZCR);const [W,H]=ZSIZE[P],pal=ZPAL[P],B=pal.length,TG=ZTONG[P],dpr=Math.min(3,devicePixelRatio||1);
+function zFlameRun(cv,P,o){o=o||{};if(!o.loop)cancelAnimationFrame(ZCR);cancelAnimationFrame(cv._raf);const [W,H]=o.size||ZSIZE[P],pal=o.pal||ZPAL[P],B=pal.length,TG=ZTONG[P],dpr=Math.min(3,devicePixelRatio||1);
   cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
   const cx=W/2,by=H-5,w0=H*.2,h0=H*.84,t0=performance.now(),ign=.45+.15*P,sp=[],rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const back=k=>{const c=1.70158+P*.25;k-=1;return 1+(c+1)*k*k*k+c*k*k};
@@ -25,7 +25,7 @@ function zFlameRun(cv,P){cancelAnimationFrame(ZCR);const [W,H]=ZSIZE[P],pal=ZPAL
     x.moveTo(cx1,by1);for(const p of L)x.lineTo(p[0],p[1]);for(let i=R.length-1;i>=0;i--)x.lineTo(R[i][0],R[i][1]);x.closePath()}
   function star(px,py,s){x.moveTo(px,py-s*2);x.quadraticCurveTo(px,py,px+s,py);x.quadraticCurveTo(px,py,px,py+s*2);x.quadraticCurveTo(px,py,px-s,py);x.quadraticCurveTo(px,py,px,py-s*2);x.closePath()}
   function frame(now){const t=Math.max(0,(now-t0)/1000),el=cv.closest('#zcele'),out=el&&el.classList.contains('out');
-    if(!el||!el.classList.contains('on')){return}
+    if(o.loop){if(!cv.isConnected)return;if(!cv.offsetParent){setTimeout(()=>{cv._raf=requestAnimationFrame(frame)},600);return}}else if(!el||!el.classList.contains('on')){return}
     let g=t<ign?Math.max(0,back(t/ign)):1;g*=1+(P>=3?.12*Math.pow(Math.max(0,Math.sin(t*Math.PI/1.6)),12):0);
     if(out){cv._o=cv._o||t;g*=Math.max(0,1-(t-cv._o)/.45)}
     x.clearRect(0,0,W,H);const h=h0*g,w=w0*Math.min(1,.6+.4*g);
@@ -43,8 +43,8 @@ function zFlameRun(cv,P){cancelAnimationFrame(ZCR);const [W,H]=ZSIZE[P],pal=ZPAL
     for(let i=sp.length-1;i>=0;i--){const p=sp[i],px=p.x,py=p.y;p.vx+=Math.sin(t*3+p.ph)*.04;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0||p.y<-4){sp.splice(i,1);continue}
       x.globalAlpha=Math.min(1,p.l*1.6);if(P>=3){x.strokeStyle=p.c;x.lineWidth=p.s*.5;x.beginPath();x.moveTo(px-p.vx*2,py-p.vy*2);x.lineTo(p.x,p.y);x.stroke()}
       x.fillStyle=p.c;x.beginPath();star(p.x,p.y,p.s*p.l);x.fill()}x.globalAlpha=1;
-    if(!rm)ZCR=requestAnimationFrame(frame)}
-  if(rm){const f=frame;f(t0+1500)}else ZCR=requestAnimationFrame(frame)}
+    if(!rm){const r=requestAnimationFrame(frame);cv._raf=r;if(!o.loop)ZCR=r}}
+  if(rm){const f=frame;f(t0+1500)}else{cv._raf=requestAnimationFrame(frame);if(!o.loop)ZCR=cv._raf}}
 celebrate=function(msg,a){let el=document.getElementById('zcele');if(!el){el=document.createElement('div');el.id='zcele';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
   const P=zPower(msg,a),pal=ZPAL[P],[W,H]=ZSIZE[P];
   const sub=a?a.d:'كمّل هيك';el.innerHTML=`<div class="zc-in zl${P}" style="--z1:${pal[1]};--z2:${pal[pal.length-3]};--z3:${pal[pal.length-2]}"><canvas class="zfc" style="--fw:${W}px;--fh:${H}px" aria-hidden="true"></canvas><span><small>${a?'إنجاز جديد':'تقدّم'}</small><b>${esc(String(msg).replace(/^إنجاز جديد:\s*/,''))}</b>${sub?`<em>${esc(sub)}</em>`:''}</span></div>`;

@@ -5,20 +5,20 @@
 }
 /* ألوان الأقسام: فيروزي (اليوم)، رماني (الصحة)، لازوردي (الحياة)، بنفسجي منغنيزي (الإنجازات)، زمردي (المصحف والأذكار)، وردي (فتلة)، رمادي صدفي (المزيد).
    الذهبي/النحاسي صار للمصحف فقط */
-body{--sec:#5cbcae;--sec2:#bfe7df}
-body[data-sec=health]{--sec:#e5826f;--sec2:#f6c9bd}
-body[data-sec=life]{--sec:#82a6ec;--sec2:#cfdcfa}
-body[data-sec=stats]{--sec:#b597e6;--sec2:#e1d3f7}
-body[data-sec=faith]{--sec:#6cc196;--sec2:#cfeedd}
-body[data-sec=fatla]{--sec:#e98aa8;--sec2:#f7cfdb}
-body[data-sec=more]{--sec:#93b4c6;--sec2:#d5e4ec}
-html:not(.dark) body{--sec:#1f7a70;--sec2:#5aa79c}
-html:not(.dark) body[data-sec=health]{--sec:#b04a38;--sec2:#d98a78}
-html:not(.dark) body[data-sec=life]{--sec:#3a62b2;--sec2:#7f9fdc}
-html:not(.dark) body[data-sec=stats]{--sec:#6b4aa8;--sec2:#a58ad6}
-html:not(.dark) body[data-sec=faith]{--sec:#2b7a52;--sec2:#6cb38c}
-html:not(.dark) body[data-sec=fatla]{--sec:#b0476a;--sec2:#dc8aa6}
-html:not(.dark) body[data-sec=more]{--sec:#3d6f84;--sec2:#80a9bb}
+body{--sec:#86a8ff;--sec2:#c9d8ff}
+body[data-sec=health]{--sec:#ff7f57;--sec2:#f8c9ae}
+body[data-sec=life]{--sec:#9a9df2;--sec2:#c9cbf2}
+body[data-sec=stats]{--sec:#f5a54a;--sec2:#ffd38a}
+body[data-sec=faith]{--sec:#a9c4a2;--sec2:#d3e0c9}
+body[data-sec=fatla]{--sec:#ec8fa0;--sec2:#f5c6cc}
+body[data-sec=more]{--sec:#b79be2;--sec2:#dcc8ee}
+html:not(.dark) body{--sec:#2f5bd0;--sec2:#7fa0ea}
+html:not(.dark) body[data-sec=health]{--sec:#cf3a10;--sec2:#f07a4a}
+html:not(.dark) body[data-sec=life]{--sec:#3a3db8;--sec2:#7b7fe0}
+html:not(.dark) body[data-sec=stats]{--sec:#b8410e;--sec2:#f59e3b}
+html:not(.dark) body[data-sec=faith]{--sec:#3f6b47;--sec2:#8fb08a}
+html:not(.dark) body[data-sec=fatla]{--sec:#a33a52;--sec2:#e07c8b}
+html:not(.dark) body[data-sec=more]{--sec:#6a43a8;--sec2:#a985d6}
 body{--brand:var(--sec);--acc:var(--sec);--brand-soft:color-mix(in srgb,var(--sec) 13%,transparent);--warn:var(--sec)}
 /* الأيقونات تاخذ لون القسم: فاتح فوق، أغمق تحت (بدون أصفر) */
 .zgb0{stop-color:color-mix(in srgb,var(--sec) 35%,#fff)!important}.zgb1{stop-color:var(--sec)!important}.zgb2{stop-color:color-mix(in srgb,var(--sec) 72%,#10151a)!important}
@@ -34,7 +34,7 @@ html:not(.dark) .zgb0{stop-color:color-mix(in srgb,var(--sec) 75%,#fff)!importan
   mask:var(--dm-star) right center/11px 11px no-repeat,linear-gradient(to left,#000,transparent) right 17px center/calc(100% - 17px) 1px no-repeat;opacity:.85}
 #shT::after{width:120px;margin-top:6px}
 /* ٣) شبكة الخاتم (نجوم ثمانية متشابكة) مطعّمة بالصدف: الخطوط نفسها يمر عليها لمعان قزحي ببطء — بس بالبطاقات الرئيسية */
-.dmlat{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+.dmlat{display:none!important;position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
   background:linear-gradient(color-mix(in srgb,var(--sec) 26%,transparent),color-mix(in srgb,var(--sec) 26%,transparent)),
     linear-gradient(105deg,transparent 30%,color-mix(in srgb,var(--sec2) 80%,transparent) 42%,rgba(240,214,232,.75) 48%,rgba(190,232,240,.75) 53%,transparent 64%) 0 0/300% 100%;
   -webkit-mask:var(--dm-lat) center/44px 44px,radial-gradient(120% 90% at var(--lx,0%) var(--ly,0%),#000 0,rgba(0,0,0,.35) 45%,transparent 75%);-webkit-mask-composite:source-in;

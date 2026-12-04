@@ -156,3 +156,32 @@ html:not(.dark) .zc-in{background:rgba(255,255,255,.72);box-shadow:0 16px 36px -
 .zl4 b{background:linear-gradient(90deg,var(--t1),var(--z3),var(--t1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:zaShine 2.4s linear infinite}
 @keyframes zaShine{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.zl3::before,.zl4::before,.zl4 b{animation:none}}
+
+/* ===== البطل الجديد: شعلة + رقم + سطور مواصفات (طباعة، خطوط رفيعة، بلا دوائر) ===== */
+#prog .pfh{display:flex;flex-direction:column;align-items:center;padding:6px 0 4px;position:relative}
+#prog .pfh-v{position:relative;width:150px;height:190px;display:grid;place-items:end center}
+#prog .pfh-v::before{content:"";position:absolute;left:50%;bottom:6px;width:calc(120px + 120px * var(--gw));height:calc(120px + 120px * var(--gw));translate:-50% 35%;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--sec) calc(14% + 26% * var(--gw)),transparent),transparent);pointer-events:none;filter:blur(6px)}
+#prog .pfh.off .pfh-v::before{display:none}
+#prog .pfhc{width:150px;height:190px;position:relative}
+#prog .pfh.off .pfhc{opacity:.55}
+#prog .pfh-n{display:flex;flex-direction:column;align-items:center;margin-top:2px;text-align:center}
+#prog .pfh-n b{font-size:64px;line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--t1)}
+#prog .pfh-n span{font-size:13px;color:var(--t2);margin-top:4px}
+#prog .pfh-n em{font-style:normal;font-size:12.5px;color:var(--sec);margin-top:6px;max-width:260px}
+#prog .pspec{margin:18px 0 6px;border-top:1px solid var(--t1)}
+html.dark #prog .pspec{border-top-color:color-mix(in srgb,var(--t1) 70%,transparent)}
+#prog .psr{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px;width:100%;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+#prog .psr>span{font-size:12.5px;color:var(--t2)}
+#prog .psr>b{font-size:15px;font-weight:700;color:var(--t1);font-variant-numeric:tabular-nums}
+#prog .psr>small{grid-column:1/-1;font-size:11.5px;color:var(--t3,var(--mut))}
+#prog .psr>i{grid-column:1/-1;display:block}
+#prog .psx{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:4px}
+#prog .psx>i{display:block;height:100%;background:var(--sec);border-radius:inherit}
+/* سلم الدرجات: ٣٠ خانة، النقطة تكبر حسب يومك، والمضيء معبّى */
+#prog .ptone{display:grid!important;grid-template-columns:repeat(30,1fr);gap:2px;margin-top:6px;direction:ltr}
+#prog .ptone>i{aspect-ratio:1;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+#prog .ptone>i::after{content:"";width:calc(var(--d) * 100%);aspect-ratio:1;border-radius:50%;background:var(--sec)}
+#prog .ptone>i.l{background:var(--sec);border-color:var(--sec)}
+#prog .ptone>i.l::after{display:none}
+#prog .ptone>i.t{outline:1px solid var(--t1);outline-offset:1px}

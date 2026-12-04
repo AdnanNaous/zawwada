@@ -2,11 +2,11 @@
    محرك واحد يرسم بأكثر من مكان: دقة منخفضة (الضوء ناعم أصلاً)، 30 إطار كحد أقصى، يوقف لما تختفي الصفحة أو العنصر،
    ويطفى مع «حركة خفيفة/بدون» أو تقليل الحركة. لون الضوء يتبع القسم. */
 const ZSH_PAL={
-  today:{c:['#1d8f86','#7fe0d2','#9f8cff'],m:0},
+  today:{c:['#2b4fb8','#8fb4ff','#c9b8ff'],m:0},
   gym:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},food:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},
   life:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},notes:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},
   stats:{c:['#2c5fd6','#9f8cff','#ff6f91'],m:0},fatla:{c:['#b03a78','#ff7fb0','#ffb38a'],m:1},
-  mushaf:{c:['#1f7a4f','#6cd6a0','#e8d08a'],m:0},hisn:{c:['#1f7a4f','#6cd6a0','#e8d08a'],m:0},
+  mushaf:{c:['#3f6b47','#8fb08a','#d3e0c9'],m:0},hisn:{c:['#3f6b47','#8fb08a','#d3e0c9'],m:0},
   more:{c:['#2f6f8f','#8fd0e6','#c9b8ff'],m:1}
 };
 /* خلفية الصفحة: ماء ملوّن يجري (تشويه مجال بالضجيج)، يتموّج تحت إصبعك ويجري مع التمرير، وحبيبات خفيفة */
@@ -35,7 +35,7 @@ void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.
 /* ===== هاف‌تون: كل قسم إله شكل نقطة وزاوية وحبر (٤ درجات)، والمجال يتحرك مثل الماء ويتفاعل مع الإصبع =====
    الأشكال: 0 نقطة · 1 خطوط · 2 مربعات · 3 زائد · 4 حلقات · 5 ديذر بايَر · 6 معيّن · 7 تهشير مائل · 8 مثلثات */
 const ZHT={
-  today:{s:5,a:0,c:6,k:['#B8E2E6','#4FB3BF','#1B6F7E','#0A2A33']},
+  today:{s:5,a:0,c:6,k:['#E6F7FF','#8FD3FF','#3B6BE0','#1E2A5A']},
   gym:{s:0,a:45,c:6,k:['#F8C9AE','#F07A4A','#FD370A','#3A0E05']},
   food:{s:8,a:0,c:9,k:['#D8D2AE','#A59A55','#5E5A26','#1E1D0B']},
   life:{s:2,a:15,c:7,k:['#C9CBF2','#7B7FE0','#3A3DB8','#12133D']},
@@ -56,15 +56,14 @@ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*2.07+vec2(1
 float B2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}
 float B4(vec2 a){return B2(.5*a)*.25+B2(a);}
 float tri(vec2 p,float r){const float k=1.7320508;p.x=abs(p.x)-r;p.y=p.y+r/k;if(p.x+k*p.y>0.)p=vec2(p.x-k*p.y,-k*p.x-p.y)/2.;p.x-=clamp(p.x,-2.*r,0.);return -length(p)*sign(p.y);}
-float field(vec2 uv){float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y);float t=T*.035;vec2 d=vec2(0.);
-  for(int i=0;i<4;i++){vec2 q=p-vec2(W[i].x*asp,W[i].y);float r=length(q)+1e-4,age=W[i].z;
-    float ring=exp(-pow((r-age*.5)*10.,2.))*exp(-age*1.3)*W[i].w;d+=q/r*ring*.07*sin(r*34.-age*11.);}
-  vec2 pq=p-vec2(P.x*asp,P.y);d-=pq*P.z*.25*exp(-dot(pq,pq)*5.);p+=d;p.y+=SC;
-  vec2 q=vec2(fbm(p*1.05+vec2(t,-t*.6)),fbm(p*1.05+vec2(5.2-t*.7,1.3+t*.8)));
-  float f=fbm(p*1.2+2.1*q+vec2(t*.4,0.));
-  float v=smoothstep(.3,.74,f);
-  float e=.45+.55*max(smoothstep(.42,1.,uv.y),smoothstep(.58,0.,uv.y)*.9);
-  v*=e;v+=exp(-dot(pq,pq)*16.)*P.z*.5;return clamp(v,0.,1.);}
+float field(vec2 uv){float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y);float t=T*.022;
+  /* بلا تموّج ولا تشويه: انجراف بطيء ناعم، والتمرير يحرّكه شوي، والإصبع يكبّر النقاط تحته بلطف */
+  vec2 pq=p-vec2(P.x*asp,P.y);p.y+=SC*.6;
+  vec2 q=vec2(fbm(p*.9+vec2(t,-t*.6)),fbm(p*.9+vec2(5.2-t*.7,1.3+t*.8)));
+  float f=fbm(p*1.05+1.6*q+vec2(t*.3,0.));
+  float v=smoothstep(.32,.74,f);
+  float e=.25+.75*max(smoothstep(.45,1.,uv.y),smoothstep(.55,0.,uv.y)*.9);
+  v*=e;v+=exp(-dot(pq,pq)*10.)*P.z*.28;return clamp(v,0.,1.);}
 float shp(float s,vec2 l,float t,vec2 id){float r=sqrt(t);
   if(s<.5)return length(l)-r*.6;
   if(s<1.5)return abs(l.y)-t*.5;
@@ -120,7 +119,7 @@ function zshSurface(cv,o){const gl=cv.getContext('webgl',{alpha:true,premultipli
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();S.lost=1});return S}
 function zshSize(S){const r=S.cv.getBoundingClientRect(),w=Math.max(2,Math.round(r.width*S.o.scale)),h=Math.max(2,Math.round(r.height*S.o.scale));if(S.cv.width!==w||S.cv.height!==h){S.cv.width=w;S.cv.height=h;S.gl.viewport(0,0,w,h)}}
 function zshPalOf(S,now){let v='today';try{v=S.o.pal||curView()}catch(_){}const P=ZSH_PAL[v]||ZSH_PAL.more,dark=document.documentElement.classList.contains('dark');
-  S.tgt={c:P.c.map(zshHex),m:S.o.m!=null?S.o.m:P.m,a:(S.o.water?(dark?.5:.32):(dark?.62:.34))*S.o.a,l:dark?0:1};if(S.o.ht){const H=ZHT[v]||ZHT.more,ks=H.k.map(zshHex);S.tgt.k=dark?ks.slice().reverse():ks;S.tgt.a=dark?.85:.78;
+  S.tgt={c:P.c.map(zshHex),m:S.o.m!=null?S.o.m:P.m,a:(S.o.water?(dark?.5:.32):(dark?.62:.34))*S.o.a,l:dark?0:1};if(S.o.ht){const H=ZHT[v]||ZHT.more,ks=H.k.map(zshHex);S.tgt.k=dark?ks.slice().reverse():ks;S.tgt.a=dark?.7:.5;
     if(!S.hs)S.hs={a:H,b:H,m:1};else if(S.hs.b!==H){S.hs={a:S.hs.m>.5?S.hs.b:S.hs.a,b:H,m:0}}}
   if(now||!S.cur)S.cur=JSON.parse(JSON.stringify(S.tgt))}
 function zshDraw(S,ts){if(S.lost)return;const c=S.cur,g=S.tgt,k=.06;for(let i=0;i<3;i++)for(let j=0;j<3;j++)c.c[i][j]+=(g.c[i][j]-c.c[i][j])*k;c.m+=(g.m-c.m)*k;c.a+=(g.a-c.a)*k;c.l+=(g.l-c.l)*k;
