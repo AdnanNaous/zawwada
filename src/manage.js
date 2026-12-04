@@ -83,3 +83,22 @@ function fClamp(root){(root||document).querySelectorAll('.fpost .fb:not(.qr)').f
   const b=document.createElement('button');b.type='button';b.className='fexp';b.innerHTML='<span>اقرأ المزيد</span>'+I('chev');p.after(b)})}
 document.addEventListener('click',e=>{const b=e.target.closest('.fexp');if(!b)return;const p=b.previousElementSibling;if(!p)return;const open=p.classList.toggle('open');b.querySelector('span').textContent=open?'أقل':'اقرأ المزيد';b.classList.toggle('open',open);if(!open)p.closest('.fpost').scrollIntoView({block:'nearest',behavior:'smooth'})});
 new MutationObserver(()=>{clearTimeout(fClamp._t);fClamp._t=setTimeout(()=>fClamp(),80)}).observe(document.querySelector('main')||document.body,{subtree:true,childList:true});setTimeout(()=>fClamp(),800);
+
+/* ---------- ذكاء خفيف: اقتراحات بلمسة حسب وقتك وشو عملت ---------- */
+function smartActs(){const out=[];try{if(VK!==todayKey())return out;const n=nowM(),T1=(typeof targets==='function'&&targets())||{water:2500};
+  const ml=(S.c&&S.c.waterMl)||0,exp=T1.water*Math.min(1,Math.max(0,(n-(S.wake||360))/((S.sleepT||1380)-(S.wake||360))));
+  const nx=['fajr','dhuhr','asr','maghrib','isha'].find(k=>P[k]>n),mins=nx?P[nx]-n:null;
+  if(nx&&mins<=20)out.push({ic:'mosque',t:'جهّز لـ'+PN[nx],s:'بعد '+mins+' د',f:()=>openSheet('prayers')});
+  if(n>=(P.fajr||0)&&n<P.dhuhr&&!adhkarDone(S,'morning'))out.push({ic:'beads',t:'أذكار الصباح',s:'باقي وقتها',f:()=>openSheet('morning')});
+  if(n>=P.asr&&n<P.maghrib+30&&!adhkarDone(S,'evening'))out.push({ic:'beads',t:'أذكار المساء',s:'وقتها الآن',f:()=>openSheet('evening')});
+  if(exp-ml>=400)out.push({ic:'droplet',t:'كاسة ماء',s:'متأخر '+Math.round((exp-ml)/250)+' كاسات',f:()=>{addWater(250);toast('أضفنا كاسة · 250 مل');try{renderToday()}catch(_){}}});
+  const fr=(build().free||[]).find(([a,b])=>a<=n+5&&b-Math.max(a,n)>=30);if(fr){const len=fr[1]-Math.max(fr[0],n);const k=len>=60?'proj':len>=40?'read':'walk';
+    out.push({ic:BLKM[k][2],t:'عندك '+Math.min(len,180)+' د فاضية',s:'أضف '+BLKM[k][1],f:()=>{S.blk=(S.blk||[]).concat({id:Date.now().toString(36),k,s:Math.ceil(n/5)*5});save();try{renderToday()}catch(_){}toast('أضفنا '+BLKM[k][1]+' لجدولك')}})}
+  const ft=(typeof foodTot==='function'&&foodTot())||{k:0};if(n>=13*60&&n<16*60&&!(ft.k>0))out.push({ic:'utensils',t:'سجّل الغدا',s:'بلمسة من المحفوظ',f:()=>go('food')});
+  }catch(_){}return out.slice(0,4)}
+function smartRow(){const v=$('#v-today');if(!v)return;let r=$('#smartRow');const A=smartActs();if(!A.length){if(r)r.remove();return}
+  if(!r){r=document.createElement('div');r.id='smartRow';r.className='smartrow';const h=v.querySelector('.glass.hero');(h||v.firstElementChild).after(r)}
+  r._a=A;r.innerHTML=A.map((a,i)=>`<button type="button" class="sma" data-sma="${i}"><span class="smi">${I(a.ic)}</span><span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span></button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sma]');if(!b)return;const r=$('#smartRow'),a=r&&r._a&&r._a[+b.dataset.sma];if(!a)return;b.classList.add('done');setTimeout(()=>{try{a.f()}catch(_){}smartRow()},180)});
+{const rt=renderToday;renderToday=function(){rt();try{smartRow()}catch(_){}}}
+setInterval(()=>{try{smartRow()}catch(_){}},60000);setTimeout(()=>{try{smartRow()}catch(_){}},700);
