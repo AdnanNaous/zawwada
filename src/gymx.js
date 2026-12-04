@@ -19,3 +19,44 @@ const TYIC=t=>TYMAP[t]||'target';
 setTimeout(()=>{try{drawToday()}catch(_){}},900);
 /* البرنامج الأساسي: إذا ما في مقطع موثّق قديم، نحط المقطع المخصص اللي لقيناه */
 {const yl=ytLinks;ytLinks=function(e){let h=yl(e);try{const v=YTV[e.id];if(v&&!JV[e.id]){h=h.replace(/<a class="pill yt" href="[^"]*"([^>]*)>([\s\S]*?)<\/a>/,`<a class="pill yt" href="https://www.youtube.com/watch?v=${v.v}"$1>${I('play')}شرح ${esc(v.c)}</a>`)}}catch(_){}return h}}
+
+/* ---------- مصمّم البرامج الذكي: كم لمسة وبيبنيلك برنامج كامل ---------- */
+let SMQ={goal:'mus',place:'home_db',days:3,time:45,lv:1,seed:1},SMP=null;
+const SMG={mus:['عضل','dumbbell'],str:['قوة','zap'],burn:['حرق دهون','flame'],fit:['لياقة عامة','activity']};
+const SMPL={home_bw:['البيت بدون أدوات',['bw','band','cardio']],home_db:['البيت مع دمبل',['bw','db','kb','band','cardio']],gym:['الجيم',['bw','db','bb','gym','kb','cardio']]};
+const SLOTS={full:['legs','chest','back','shoulders','core','glutes','arms'],upper:['chest','back','shoulders','chest','back','arms','arms'],lower:['legs','glutes','legs','core','legs','glutes'],
+  push:['chest','shoulders','chest','arms','shoulders','core'],pull:['back','back','arms','back','core','arms'],legs:['legs','glutes','legs','legs','core','glutes']};
+const SPLIT={2:['full','full'],3:['full','full','full'],4:['upper','lower','upper','lower'],5:['push','pull','legs','upper','lower'],6:['push','pull','legs','push','pull','legs']};
+const DN={full:'جسم كامل',upper:'علوي',lower:'سفلي',push:'دفع (صدر وأكتاف)',pull:'سحب (ظهر وذراع)',legs:'أرجل'};
+function smGen(){const q=SMQ,cats=SMPL[q.place][1],n=q.time<=20?4:q.time<=30?5:q.time<=45?6:7;let seed=q.seed*9301+49297;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  const pool=m=>Object.values(EXDB).filter(e=>e.m===m&&cats.includes(e.cat));const sp=SPLIT[q.days],cnt={};
+  const days=sp.map((t,di)=>{cnt[t]=(cnt[t]||0)+1;const used=new Set();const ex=[];
+    if(q.goal==='burn'){const c=Object.values(EXDB).filter(e=>e.cat==='cardio'&&cats.includes('cardio'));if(c.length){const x=c[Math.floor(rnd()*c.length)];ex.push([x.id,1,q.time>=45?'12 د':'8 د']);used.add(x.id)}}
+    for(const m of SLOTS[t]){if(ex.length>=n)break;const P=pool(m).filter(e=>!used.has(e.id));if(!P.length)continue;const x=P[Math.floor(rnd()*P.length)];used.add(x.id);
+      const first=ex.filter(e=>EXDB[e[0]]&&EXDB[e[0]].cat!=='cardio').length===0;
+      const sr=q.goal==='str'?(first?[4,'4-6']:[3,'6-8']):q.goal==='mus'?[3,'8-12']:q.goal==='burn'?[3,'12-15']:[3,'10-12'];ex.push([x.id,sr[0]+(q.lv===3&&sr[0]<5?1:0)-(q.lv===1&&sr[0]>3?1:0),x.cat==='bw'&&/core/.test(m)?'30-45 ث':sr[1]])}
+    return{n:DN[t]+(sp.filter(x=>x===t).length>1?' '+'أبج'[cnt[t]-1]:''),ex}});
+  return{id:'u'+Date.now().toString(36),n:SMG[q.goal][0]+' · '+SMPL[q.place][0]+' · '+q.days+' أيام',pl:q.place==='gym'?'gym':'home',ty:SMG[q.goal][0],lv:q.lv,days,smart:1}}
+function drawSmart(B){$('#shT').textContent='صمّملي برنامج';const q=SMQ;if(!SMP)SMP=smGen();
+  const row=(k,opts)=>`<div class="smr">${opts.map(([v,lab,ic])=>`<button type="button" data-sm="${k}:${v}" class="${String(q[k])===String(v)?'on':''}">${ic?I(ic):''}<span>${lab}</span></button>`).join('')}</div>`;
+  B.innerHTML=`<h4 class="nth">${I('target')} هدفك</h4>${row('goal',Object.entries(SMG).map(([k,v])=>[k,v[0],v[1]]))}
+  <h4 class="nth">${I('home')} وين بتتمرن</h4>${row('place',Object.entries(SMPL).map(([k,v])=>[k,v[0]]))}
+  <h4 class="nth">${I('cal')} كم يوم بالأسبوع</h4>${row('days',[2,3,4,5,6].map(d=>[d,d+' أيام']))}
+  <h4 class="nth">${I('timer')} وقت الجلسة</h4>${row('time',[20,30,45,60].map(t=>[t,t+' د']))}
+  <h4 class="nth">${I('trophy')} مستواك</h4>${row('lv',[[1,'مبتدئ'],[2,'متوسط'],[3,'متقدم']])}
+  <div class="smprev"><div class="smph"><b>${esc(SMP.n)}</b><button type="button" class="fmore" data-smre>${I('swap')}<span>تمارين غيرها</span></button></div>
+  ${SMP.days.map(d=>`<div class="smd"><b>${esc(d.n)}</b><ol>${d.ex.map(([id,s,r])=>`<li><span>${esc((EXDB[id]||{ar:id}).ar)}</span><small>${s} × ${esc(String(r))}</small></li>`).join('')}</ol></div>`).join('')}</div>
+  <div class="pea smgo"><button type="button" class="pill pri big" data-smpin>${I('pushpin')}<span>ثبّته وابدأ</span></button><button type="button" class="pill big" data-smedit>${I('pencil')}<span>عدّله أول</span></button></div>`}
+document.addEventListener('click',e=>{if(SH!=='spsmart')return;const t=e.target;
+  const s=t.closest('[data-sm]');if(s){const[k,v]=s.dataset.sm.split(':');SMQ[k]=isNaN(+v)?v:+v;SMP=null;drawSheet();return}
+  if(t.closest('[data-smre]')){SMQ.seed++;SMP=null;drawSheet();return}
+  const save=()=>{const p=JSON.parse(JSON.stringify(SMP));G.myProgs=(G.myProgs||[]).filter(x=>x.id!==p.id).concat(p);return p};
+  if(t.closest('[data-smpin]')){const p=save();const s2=SPST();s2.pid=p.id;s2.wd=(typeof WDDEF!=='undefined'&&WDDEF[Math.min(6,Math.max(3,p.days.length))])||[0,2,4];if(s2.wd.length!==p.days.length)s2.wd=[0,1,2,3,4,5,6].filter((_,i)=>i%Math.max(1,Math.floor(7/p.days.length))===0).slice(0,p.days.length);G.spChosen=1;saveG();SMP=null;closeSheet();try{drawToday();drawProgs();setGymPane('today');renderToday()}catch(_){}celebrate('برنامجك جاهز، شوفه بتمرين اليوم');return}
+  if(t.closest('[data-smedit]')){const p=save();saveG();SMP=null;closeSheet();setTimeout(()=>openSheet('spbuild:'+p.id),80)}},true);
+{const ds=drawSheet;drawSheet=function(){if(SH==='spsmart'){drawSmart($('#shB'));return}ds()}}
+/* الأزرار: بحالة «ما عندك برنامج» وبصفحة البرامج */
+{const dt=drawToday;drawToday=function(...a){const r=dt.apply(this,a);try{const pe=$('#spToday .pempty .pea');if(pe&&!pe.querySelector('[data-sheet=spsmart]'))pe.insertAdjacentHTML('afterbegin',`<button type="button" class="pill pri big" data-sheet="spsmart">${I('sparkles')}<span>صمّملي برنامج</span></button>`);
+  const b1=pe&&pe.querySelector('[data-gp2=prog]');if(b1)b1.classList.remove('pri')}catch(_){}return r}}
+{const dp=drawProgs;drawProgs=function(...a){const r=dp.apply(this,a);try{const box=$('#spProgs');if(box&&!box.querySelector('.smcta')){box.insertAdjacentHTML('afterbegin',`<button type="button" class="smcta" data-sheet="spsmart"><span class="pei sm">${I('sparkles')}</span><span><b>صمّملي برنامج على قدّي</b><small>هدفك، مكانك، أيامك، ووقتك، وبيطلع برنامج كامل بثواني</small></span>${I('chev')}</button>`)}}catch(_){}return r}}
+/* أيام التمرين بالجدول تتبع البرنامج اللي اخترته */
+{const d0=defaults;defaults=function(d,p){const b=d0(d,p);try{const s=G.sp;if(G.spChosen&&s&&Array.isArray(s.wd)&&s.pid&&s.pid!=='none')b.gym=s.wd.includes(d.getDay())?1:0}catch(_){}return b}}
