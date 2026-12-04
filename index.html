@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y3nWqviKY6gB65s+l68Xk7m82/yqY4vFgouRIsRiFb0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oBhlg09vZ+5ydwF9oMWGN41sQwN3LbIEJ+PLUmQDfMw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5068,14 +5068,14 @@ body{--sec:#86a8ff;--sec2:#c9d8ff}
 body[data-sec=health]{--sec:#ff7f57;--sec2:#f8c9ae}
 body[data-sec=life]{--sec:#9a9df2;--sec2:#c9cbf2}
 body[data-sec=stats]{--sec:#f5a54a;--sec2:#ffd38a}
-body[data-sec=faith]{--sec:#a9c4a2;--sec2:#d3e0c9}
+body[data-sec=faith]{--sec:#d4b48a;--sec2:#efe3cf}
 body[data-sec=fatla]{--sec:#ec8fa0;--sec2:#f5c6cc}
 body[data-sec=more]{--sec:#b79be2;--sec2:#dcc8ee}
 html:not(.dark) body{--sec:#2f5bd0;--sec2:#7fa0ea}
 html:not(.dark) body[data-sec=health]{--sec:#cf3a10;--sec2:#f07a4a}
 html:not(.dark) body[data-sec=life]{--sec:#3a3db8;--sec2:#7b7fe0}
 html:not(.dark) body[data-sec=stats]{--sec:#b8410e;--sec2:#f59e3b}
-html:not(.dark) body[data-sec=faith]{--sec:#3f6b47;--sec2:#8fb08a}
+html:not(.dark) body[data-sec=faith]{--sec:#8a6a45;--sec2:#c9a97e}
 html:not(.dark) body[data-sec=fatla]{--sec:#a33a52;--sec2:#e07c8b}
 html:not(.dark) body[data-sec=more]{--sec:#6a43a8;--sec2:#a985d6}
 body{--brand:var(--sec);--acc:var(--sec);--brand-soft:color-mix(in srgb,var(--sec) 13%,transparent);--warn:var(--sec)}
@@ -5498,6 +5498,15 @@ html.dark #prog .pspec{border-top-color:color-mix(in srgb,var(--t1) 70%,transpar
 #prog .ptone>i.l{background:var(--sec);border-color:var(--sec)}
 #prog .ptone>i.l::after{display:none}
 #prog .ptone>i.t{outline:1px solid var(--t1);outline-offset:1px}
+/* كمبيوتر: عمودين — الشعلة والمواصفات ثابتة على اليمين، والمهام والأوسمة تتمرر جنبها */
+@media (min-width:1024px){
+  html #v-stats.on #prog{display:grid!important;grid-template-columns:minmax(300px,380px) minmax(0,1fr)!important;gap:0 40px!important;align-items:start!important}
+  html #v-stats.on #prog>.pcA{grid-column:1!important;grid-row:1!important;position:sticky;top:24px}
+  html #v-stats.on #prog>.pcB{grid-column:2!important;grid-row:1!important;min-width:0}
+  html #v-stats.on #prog>.pcB>.sttl:first-child{margin-top:0}
+  #prog .pfh-v,#prog .pfhc{width:190px;height:240px}
+  #prog .pfh-n b{font-size:80px}
+  #prog .pmds{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important}}
 /* ===== الشريط السفلي العائم: سطح واحد حقيقي =====
    المقاسات ثابتة هون، والشريط يكبر لفوق لما يكون في صف فرعي. */
 :root{--dk-x:10px;--dk-b:calc(10px + env(safe-area-inset-bottom,0px));--dk-row:70px;--dk-sub:0px;--dk-r:28px}
@@ -5556,6 +5565,60 @@ html.qr-on #bfade{visibility:hidden}
 /* الضغط المطوّل على الشريط: بلا قائمة نسخ وبلا تحديد نص، والسحب ما يحرّك الصفحة */
 .tabbar,.tabbar *,.view>:is(.subnav,.gpanes,.hpanes),.view>:is(.subnav,.gpanes,.hpanes) *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tabbar>button{touch-action:none}
+/* ===== «حبر وورق»: النظام الموحّد (مأخوذ من صفحة الإنجازات) =====
+   خلفية هاف‌تون متحركة بحبر القسم · بطل حي واحد لكل قسم · رقم كبير · سطور مواصفات بخط علوي قوي وخطوط رفيعة بين السطور ·
+   بلا صناديق ولا توهج زايد · أرقام لاتينية متساوية العرض · حركة دخول قصيرة متتابعة.
+   (التفاصيل والقواعد بـ DESIGN.md) */
+
+/* ١) القوائم: سطور مطبوعة بدل بطاقات */
+html body :is(.lgrp,.view .mgw>.mgb,.menu5 .mgb){background:transparent!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--t1) 80%,transparent)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
+html body :is(.lgrp>.lrow,.view .mgw>.mgb>button,.menu5 .mgb>button){background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding-inline:2px!important}
+html body :is(.lgrp>.lrow,.view .mgw>.mgb>button):hover{background:linear-gradient(to left,color-mix(in srgb,var(--sec) 9%,transparent),transparent 70%)!important}
+html body :is(.lgrp>.lrow,.view .mgw>.mgb>button) :is(.lic,svg:first-child){color:var(--sec)!important;background:none!important;box-shadow:none!important}
+html body .lgrp>.lrow .lt>b{font-weight:700}
+html body #v-more .menu5 .mgb{gap:0!important}
+
+/* ٢) حركة دخول قصيرة: السطور تطلع وحدة ورا التانية (بس أول ١٢) */
+@keyframes inkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes inkRule{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.on .mrow){animation:inkIn .5s cubic-bezier(.2,.8,.2,1) both}
+:is(.view.on .lgrp,.view.on .mgw>.mgb,#prog .pspec){animation:inkRule .7s cubic-bezier(.6,0,.2,1) both}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(2){animation-delay:40ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(3){animation-delay:80ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(4){animation-delay:120ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(5){animation-delay:160ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button):nth-child(6){animation-delay:200ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button):nth-child(7){animation-delay:240ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button):nth-child(8){animation-delay:280ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button):nth-child(n+9){animation-delay:320ms}
+#prog .pfh-n b{animation:inkIn .6s cubic-bezier(.2,.8,.2,1) both .1s}
+@media (prefers-reduced-motion:reduce){:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.on .mrow,.view.on .lgrp,.view.on .mgw>.mgb,#prog .pspec,#prog .pfh-n b){animation:none!important}}
+html.fx-off :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.on .mrow,.view.on .lgrp,.view.on .mgw>.mgb,#prog .pspec){animation:none!important}
+
+/* ٣) الأرقام: لاتينية ومتساوية العرض بكل مكان */
+body{font-variant-numeric:tabular-nums}
+
+/* ٤) الكمبيوتر: نفس النظام بوزن أثقل — البطاقات زجاج بضبابية قوية فوق الهاف‌تون (النقاط تبان من تحتها مثل بوكيه) */
+@media (min-width:1024px){
+  html.zsh-on body .view.on :is(.glass.card,.glass.hero,.hubt,.mshf .mhero,.sptools,.kcard){
+    background:color-mix(in srgb,var(--bg1,var(--bg)) 58%,transparent)!important;
+    -webkit-backdrop-filter:blur(34px) saturate(1.6)!important;backdrop-filter:blur(34px) saturate(1.6)!important;
+    border:1px solid color-mix(in srgb,var(--t1) 10%,transparent)!important;
+    box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 7%,transparent),0 24px 60px -30px rgba(0,0,0,.55)!important}
+  html.zsh-on:not(.dark) body .view.on :is(.glass.card,.glass.hero,.hubt,.mshf .mhero,.sptools,.kcard){background:color-mix(in srgb,#fff 62%,transparent)!important;box-shadow:inset 0 1px 0 #fff,0 24px 60px -30px rgba(40,30,15,.25)!important}
+  /* عنوان الصفحة على الكمبيوتر: كبير، وتحته خط حبر يرسم نفسه */
+  html body .view.on>.pgt{font-size:44px!important;letter-spacing:-.01em}
+}
+
+/* ٥) القراءة أولاً: هالة بلون الورق حول كل حرف (النقاط تختفي حوالين الكلام مثل الطباعة المفرّغة)،
+   والنص الثانوي أثقل وأوضح */
+html body main{text-shadow:0 0 1px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg)}
+html body main :is(input,textarea,select,canvas,svg){text-shadow:none}
+html.dark body main{--t2:color-mix(in srgb,var(--t1) 84%,var(--bg));--t3:color-mix(in srgb,var(--t1) 74%,var(--bg));--mut:color-mix(in srgb,var(--t1) 74%,var(--bg))}
+html:not(.dark) body main{--t2:color-mix(in srgb,var(--t1) 80%,var(--bg));--t3:color-mix(in srgb,var(--t1) 70%,var(--bg));--mut:color-mix(in srgb,var(--t1) 70%,var(--bg))}
+html body main :is(small,em,.lt>small,.psr>small,.psr>span,.pqv small,.mt small,p){font-weight:500}
+html body main :is(.sttl,h2,h3,.lt>b,.psr>b,.pqt>b){font-weight:800}
+html body .view .glass.card.menu5{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-inline:0!important}
 </style>
 </head>
 <body>
@@ -6226,7 +6289,7 @@ html.qr-on #bfade{visibility:hidden}
 
 <script>
 {
-const ZW_BUILD='65e5df86ed';
+const ZW_BUILD='ed7a7b7152';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -11521,7 +11584,7 @@ const ZSH_PAL={
   gym:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},food:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},
   life:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},notes:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},
   stats:{c:['#2c5fd6','#9f8cff','#ff6f91'],m:0},fatla:{c:['#b03a78','#ff7fb0','#ffb38a'],m:1},
-  mushaf:{c:['#3f6b47','#8fb08a','#d3e0c9'],m:0},hisn:{c:['#3f6b47','#8fb08a','#d3e0c9'],m:0},
+  mushaf:{c:['#8a6a45','#c9a97e','#efe3cf'],m:0},hisn:{c:['#8a6a45','#c9a97e','#efe3cf'],m:0},
   more:{c:['#2f6f8f','#8fd0e6','#c9b8ff'],m:1}
 };
 /* خلفية الصفحة: ماء ملوّن يجري (تشويه مجال بالضجيج)، يتموّج تحت إصبعك ويجري مع التمرير، وحبيبات خفيفة */
@@ -11552,12 +11615,12 @@ void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.
 const ZHT={
   today:{s:5,a:0,c:6,k:['#E6F7FF','#8FD3FF','#3B6BE0','#1E2A5A']},
   gym:{s:0,a:45,c:6,k:['#F8C9AE','#F07A4A','#FD370A','#3A0E05']},
-  food:{s:8,a:0,c:9,k:['#D8D2AE','#A59A55','#5E5A26','#1E1D0B']},
+  food:{s:8,a:0,c:9,k:['#F8C9AE','#F07A4A','#C2410C','#3A0E05']},
   life:{s:2,a:15,c:7,k:['#C9CBF2','#7B7FE0','#3A3DB8','#12133D']},
   notes:{s:3,a:0,c:8,k:['#E2DFD8','#9A9A9A','#3D3D3D','#111111']},
   stats:{s:6,a:0,c:8,k:['#FFD38A','#F59E3B','#C2410C','#3B1305']},
   fatla:{s:4,a:30,c:8,k:['#F5C6CC','#E07C8B','#A33A52','#3A0F1C']},
-  mushaf:{s:1,a:0,c:7,k:['#D3E0C9','#8FB08A','#3F6B47','#15261A']},hisn:{s:1,a:0,c:7,k:['#D3E0C9','#8FB08A','#3F6B47','#15261A']},
+  mushaf:{s:1,a:0,c:7,k:['#EFE3CF','#C9A97E','#8A6A45','#3B2A1A']},hisn:{s:1,a:0,c:7,k:['#EFE3CF','#C9A97E','#8A6A45','#3B2A1A']},
   more:{s:7,a:45,c:7,k:['#DCC8EE','#A985D6','#6A43A8','#24123F']}};
 const ZSH_FS3=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -11577,7 +11640,7 @@ float field(vec2 uv){float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y);float t=T*.022
   vec2 q=vec2(fbm(p*.9+vec2(t,-t*.6)),fbm(p*.9+vec2(5.2-t*.7,1.3+t*.8)));
   float f=fbm(p*1.05+1.6*q+vec2(t*.3,0.));
   float v=smoothstep(.32,.74,f);
-  float e=.25+.75*max(smoothstep(.45,1.,uv.y),smoothstep(.55,0.,uv.y)*.9);
+  vec2 cu=(uv-.5)*2.;float e=.18+.82*smoothstep(.5,1.25,length(cu*vec2(min(1.,asp),min(1.,1./asp)*1.1)));
   v*=e;v+=exp(-dot(pq,pq)*10.)*P.z*.28;return clamp(v,0.,1.);}
 float shp(float s,vec2 l,float t,vec2 id){float r=sqrt(t);
   if(s<.5)return length(l)-r*.6;
@@ -11794,7 +11857,7 @@ function progHero(si,xi,Q){const t=tierOf(si.n),D=pDays(30),litN=D.filter(d=>d.l
     <a class="psr" href="#pqs"><span>مهام اليوم</span><b>${qd} من ${Q.length}</b><small>${qd===Q.length?'كاملة':'كمّلها لتضيء يومك'}</small></a>
   </div>`}
 function progFlame(){const c=document.querySelector('#prog .pfhc');if(!c||typeof zFlameRun!=='function')return;const P=+c.dataset.p||1,off=c.closest('.pfh.off');
-  zFlameRun(c,P,{loop:1,size:[150,190],pal:off?['#2c2b29','#4a4845','#6d6a66','#a19d97']:null})}
+  zFlameRun(c,P,{loop:1,size:innerWidth>=1024?[190,240]:[150,190],pal:off?['#2c2b29','#4a4845','#6d6a66','#a19d97']:null})}
 function progRanks(xi){const i=Math.min(LVL.length-1,Math.floor((xi.lv-1)/3));
   return`<div class="prk"><div class="prk-t"><span>رتبتك</span><b>${esc(LVL[i])}</b>${i<LVL.length-1?`<small>التالية «${esc(LVL[i+1])}» من المستوى ${pAr((i+1)*3+1)}</small>`:'<small>أعلى رتبة</small>'}</div>
     <div class="prk-r" style="--f:${(i/(LVL.length-1)*100).toFixed(1)}%">${LVL.map((n,k)=>`<i class="${k<i?'pass':k===i?'on':''}" title="${esc(n)}"></i>`).join('')}</div></div>`}
@@ -11813,9 +11876,9 @@ function progWall(){const D=pDays(84),si=streakInfo(),t=tierOf(Math.max(1,si.n))
 renderProg=function(){const P0=$('#prog');if(!P0)return;let si,xi,A;try{si=streakInfo();xi=xpInfo();A=achList()}catch(e){return}
   const t=tierOf(si.n),nx=TIERS.find(x=>x[0]>si.n),Q=quests(),ok=A.filter(a=>a.ok).length;
   const M=A.slice().sort((a,b)=>(b.ok-a.ok)||((b.max?b.v/b.max:0)-(a.max?a.v/a.max:0)));
-  P0.innerHTML=progHero(si,xi,Q)+
+  P0.innerHTML='<div class="pcA">'+progHero(si,xi,Q)+
   `<p class="pnote2">${si.todayLit?'أكملت يومك، وزادت سلسلتك يوماً.':'أكمل الصلوات الخمس و40% من يومك لتضيء اليوم.'}${nx?` ${nx[0]-si.n===1?'بعد يوم واحد':'بعد '+pAr(nx[0]-si.n)+' أيام'} يصير لهبك «${esc(nx[3])}».`:''}</p>`+
-  progRanks(xi)+
+  progRanks(xi)+'</div><div class="pcB">'+
   `<h3 class="sttl" id="pqs">مهام اليوم <small>${pAr(Q.filter(q=>q[1]>=1).length)} من ${pAr(Q.length)}</small></h3>
   <div class="pqlist">${Q.map((q,i)=>{const f=Math.max(0,Math.min(1,q[1])),c=PQC[i%PQC.length];return`<div class="pqr${f>=1?' done':''}" style="--c:${c}">
     <svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" class="pqrb"/><circle r="9" class="pqrf" pathLength="1" style="stroke-dasharray:${f.toFixed(3)} 1"/>${f>=1?'<path d="M-4 0l3 3 5-6" class="pqrk"/>':''}</svg>
@@ -11823,7 +11886,7 @@ renderProg=function(){const P0=$('#prog');if(!P0)return;let si,xi,A;try{si=strea
   <h3 class="sttl">الأوسمة <small>${pAr(ok)} من ${pAr(A.length)}</small></h3>
   <div class="pmds">${M.map(medalStar).join('')}</div>
   <h3 class="sttl">جدار أيامك <small>آخر 12 أسبوع</small></h3>${progWall()}
-  <div class="pwhy" id="whyBox">${G.why?`<blockquote>${esc(G.why)}</blockquote><button type="button" class="pill sm" id="whyEd">عدّل</button>`:`<div><b>لماذا بدأت؟</b><small>اكتب سببك بجملة، وستراه كل يوم في الرئيسية.</small></div><button type="button" class="pill sm pri" id="whyEd">اكتب سببك</button>`}</div>`;
+  <div class="pwhy" id="whyBox">${G.why?`<blockquote>${esc(G.why)}</blockquote><button type="button" class="pill sm" id="whyEd">عدّل</button>`:`<div><b>لماذا بدأت؟</b><small>اكتب سببك بجملة، وستراه كل يوم في الرئيسية.</small></div><button type="button" class="pill sm pri" id="whyEd">اكتب سببك</button>`}</div>`+'</div>';
   try{progFlame()}catch(_){}};
 
 /* الشمسة تميل مع الإصبع */

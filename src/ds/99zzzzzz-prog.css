@@ -185,3 +185,12 @@ html.dark #prog .pspec{border-top-color:color-mix(in srgb,var(--t1) 70%,transpar
 #prog .ptone>i.l{background:var(--sec);border-color:var(--sec)}
 #prog .ptone>i.l::after{display:none}
 #prog .ptone>i.t{outline:1px solid var(--t1);outline-offset:1px}
+/* كمبيوتر: عمودين — الشعلة والمواصفات ثابتة على اليمين، والمهام والأوسمة تتمرر جنبها */
+@media (min-width:1024px){
+  html #v-stats.on #prog{display:grid!important;grid-template-columns:minmax(300px,380px) minmax(0,1fr)!important;gap:0 40px!important;align-items:start!important}
+  html #v-stats.on #prog>.pcA{grid-column:1!important;grid-row:1!important;position:sticky;top:24px}
+  html #v-stats.on #prog>.pcB{grid-column:2!important;grid-row:1!important;min-width:0}
+  html #v-stats.on #prog>.pcB>.sttl:first-child{margin-top:0}
+  #prog .pfh-v,#prog .pfhc{width:190px;height:240px}
+  #prog .pfh-n b{font-size:80px}
+  #prog .pmds{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important}}

@@ -1,0 +1,54 @@
+/* ===== «حبر وورق»: النظام الموحّد (مأخوذ من صفحة الإنجازات) =====
+   خلفية هاف‌تون متحركة بحبر القسم · بطل حي واحد لكل قسم · رقم كبير · سطور مواصفات بخط علوي قوي وخطوط رفيعة بين السطور ·
+   بلا صناديق ولا توهج زايد · أرقام لاتينية متساوية العرض · حركة دخول قصيرة متتابعة.
+   (التفاصيل والقواعد بـ DESIGN.md) */
+
+/* ١) القوائم: سطور مطبوعة بدل بطاقات */
+html body :is(.lgrp,.view .mgw>.mgb,.menu5 .mgb){background:transparent!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--t1) 80%,transparent)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
+html body :is(.lgrp>.lrow,.view .mgw>.mgb>button,.menu5 .mgb>button){background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding-inline:2px!important}
+html body :is(.lgrp>.lrow,.view .mgw>.mgb>button):hover{background:linear-gradient(to left,color-mix(in srgb,var(--sec) 9%,transparent),transparent 70%)!important}
+html body :is(.lgrp>.lrow,.view .mgw>.mgb>button) :is(.lic,svg:first-child){color:var(--sec)!important;background:none!important;box-shadow:none!important}
+html body .lgrp>.lrow .lt>b{font-weight:700}
+html body #v-more .menu5 .mgb{gap:0!important}
+
+/* ٢) حركة دخول قصيرة: السطور تطلع وحدة ورا التانية (بس أول ١٢) */
+@keyframes inkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes inkRule{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.on .mrow){animation:inkIn .5s cubic-bezier(.2,.8,.2,1) both}
+:is(.view.on .lgrp,.view.on .mgw>.mgb,#prog .pspec){animation:inkRule .7s cubic-bezier(.6,0,.2,1) both}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(2){animation-delay:40ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(3){animation-delay:80ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(4){animation-delay:120ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(5){animation-delay:160ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button):nth-child(6){animation-delay:200ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button):nth-child(7){animation-delay:240ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button):nth-child(8){animation-delay:280ms}
+:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button):nth-child(n+9){animation-delay:320ms}
+#prog .pfh-n b{animation:inkIn .6s cubic-bezier(.2,.8,.2,1) both .1s}
+@media (prefers-reduced-motion:reduce){:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.on .mrow,.view.on .lgrp,.view.on .mgw>.mgb,#prog .pspec,#prog .pfh-n b){animation:none!important}}
+html.fx-off :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.on .mrow,.view.on .lgrp,.view.on .mgw>.mgb,#prog .pspec){animation:none!important}
+
+/* ٣) الأرقام: لاتينية ومتساوية العرض بكل مكان */
+body{font-variant-numeric:tabular-nums}
+
+/* ٤) الكمبيوتر: نفس النظام بوزن أثقل — البطاقات زجاج بضبابية قوية فوق الهاف‌تون (النقاط تبان من تحتها مثل بوكيه) */
+@media (min-width:1024px){
+  html.zsh-on body .view.on :is(.glass.card,.glass.hero,.hubt,.mshf .mhero,.sptools,.kcard){
+    background:color-mix(in srgb,var(--bg1,var(--bg)) 58%,transparent)!important;
+    -webkit-backdrop-filter:blur(34px) saturate(1.6)!important;backdrop-filter:blur(34px) saturate(1.6)!important;
+    border:1px solid color-mix(in srgb,var(--t1) 10%,transparent)!important;
+    box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 7%,transparent),0 24px 60px -30px rgba(0,0,0,.55)!important}
+  html.zsh-on:not(.dark) body .view.on :is(.glass.card,.glass.hero,.hubt,.mshf .mhero,.sptools,.kcard){background:color-mix(in srgb,#fff 62%,transparent)!important;box-shadow:inset 0 1px 0 #fff,0 24px 60px -30px rgba(40,30,15,.25)!important}
+  /* عنوان الصفحة على الكمبيوتر: كبير، وتحته خط حبر يرسم نفسه */
+  html body .view.on>.pgt{font-size:44px!important;letter-spacing:-.01em}
+}
+
+/* ٥) القراءة أولاً: هالة بلون الورق حول كل حرف (النقاط تختفي حوالين الكلام مثل الطباعة المفرّغة)،
+   والنص الثانوي أثقل وأوضح */
+html body main{text-shadow:0 0 1px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg)}
+html body main :is(input,textarea,select,canvas,svg){text-shadow:none}
+html.dark body main{--t2:color-mix(in srgb,var(--t1) 84%,var(--bg));--t3:color-mix(in srgb,var(--t1) 74%,var(--bg));--mut:color-mix(in srgb,var(--t1) 74%,var(--bg))}
+html:not(.dark) body main{--t2:color-mix(in srgb,var(--t1) 80%,var(--bg));--t3:color-mix(in srgb,var(--t1) 70%,var(--bg));--mut:color-mix(in srgb,var(--t1) 70%,var(--bg))}
+html body main :is(small,em,.lt>small,.psr>small,.psr>span,.pqv small,.mt small,p){font-weight:500}
+html body main :is(.sttl,h2,h3,.lt>b,.psr>b,.pqt>b){font-weight:800}
+html body .view .glass.card.menu5{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-inline:0!important}

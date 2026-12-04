@@ -35,7 +35,7 @@ function progHero(si,xi,Q){const t=tierOf(si.n),D=pDays(30),litN=D.filter(d=>d.l
     <a class="psr" href="#pqs"><span>مهام اليوم</span><b>${qd} من ${Q.length}</b><small>${qd===Q.length?'كاملة':'كمّلها لتضيء يومك'}</small></a>
   </div>`}
 function progFlame(){const c=document.querySelector('#prog .pfhc');if(!c||typeof zFlameRun!=='function')return;const P=+c.dataset.p||1,off=c.closest('.pfh.off');
-  zFlameRun(c,P,{loop:1,size:[150,190],pal:off?['#2c2b29','#4a4845','#6d6a66','#a19d97']:null})}
+  zFlameRun(c,P,{loop:1,size:innerWidth>=1024?[190,240]:[150,190],pal:off?['#2c2b29','#4a4845','#6d6a66','#a19d97']:null})}
 function progRanks(xi){const i=Math.min(LVL.length-1,Math.floor((xi.lv-1)/3));
   return`<div class="prk"><div class="prk-t"><span>رتبتك</span><b>${esc(LVL[i])}</b>${i<LVL.length-1?`<small>التالية «${esc(LVL[i+1])}» من المستوى ${pAr((i+1)*3+1)}</small>`:'<small>أعلى رتبة</small>'}</div>
     <div class="prk-r" style="--f:${(i/(LVL.length-1)*100).toFixed(1)}%">${LVL.map((n,k)=>`<i class="${k<i?'pass':k===i?'on':''}" title="${esc(n)}"></i>`).join('')}</div></div>`}
@@ -54,9 +54,9 @@ function progWall(){const D=pDays(84),si=streakInfo(),t=tierOf(Math.max(1,si.n))
 renderProg=function(){const P0=$('#prog');if(!P0)return;let si,xi,A;try{si=streakInfo();xi=xpInfo();A=achList()}catch(e){return}
   const t=tierOf(si.n),nx=TIERS.find(x=>x[0]>si.n),Q=quests(),ok=A.filter(a=>a.ok).length;
   const M=A.slice().sort((a,b)=>(b.ok-a.ok)||((b.max?b.v/b.max:0)-(a.max?a.v/a.max:0)));
-  P0.innerHTML=progHero(si,xi,Q)+
+  P0.innerHTML='<div class="pcA">'+progHero(si,xi,Q)+
   `<p class="pnote2">${si.todayLit?'أكملت يومك، وزادت سلسلتك يوماً.':'أكمل الصلوات الخمس و40% من يومك لتضيء اليوم.'}${nx?` ${nx[0]-si.n===1?'بعد يوم واحد':'بعد '+pAr(nx[0]-si.n)+' أيام'} يصير لهبك «${esc(nx[3])}».`:''}</p>`+
-  progRanks(xi)+
+  progRanks(xi)+'</div><div class="pcB">'+
   `<h3 class="sttl" id="pqs">مهام اليوم <small>${pAr(Q.filter(q=>q[1]>=1).length)} من ${pAr(Q.length)}</small></h3>
   <div class="pqlist">${Q.map((q,i)=>{const f=Math.max(0,Math.min(1,q[1])),c=PQC[i%PQC.length];return`<div class="pqr${f>=1?' done':''}" style="--c:${c}">
     <svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" class="pqrb"/><circle r="9" class="pqrf" pathLength="1" style="stroke-dasharray:${f.toFixed(3)} 1"/>${f>=1?'<path d="M-4 0l3 3 5-6" class="pqrk"/>':''}</svg>
@@ -64,7 +64,7 @@ renderProg=function(){const P0=$('#prog');if(!P0)return;let si,xi,A;try{si=strea
   <h3 class="sttl">الأوسمة <small>${pAr(ok)} من ${pAr(A.length)}</small></h3>
   <div class="pmds">${M.map(medalStar).join('')}</div>
   <h3 class="sttl">جدار أيامك <small>آخر 12 أسبوع</small></h3>${progWall()}
-  <div class="pwhy" id="whyBox">${G.why?`<blockquote>${esc(G.why)}</blockquote><button type="button" class="pill sm" id="whyEd">عدّل</button>`:`<div><b>لماذا بدأت؟</b><small>اكتب سببك بجملة، وستراه كل يوم في الرئيسية.</small></div><button type="button" class="pill sm pri" id="whyEd">اكتب سببك</button>`}</div>`;
+  <div class="pwhy" id="whyBox">${G.why?`<blockquote>${esc(G.why)}</blockquote><button type="button" class="pill sm" id="whyEd">عدّل</button>`:`<div><b>لماذا بدأت؟</b><small>اكتب سببك بجملة، وستراه كل يوم في الرئيسية.</small></div><button type="button" class="pill sm pri" id="whyEd">اكتب سببك</button>`}</div>`+'</div>';
   try{progFlame()}catch(_){}};
 
 /* الشمسة تميل مع الإصبع */

@@ -6,7 +6,7 @@ const ZSH_PAL={
   gym:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},food:{c:['#a3343a','#ff7a5c','#ffb36b'],m:1},
   life:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},notes:{c:['#3157c9','#7fb0ff','#c3a6ff'],m:1},
   stats:{c:['#2c5fd6','#9f8cff','#ff6f91'],m:0},fatla:{c:['#b03a78','#ff7fb0','#ffb38a'],m:1},
-  mushaf:{c:['#3f6b47','#8fb08a','#d3e0c9'],m:0},hisn:{c:['#3f6b47','#8fb08a','#d3e0c9'],m:0},
+  mushaf:{c:['#8a6a45','#c9a97e','#efe3cf'],m:0},hisn:{c:['#8a6a45','#c9a97e','#efe3cf'],m:0},
   more:{c:['#2f6f8f','#8fd0e6','#c9b8ff'],m:1}
 };
 /* خلفية الصفحة: ماء ملوّن يجري (تشويه مجال بالضجيج)، يتموّج تحت إصبعك ويجري مع التمرير، وحبيبات خفيفة */
@@ -37,12 +37,12 @@ void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.
 const ZHT={
   today:{s:5,a:0,c:6,k:['#E6F7FF','#8FD3FF','#3B6BE0','#1E2A5A']},
   gym:{s:0,a:45,c:6,k:['#F8C9AE','#F07A4A','#FD370A','#3A0E05']},
-  food:{s:8,a:0,c:9,k:['#D8D2AE','#A59A55','#5E5A26','#1E1D0B']},
+  food:{s:8,a:0,c:9,k:['#F8C9AE','#F07A4A','#C2410C','#3A0E05']},
   life:{s:2,a:15,c:7,k:['#C9CBF2','#7B7FE0','#3A3DB8','#12133D']},
   notes:{s:3,a:0,c:8,k:['#E2DFD8','#9A9A9A','#3D3D3D','#111111']},
   stats:{s:6,a:0,c:8,k:['#FFD38A','#F59E3B','#C2410C','#3B1305']},
   fatla:{s:4,a:30,c:8,k:['#F5C6CC','#E07C8B','#A33A52','#3A0F1C']},
-  mushaf:{s:1,a:0,c:7,k:['#D3E0C9','#8FB08A','#3F6B47','#15261A']},hisn:{s:1,a:0,c:7,k:['#D3E0C9','#8FB08A','#3F6B47','#15261A']},
+  mushaf:{s:1,a:0,c:7,k:['#EFE3CF','#C9A97E','#8A6A45','#3B2A1A']},hisn:{s:1,a:0,c:7,k:['#EFE3CF','#C9A97E','#8A6A45','#3B2A1A']},
   more:{s:7,a:45,c:7,k:['#DCC8EE','#A985D6','#6A43A8','#24123F']}};
 const ZSH_FS3=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -62,7 +62,7 @@ float field(vec2 uv){float asp=R.x/R.y;vec2 p=vec2(uv.x*asp,uv.y);float t=T*.022
   vec2 q=vec2(fbm(p*.9+vec2(t,-t*.6)),fbm(p*.9+vec2(5.2-t*.7,1.3+t*.8)));
   float f=fbm(p*1.05+1.6*q+vec2(t*.3,0.));
   float v=smoothstep(.32,.74,f);
-  float e=.25+.75*max(smoothstep(.45,1.,uv.y),smoothstep(.55,0.,uv.y)*.9);
+  vec2 cu=(uv-.5)*2.;float e=.18+.82*smoothstep(.5,1.25,length(cu*vec2(min(1.,asp),min(1.,1./asp)*1.1)));
   v*=e;v+=exp(-dot(pq,pq)*10.)*P.z*.28;return clamp(v,0.,1.);}
 float shp(float s,vec2 l,float t,vec2 id){float r=sqrt(t);
   if(s<.5)return length(l)-r*.6;
