@@ -166,3 +166,15 @@ html body #v-fatla .fmain>#fatlaL{display:block!important;columns:auto!important
   html body #sbar .sbfoot .sbi{width:40px!important;padding:0!important;justify-content:center!important}
   html.sb-mini body #sbar .sbi{padding:0!important;justify-content:center!important}
 }
+
+/* ٩) سلّم المقاسات: أزرار وحقول بثلاث ارتفاعات بس (36 صغير / 44 عادي / 48 كبير)، زوايا 12 للحقول والأزرار الكبيرة،
+   والفراغ بين البطاقات 16 (24 على الكمبيوتر) */
+html body main.wrap .view:not(#_z) :is(input.in,input[type=text],input[type=number],input[type=search],input[type=time],input[type=date],select):not(.bldl .in){min-height:44px!important;height:44px!important;border-radius:12px!important;box-sizing:border-box!important}
+html body main.wrap .view:not(#_z) .mshf .mhero>.mstep>label>input{height:48px!important;min-height:48px!important}
+html body main.wrap .view button.pill:not(.sm):not(.big){min-height:44px!important;box-sizing:border-box!important}
+html body main.wrap .view button.pill.sm{min-height:36px!important;height:36px!important;box-sizing:border-box}
+html body main.wrap .view :is(button,a).pill.big{min-height:48px!important;height:48px!important;border-radius:12px!important;box-sizing:border-box}
+html body main .view>:is(.glass.card,.glass.hero):not(:last-child),html body main .view .grid2>div>.glass.card:not(:last-child){margin-bottom:16px!important}
+html body main .view>:is(.glass.card,.glass.hero)+:is(.glass.card,.glass.hero),html body main .view .grid2>div>.glass.card+.glass.card{margin-top:0!important}
+@media (min-width:1024px){
+  html body main .view>:is(.glass.card,.glass.hero):not(:last-child),html body main .view .grid2>div>.glass.card:not(:last-child){margin-bottom:24px!important}}
