@@ -1,0 +1,83 @@
+/* ===== قارئ المصحف ===== */
+@font-face{font-family:zwq;src:url(vendor/amiri-quran.woff2) format('woff2');font-display:swap}
+#qr{position:fixed;inset:0;z-index:960;display:flex;flex-direction:column;background:var(--bg1);color:var(--ink);
+  --gold:color-mix(in srgb,#c9a14f 80%,var(--ink));--paper:color-mix(in srgb,#f3e6c4 5%,var(--bg1));
+  opacity:0;visibility:hidden;transform:translateY(14px) scale(.985);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.25,1),visibility 0s .38s}
+#qr.on{opacity:1;visibility:visible;transform:none;transition:opacity .28s ease,transform .38s cubic-bezier(.2,.9,.25,1)}
+html.qr-on body{overflow:hidden}
+html.qr-on .tabbar,html.qr-on #islandBg,html.qr-on #bfade{visibility:hidden}
+.qrh{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 7%,transparent);
+  background:color-mix(in srgb,var(--bg1) 82%,transparent);backdrop-filter:blur(14px)}
+.qrt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.qrt b{font-size:16px;font-weight:700}
+.qrt small{font-size:12px;color:var(--mut)}
+.qib{all:unset;cursor:pointer;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mut);transition:background .2s,color .2s,transform .15s}
+.qib:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.qib:active{transform:scale(.92)}
+.qib:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.qib .ic{width:21px;height:21px}
+[data-qrx] .ic{transform:rotate(45deg)}
+.qmk.on{color:var(--gold)}
+.qmk.on .ic{fill:currentColor}
+.qrpg{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 20px;outline:none;touch-action:pan-y}
+.qpaper{max-width:720px;margin:0 auto;background:var(--paper);border-radius:18px;position:relative;padding:18px 16px 12px;
+  box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 5%,transparent),0 14px 40px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.2,.9,.25,1)}
+.qpaper::before{content:"";position:absolute;inset:6px;border:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:13px;pointer-events:none;
+  box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
+.qrpg.inn .qpaper{animation:qin-n .34s cubic-bezier(.2,.9,.25,1)}
+.qrpg.inp .qpaper{animation:qin-p .34s cubic-bezier(.2,.9,.25,1)}
+@keyframes qin-n{from{opacity:.2;transform:translateX(-26px)}}
+@keyframes qin-p{from{opacity:.2;transform:translateX(26px)}}
+.qin{font-family:zwq,'Amiri',serif;font-size:var(--qfs,25px);line-height:2.15;text-align:justify;text-align-last:center;padding:6px 6px 0;word-spacing:1px}
+.qopen .qin{text-align:center}
+.qtx{margin:0 0 .3em}
+.qsh{position:relative;margin:.3em 0 .1em;padding:.32em 1em;text-align:center;border-radius:12px;font-family:inherit;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 14%,transparent) 25%,color-mix(in srgb,var(--gold) 14%,transparent) 75%,transparent);
+  border-block:1px solid color-mix(in srgb,var(--gold) 45%,transparent);line-height:1.6}
+.qsh span{display:block;font-size:1.02em;color:var(--ink)}
+.qsh small{display:block;font-family:var(--ff,inherit);font-size:11px;color:var(--mut);line-height:1.4;margin-top:-2px}
+.qbs{text-align:center;margin:.15em 0 .05em;font-size:.95em;color:color-mix(in srgb,var(--ink) 88%,var(--gold))}
+.qa{border-radius:8px;transition:background .2s,box-shadow .2s;cursor:pointer;-webkit-tap-highlight-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.qa:hover{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.qa.sel{background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.qa.mk{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--gold) 70%,transparent)}
+.qn{font-style:normal;color:var(--gold);font-size:.95em;padding:0 .12em}
+.qfoot{text-align:center;padding:6px 0 4px;font-size:13px;color:var(--mut)}
+.qfoot span{display:inline-block;min-width:44px;padding:2px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.qsrc{max-width:720px;margin:10px auto 0;text-align:center;font-size:11px;color:var(--mut)}
+.qsrc a{color:inherit}
+.qrf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px calc(env(safe-area-inset-bottom) + 10px);
+  border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);background:color-mix(in srgb,var(--bg1) 82%,transparent);backdrop-filter:blur(14px)}
+.qrno{font-weight:700;font-size:15px;color:var(--mut);min-width:60px;text-align:center}
+.qnav{all:unset;cursor:pointer;width:56px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);transition:transform .15s,background .2s}
+.qnav:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.qnav:active{transform:scale(.93)}
+.qnav:disabled{opacity:.3;cursor:default}
+.qnav .ic{width:22px;height:22px}
+.qnav.nx .ic{transform:scaleX(-1)}
+.qload{display:flex;flex-direction:column;align-items:center;gap:10px;padding:80px 20px;text-align:center;color:var(--mut)}
+.qload span{width:28px;height:28px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--gold) 30%,transparent);border-top-color:var(--gold);animation:qspin .8s linear infinite}
+@keyframes qspin{to{transform:rotate(1turn)}}
+.qrmk{position:absolute;inset-inline:12px;margin:0 auto;max-width:420px;display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;z-index:3;
+  background:color-mix(in srgb,var(--bg1) 70%,var(--ink) 10%);backdrop-filter:blur(16px);box-shadow:0 12px 30px rgba(0,0,0,.3);animation:qpop .22s cubic-bezier(.2,.9,.25,1.2)}
+.qrmk b{flex:1;font-size:12px;color:var(--mut);padding-inline-start:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrmk button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border-radius:11px;font-size:13px;font-weight:600;color:var(--ink)}
+.qrmk button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.qrmk .ic{width:16px;height:16px}
+@keyframes qpop{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.qrl{position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.35);display:flex;justify-content:flex-end;animation:qfade .2s}
+.qrl-in{width:min(420px,100%);height:100%;background:var(--bg1);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 12px 12px;box-shadow:-10px 0 40px rgba(0,0,0,.25);animation:qside .3s cubic-bezier(.2,.9,.25,1)}
+.qrlt{margin-bottom:10px}
+.qrl-b{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.qempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:50px 20px;text-align:center;color:var(--mut)}
+.qempty .ic{width:30px;height:30px;color:var(--gold)}
+@keyframes qfade{from{opacity:0}}
+@keyframes qside{from{transform:translateX(30px);opacity:.4}}
+@media (min-width:1024px){
+  .qpaper{padding:28px 34px 16px}
+  .qrpg{padding:22px 20px 28px}
+}
+@media (prefers-reduced-motion:reduce){#qr,.qpaper,.qrmk,.qrl-in{animation:none!important;transition:none!important}}
+.qrlh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.qrlh b{font-size:16px}
+.qrlh .qib .ic{transform:rotate(45deg)}

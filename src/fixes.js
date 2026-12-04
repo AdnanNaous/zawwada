@@ -28,7 +28,7 @@ addEventListener('popstate',e=>{if(BACK_PENDING){BACK_PENDING=false;if(QUEUED){c
 /* السحب للأسفل من الشريط الرمادي أو من أعلى المحتوى */
 if(SHG){let y0=0,dy=0,drag=false,armed=false,raf=0,samples=[],h=1;
   const RM2=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const paint=()=>{raf=0;const d=dy>0?dy:-Math.pow(-dy,.7);SHG.style.transform=`translate3d(0,${d}px,0)`;SHEET.style.setProperty('--shk',String(Math.max(0,1-Math.max(0,dy)/h)))};
+  const paint=()=>{raf=0;const d=dy>0?dy:-Math.pow(-dy,.7),pr=Math.max(0,Math.min(1,dy/h));SHG.style.transform=`translate3d(0,${d}px,0) scale(${(1-pr*.06).toFixed(4)})`;SHG.style.transformOrigin='50% 0';SHG.style.borderRadius=Math.round(26+pr*14)+'px '+Math.round(26+pr*14)+'px 0 0';SHEET.style.setProperty('--shk',String(Math.max(0,1-Math.max(0,dy)/h)))};
   const begin=y=>{y0=y;dy=0;samples=[{y,t:performance.now()}];armed=true;drag=false};
   const startDrag=()=>{drag=true;h=SHG.offsetHeight||600;SHG.style.animation='none';SHG.style.transition='none';SHEET.classList.add('dragging');try{navigator.vibrate&&navigator.vibrate(4)}catch(_){}};
   const move=(y,ev,force)=>{if(!armed)return;dy=y-y0;const now=performance.now();samples.push({y,t:now});while(samples.length>2&&now-samples[0].t>90)samples.shift();
@@ -38,7 +38,7 @@ if(SHG){let y0=0,dy=0,drag=false,armed=false,raf=0,samples=[],h=1;
     const a=samples[0],z=samples[samples.length-1],v=(z.y-a.y)/Math.max(1,z.t-a.t);
     if(dy>h*.28||(v>.45&&dy>24)){dismissSheet(Math.max(v,.8))}
     else{SHG.style.transition=RM2()?'none':'transform .42s cubic-bezier(.2,.9,.25,1.12)';SHG.style.transform='translate3d(0,0,0)';SHEET.style.transition='background-color .3s';SHEET.style.setProperty('--shk','1');
-      setTimeout(()=>{if(!drag){SHG.style.transition='';SHG.style.transform='';SHEET.style.transition=''}},440)}};
+      setTimeout(()=>{if(!drag){SHG.style.transition='';SHG.style.transform='';SHG.style.borderRadius='';SHEET.style.transition=''}},440)}};
   SHG.addEventListener('touchstart',e=>{if(e.touches.length>1){armed=false;return}const onH=!!e.target.closest('.grab,.shd');if(e.target.closest('input,textarea,select,[contenteditable],.lclist,.hscroll'))return;begin(e.touches[0].clientY);SHG._force=onH},{passive:true});
   SHG.addEventListener('touchmove',e=>move(e.touches[0].clientY,e,SHG._force),{passive:false});
   SHG.addEventListener('touchend',end);SHG.addEventListener('touchcancel',end);

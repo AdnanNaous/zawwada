@@ -1,7 +1,7 @@
 {
   "name": "zawwada",
   "productName": "Zawwada",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "زوّادة: صلاتك، أذكارك، تمرينك، أكلك، ودراستك بمكان واحد",
   "author": "Zawwada",
   "license": "MIT",
@@ -21,6 +21,8 @@
     "files": [
       "main.js",
       "preload.js",
+      "mini.html",
+      "mini.js",
       "icon.png",
       "web/**/*"
     ],
@@ -65,9 +67,20 @@
       ],
       "icon": "icon.png",
       "category": "Utility",
-      "artifactName": "Zawwada-linux.${ext}"
+      "artifactName": "Zawwada-linux.${ext}",
+      "mimeTypes": [
+        "x-scheme-handler/zawwada"
+      ]
     },
-    "publish": null
+    "publish": null,
+    "protocols": [
+      {
+        "name": "Zawwada",
+        "schemes": [
+          "zawwada"
+        ]
+      }
+    ]
   },
   "repository": {
     "type": "git",

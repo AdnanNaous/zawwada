@@ -26,7 +26,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
   loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),zf=Math.max(1,(hero.getBoundingClientRect().width||W)/W),dpr=Math.min(3,(devicePixelRatio||1)*zf);
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-    const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=cs.getPropertyValue('--brand').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
+    const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=getComputedStyle(document.body).getPropertyValue('--sec').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),mine=myCountry();
     /* حلقات دولتك القريبة من مدينتك، ونحدّد إطار الرسم عليها (شكل الدولة كامل وواضح) */
     const own=G0.r.filter(g=>G0.c[g.fi]&&G0.c[g.fi][0]===mine&&g.bb[0]-12<lng&&g.bb[2]+12>lng&&g.bb[1]-12<lat&&g.bb[3]+12>lat);

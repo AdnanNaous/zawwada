@@ -83,4 +83,4 @@ html body #v-more .dupnav,html body .menu .mgb>button.dupnav,html body #v-more .
 @media (max-width:359.98px){html body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on){padding:0 8px!important}}
 /* القائمة الجانبية الحية ما تنقص بالشاشات القصيرة */
 @media (min-width:1280px){html.rail-on #wrail{max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:none}html.rail-on #wrail::-webkit-scrollbar{display:none}}
-@media (max-width:419.98px){#v-today .glass.hero .nxt b{text-shadow:0 0 14px var(--bg1,#2a2927),0 0 6px var(--bg1,#2a2927),0 0 2px var(--bg1,#2a2927)}}
+@media (max-width:419.98px){#v-today .glass.hero .nxt b{text-shadow:none!important;filter:drop-shadow(0 0 7px var(--bg1,#2a2927)) drop-shadow(0 0 2px var(--bg1,#2a2927))}}
