@@ -106,3 +106,13 @@
   #sbar.zt4 .zsb-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40px;overflow-x:auto;scrollbar-width:none}
   #sbar.zt4 .zsb-day,#sbar.zt4 .sbday{display:none}
 }
+/* ===== الشعلة الجديدة: مكانها، واسم المرحلة وتقدّمها ===== */
+html body #prog .pfhc{width:170px!important;height:210px!important;opacity:1!important}
+html body #prog .pfh-v{width:auto!important;height:auto!important}
+#prog .pfh-st{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:6px}
+#prog .pfh-st b{color:var(--key);font-weight:700}
+#prog .pfh-sb{display:block;width:140px;height:3px;margin:8px auto 0;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+#prog .pfh-sb>i{display:block;height:100%;border-radius:inherit;background:var(--key);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:1024px){html body #prog .pfhc{width:220px!important;height:270px!important}}
+html body #prog .pfh-n .pfh-st b{font-size:inherit!important;line-height:inherit;font-weight:700;letter-spacing:0;animation:none!important;display:inline}
+#prog .pfh-n .pfh-st{line-height:1.5;text-align:center}
