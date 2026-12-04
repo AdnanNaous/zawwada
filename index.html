@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F8xo7fQ0KOGaRLha/XMsbfNYEL1eMpjGozT2P6snnr0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vyYIkxS2DZjymp8qV5IqAXVBox3jAoMqilpnjJjddSA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5632,6 +5632,42 @@ html body .view .glass.card.menu5{background:transparent!important;border:0!impo
 @media (min-width:1024px){.mshf .mhero>.inko-m{width:150px;height:150px}}
 /* الهالة بس للنص اللي فوق الخلفية مباشرة؛ البطاقات إلها سطحها الخاص */
 html body main :is(.glass,.card,.mhero,.sptools,.kcard,.hubt,.pill,.rhero,.khero,.dcard,.sday){text-shadow:none}
+
+/* ٧) فتلة: بطل + منشورات مطبوعة */
+#v-fatla .fhero2{margin:4px 0 14px}
+#v-fatla .fh2-n{display:flex;flex-direction:column;align-items:flex-start}
+#v-fatla .fh2-n small{font-size:13px;font-weight:700;color:var(--sec)}
+#v-fatla .fh2-n b{font-size:64px;line-height:1;font-weight:800;color:var(--t1);letter-spacing:-.02em;margin-top:2px}
+#v-fatla .fh2-n b.tick{animation:inkIn .45s cubic-bezier(.2,.8,.2,1)}
+#v-fatla .fh2-n span{font-size:13px;color:var(--t2);margin-top:4px}
+#v-fatla .fspec{margin:14px 0 4px;border-top:1px solid color-mix(in srgb,var(--t1) 80%,transparent)}
+#v-fatla .fspec .psr{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 12px;width:100%;padding:12px 2px;border-bottom:1px solid var(--line);cursor:default}
+#v-fatla .fspec button.psr{cursor:pointer}
+#v-fatla .fspec .psr>span{font-size:12.5px;color:var(--t2);font-weight:500}
+#v-fatla .fspec .psr>b{font-size:14.5px;font-weight:800;color:var(--t1);text-align:end}
+#v-fatla .fspec .psr>small{grid-column:1/-1;font-size:11.5px;color:var(--t3);font-weight:500}
+/* المنشورات: بلا صناديق، خط علوي بحبر التصنيف، نص كبير */
+html body #v-fatla .fpost{background:transparent!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--t1) 75%,transparent)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:14px 2px 10px!important;margin:0 0 18px!important;animation:inkIn .5s cubic-bezier(.2,.8,.2,1) both}
+html body #v-fatla .fpost>header{color:var(--sec);font-weight:800;font-size:12.5px}
+html body #v-fatla .fpost>header small{color:var(--t3);font-weight:500}
+html body #v-fatla .fpost .fb{font-size:17px;line-height:1.95;font-weight:500;color:var(--t1)}
+html body #v-fatla .fpost .fb.qr{font-size:21px;line-height:2.1}
+html body #v-fatla .fpost cite{font-size:11.5px;color:var(--t3)}
+html body #v-fatla .fpost.kf{border-top-color:var(--sec)!important;border-top-width:2px!important}
+html body #v-fatla :is(.fneed,.fq){background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-inline:0!important}
+html body #v-fatla .fneed{border-top:1px solid color-mix(in srgb,var(--t1) 80%,transparent)!important;border-radius:0!important;padding-top:12px!important}
+/* كمبيوتر: لوحة جانبية ثابتة + عمود قراءة */
+@media (min-width:1024px){
+  html body #v-fatla .fatla{display:grid!important;grid-template-columns:minmax(300px,360px) minmax(0,680px);gap:0 48px;align-items:start;justify-content:center}
+  html body #v-fatla .fatla>.fhd{grid-column:1/-1}
+  html body #v-fatla .fside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:none}
+  html body #v-fatla .fside::-webkit-scrollbar{display:none}
+  html body #v-fatla .fmain{min-width:0}
+  html body #v-fatla .fh2-n b{font-size:84px}
+  html body #v-fatla .fpost .fb{font-size:19px}
+  html body #v-fatla .fpost .fb.qr{font-size:24px}}
+html body #v-fatla .fhd .fcnt{display:none!important}
+html body #v-fatla .fmain>#fatlaL{display:block!important;columns:auto!important;grid-template-columns:none!important}
 </style>
 </head>
 <body>
@@ -6302,7 +6338,7 @@ html body main :is(.glass,.card,.mhero,.sptools,.kcard,.hubt,.pill,.rhero,.khero
 
 <script>
 {
-const ZW_BUILD='73e394de5d';
+const ZW_BUILD='b5dc611d5b';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -12108,6 +12144,40 @@ function inkMushaf(){const h=document.querySelector('.mshf .mhero');if(!h||h.que
 {const g0=go;go=function(...a){const r=g0.apply(this,a);setTimeout(()=>{try{inkHome();inkMushaf()}catch(_){}},60);return r}}
 {const r0=renderMushaf;renderMushaf=function(...a){const r=r0.apply(this,a);try{inkMushaf()}catch(_){}return r}}
 setTimeout(()=>{try{inkHome();inkMushaf()}catch(_){}},900);
+
+/* ===== فتلة بنظام «حبر وورق» =====
+   بطل: رقم منشورات اليوم كبير + سطور مواصفات (وين وصلت بالقرآن، محفوظاتك، وقتك اليوم، والتصنيف الحالي).
+   المنشورات مطبوعة مثل مجلة: خط علوي بحبر التصنيف، نص كبير مقروء، بلا صناديق.
+   كمبيوتر: عمودين — لوحة جانبية ثابتة (البطل + التصنيفات + «إذا احتجت») وعمود قراءة مريح. */
+function fatlaDay(){const d=ls.get('yawmi:fday',{});return d.k===todayKey()?{n:d.n||0,q:d.q||0}:{n:0,q:0}}
+function fatlaHero(){const v=$('#v-fatla'),fa=v&&v.querySelector('.fatla');if(!fa)return;let h=fa.querySelector('.fhero2');
+  if(!h){h=document.createElement('section');h.className='fhero2';fa.prepend(h)}
+  const d=fatlaDay(),sv=fSaved().size,m=FEED.t0?Math.max(0,Math.round((Date.now()-FEED.t0)/6e4)):0,cat=(FCATS.find(c=>c[0]===FEED.cat)||FCATS[0])[1];
+  let qw='';try{qw=qWhere().replace('تتابع من ','')}catch(_){}
+  h.innerHTML=`<div class="fh2-n"><small>اليوم</small><b>${d.n}</b><span>${d.n===1?'منشور':'منشور'} اليوم${d.q?` · ${d.q} آية`:''}</span></div>
+   <div class="pspec fspec">
+    <div class="psr"><span>القرآن بالترتيب</span><b>${esc(qw||'من البداية')}</b></div>
+    <div class="psr"><span>تصفّحك الآن</span><b>${esc(cat)}</b><small>${m?`صار لك ${m} دقيقة، الاستراحة كل 40 منشور`:'معلومات موثّقة، ومصدر كل منشور تحته'}</small></div>
+    <button type="button" class="psr" data-fcat="saved"><span>محفوظاتك</span><b>${sv}</b><small>اضغط القلب على أي منشور ليرجعلك هون</small></button>
+   </div>`;
+}
+/* ترتيب الكمبيوتر: لوحة جانبية + عمود قراءة (نفس العناصر، بس بنحطها بمكانها) */
+function fatlaLayout(){const fa=document.querySelector('#v-fatla .fatla');if(!fa)return;let side=fa.querySelector(':scope>.fside'),main=fa.querySelector(':scope>.fmain');
+  if(!side){side=document.createElement('aside');side.className='fside';main=document.createElement('div');main.className='fmain';fa.append(side,main)}
+  side.append(...['.fhero2','.fneed','.fcats','#fatlaQ'].map(q=>fa.querySelector(q)).filter(Boolean));
+  main.append(...['#fatlaL','#fatlaS'].map(q=>fa.querySelector(q)).filter(Boolean));
+  const hd=fa.querySelector(':scope>.fhd');if(hd)fa.prepend(hd)}
+{const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fatlaHero();fatlaLayout()}catch(_){}return r}}
+/* الرقم يتحدّث مع كل دفعة منشورات */
+{const fm=feedMore;feedMore=function(...a){const r=fm.apply(this,a);try{const b=document.querySelector('#v-fatla .fh2-n>b');if(b){const d=fatlaDay();if(b.textContent!==String(d.n)){b.textContent=d.n;b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}}}catch(_){}return r}}
+/* «إذا احتجت» ينرسم من جديد: نرجعه للوحة الجانبية */
+{const nb=fNeedBox;fNeedBox=function(...a){const r=nb.apply(this,a);try{fatlaLayout()}catch(_){}return r}}
+/* لوحة المفاتيح بالكمبيوتر: J/K تنقّل بين المنشورات، S تحفظ */
+document.addEventListener('keydown',e=>{if(!document.querySelector('#v-fatla.on')||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;
+  const k=e.key.toLowerCase();if(!['j','k','s'].includes(k))return;const P=[...document.querySelectorAll('#fatlaL>.fpost')];if(!P.length)return;
+  const y=innerHeight*.28;let i=P.findIndex(p=>p.getBoundingClientRect().bottom>y);if(i<0)i=P.length-1;
+  if(k==='s'){const b=P[i].querySelector('[data-fsave]');if(b)b.click();e.preventDefault();return}
+  const n=P[Math.max(0,Math.min(P.length-1,i+(k==='j'?1:-1)))];n.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#fatlaL>.fpost.kf').forEach(x=>x.classList.remove('kf'));n.classList.add('kf');e.preventDefault()});
 
 }
 </script>
