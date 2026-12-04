@@ -1,0 +1,128 @@
+/* ===== الإنجازات: «الشمسة» ===== */
+@property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
+#prog{display:block}
+.pros{position:relative;margin:4px 0 6px}
+.pros-v{position:relative;width:min(340px,92vw);aspect-ratio:1;margin:0 auto;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.2,.9,.25,1)}
+.pros-v.tilt{transition:transform .12s ease-out}
+.pros-v>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* ضوء يدور على حلقة المستوى */
+.pros-sw{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--pa),transparent 0deg 290deg,color-mix(in srgb,var(--sec) 55%,transparent) 340deg,#fff 357deg,transparent 360deg);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 87.5%,#000 89.5%,#000 93%,transparent 95%);mask:radial-gradient(circle closest-side,transparent 87.5%,#000 89.5%,#000 93%,transparent 95%);
+  filter:blur(1.5px);opacity:.75;animation:pSweep 7s linear infinite}
+@keyframes pSweep{to{--pa:360deg}}
+.pt{stroke:color-mix(in srgb,var(--t1) 16%,transparent);stroke-width:1}
+.pt.pt2{stroke:color-mix(in srgb,var(--sec) 45%,transparent);stroke-width:1.4}
+.pxb{fill:none;stroke:color-mix(in srgb,var(--t1) 8%,transparent);stroke-width:5}
+.pxg0{stop-color:var(--sec2)}.pxg1{stop-color:var(--sec)}
+.px{fill:none;stroke:url(#pxg);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--sec) 60%,transparent))}
+.pxk{fill:#fff;filter:drop-shadow(0 0 6px var(--sec)) drop-shadow(0 0 2px var(--sec))}
+.pd{fill:none;stroke:color-mix(in srgb,var(--t1) 9%,transparent);stroke-width:13}
+.pd.part{stroke:var(--sec);opacity:var(--o)}
+.pd.lit{stroke:var(--t1c);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--t1c) 70%,transparent))}
+.pd.tdy{stroke-width:17}
+.pd.tdy:not(.lit){stroke:color-mix(in srgb,var(--t1) 30%,transparent);opacity:1;animation:pTdy 2.4s ease-in-out infinite}
+@keyframes pTdy{50%{stroke:color-mix(in srgb,var(--sec) 70%,transparent)}}
+.pqb{fill:none;stroke:color-mix(in srgb,var(--t1) 8%,transparent);stroke-width:9;stroke-linecap:round}
+.pq{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:1;filter:drop-shadow(0 0 4px rgba(0,0,0,.25))}
+.pst{fill:color-mix(in srgb,var(--bg1) 70%,#000);stroke:color-mix(in srgb,var(--t1c) 55%,transparent);stroke-width:1.2;fill-opacity:.55}
+.pst.p2{fill:none;stroke:color-mix(in srgb,var(--t1c) 35%,transparent)}
+.pst.p3{fill:none;stroke:color-mix(in srgb,var(--t1) 14%,transparent);stroke-dasharray:2 3}
+html:not(.dark) .pst{fill:#fff;fill-opacity:.7}
+.pcglow{animation:pGlow 4s ease-in-out infinite;transform-origin:center}
+@keyframes pGlow{50%{opacity:.6;transform:scale(1.06)}}
+.pros-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding-top:4px}
+.pros-c .flame{margin-bottom:-6px}
+.pros-c b{font-family:zwr,'Aref Ruqaa',serif;font-weight:700;font-size:clamp(50px,15vw,66px);line-height:1.05;
+  background:linear-gradient(180deg,#fff 15%,var(--t1c) 60%,var(--t2c));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--t2c) 45%,transparent))}
+html:not(.dark) .pros-c b{background:linear-gradient(180deg,var(--t1c),var(--t2c));-webkit-background-clip:text;background-clip:text}
+.pros-c small{font-size:12px;color:var(--t2,var(--mut));margin-top:-2px}
+.pros-c em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--t1c);margin-top:2px}
+html:not(.dark) .pros-c em{color:var(--t2c)}
+/* دخول: الحلقات ترسم حالها */
+.pros.in .px{animation:pDraw 1.4s cubic-bezier(.2,.9,.25,1) both}
+.pros.in .pq{animation:pDraw 1s cubic-bezier(.2,.9,.25,1) both}
+.pros.in .pd{animation:pFade .6s ease both}
+.pros.in .pd.tdy:not(.lit){animation:pFade .6s ease both,pTdy 2.4s ease-in-out .8s infinite}
+@keyframes pDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pFade{from{opacity:0}}
+/* المفتاح تحت الشمسة */
+.plg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.plgi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:8px;align-items:flex-start;padding:10px 10px 10px 6px;border-radius:16px;min-width:0;transition:background .2s}
+.plgi:hover{background:color-mix(in srgb,var(--t1) 5%,transparent)}
+.plgi>i{flex:none;width:10px;height:10px;margin-top:4px;background:var(--c);-webkit-mask:var(--dm-star) center/contain no-repeat;mask:var(--dm-star) center/contain no-repeat;filter:drop-shadow(0 0 4px var(--c))}
+.plgi>span{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.plgi small{font-size:11px;color:var(--t3,var(--mut))}
+.plgi b{font-size:14px;font-weight:800;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plgi em{font-style:normal;font-size:11px;color:var(--t2,var(--mut))}
+.pnote2{text-align:center;font-size:13px;line-height:1.7;color:var(--t2,var(--mut));margin:8px 12px 14px}
+/* درب الرتب */
+.prk{margin:0 0 18px;padding:14px 16px;border-radius:20px;background:color-mix(in srgb,var(--t1) 4%,transparent);border:1px solid var(--hair)}
+.prk-t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.prk-t span{font-size:12px;color:var(--t3,var(--mut))}
+.prk-t b{font-size:17px;font-weight:800;color:var(--sec)}
+.prk-t small{font-size:11.5px;color:var(--t2,var(--mut));margin-inline-start:auto}
+.prk-r{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:12px;height:18px}
+.prk-r::before,.prk-r::after{content:'';position:absolute;right:6px;left:6px;top:50%;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--t1) 10%,transparent);border-radius:2px}
+.prk-r::after{left:auto;width:calc(var(--f) - 12px * var(--f) / 100%);width:calc(var(--f) * .96);background:linear-gradient(to left,var(--sec2),var(--sec));box-shadow:0 0 8px var(--sec)}
+.prk-r i{position:relative;z-index:1;width:12px;height:12px;background:color-mix(in srgb,var(--t1) 22%,var(--bg1));-webkit-mask:var(--dm-star) center/contain no-repeat;mask:var(--dm-star) center/contain no-repeat}
+.prk-r i.pass{background:var(--sec)}
+.prk-r i.on{width:18px;height:18px;background:#fff;filter:drop-shadow(0 0 6px var(--sec)) drop-shadow(0 0 2px var(--sec))}
+html:not(.dark) .prk-r i.on{background:var(--sec)}
+/* المهام بنفس ألوان الحلقة الداخلية */
+.pqlist{display:flex;flex-direction:column;gap:2px;margin-bottom:18px}
+.pqr{display:flex;align-items:center;gap:12px;padding:10px 4px}
+.pqr>svg{width:30px;height:30px;flex:none;transform:rotate(-90deg)}
+.pqrb{fill:none;stroke:color-mix(in srgb,var(--t1) 10%,transparent);stroke-width:2.5}
+.pqrf{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--c))}
+.pqrk{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
+.pqt{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pqt b{font-size:14.5px;font-weight:700}
+.pqbar{height:3px;border-radius:3px;background:color-mix(in srgb,var(--t1) 8%,transparent);overflow:hidden}
+.pqbar i{display:block;height:100%;border-radius:3px;background:var(--c);box-shadow:0 0 6px var(--c)}
+.pqv{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+.pqv small{font-size:12px;color:var(--t2,var(--mut));direction:ltr;unicode-bidi:isolate}
+.pqv em{font-style:normal;font-size:11px;font-weight:700;color:var(--c)}
+.pqr.done .pqt b{color:var(--c)}
+/* الأوسمة: نجوم ثمانية مطعّمة */
+.pmds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-bottom:20px}
+.pmd{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0}
+.pmd svg{width:58px;height:58px;overflow:visible;transition:transform .35s cubic-bezier(.2,.9,.25,1.3)}
+.pmd:active svg{transform:scale(.9)}
+.pmd b{font-size:11.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmd small{font-size:10.5px;color:var(--t3,var(--mut));direction:rtl}
+.pms{fill:none;stroke:color-mix(in srgb,var(--t1) 22%,transparent);stroke-width:1.2}
+.pmi{fill:none;stroke:color-mix(in srgb,var(--t1) 14%,transparent);stroke-width:1}
+.pmr{fill:none;stroke:color-mix(in srgb,var(--t1) 7%,transparent);stroke-width:2}
+.pmp{fill:none;stroke:var(--h);stroke-width:2;stroke-linecap:round;transform:rotate(-90deg);opacity:.85}
+.pmd:not(.ok) b{color:var(--t2,var(--mut));font-weight:600}
+.pmd.ok .pms{stroke:rgba(255,255,255,.55);stroke-width:1;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--h) 55%,transparent))}
+.pmd.ok .pmi{fill:rgba(255,255,255,.22);stroke:rgba(255,255,255,.85)}
+.pmd.ok svg{animation:pMed 5s ease-in-out infinite;animation-delay:calc(var(--i) * .35s)}
+@keyframes pMed{0%,86%,100%{filter:none}92%{filter:brightness(1.35) drop-shadow(0 0 8px var(--h))}}
+/* جدار الأيام: ١٢ أسبوع، كل يوم نجمة */
+.pwall{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;padding:4px 2px;margin-bottom:8px}
+.pwall i,.pwl i{display:block;aspect-ratio:1;background:color-mix(in srgb,var(--t1) 9%,transparent);-webkit-mask:var(--dm-star) center/contain no-repeat;mask:var(--dm-star) center/contain no-repeat}
+.pwall i.p1,.pwl i.p1{background:color-mix(in srgb,var(--sec) 35%,transparent)}
+.pwall i.p2,.pwl i.p2{background:color-mix(in srgb,var(--sec) 60%,transparent)}
+.pwall i.p3,.pwl i.p3{background:var(--sec)}
+.pwall i.l,.pwl i.l{background:var(--lc);filter:drop-shadow(0 0 3px var(--lc))}
+.pwall i.t{outline:none;background:#fff;animation:pTdyW 2s ease-in-out infinite}
+@keyframes pTdyW{50%{opacity:.45}}
+.pwl{display:flex;align-items:center;gap:5px;justify-content:flex-end;font-size:11px;color:var(--t3,var(--mut));margin-bottom:22px}
+.pwl i{width:11px}
+.pwhy{margin-top:4px}
+html.fx-off :is(.pros-sw,.pcglow,.pd.tdy,.pmd.ok svg,.pwall i.t),html.fx-lite .pros-sw{animation:none!important}
+@media (prefers-reduced-motion:reduce){:is(.pros-sw,.pcglow,.pd,.pq,.px,.pmd svg,.pwall i){animation:none!important}}
+@media (min-width:900px){.pros-v{width:360px}.pmds{grid-template-columns:repeat(6,1fr)}}
+/* قلب الشمسة: نجمة كروما مغبّشة تتنفّس وتدور ببطء */
+.pst{fill:none!important;stroke:color-mix(in srgb,var(--t1) 16%,transparent)!important;stroke-dasharray:3 4}
+.pchs{transform-origin:0 0;animation:pChr 26s linear infinite}
+@keyframes pChr{0%{transform:rotate(0) scale(1)}25%{transform:rotate(11deg) scale(1.07)}50%{transform:rotate(22.5deg) scale(.97)}75%{transform:rotate(33deg) scale(1.06)}100%{transform:rotate(45deg) scale(1)}}
+.pros-c b{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25)) drop-shadow(0 6px 14px rgba(20,10,40,.45))!important}
+.pros-c small{color:rgba(255,255,255,.9)!important;text-shadow:0 1px 6px rgba(20,10,40,.5)}
+.pros-c em{color:#fff!important;text-shadow:0 1px 6px rgba(20,10,40,.6)}
+.pros-c .flame{filter:brightness(0) invert(1) drop-shadow(0 2px 6px rgba(20,10,40,.4))}
+html.fx-off .pchs{animation:none}
+@media (prefers-reduced-motion:reduce){.pchs{animation:none}}

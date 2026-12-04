@@ -58,3 +58,8 @@ html:not(.dark) #shB .sgme{background:color-mix(in srgb,#fff 70%,var(--sec) 4%)!
 #shB .sgme .sgmt small{font-size:13px;color:var(--t2,var(--mut));display:flex;align-items:center;gap:6px}
 #shB .sgme .sgmt small::before{content:'';width:8px;height:8px;flex:none;background:var(--sec);-webkit-mask:var(--dm-star) center/contain no-repeat;mask:var(--dm-star) center/contain no-repeat}
 #shB .sgme .dmlat{inset:0 auto 0 0;width:62%;--lx:0%;--ly:50%}
+
+/* ===== الشريط السفلي: قطعة وحدة بلا خط فاصل — الصفين جوّا نفس الزجاج ===== */
+html.has-island #islandBg::after{display:none!important}
+html.has-island body :is(.tabbar,.view.on>.gpanes,.view.on>.hpanes,.view.on>.subnav){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.has-island body :is(.tabbar,.view.on>.gpanes,.view.on>.hpanes,.view.on>.subnav)::before{display:none!important}
