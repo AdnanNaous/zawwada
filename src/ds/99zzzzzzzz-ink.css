@@ -52,3 +52,16 @@ html:not(.dark) body main{--t2:color-mix(in srgb,var(--t1) 80%,var(--bg));--t3:c
 html body main :is(small,em,.lt>small,.psr>small,.psr>span,.pqv small,.mt small,p){font-weight:500}
 html body main :is(.sttl,h2,h3,.lt>b,.psr>b,.pqt>b){font-weight:800}
 html body .view .glass.card.menu5{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-inline:0!important}
+
+/* ٦) كرة الحبر */
+#v-today .heroin .ring{position:relative}
+#v-today .heroin .ring>.inko{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#v-today .heroin .ring>svg{opacity:0!important}
+#v-today .heroin .ring>div{position:relative;z-index:1}
+#v-today .heroin .ring{background:none!important;box-shadow:none!important}
+.mshf .mhero{position:relative}
+.mshf .mhero>.inko-m{position:absolute;inset-inline-end:18px;top:18px;width:112px;height:112px;z-index:0;pointer-events:none}
+.mshf .mhero>.mh-t{position:relative;z-index:1}
+@media (min-width:1024px){.mshf .mhero>.inko-m{width:150px;height:150px}}
+/* الهالة بس للنص اللي فوق الخلفية مباشرة؛ البطاقات إلها سطحها الخاص */
+html body main :is(.glass,.card,.mhero,.sptools,.kcard,.hubt,.pill,.rhero,.khero,.dcard,.sday){text-shadow:none}
