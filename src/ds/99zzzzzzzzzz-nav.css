@@ -93,14 +93,10 @@ html body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]
 html.dark body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important}
 html:not(.dark) body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){background:#fff!important;border:1px solid rgba(0,0,0,.1)!important}
 html body main.wrap .view:not(#_z) :is(div,label):has(>svg,>span>svg)>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]){flex:1;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;min-height:42px!important;height:42px!important;padding:0!important;border-radius:0!important;outline:0}
-/* زخرفة بطاقة المصحف: نجمة صغيرة بتأطّر الكرة بخانتها، مش فوق الأزرار */
-html body .mshf .mhero{position:relative}
-html body .mshf .mhero>*{position:relative;z-index:1}
-html body .mshf .mhero::after{inset:auto!important;left:var(--orbx,5px)!important;top:var(--orby,5px)!important;width:var(--orbs,128px)!important;height:var(--orbs,128px)!important;opacity:.16!important;z-index:0!important;background:var(--key)!important}
-@media (min-width:1024px){html body .mshf .mhero{--orbs:168px}}
-/* نجمة الإنجازات: متمركزة على الشعلة وبقدّ خانتها — ما بتنزل على الرقم */
-html body #prog .pfh-v::after{top:50%!important;bottom:auto!important;left:50%!important;translate:-50% -50%!important;width:184px!important;height:184px!important}
-@media (min-width:1024px){html body #prog .pfh-v::after{width:236px!important;height:236px!important}}
+/* بطاقة المصحف: الكرة بس، بلا نجمة/إطار حواليها (كانت باينة بوابة) */
+html body .mshf .mhero::before,html body .mshf .mhero::after{content:none!important;display:none!important}
+/* بطل الإنجازات: الشعلة بس — بلا نجمة ولا دوائر ولا هالة حواليها (جوال وكمبيوتر، غامق وفاتح) */
+html body #prog .pfh-v::before,html body #prog .pfh-v::after{content:none!important;display:none!important;animation:none!important}
 /* أنواع الوجبات: أربع خانات متساوية تملى البطاقة — ما بتطلع برّاها */
 html body main .seg.mtype{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important;width:100%;box-sizing:border-box}
 html body main .seg.mtype>button{min-width:0!important;padding:0 6px!important;justify-content:center!important;white-space:nowrap}

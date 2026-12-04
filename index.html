@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0ejP4ypxJpuJ3sDJrBtf2omWa9XN/ls5HIKUosb5C30='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cDwTD+hyhBhIdqYFyrRA2vp4GgtPU9U56t15uASB6zU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5986,14 +5986,10 @@ html body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]
 html.dark body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important}
 html:not(.dark) body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){background:#fff!important;border:1px solid rgba(0,0,0,.1)!important}
 html body main.wrap .view:not(#_z) :is(div,label):has(>svg,>span>svg)>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]){flex:1;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;min-height:42px!important;height:42px!important;padding:0!important;border-radius:0!important;outline:0}
-/* زخرفة بطاقة المصحف: نجمة صغيرة بتأطّر الكرة بخانتها، مش فوق الأزرار */
-html body .mshf .mhero{position:relative}
-html body .mshf .mhero>*{position:relative;z-index:1}
-html body .mshf .mhero::after{inset:auto!important;left:var(--orbx,5px)!important;top:var(--orby,5px)!important;width:var(--orbs,128px)!important;height:var(--orbs,128px)!important;opacity:.16!important;z-index:0!important;background:var(--key)!important}
-@media (min-width:1024px){html body .mshf .mhero{--orbs:168px}}
-/* نجمة الإنجازات: متمركزة على الشعلة وبقدّ خانتها — ما بتنزل على الرقم */
-html body #prog .pfh-v::after{top:50%!important;bottom:auto!important;left:50%!important;translate:-50% -50%!important;width:184px!important;height:184px!important}
-@media (min-width:1024px){html body #prog .pfh-v::after{width:236px!important;height:236px!important}}
+/* بطاقة المصحف: الكرة بس، بلا نجمة/إطار حواليها (كانت باينة بوابة) */
+html body .mshf .mhero::before,html body .mshf .mhero::after{content:none!important;display:none!important}
+/* بطل الإنجازات: الشعلة بس — بلا نجمة ولا دوائر ولا هالة حواليها (جوال وكمبيوتر، غامق وفاتح) */
+html body #prog .pfh-v::before,html body #prog .pfh-v::after{content:none!important;display:none!important;animation:none!important}
 /* أنواع الوجبات: أربع خانات متساوية تملى البطاقة — ما بتطلع برّاها */
 html body main .seg.mtype{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important;width:100%;box-sizing:border-box}
 html body main .seg.mtype>button{min-width:0!important;padding:0 6px!important;justify-content:center!important;white-space:nowrap}
@@ -6668,7 +6664,7 @@ html body main .seg.mtype>button{min-width:0!important;padding:0 6px!important;j
 
 <script>
 {
-const ZW_BUILD='23a5b6e6d7';
+const ZW_BUILD='03428f1bf3';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -12526,8 +12522,8 @@ const ZRAMP={/* كل سلّم من عيلة لون القسم، ونواته ا�
   gold:['#33240f','#7a4a1c','#b76038','#c9a97e','#e3c976','#efe3cf','#fff3d6','#fffaf0'],
   silver:['#262524','#4a4845','#77736d','#a29d95','#cfcac2','#e6e2da','#f3f0ea','#ffffff']};
 /* الأشكال: 0 أقواس · 1 حلقات · 2 بقع · 3 مروحة · 4 نجمة شامية (بوابة) */
-const ZWR={today:{k:4,g:'lilac'},gym:{k:1,g:'coral'},food:{k:1,g:'coral'},life:{k:2,g:'tang'},notes:{k:3,g:'tang'},
-  stats:{k:0,g:'ice'},fatla:{k:3,g:'peri'},mushaf:{k:4,g:'gold'},hisn:{k:4,g:'gold'},more:{k:0,g:'silver'}};
+const ZWR={today:{k:0,g:'lilac'},gym:{k:1,g:'coral'},food:{k:1,g:'coral'},life:{k:2,g:'tang'},notes:{k:3,g:'tang'},
+  stats:{k:0,g:'ice'},fatla:{k:3,g:'peri'},mushaf:{k:2,g:'gold'},hisn:{k:2,g:'gold'},more:{k:0,g:'silver'}};
 const ZSH_FS4=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else

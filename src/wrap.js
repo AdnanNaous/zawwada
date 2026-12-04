@@ -11,8 +11,8 @@ const ZRAMP={/* كل سلّم من عيلة لون القسم، ونواته ا�
   gold:['#33240f','#7a4a1c','#b76038','#c9a97e','#e3c976','#efe3cf','#fff3d6','#fffaf0'],
   silver:['#262524','#4a4845','#77736d','#a29d95','#cfcac2','#e6e2da','#f3f0ea','#ffffff']};
 /* الأشكال: 0 أقواس · 1 حلقات · 2 بقع · 3 مروحة · 4 نجمة شامية (بوابة) */
-const ZWR={today:{k:4,g:'lilac'},gym:{k:1,g:'coral'},food:{k:1,g:'coral'},life:{k:2,g:'tang'},notes:{k:3,g:'tang'},
-  stats:{k:0,g:'ice'},fatla:{k:3,g:'peri'},mushaf:{k:4,g:'gold'},hisn:{k:4,g:'gold'},more:{k:0,g:'silver'}};
+const ZWR={today:{k:0,g:'lilac'},gym:{k:1,g:'coral'},food:{k:1,g:'coral'},life:{k:2,g:'tang'},notes:{k:3,g:'tang'},
+  stats:{k:0,g:'ice'},fatla:{k:3,g:'peri'},mushaf:{k:2,g:'gold'},hisn:{k:2,g:'gold'},more:{k:0,g:'silver'}};
 const ZSH_FS4=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
