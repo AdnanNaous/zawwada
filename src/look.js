@@ -38,3 +38,17 @@ function dedupe(){const pc=DESKN.matches,root=document.documentElement;root.clas
 {const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{dedupe()}catch(_){}return r}}
 {const g0=go;go=function(...a){const r=g0.apply(this,a);try{dedupe()}catch(_){}return r}}
 DESKN.addEventListener('change',()=>{try{dedupe()}catch(_){}});setTimeout(()=>{try{dedupe()}catch(_){}},600);
+
+/* ---------- إصلاحات جولة الاختبار 5 ---------- */
+/* البحث من أي مكان يفتح الواجهة الجديدة */
+setTimeout(()=>{document.querySelectorAll('.askbar,#cmdB').forEach(a=>{a.onclick=e=>{e&&e.preventDefault&&e.preventDefault();cmdOpen()}})},300);
+/* الانترو هو شاشة البداية الوحيدة (القديمة كانت تغطيه) */
+{const sp=document.querySelector('#splash');if(sp)sp.remove()}
+/* انتقال الصفحات بالكمبيوتر كان يضيّع الضغطات أول ربع ثانية */
+try{document.startViewTransition=undefined}catch(_){}
+/* البحث يلاقي السور والصلوات والوزن */
+{const c0=cmdIndex;cmdIndex=function(){const R=c0();try{
+  (typeof SURAH!=='undefined'?SURAH:[]).forEach((n,i)=>R.push({k:'سورة',t:'سورة '+n,s:'المصحف · '+(i+1),i:I('quran'),f:()=>{try{MQ=n;MTAB='sura'}catch(_){}go('mushaf')}}));
+  ['الفجر','الظهر','العصر','المغرب','العشاء','الجمعة'].forEach(n=>R.push({k:'صلاة',t:'صلاة '+n,s:'أوقات الصلاة',i:I('mosque'),f:()=>openSheet('prayers')}));
+  [['الوزن','الجسم والوزن والخصر',()=>{go('gym');setTimeout(()=>{try{setGymPane('body')}catch(_){}},60)}],['الخطوات','سجّل خطواتك',()=>{go('gym');setTimeout(()=>{try{setGymPane('body')}catch(_){}},60)}],['الماء','سجّل الماء',()=>openSheet('water')],['خطة الأكل','خطتك الغذائية',()=>{go('food')}],['برنامج التمرين','اختر أو ركّب برنامج',()=>{go('gym');setTimeout(()=>{try{setGymPane('prog')}catch(_){}},60)}],['أضف بلوك','أضف ليومك',()=>openSheet('blocks')]]
+    .forEach(([t,s,f])=>R.push({k:'إجراء',t,s,i:I('sparkles'),f}))}catch(_){}return R}}

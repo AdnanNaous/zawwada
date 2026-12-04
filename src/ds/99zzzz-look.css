@@ -78,3 +78,9 @@ html body:has(#sheet.on) #edge,html body:has(#cmdk.on) #edge,html body:has(#intr
   html.sb-mini body #sbar .sbi.sbsearch kbd,html.sb-mini body #sbar .sbi.sbsearch>span{display:none}
 }
 html body #v-more .dupnav,html body .menu .mgb>button.dupnav,html body #v-more .mgb>.dupnav{display:none!important}
+/* الشاشات الضيقة: التبويب المختار ما ينضغط لحد ما يختفي اسمه */
+@media (max-width:1023.98px){html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on{flex:1 0 auto!important}html body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on){flex:0 1 auto!important}}
+@media (max-width:359.98px){html body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on){padding:0 8px!important}}
+/* القائمة الجانبية الحية ما تنقص بالشاشات القصيرة */
+@media (min-width:1280px){html.rail-on #wrail{max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:none}html.rail-on #wrail::-webkit-scrollbar{display:none}}
+@media (max-width:419.98px){#v-today .glass.hero .nxt b{text-shadow:0 0 14px var(--bg1,#2a2927),0 0 6px var(--bg1,#2a2927),0 0 2px var(--bg1,#2a2927)}}

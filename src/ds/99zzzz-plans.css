@@ -51,3 +51,16 @@ html:not(.dark) .pempty .pei svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 
 .mph .fmore svg,.spact .fmore svg{width:14px;height:14px}
 /* بدون برنامج: ما في زر «خلصت تمارين اليوم» */
 html #v-gym.spx:has(#spToday .pempty) #spFin{display:none!important}
+/* ===== مُركِّب الحصة ===== */
+.fpq{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0 14px}
+.fpq button{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;border:1px solid var(--hair);background:var(--s2);color:var(--t1);cursor:pointer;box-shadow:inset 0 1px 0 var(--edge,transparent),0 8px 18px -12px rgba(0,0,0,.6);transition:transform .3s var(--spring,ease)}
+.fpq button:active{transform:scale(.9)}.fpq button svg{width:22px;height:22px}
+.fpq>div{display:flex;flex-direction:column;align-items:center;min-width:90px}.fpq b{font:800 40px/1.1 var(--font)}.fpq small{color:var(--t3);font-size:13px}
+.fps{display:flex!important;gap:6px;margin:0 0 14px}.fps button{flex:1;min-height:42px}
+.fpn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 14px}
+.fpn span{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:14px;background:var(--s1);border:1px solid var(--hair)}
+.fpn b{font:800 20px var(--font);color:var(--t1)}.fpn span:first-child b{color:var(--brand)}.fpn small{font-size:11px;color:var(--t3);text-align:center}
+.fpgo{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px}.fpgo svg{width:20px;height:20px}
+/* نوع الوجبة */
+.mtype{display:flex!important;gap:6px;margin:0 0 10px}.mtype button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px}.mtype button svg{width:16px;height:16px}
+#fList [data-fi][hidden]{display:none!important}
