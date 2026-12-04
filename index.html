@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K3/Mmm36iTT+Fq5BNIYaORTjl62PZQAXAxIQyC2NRk8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UjQM2WirlnWLeA69jsSrqLRs32y95g+HDE/5kL2Cm9k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4674,6 +4674,14 @@ html #v-gym.spx:has(#spToday .pempty) #spFin{display:none!important}
 .smcta{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--brand) 35%,var(--hair));background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--s1)),var(--s1));color:var(--t1);font:inherit;text-align:start;cursor:pointer;box-shadow:inset 0 1px 0 var(--edge,transparent)}
 .smcta>span:nth-child(2){flex:1;display:flex;flex-direction:column}.smcta b{font-size:16px}.smcta small{font-size:13px;color:var(--t2)}.smcta>svg{width:16px;height:16px;color:var(--t3)}
 .smcta .pei{color:var(--brand)}
+/* فيديوهات البرامج */
+.pvc{display:flex;align-items:center;gap:12px;padding:12px;margin:0 0 8px;border-radius:16px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);text-decoration:none;transition:transform .35s var(--spring,ease)}
+.pvc:hover{transform:translateY(-2px)}.pvc:active{transform:scale(.97)}
+.pvc .pvi{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:color-mix(in srgb,#e0533d 18%,var(--s2));color:#e0533d}
+.pvc .pvi svg{width:20px;height:20px}
+.pvc>span:last-child{display:flex;flex-direction:column;min-width:0}.pvc b{font-size:14px;line-height:1.4;direction:ltr;text-align:start;unicode-bidi:plaintext}.pvc small{font-size:12px;color:var(--t3)}
+.pvlib{margin-top:18px}.qchips button.on svg{color:inherit}
+@media (min-width:1024px){.pvl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pvl .pvc{margin:0}}
 /* ===== الشريط ثابت تماماً: بدون حركة مع التمرير ===== */
 @media (max-width:1023.98px){
   html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){transition:none!important;animation:none!important;will-change:auto;transform:none!important}
@@ -5358,7 +5366,7 @@ html #v-gym.spx:has(#spToday .pempty) #spFin{display:none!important}
 
 <script>
 {
-const ZW_BUILD='721e516387';
+const ZW_BUILD='83d0d4c8b3';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -10023,6 +10031,25 @@ document.addEventListener('click',e=>{if(SH!=='spsmart')return;const t=e.target;
 {const dp=drawProgs;drawProgs=function(...a){const r=dp.apply(this,a);try{const box=$('#spProgs');if(box&&!box.querySelector('.smcta')){box.insertAdjacentHTML('afterbegin',`<button type="button" class="smcta" data-sheet="spsmart"><span class="pei sm">${I('sparkles')}</span><span><b>صمّملي برنامج على قدّي</b><small>هدفك، مكانك، أيامك، ووقتك، وبيطلع برنامج كامل بثواني</small></span>${I('chev')}</button>`)}}catch(_){}return r}}
 /* أيام التمرين بالجدول تتبع البرنامج اللي اخترته */
 {const d0=defaults;defaults=function(d,p){const b=d0(d,p);try{const s=G.sp;if(G.spChosen&&s&&Array.isArray(s.wd)&&s.pid&&s.pid!=='none')b.gym=s.wd.includes(d.getDay())?1:0}catch(_){}return b}}
+
+/* ---------- فيديوهات البرامج الكاملة وقوائم التشغيل (مدربين رجال، قنوات علمية) ---------- */
+const PVID=[{"cat":"full","k":"v","id":"Ag7Dui9Plys","t":"The Most EFFECTIVE Total Body Workout (HIT EVERY MUSCLE)","c":"Athlean-X"},{"cat":"full","k":"v","id":"eTxO5ZMxcsc","t":"Full Body 5x Per Week: Why High Frequency Training Is So Effective","c":"Jeff Nippard"},{"cat":"full","k":"v","id":"B12MXF0bSFo","t":"The #1 Full Body Routine to Build Muscle & Lose Fat","c":"Jeremy Ethier"},{"cat":"full","k":"v","id":"eMjyvIQbn9M","t":"The Best Science-Based Minimalist Workout Plan (Under 45 Mins)","c":"Jeff Nippard"},{"cat":"full","k":"v","id":"n_YW24F5HGc","t":"The ONLY Workout You Need For 2027 (Do This 3x/Week)","c":"Jeremy Ethier"},{"cat":"ul","k":"p","id":"PLFBizIyYw93cVFuGOvHH-66LR5BaH3V1e","t":"BEST SCIENCE-BASED WORKOUT ROUTINES","c":"Jeremy Ethier"},{"cat":"ul","k":"p","id":"PLp4G6oBUcv8w-v9tpZeF8GSlGcyl_J_gx","t":"The Ultimate Push Pull Legs Series (2023)","c":"Jeff Nippard"},{"cat":"ppl","k":"v","id":"qVek72z3F1U","t":"The Smartest Push Pull Legs Routine (Fully Explained)","c":"Jeff Nippard"},{"cat":"ppl","k":"v","id":"lQOAidOej7E","t":"Push | Pull | Legs Routine - Pros and Cons (FULL BREAKDOWN!)","c":"Athlean-X"},{"cat":"ppl","k":"v","id":"IOl42YpK_Es","t":"The PERFECT Pull Workout (PUSH | PULL | LEGS)","c":"Athlean-X"},{"cat":"ppl","k":"v","id":"HE45jVN7XKM","t":"The PERFECT Push Workout (PUSH | PULL | LEGS)","c":"Athlean-X"},{"cat":"ppl","k":"v","id":"2dM9Z4BLk3E","t":"Push, Pull, Legs, Split Is Dead","c":"Renaissance Periodization"},{"cat":"ppl","k":"v","id":"928aRhhPP8I","t":"The Upper Body Workout I Followed For My 1 Year Transformation","c":"Jeff Nippard"},{"cat":"ppl","k":"p","id":"PLp4G6oBUcv8x4Z0h8Fd40t--bGSwZjusI","t":"Science Applied Series (Push Pull Legs)","c":"Jeff Nippard"},{"cat":"home","k":"p","id":"PLRS2DE4P39EdCAYKkWqPfd9b6ZeNodzz2","t":"Home Workouts & Bodyweight Exercises | No Gym Required!","c":"Athlean-X"},{"cat":"db","k":"v","id":"0A3EgOztptQ","t":"The ONLY Dumbbell Workout That You NEED (FULL BODY)","c":"Mind Pump"},{"cat":"db","k":"v","id":"hJh4ze7s3GQ","t":"How I Got A Beginner JACKED In 100 Days (NO GYM)","c":"Jeremy Ethier"},{"cat":"burn","k":"v","id":"yWnacRo2VbA","t":"The BEST Way to Use Cardio to Lose Fat (Based on Science)","c":"Jeremy Ethier"},{"cat":"mob","k":"v","id":"lPKRiU9u_Hc","t":"20 Minute Full Body Flexibility Routine! (FOLLOW ALONG)","c":"Tom Merrick"},{"cat":"core","k":"v","id":"Tn-XvYG9x7w","t":"Get Abs In 60 Days (Using Science)","c":"Jeff Nippard"},{"cat":"core","k":"v","id":"0BNhpx_nxDM","t":"The Problem With Ab Workouts","c":"Jeff Nippard"},{"cat":"ul","k":"v","id":"3IQVNjWH60A","t":"The Best Full UPPER BODY Workout For Max Muscle Growth (Science Applied)","c":"Jeff Nippard"},{"cat":"ul","k":"v","id":"_kLBi8tF6Kk","t":"The Most Effective Science-Based Leg Day 2019 (New Upper/Lower Split)","c":"Jeff Nippard"},{"cat":"ul","k":"p","id":"PLRS2DE4P39EdzTqPZTL_uYvMZi7tichL0","t":"The PERFECT Science Based Workout Series","c":"Athlean-X"},{"cat":"home","k":"v","id":"KeNObkhENKQ","t":"TOP 10 Exercises to Get Fit At Home!","c":"Calisthenicmovement"},{"cat":"burn","k":"v","id":"TuRv8gRfvb8","t":"How to Lose Fat AND Gain Muscle At The Same Time (Step By Step)","c":"Jeremy Ethier"},{"cat":"beg","k":"v","id":"ixkQaZXVQjs","t":"The PERFECT Beginner Workout (Sets and Reps Included)","c":"Athlean-X"}];
+const PVC={full:['جسم كامل','activity'],ul:['علوي وسفلي','swap'],ppl:['دفع سحب أرجل','dumbbell'],home:['البيت بدون جيم','home'],db:['دمبل فقط','dumbbell'],burn:['حرق دهون','flame'],str:['قوة','zap'],cal:['وزن الجسم','user'],mob:['مرونة','leaf'],core:['بطن','target'],beg:['للمبتدئين','sparkles']};
+const pvUrl=v=>v.k==='p'?'https://www.youtube.com/playlist?list='+v.id:'https://www.youtube.com/watch?v='+v.id;
+const pvCard=v=>`<a class="pvc" href="${pvUrl(v)}" target="_blank" rel="noopener"><span class="pvi">${I(v.k==='p'?'list':'play')}</span><span><b>${esc(v.t)}</b><small>${esc(v.c)}${v.k==='p'?' · قائمة تشغيل':''}</small></span></a>`;
+function pvFor(p){const n=(p.days||[]).length,ty=p.ty||'',k=[];if(/حرق|كارديو/.test(ty))k.push('burn');if(p.pl==='home'||/وزن الجسم/.test(ty))k.push('home','cal');if(/دمبل/.test(ty))k.push('db');if(/قوة/.test(ty))k.push('str');
+  k.push(n>=5?'ppl':n===4?'ul':'full');if(p.lv===1)k.push('beg');const out=[];for(const c of k)for(const v of PVID)if(v.cat===c&&!out.includes(v))out.push(v);return out.slice(0,3)}
+/* بصفحة البرنامج: فيديوهات تشرح نفس نوع البرنامج */
+{const ds=drawSheet;drawSheet=function(){ds();try{if(SH&&String(SH).startsWith('spp:')){const p=progById(SH.slice(4)),B=$('#shB');if(p&&B&&!B.querySelector('.pvbox')){const L=pvFor(p);if(L.length)B.insertAdjacentHTML('beforeend',`<div class="pvbox"><h4 class="nth">${I('play')} شرح البرنامج بالفيديو</h4>${L.map(pvCard).join('')}</div>`)}}}catch(_){}}}
+/* بصفحة البرامج: مكتبة فيديو مصنّفة */
+let PVSEL='full';
+function pvLib(){const box=$('#spProgs');if(!box)return;let l=box.querySelector('.pvlib');if(!l){l=document.createElement('div');l.className='pvlib';box.appendChild(l)}
+  const cats=Object.keys(PVC).filter(c=>PVID.some(v=>v.cat===c));if(!cats.includes(PVSEL))PVSEL=cats[0];
+  l.innerHTML=`<h4 class="nth">${I('play')} برامج كاملة بالفيديو</h4><p class="note" style="margin-top:0">من مدربين رجال وقنوات علمية: جيف نيبارد، Athlean-X، جيريمي إيثير، Renaissance Periodization وغيرهم</p>
+  <div class="qchips">${cats.map(c=>`<button type="button" data-pvc="${c}" class="${c===PVSEL?'on':''}">${I(PVC[c][1])}${PVC[c][0]}</button>`).join('')}</div><div class="pvl">${PVID.filter(v=>v.cat===PVSEL).map(pvCard).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pvc]');if(!b)return;PVSEL=b.dataset.pvc;pvLib()});
+{const dp=drawProgs;drawProgs=function(...a){const r=dp.apply(this,a);try{pvLib()}catch(_){}return r}}
+setTimeout(()=>{try{pvLib()}catch(_){}},1000);
 
 /* ===== البحث من جديد + انترو التطبيق ===== */
 
