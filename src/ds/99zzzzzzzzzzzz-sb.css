@@ -1,0 +1,108 @@
+/* ===== القائمة الجانبية الجديدة (الكمبيوتر) — شبكة 4px، صف 40، أيقونة 20، زوايا 12، بلا تمرير ===== */
+@media (min-width:1024px){
+  html body #sbar{overflow:hidden!important;padding:14px 12px!important;display:flex!important;flex-direction:column!important;scrollbar-width:none}
+  html body #sbar>.sbind,html body #sbar>.sbst,html body #sbar>.sbfoot,html body #sbar>.sbsep{display:none!important}
+  #sbar .zsb{display:flex;flex-direction:column;gap:8px;min-height:0;height:100%;--sbr:40px;--sbg:12px}
+  /* فوق */
+  #sbar .zsb-top{display:flex;align-items:center;gap:4px;height:40px;padding-inline:8px 0}
+  #sbar .zsb-top .zlogo{flex:1;min-width:0}
+  #sbar .zsb-ib{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--mut);transition:background .16s,color .16s,transform .16s}
+  #sbar .zsb-ib:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+  #sbar .zsb-ib:active{transform:scale(.92)}
+  #sbar .zsb-ib .ic{width:18px;height:18px}
+  #sbar .zsb-ib.sbm .ic{transform:scaleX(-1);transition:transform .25s}
+  html.sb-mini #sbar .zsb-ib.sbm .ic{transform:none}
+  #sbar .sbday{margin:0!important}
+  /* البحث */
+  #sbar .zsb-search{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;
+    background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mut);font-size:13.5px;transition:background .16s,border-color .16s,color .16s}
+  #sbar .zsb-search:hover{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+  #sbar .zsb-search .ic{width:18px;height:18px;flex:none}
+  #sbar .zsb-search span{flex:1}
+  #sbar .zsb-search kbd{font:600 10.5px/1 var(--ff,inherit);padding:4px 6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mut);direction:ltr}
+  /* المجموعات */
+  #sbar .zsb-nav{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+  #sbar .zsb-g{display:flex;flex-direction:column;gap:2px}
+  #sbar .zsb-main{padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+  #sbar .zsb-h{display:flex;align-items:baseline;justify-content:space-between;height:24px;padding-inline:12px;font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.2px}
+  #sbar .zsb-h small{font-size:10.5px;font-weight:500;opacity:0;transition:opacity .2s}
+  #sbar .zsb-pins:hover .zsb-h small{opacity:.8}
+  /* الصفوف */
+  #sbar .zsb-row{position:relative;display:flex;align-items:center;border-radius:12px;transition:background .16s,opacity .16s,transform .16s}
+  #sbar .zsb-i{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:var(--sbg);height:var(--sbr);padding:0 12px;border-radius:12px;
+    font-size:14px;font-weight:600;color:color-mix(in srgb,var(--ink) 82%,transparent);transition:color .16s}
+  #sbar .zsb-i .ic{width:20px;height:20px;flex:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+  #sbar .zsb-i span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sbar .zsb-i small{flex:none;font-size:11px;font-weight:600;color:var(--mut);direction:rtl}
+  #sbar .zsb-row:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  #sbar .zsb-row:hover .zsb-i{color:var(--ink)}
+  #sbar .zsb-row:hover .zsb-i .ic{transform:translateX(-2px)}
+  #sbar .zsb-row:active{transform:scale(.985)}
+  #sbar .zsb-row.on{background:color-mix(in srgb,var(--key) 15%,transparent)}
+  #sbar .zsb-row.on .zsb-i,#sbar .zsb-row.on .zsb-i small{color:var(--key)}
+  #sbar .zsb-row.on::before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--key)}
+  #sbar .zsb-i:focus-visible,#sbar .zsb-ti:focus-visible,#sbar .zsb-search:focus-visible{outline:2px solid var(--key);outline-offset:-2px}
+  /* شيل من المثبّت */
+  #sbar .zsb-x{all:unset;box-sizing:border-box;cursor:pointer;width:28px;height:28px;margin-inline-end:6px;border-radius:8px;display:grid;place-items:center;color:var(--mut);
+    opacity:0;transform:scale(.8);transition:opacity .16s,transform .16s,background .16s,color .16s}
+  #sbar .zsb-x .ic{width:15px;height:15px}
+  #sbar .zsb-x::after{content:"";position:absolute;width:18px;height:1.5px;background:currentColor;transform:rotate(-45deg);border-radius:2px}
+  #sbar .zsb-row:hover .zsb-x,#sbar .zsb-x:focus-visible{opacity:1;transform:none}
+  #sbar .zsb-x:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+  #sbar .zsb-pins .zsb-row{cursor:grab}
+  #sbar .zsb-row.zsb-drag{opacity:.45}
+  #sbar .zsb-empty{margin:0;padding:8px 12px;font-size:12px;line-height:1.6;color:var(--mut)}
+  /* كل الأقسام: شبكة أيقونات */
+  #sbar .zsb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-inline:4px}
+  #sbar .zsb-t{position:relative}
+  #sbar .zsb-ti{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:44px;border-radius:12px;display:grid;place-items:center;color:color-mix(in srgb,var(--ink) 72%,transparent);
+    transition:background .16s,color .16s,transform .2s cubic-bezier(.2,.8,.2,1)}
+  #sbar .zsb-ti .ic{width:21px;height:21px}
+  #sbar .zsb-ti:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);transform:translateY(-1px)}
+  #sbar .zsb-ti:active{transform:scale(.94)}
+  #sbar .zsb-t.on .zsb-ti{background:color-mix(in srgb,var(--key) 16%,transparent);color:var(--key)}
+  #sbar .zsb-p{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:-3px;inset-inline-end:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+    background:var(--key);color:#141414;opacity:0;transform:scale(.6);transition:opacity .16s,transform .2s cubic-bezier(.2,.8,.2,1);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  #sbar .zsb-p .ic{width:12px;height:12px}
+  #sbar .zsb-t:hover .zsb-p,#sbar .zsb-p:focus-visible{opacity:1;transform:none}
+  /* حركة الإضافة والإزالة */
+  #sbar .zsb-new{animation:zsbIn .32s cubic-bezier(.2,.8,.2,1)}
+  #sbar .zsb-out{opacity:0;transform:scale(.96)}
+  @keyframes zsbIn{from{opacity:0;transform:scale(.94)}}
+  /* شاشة قصيرة: نضغط بدال التمرير */
+  #sbar.zt1 .zsb{--sbr:34px;gap:6px}
+  #sbar.zt1 .zsb-nav{gap:8px}
+  #sbar.zt1 .zsb-main{padding-bottom:8px}
+  #sbar.zt1 .zsb-ti{height:38px}
+  #sbar.zt2 .zsb-h{display:none}
+  #sbar.zt2 .zsb-search{height:34px}
+  #sbar.zt3 .zsb{--sbr:30px}
+  #sbar.zt3 .zsb-ti{height:32px}
+  #sbar.zt3 .zsb-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  /* مصغّرة: أيقونات بس */
+  html.sb-mini #sbar .zsb-top .zlogo,html.sb-mini #sbar .zsb-top [data-sbk=settings],html.sb-mini #sbar .zsb-search span,html.sb-mini #sbar .zsb-search kbd,
+  html.sb-mini #sbar .zsb-i span,html.sb-mini #sbar .zsb-i small,html.sb-mini #sbar .zsb-h,html.sb-mini #sbar .zsb-x,html.sb-mini #sbar .zsb-all,html.sb-mini #sbar .zsb-empty{display:none!important}
+  html.sb-mini #sbar .zsb-top{justify-content:center;padding:0}
+  html.sb-mini #sbar .zsb-search,html.sb-mini #sbar .zsb-i{justify-content:center;padding:0}
+  @media (prefers-reduced-motion:reduce){#sbar .zsb *{transition:none!important;animation:none!important}}
+}
+@media (min-width:1024px){
+  /* الشعار: ما يعيد حركة الكتابة كل ما تتغير القائمة */
+  html body #sbar .zsb .zlogo.sbl>b{animation:none!important;font-size:26px!important}
+  html body #sbar .zsb .zlogo.sbl>i.zcar{display:none!important}
+  /* إجراءات سريعة: آخر شي تحت */
+  #sbar .zsb-quick{margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 4px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+  #sbar .zsb-quick button{all:unset;box-sizing:border-box;cursor:pointer;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--key);
+    background:color-mix(in srgb,var(--key) 9%,transparent);transition:background .16s,transform .2s cubic-bezier(.2,.8,.2,1)}
+  #sbar .zsb-quick button:hover{background:color-mix(in srgb,var(--key) 18%,transparent);transform:translateY(-1px)}
+  #sbar .zsb-quick button:active{transform:scale(.93)}
+  #sbar .zsb-quick .ic{width:19px;height:19px}
+  #sbar.zt2 .zsb-quick button{height:34px}
+  html.sb-mini #sbar .zsb-quick{grid-template-columns:1fr}
+}
+@media (min-width:1024px){
+  #sbar .zsb-nav{overflow:hidden}
+  /* آخر درجة: شبكة الأقسام بتصير صف وحد قابل للسحب الأفقي بدل ما تنقص */
+  #sbar.zt4 .zsb-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40px;overflow-x:auto;scrollbar-width:none}
+  #sbar.zt4 .zsb-day,#sbar.zt4 .sbday{display:none}
+}

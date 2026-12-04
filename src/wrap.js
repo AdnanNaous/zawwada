@@ -11,8 +11,9 @@ const ZRAMP={/* كل سلّم من عيلة لون القسم، ونواته ا�
   gold:['#33240f','#7a4a1c','#b76038','#c9a97e','#e3c976','#efe3cf','#fff3d6','#fffaf0'],
   silver:['#262524','#4a4845','#77736d','#a29d95','#cfcac2','#e6e2da','#f3f0ea','#ffffff']};
 /* الأشكال: 0 أقواس · 1 حلقات · 2 بقع · 3 مروحة · 4 نجمة شامية (بوابة) */
-const ZWR={today:{k:0,g:'lilac'},gym:{k:1,g:'coral'},food:{k:1,g:'coral'},life:{k:2,g:'tang'},notes:{k:3,g:'tang'},
-  stats:{k:0,g:'ice'},fatla:{k:3,g:'peri'},mushaf:{k:2,g:'gold'},hisn:{k:2,g:'gold'},more:{k:0,g:'silver'}};
+/* p = حركة الكمبيوتر: 0 تموّج هادي · 1 نبض قلب · 2 فوانيس طالعة · 3 أشعة صفحات · 4 شرار طالع · 5 هلال ونجوم */
+const ZWR={today:{k:0,p:0,g:'lilac'},gym:{k:1,p:1,g:'coral'},food:{k:1,p:1,g:'coral'},life:{k:2,p:2,g:'tang'},notes:{k:3,p:3,g:'tang'},
+  stats:{k:0,p:4,g:'ice'},fatla:{k:3,p:3,g:'peri'},mushaf:{k:2,p:5,g:'gold'},hisn:{k:2,p:5,g:'gold'},more:{k:0,p:0,g:'silver'}};
 const ZSH_FS4=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -35,21 +36,39 @@ float fld(float k,vec2 uv,float asp,float t){vec2 p=vec2(uv.x*asp,uv.y);float I=
   else{vec2 q=(p-vec2(asp*.5,.5))/vec2(min(asp,1.)*.5,.5);float s=star(q,.74);
     float ph=atan(q.y,q.x);float w=.82+.18*sin(ph*4.-t*.5);I+=(bd(s,.065)+.5*bd(s-.14,.045)+.25*bd(s-.26,.04))*w*.92;}
   return clamp(I,0.,1.2);}
+/* الكمبيوتر: فن مصمم لشريط عمودي ورا القائمة الجانبية (مش فن الجوال مقصوص). p.x = البعد عن حافة الشاشة */
+float h1(float n){return fract(sin(n*127.1)*43758.5453);}
+float fldP(float k,vec2 p,float t){float I=0.;
+  if(k<.5){for(int j=0;j<4;j++){float a=fract(t*.022+float(j)*.25);I+=bd(length(p-vec2(0.,-.05))-a*1.25,.05)*(1.-a)*.75;}
+    I+=bd(length(p-vec2(0.,1.08))-.32,.07)*.5;}
+  else if(k<1.5){float c=mod(t,2.6);float beat=exp(-c*5.)+.7*exp(-pow(c-.38,2.)*60.);vec2 o=vec2(.02,.5);float d=length((p-o)*vec2(1.,.8));
+    I+=smoothstep(.34,0.,d)*(.35+.65*beat);float r=fract(t/2.6);I+=bd(d-.1-r*.55,.045)*(1.-r)*.8;}
+  else if(k<2.5){for(int j=0;j<6;j++){float fj=float(j);float y=fract(h1(fj)+t*(.008+.006*h1(fj+3.)));vec2 c=vec2(.05+.2*h1(fj+7.)+.025*sin(t*.4+fj),y*1.3-.15);
+      vec2 q=(p-c)*vec2(1.,.7);I+=exp(-dot(q,q)*(260.-120.*h1(fj+1.)))*(.8+.2*sin(t*1.3+fj*2.));}
+    I+=smoothstep(.3,0.,p.y)*.35;}
+  else if(k<3.5){float ray=pow(.5+.5*cos((p.x*1.6+p.y)*6.2831/.24-t*.22),5.);I+=ray*smoothstep(.36,.02,p.x)*(.55+.45*smoothstep(0.,1.,p.y));}
+  else if(k<4.5){for(int j=0;j<9;j++){float fj=float(j);float y=fract(h1(fj*1.7)+t*(.03+.02*h1(fj)));vec2 c=vec2(.03+.22*h1(fj+2.)+.02*sin(t*.9+fj),y*1.2-.1);
+      I+=bd(length(p-c),.018+.012*h1(fj+5.))*(1.-y)*1.1;}I+=smoothstep(.25,0.,p.y)*.45;}
+  else{vec2 m=p-vec2(.12,.8);float moon=smoothstep(.13,.11,length(m))-smoothstep(.12,.1,length(m-vec2(.05,.03)));I+=max(moon,0.)*.9+bd(length(m)-.13,.05)*.25;
+    for(int j=0;j<7;j++){float fj=float(j);vec2 c=vec2(.03+.25*h1(fj+11.),.15+.6*h1(fj+13.));float tw=.5+.5*sin(t*(.6+.5*h1(fj))+fj*3.);I+=bd(star(p-c,.006),.006)*tw*.9;}}
+  return clamp(I,0.,1.2);}
 vec3 rmp(float t){t=clamp(t,0.,1.)*7.;vec3 c=mix(G[0],G[1],clamp(t,0.,1.));c=mix(c,G[2],clamp(t-1.,0.,1.));c=mix(c,G[3],clamp(t-2.,0.,1.));
   c=mix(c,G[4],clamp(t-3.,0.,1.));c=mix(c,G[5],clamp(t-4.,0.,1.));c=mix(c,G[6],clamp(t-5.,0.,1.));return mix(c,G[7],clamp(t-6.,0.,1.));}
 float hw(vec2 l){return min(abs(star(l,.21)),abs(abs(l.x)+abs(l.y)-.5));}
 void main(){vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;float t=T;
-  float I=fld(KD.x,uv,asp,t);if(KD.z>.001)I=mix(I,fld(KD.y,uv,asp,t),KD.z);
-  /* مكان الفن: أسفل الشاشة (يلمع من ورا زجاج الشريط)، وعلى الكمبيوتر ورا الشريط الجانبي الزجاجي بس + أسفل خافت. الكلام والعناوين ما بيقعدوا فوق فن */
-  float sx=SD>.5?1.-uv.x:uv.x;float m=asp>1.2?smoothstep(.2,.02,sx)+smoothstep(.12,.0,uv.y)*.3
-                 :smoothstep(.21,.02,uv.y)+smoothstep(.9,1.,uv.y)*.3;
-  I*=mix(.04,1.,clamp(m,0.,1.));
+  float sx=SD>.5?1.-uv.x:uv.x;float I,m;
+  if(asp>1.2){vec2 pp=vec2(sx*asp,uv.y);I=fldP(KD.x,pp,t);if(KD.z>.001)I=mix(I,fldP(KD.y,pp,t),KD.z);
+    /* الكمبيوتر: بس ورا الشريط الجانبي، أخفت، وبلا وهج تحت */
+    m=smoothstep(.21,.04,sx);I*=m*.78;}
+  else{I=fld(KD.x,uv,asp,t);if(KD.z>.001)I=mix(I,fld(KD.y,uv,asp,t),KD.z);
+    /* الجوال: أسفل الشاشة (يلمع من ورا زجاج الشريط) + أعلى خافت */
+    m=smoothstep(.21,.02,uv.y)+smoothstep(.9,1.,uv.y)*.3;I*=mix(.04,1.,clamp(m,0.,1.));}
   float cell=96.*PX;vec2 g=gl_FragCoord.xy/cell;vec2 l=fract(g)-.5;float ln=smoothstep(1.4/cell,0.,hw(l));
   float tt=L>.5?.22+.78*I:I;vec3 col=rmp(tt);col=mix(col,G[7],ln*smoothstep(.25,.9,I)*.45);
   float a=(L>.5?smoothstep(.16,.5,I)*.72:smoothstep(.02,.18,I))*A;gl_FragColor=vec4(col*a,a);}`;
 function zwrCfg(){let v='today';try{v=curView()}catch(_){}return ZWR[v]||ZWR.more}
 function zwrDraw(S,ts){if(S.lost)return;const gl=S.gl;if(!S.W){const pr=gl.getParameter(gl.CURRENT_PROGRAM);S.W={G:gl.getUniformLocation(pr,'G'),KD:gl.getUniformLocation(pr,'KD'),L:gl.getUniformLocation(pr,'L'),PX:gl.getUniformLocation(pr,'PX'),R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),A:gl.getUniformLocation(pr,'A'),SD:gl.getUniformLocation(pr,'SD')}}
-  const c=zwrCfg(),dark=document.documentElement.classList.contains('dark'),tg=ZRAMP[c.g].map(zshHex);
+  const c0=zwrCfg(),pc=S.cv.width>S.cv.height*1.2,c={g:c0.g,k:pc?c0.p:c0.k},dark=document.documentElement.classList.contains('dark'),tg=ZRAMP[c.g].map(zshHex);
   if(!S.g){S.g=tg.map(x=>x.slice());S.kd={a:c.k,b:c.k,m:0}}
   for(let i=0;i<8;i++)for(let j=0;j<3;j++)S.g[i][j]+=(tg[i][j]-S.g[i][j])*.05;
   const kd=S.kd;if(c.k!==kd.b&&kd.m===0){kd.b=c.k}if(kd.b!==kd.a){kd.m=Math.min(1,kd.m+.03);if(kd.m>=1){kd.a=kd.b;kd.m=0}}

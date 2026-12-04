@@ -12,7 +12,7 @@ function qrLoad(){if(QRT)return Promise.resolve(QRT);if(QRL)return QRL;
 const qAya=(s,a)=>QRT?QRT[QOFF[s-1]+a-1]||'':'';
 /* آيات الصفحة: من بداية الصفحة لحد بداية اللي بعدها */
 function qPage(p){const st=MP[p-1],nx=MP[p]||[115,1],out=[];let s=st[0],a=st[1];while(s<115&&cmpA([s,a],nx)<0){out.push([s,a]);a++;if(a>MS[s-1][1]){s++;a=1}}return out}
-const QFS=[19,21,24,27,31];
+const QFS=[20,23,26,29,33];
 function qrFs(){const i=Math.max(0,Math.min(4,G.qfs==null?1:G.qfs));return QFS[i]}
 function qMarked(p){return MU().marks.find(x=>x.p===p&&!x.a)}
 function qrHtml(p){const V=qPage(p);let h='',cur=0;
@@ -33,7 +33,7 @@ function qrDraw(dir){const el=$('#qr');if(!el)return;const m=MU(),p=m.p,pg=$('#q
   const sheet=q=>`<div class="qsheet${q%2?'':' ev'}"><div class="qpaper${q%2?'':' ev'}">${qMarked(q)?'<i class="qrib" aria-hidden="true"></i>':''}<i class="qshade" aria-hidden="true"></i><div class="qin">${qrHtml(q)}</div><div class="qfoot"><span>${qAr(q)}</span></div></div></div>`;
   /* الكمبيوتر: صفحتين متقابلتين مثل المصحف الورقي — الفردية يمين والزوجية يسار */
   const sp=qSpread(),r0=sp?(p%2?p:p-1):p,r1=Math.min(604,r0+1);
-  if(sp){el.querySelector('.qrt small').textContent='الجزء '+qAr(hd.j)+' · صفحة '+qAr(r0)+' – '+qAr(r1);el.querySelector('.qrno').textContent=qAr(r0)+' – '+qAr(r1);el.querySelector('[data-qrn="1"]').disabled=r1>=604}
+  if(sp){const h0=qrHead(r0);el.querySelector('.qrt b').textContent=h0.t;el.querySelector('.qrt small').textContent='الجزء '+qAr(h0.j)+' · صفحة '+qAr(r0)+' – '+qAr(r1);el.querySelector('.qrno').textContent=qAr(r0)+' – '+qAr(r1);el.querySelector('[data-qrn="1"]').disabled=r1>=604}
   el.classList.toggle('qspr',sp);
   pg.className='qrpg'+(r0<=2?' qopen':'')+(dir?' in'+(dir>0?'n':'p'):'');
   pg.innerHTML=(sp?`<div class="qspread">${sheet(r0)}${r1!==r0?sheet(r1):''}</div>`:sheet(p))+`<p class="qsrc">النص من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> · الرسم العثماني، رواية حفص · ترقيم مصحف المدينة</p>`;
@@ -41,7 +41,7 @@ function qrDraw(dir){const el=$('#qr');if(!el)return;const m=MU(),p=m.p,pg=$('#q
 function qrOpen(p){if(p)setPage(p,true,true);let el=$('#qr');
   if(!el){el=document.createElement('div');el.id='qr';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','المصحف');
     el.innerHTML=`<header class="qrh"><button type="button" class="qib" data-qrx aria-label="إغلاق المصحف">${I('plus')}</button><div class="qrt"><b></b><small></small></div>
-      <button type="button" class="qib" data-qrsz aria-label="حجم الخط">${I('type')}</button><button type="button" class="qib" data-qrlist aria-label="الفهرس والعلامات">${I('list')}</button><button type="button" class="qib qmk" data-qrmk aria-label="علامة على هذه الصفحة">${I('bookmark')}</button></header>
+      <button type="button" class="qib" data-qrth aria-label="لون الصفحة" title="لون الصفحة">${I('palette')}</button><button type="button" class="qib" data-qrsz aria-label="حجم الخط">${I('type')}</button><button type="button" class="qib" data-qrlist aria-label="الفهرس والعلامات">${I('list')}</button><button type="button" class="qib qmk" data-qrmk aria-label="علامة على هذه الصفحة">${I('bookmark')}</button></header>
       <div class="qrpg" id="qrPg" tabindex="-1"></div>
       <footer class="qrf"><button type="button" class="qnav" data-qrn="-1" aria-label="الصفحة السابقة">${I('chev')}</button><span class="qrno"></span><button type="button" class="qnav nx" data-qrn="1" aria-label="الصفحة التالية">${I('chev')}</button></footer>`;
     document.body.appendChild(el);qrSwipe($('#qrPg'))}
@@ -88,6 +88,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#qr'
   if(t.closest('[data-qrx]')){qrClose();return}
   const n=t.closest('[data-qrn]');if(n){qrTurn(+n.dataset.qrn);return}
   if(t.closest('[data-qrsz]')){G.qfs=((G.qfs==null?1:G.qfs)+1)%5;saveG();$('#qr').style.setProperty('--qfs',qrFs()+'px');try{qrFit()}catch(_){}toast('حجم الخط '+(G.qfs+1)+' من 5');return}
+  if(t.closest('[data-qrth]')){const i=(Math.max(0,QTH.findIndex(x=>x[0]===(G.qth||'paper')))+1)%QTH.length;G.qth=QTH[i][0];saveG();qrTheme();try{qrFit()}catch(_){}toast('لون الصفحة: '+QTH[i][1]);return}
   if(t.closest('[data-qrmk]')){const m=MU(),x=qMarked(m.p);if(x){m.marks=m.marks.filter(y=>y!==x);saveG();toast('شلنا العلامة')}else{qMarkAdd(m.p);toast('حفظنا الصفحة '+m.p+' بعلاماتك')}qrDraw();return}
   if(t.closest('[data-qrlist]')){qrList();return}
   const lt=t.closest('[data-qlt]');if(lt){qrListTab(lt.dataset.qlt);return}
@@ -138,8 +139,21 @@ async function qShareImg({s,a}){const W=1080,H=1350,c=document.createElement('ca
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('حفظنا الصورة')}
 if(!ICONS.image)ICONS.image='<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>';
 /* الكمبيوتر: الصفحة ارتفاعها ثابت (مثل الورق)، فالخط بيصغر بس قد ما يلزم لتدخل الصفحتين كاملتين */
-function qrFit(){const el=$('#qr');if(!el||!el.classList.contains('on')||innerWidth<1024)return;
-  const P=[...el.querySelectorAll('.qpaper')];if(!P.length)return;const ov=()=>P.some(x=>x.scrollHeight>x.clientHeight+1);
-  let f=qrFs(),n=0;el.style.setProperty('--qfs',f+'px');while(ov()&&f>13&&n++<24){f-=.5;el.style.setProperty('--qfs',f+'px')}}
-{const d0=qrDraw;qrDraw=function(...a){const r=d0.apply(this,a);requestAnimationFrame(qrFit);try{document.fonts.ready.then(()=>requestAnimationFrame(qrFit))}catch(_){}return r}}
+/* ألوان الصفحة */
+const QTH=[['paper','ورقي'],['white','أبيض'],['sepia','عتيق'],['night','ليلي']];
+function qrTheme(){const el=$('#qr');if(el)el.dataset.qth=QTH.some(x=>x[0]===G.qth)?G.qth:'paper'}
+/* الصفحة على الكمبيوتر إلها طول ثابت: منختار أكبر خط بيساع الصفحة كلها جوّا الإطار (بحث ثنائي).
+   إذا ما ساع حتى بأصغر خط مقروء، الصفحة بتنزل بالتمرير جوّاها — النص ما بينقص ولا بيطلع على الإطار أبداً. */
+function qrFixed(){return innerWidth>=1024}
+function qrFit(){const el=$('#qr');if(!el||!el.classList.contains('on'))return;qrTheme();
+  const P=[...el.querySelectorAll('.qpaper')];el.classList.remove('qscroll');el.classList.toggle('qfix',qrFixed());
+  if(!P.length||!qrFixed()){el.style.setProperty('--qfs',qrFs()+'px');return}
+  const set=f=>el.style.setProperty('--qfs',f+'px');
+  /* طول النص الحقيقي (مش scrollHeight لأنه بيساوي الطول لما النص بالنص) مع هامش 6px عن الإطار */
+  const ov=()=>P.some(x=>{const q=x.querySelector('.qin');if(!q)return false;const r=document.createRange();r.selectNodeContents(q);const b=r.getBoundingClientRect(),Q=q.getBoundingClientRect();return q.scrollHeight>q.clientHeight+1||b.height>Q.height-6||b.top<Q.top-1||b.bottom>Q.bottom+1});
+  let hi=qrFs()+4,lo=16;set(hi);if(!ov())return;
+  set(lo);if(ov()){el.classList.add('qscroll');return}
+  while(hi-lo>.25){const m=(hi+lo)/2;set(m);if(ov())hi=m;else lo=m}
+  set(Math.floor(lo*4)/4);if(ov())el.classList.add('qscroll')}
+{const d0=qrDraw;qrDraw=function(...a){const r=d0.apply(this,a);try{qrFit()}catch(_){}requestAnimationFrame(qrFit);try{document.fonts.ready.then(()=>requestAnimationFrame(qrFit))}catch(_){}return r}}
 {let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const el=$('#qr');if(el&&el.classList.contains('on'))qrDraw()},150)})}
