@@ -77,3 +77,27 @@ html:not(.dark) #qr .qsheet::before{background:rgba(90,65,30,.3)}
 #qr .qsh span::before,#qr .qsh span::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--qb) 75%,transparent))}
 #qr .qsh span::after{background:linear-gradient(270deg,transparent,color-mix(in srgb,var(--qb) 75%,transparent))}
 #qr .qsh span::before,#qr .qsh span::after{transform:translateY(.28em)}
+/* ===== بني وبيج فقط ===== */
+#qr{--qg:#6b4a2b;--qb:#a8835a}
+#qr .qpaper::before{border-color:#7a5636!important}
+#qr .qn{color:#8a6237}
+#qr .qsh span{color:#5a3d22}
+#qr .qa:hover{background:rgba(138,98,55,.07)}
+#qr .qa.mk{box-shadow:none;background-image:linear-gradient(transparent 88%,rgba(122,86,54,.55) 88%,rgba(122,86,54,.55) 94%,transparent 94%)}
+.qrib{background:linear-gradient(90deg,#5a3a20,#8a5f38 45%,#5a3a20)!important}
+#qr .qmk.on{color:#c9a272}
+/* ===== الصفحة كاملة على الشاشة ومثبتة بالنص حتى لو السورة قصيرة ===== */
+#qr .qrpg{display:flex;flex-direction:column}
+#qr .qsheet{flex:1 0 auto;display:flex;width:100%}
+#qr .qpaper{flex:1;display:flex;flex-direction:column;width:100%;min-height:100%}
+#qr .qin{flex:1;display:flex;flex-direction:column;justify-content:center}
+#qr .qsrc{flex:none}
+@media (min-width:1024px){#qr .qsheet{aspect-ratio:.68;flex:0 0 auto;height:calc(100% - 30px);width:auto;max-width:none;align-self:center}}
+/* ===== التحديد: قلم تحديد حقيقي — حبر شفاف بحواف غير منتظمة، ينرسم من اليمين لليسار ===== */
+#qr .qa.sel{box-shadow:none!important;border-radius:.35em .15em .4em .2em;padding:0 .08em;margin:0 -.08em;mix-blend-mode:multiply;
+  background:
+   linear-gradient(100deg,transparent 0,rgba(235,176,64,.62) .6em,rgba(235,176,64,.5) 1.4em,rgba(235,176,64,.42) 45%,rgba(235,176,64,.5) calc(100% - 1.2em),rgba(235,176,64,.66) calc(100% - .5em),transparent 100%) right/100% 72% no-repeat,
+   linear-gradient(178deg,transparent 18%,rgba(235,176,64,.2) 30%,transparent 46%) right/100% 100% no-repeat;
+  animation:qHl .42s cubic-bezier(.3,.7,.2,1) both}
+@keyframes qHl{from{background-size:0 72%,0 100%}}
+html.dark #qr .qa.sel{mix-blend-mode:multiply}

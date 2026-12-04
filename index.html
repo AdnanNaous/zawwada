@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BOBr+ym/iQPUCqkjopYDxOZ5/Bk3ByJ2CTRkg0Q47No='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aRISBwTPL+/Hg6Ms2MUC3DtPOExp85ow5ZYL/hV6B1I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5122,6 +5122,29 @@ html:not(.dark) #shB .sgme{background:color-mix(in srgb,#fff 70%,var(--sec) 4%)!
 html.has-island #islandBg::after{display:none!important}
 html.has-island body :is(.tabbar,.view.on>.gpanes,.view.on>.hpanes,.view.on>.subnav){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.has-island body :is(.tabbar,.view.on>.gpanes,.view.on>.hpanes,.view.on>.subnav)::before{display:none!important}
+
+/* ===== السحب على الشريط: عدسة ضوء ناعمة تلحق الإصبع ===== */
+html.zscrub .tabbar,html.zscrub .view.on>:is(.gpanes,.hpanes,.subnav){touch-action:none}
+#zScrub{position:fixed;left:0;top:0;z-index:2000;pointer-events:none;opacity:0;transition:opacity .2s}
+#zScrub.on{opacity:1}
+#zScrub .zs-glow{position:fixed;left:var(--x);top:var(--y);width:var(--w);height:52px;margin:-26px 0 0 calc(var(--w) / -2);border-radius:18px;
+  background:radial-gradient(60% 70% at 50% 50%,color-mix(in srgb,var(--sec) 38%,transparent),transparent 75%);filter:blur(2px);
+  transition:left .28s cubic-bezier(.2,.9,.25,1.15),top .28s cubic-bezier(.2,.9,.25,1.15),width .28s}
+#zScrub .zs-lab{position:fixed;left:var(--x);top:calc(var(--y) - 62px);transform:translateX(-50%) scale(.9);white-space:nowrap;padding:7px 14px;border-radius:14px;font-size:14px;font-weight:700;color:var(--t1);
+  background:color-mix(in srgb,var(--bg1) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--sec) 30%,var(--hair));
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.5),0 0 20px -8px var(--sec);transition:left .28s cubic-bezier(.2,.9,.25,1.15),top .28s,transform .25s cubic-bezier(.2,.9,.25,1.3)}
+#zScrub.on .zs-lab{transform:translateX(-50%) scale(1)}
+#zScrub .zs-lab:empty{display:none}
+html.zscrub :is(.tabbar,.view.on>:is(.gpanes,.hpanes,.subnav))>button>svg{transition:transform .25s cubic-bezier(.2,.9,.25,1.3)!important}
+html.zscrub :is(.tabbar,.view.on>:is(.gpanes,.hpanes,.subnav))>button.zs-on>svg{transform:translateY(-6px) scale(1.28)!important;filter:drop-shadow(0 0 8px var(--sec))!important}
+html.zscrub :is(.tabbar,.view.on>:is(.gpanes,.hpanes,.subnav))>button:not(.zs-on)>svg{opacity:.55}
+/* أقوى من قواعد الزجاج القديمة: الصفين بلا خلفية ولا ضباب خاص فيهن، الزجاج واحد للجزيرة كلها */
+html.has-island.has-island.has-island body .view.on>:is(.subnav,.gpanes,.hpanes),html.has-island.has-island.has-island body .tabbar{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important}
+html.has-island.has-island.has-island body .view.on>:is(.subnav,.gpanes,.hpanes)::before,html.has-island.has-island.has-island body .view.on>:is(.subnav,.gpanes,.hpanes)::after{display:none!important}
+/* توهج المختار: ضوء على الأيقونة والكلمة نفسها (فلتر)، بلا مربعات ولا دوائر تنقص عند الحواف */
+html body :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button){background:none!important;background-image:none!important;box-shadow:none!important}
+html body :is(.tabbar>button[data-tab][aria-selected=true],.view.on>:is(.subnav,.gpanes,.hpanes)>button.on)>svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--sec) 80%,transparent)) drop-shadow(0 0 14px color-mix(in srgb,var(--sec) 45%,transparent))!important}
+html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on>span{text-shadow:0 0 12px color-mix(in srgb,var(--sec) 60%,transparent)!important}
 /* ===== الختمة ===== */
 .kring .kr0{fill:none;stroke:color-mix(in srgb,var(--t1) 9%,transparent);stroke-width:7}
 .kring .kr1{fill:none;stroke:url(#kg);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;filter:drop-shadow(0 0 5px rgba(108,214,160,.45));transition:stroke-dasharray 1s cubic-bezier(.2,.9,.25,1)}
@@ -5264,6 +5287,30 @@ html:not(.dark) #qr .qsheet::before{background:rgba(90,65,30,.3)}
 #qr .qsh span::before,#qr .qsh span::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--qb) 75%,transparent))}
 #qr .qsh span::after{background:linear-gradient(270deg,transparent,color-mix(in srgb,var(--qb) 75%,transparent))}
 #qr .qsh span::before,#qr .qsh span::after{transform:translateY(.28em)}
+/* ===== بني وبيج فقط ===== */
+#qr{--qg:#6b4a2b;--qb:#a8835a}
+#qr .qpaper::before{border-color:#7a5636!important}
+#qr .qn{color:#8a6237}
+#qr .qsh span{color:#5a3d22}
+#qr .qa:hover{background:rgba(138,98,55,.07)}
+#qr .qa.mk{box-shadow:none;background-image:linear-gradient(transparent 88%,rgba(122,86,54,.55) 88%,rgba(122,86,54,.55) 94%,transparent 94%)}
+.qrib{background:linear-gradient(90deg,#5a3a20,#8a5f38 45%,#5a3a20)!important}
+#qr .qmk.on{color:#c9a272}
+/* ===== الصفحة كاملة على الشاشة ومثبتة بالنص حتى لو السورة قصيرة ===== */
+#qr .qrpg{display:flex;flex-direction:column}
+#qr .qsheet{flex:1 0 auto;display:flex;width:100%}
+#qr .qpaper{flex:1;display:flex;flex-direction:column;width:100%;min-height:100%}
+#qr .qin{flex:1;display:flex;flex-direction:column;justify-content:center}
+#qr .qsrc{flex:none}
+@media (min-width:1024px){#qr .qsheet{aspect-ratio:.68;flex:0 0 auto;height:calc(100% - 30px);width:auto;max-width:none;align-self:center}}
+/* ===== التحديد: قلم تحديد حقيقي — حبر شفاف بحواف غير منتظمة، ينرسم من اليمين لليسار ===== */
+#qr .qa.sel{box-shadow:none!important;border-radius:.35em .15em .4em .2em;padding:0 .08em;margin:0 -.08em;mix-blend-mode:multiply;
+  background:
+   linear-gradient(100deg,transparent 0,rgba(235,176,64,.62) .6em,rgba(235,176,64,.5) 1.4em,rgba(235,176,64,.42) 45%,rgba(235,176,64,.5) calc(100% - 1.2em),rgba(235,176,64,.66) calc(100% - .5em),transparent 100%) right/100% 72% no-repeat,
+   linear-gradient(178deg,transparent 18%,rgba(235,176,64,.2) 30%,transparent 46%) right/100% 100% no-repeat;
+  animation:qHl .42s cubic-bezier(.3,.7,.2,1) both}
+@keyframes qHl{from{background-size:0 72%,0 100%}}
+html.dark #qr .qa.sel{mix-blend-mode:multiply}
 /* ===== الإنجازات: «الشمسة» ===== */
 @property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
 #prog{display:block}
@@ -5392,6 +5439,36 @@ html.fx-off :is(.pros-sw,.pcglow,.pd.tdy,.pmd.ok svg,.pwall i.t),html.fx-lite .p
 .pros-c .flame{filter:brightness(0) invert(1) drop-shadow(0 2px 6px rgba(20,10,40,.4))}
 html.fx-off .pchs{animation:none}
 @media (prefers-reduced-motion:reduce){.pchs{animation:none}}
+/* ===== إشعار الإنجاز: صغير وناعم ===== */
+#cele{display:none!important}
+#zcele{position:fixed;top:calc(env(safe-area-inset-top) + 12px + var(--lift,0px));left:50%;z-index:3000;transform:translateX(-50%);pointer-events:none;visibility:hidden}
+#zcele.on{visibility:visible;pointer-events:auto;cursor:pointer}
+.zc-in{display:flex;align-items:center;gap:10px;max-width:min(340px,88vw);padding:6px 18px 6px 10px;border-radius:26px;
+  background:color-mix(in srgb,var(--bg1) 62%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  border:1px solid color-mix(in srgb,var(--t1) 9%,transparent);box-shadow:0 18px 40px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+html:not(.dark) .zc-in{background:rgba(255,255,255,.72);box-shadow:0 16px 36px -18px rgba(60,40,20,.35),inset 0 1px 0 #fff}
+#zcele.on .zc-in{animation:zcIn .7s cubic-bezier(.16,1,.3,1) both}
+#zcele.out .zc-in{animation:zcOut .5s cubic-bezier(.5,0,.75,0) both}
+@keyframes zcIn{from{opacity:0;transform:translateY(-14px) scale(.92);filter:blur(10px)}}
+@keyframes zcOut{to{opacity:0;transform:translateY(-10px) scale(.96);filter:blur(8px)}}
+.zc-in>span{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.zc-in small{font-size:10.5px;color:var(--t3,var(--mut))}
+.zc-in b{font-size:14px;font-weight:800;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zc-in em{font-style:normal;font-size:11.5px;color:var(--t2,var(--mut));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){#zcele .zc-in{animation:none!important}}
+/* شعلة الإنجاز: تطلع فوق الكبسولة كل ما كانت أكبر */
+.zfc{width:var(--fw);height:var(--fh);flex:none;align-self:flex-end;margin:calc(46px - var(--fh)) -8px -3px;pointer-events:none}
+@property --za{syntax:'<angle>';inherits:false;initial-value:0deg}
+.zc-in{position:relative}
+.zl3,.zl4{box-shadow:0 18px 44px -18px var(--z1),0 0 28px -10px var(--z2)!important}
+.zl3::before,.zl4::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:conic-gradient(from var(--za),transparent 0 18%,var(--z1) 30%,var(--z3) 42%,transparent 56% 70%,var(--z2) 84%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:zaSpin 3.2s linear infinite;opacity:.9}
+.zl4::before{animation-duration:2.2s;padding:1.6px}
+@keyframes zaSpin{to{--za:360deg}}
+.zl4 b{background:linear-gradient(90deg,var(--t1),var(--z3),var(--t1));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:zaShine 2.4s linear infinite}
+@keyframes zaShine{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.zl3::before,.zl4::before,.zl4 b{animation:none}}
 </style>
 </head>
 <body>
@@ -6062,7 +6139,7 @@ html.fx-off .pchs{animation:none}
 
 <script>
 {
-const ZW_BUILD='618b129dd1';
+const ZW_BUILD='30a08d49d7';
 /* ===== أيقونات زوّادة: مجموعة خطية موحّدة (24×24، خط 1.75) بدل الرموز التعبيرية ===== */
 const ICONS={
 home:'<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
@@ -11726,6 +11803,87 @@ if(!ICONS.check)ICONS.check='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
   sd.insertAdjacentHTML('beforeend',`<button type="button" class="kcard" data-sheet="khatma">${kRing(o.pct,54)}<span><small>ختمتي${o.n?' · ختمت '+o.n:''}</small><b>${o.plan?'ورد اليوم '+o.target+' صفحة':Math.round(o.pct*100)+'% · '+o.rem+' صفحة باقية'}</b><em>${o.plan?'خطة '+o.plan+' يوم':'اختر خطة ختمة'}</em></span>${I('chev')}</button>`)}}catch(_){}return r}}
 document.addEventListener('click',e=>{const c=e.target.closest('#v-today .sday');if(c&&document.documentElement.dataset.sday==='ram'){e.stopPropagation();openSheet('ramadan')}},true);
 {const c0=cmdIndex;cmdIndex=function(){const R=c0();R.push({k:'صفحة',t:'ختمتي',i:I('book'),f:()=>openSheet('khatma')},{k:'صفحة',t:'رمضان',i:I('moon'),f:()=>openSheet('ramadan')});return R}}
+
+/* ===== الشريط السفلي: ضغطة مطوّلة ثم اسحب — تتنقل بين الأقسام بإصبعك، وعدسة ضوء تلحقك بنعومة ===== */
+(function(){let T=0,st=null;const rowSel='.tabbar,.view.on>.gpanes,.view.on>.hpanes,.view.on>.subnav';
+  const btns=row=>[...row.children].filter(b=>b.tagName==='BUTTON'&&b.offsetWidth&&!b.disabled);
+  function lens(){let l=document.getElementById('zScrub');if(!l){l=document.createElement('div');l.id='zScrub';l.setAttribute('aria-hidden','true');l.innerHTML='<i class="zs-glow"></i><b class="zs-lab"></b>';document.body.appendChild(l)}return l}
+  function place(b){const l=lens(),r=b.getBoundingClientRect();l.style.setProperty('--x',(r.left+r.width/2)+'px');l.style.setProperty('--y',(r.top+r.height/2)+'px');l.style.setProperty('--w',Math.max(54,r.width)+'px');
+    const lab=b.getAttribute('aria-label')||b.title||b.textContent.trim()||'';l.querySelector('.zs-lab').textContent=lab.slice(0,22)}
+  function pick(x){const L=btns(st.row);let best=null,bd=1e9;for(const b of L){const r=b.getBoundingClientRect(),d=Math.abs(x-(r.left+r.width/2));if(d<bd){bd=d;best=b}}return best}
+  function setCur(b){if(!b||b===st.cur)return;if(st.cur){st.cur.classList.remove('zs-on');if(st.cur.dataset.tab==='today')st.cur.dispatchEvent(new PointerEvent('pointercancel'))}
+    st.cur=b;b.classList.add('zs-on');place(b);try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}}
+  function start(){st.on=true;document.documentElement.classList.add('zscrub');lens().classList.add('on');st.cur=null;setCur(st.b0);
+    try{navigator.vibrate&&navigator.vibrate(14)}catch(_){}}
+  function stop(commit){clearTimeout(T);if(!st)return;const s=st;st=null;document.documentElement.classList.remove('zscrub');const l=document.getElementById('zScrub');if(l)l.classList.remove('on');
+    if(!s.on)return;btns(s.row).forEach(b=>b.classList.remove('zs-on'));
+    /* نمنع الضغطة الأصلية، ونفتح اللي وقف عليه الإصبع */
+    const block=e=>{e.preventDefault();e.stopImmediatePropagation();removeEventListener('click',block,true)};addEventListener('click',block,true);setTimeout(()=>removeEventListener('click',block,true),400);
+    if(commit&&s.cur&&!(s.cur===s.b0&&s.cur.dataset.tab==='today'&&document.querySelector('#dayPop.on')))setTimeout(()=>s.cur.click(),0)}
+  addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(rowSel.split(',').map(s=>s+'>button').join(','));if(!b||e.button>0)return;
+    const row=b.parentElement;st={row,b0:b,x0:e.clientX,y0:e.clientY,on:false,cur:null,id:e.pointerId};clearTimeout(T);T=setTimeout(()=>{if(st&&!st.on)start()},300)},{passive:true,capture:true});
+  addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;if(!st.on){if(Math.hypot(e.clientX-st.x0,e.clientY-st.y0)>10){clearTimeout(T);st=null}return}
+    setCur(pick(e.clientX));const l=document.getElementById('zScrub');if(l)l.style.setProperty('--px',e.clientX+'px')},{passive:true,capture:true});
+  addEventListener('pointerup',e=>{if(st&&e.pointerId===st.id)stop(true)},{capture:true});
+  addEventListener('pointercancel',e=>{if(st&&e.pointerId===st.id&&e.isTrusted)stop(st.on)},{capture:true});
+  /* اللمس: لما يبدأ السحب ما نخلي الصفحة تتمرر */
+  addEventListener('touchmove',e=>{if(st&&st.on)e.preventDefault()},{passive:false,capture:true});
+  addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(rowSel))e.preventDefault()},true)})();
+
+/* ===== الإنجاز: إشعار صغير ناعم فوق، فيه شعلة أنمي حيّة مرسومة على كانفس =====
+   الشعلة طبقات ألوان حادة (cel) فوق بعض، كل طبقة تتأخر شوي عن اللي برّاها فتطلع حركة ملفوفة،
+   ومعها شرار وتوهّج. كل ما كان الإنجاز أقوى: الشعلة أطول، ألسنتها أكتر، ألوانها أغنى، ومدتها أطول. */
+let ZCT=0,ZCR=0;
+const ZPAL={
+  1:['#c2361c','#ff6f2a','#ffb54a','#fff1cf'],
+  2:['#a3173a','#f0402e','#ff8a2a','#ffd25e','#fffaf0'],
+  3:['#4a20b8','#b02aa8','#ff4466','#ff9a32','#ffe48a','#ffffff'],
+  4:['#1d1580','#4f3cff','#c23cd8','#ff4f6a','#ffa436','#ffe58f','#ffffff']};
+const ZSIZE={1:[44,48],2:[50,56],3:[62,66],4:[76,80]};
+const ZTONG={1:[[0,1,1,0],[-.4,.55,.5,1.3]],2:[[0,1,1,0],[-.42,.55,.52,1.3],[.42,.5,.6,2.6]],
+  3:[[0,1,1,0],[-.44,.58,.56,1.3],[.44,.52,.64,2.6],[-.7,.34,.34,4],[.72,.3,.42,5.1]],
+  4:[[0,1,1,0],[-.45,.6,.6,1.3],[.45,.55,.68,2.6],[-.74,.38,.4,4],[.76,.34,.46,5.1],[0,.4,1.12,6.3]]};
+const ZDUR={1:3400,2:4400,3:5600,4:7000};
+function zPower(msg,a){const m=String(msg||'');
+  if(a){if(/^(s100|s66|khatma)$/.test(a.id))return 4;if(/^(s30|gym40|sets200|quran100|study20|jobs30)$/.test(a.id))return 3;return a.max>1?2:1}
+  if(/ختمت/.test(m))return 4;if(/رقم قياسي|المستوى/.test(m))return 2;return 1}
+function zFlameRun(cv,P){cancelAnimationFrame(ZCR);const [W,H]=ZSIZE[P],pal=ZPAL[P],B=pal.length,TG=ZTONG[P],dpr=Math.min(3,devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const cx=W/2,by=H-5,w0=H*.2,h0=H*.84,t0=performance.now(),ign=.45+.15*P,sp=[],rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const back=k=>{const c=1.70158+P*.25;k-=1;return 1+(c+1)*k*k*k+c*k*k};
+  function tongue(cx1,by1,w,h,ph,t){const N=22,L=[],R=[];
+    for(let i=0;i<=N;i++){const y=i/N,hw=w*Math.pow(1-y,1.08)*Math.min(1,(y+.1)*2.6)*(1+.14*Math.sin(y*10-t*9+ph)),
+      sx=cx1+w*.9*y*y*Math.sin(t*2.6+ph+y*2.2)+w*.22*y*Math.sin(t*6.3+ph*1.7),yy=by1-y*h;L.push([sx-hw,yy]);R.push([sx+hw,yy])}
+    x.moveTo(cx1,by1);for(const p of L)x.lineTo(p[0],p[1]);for(let i=R.length-1;i>=0;i--)x.lineTo(R[i][0],R[i][1]);x.closePath()}
+  function star(px,py,s){x.moveTo(px,py-s*2);x.quadraticCurveTo(px,py,px+s,py);x.quadraticCurveTo(px,py,px,py+s*2);x.quadraticCurveTo(px,py,px-s,py);x.quadraticCurveTo(px,py,px,py-s*2);x.closePath()}
+  function frame(now){const t=Math.max(0,(now-t0)/1000),el=cv.closest('#zcele'),out=el&&el.classList.contains('out');
+    if(!el||!el.classList.contains('on')){return}
+    let g=t<ign?Math.max(0,back(t/ign)):1;g*=1+(P>=3?.12*Math.pow(Math.max(0,Math.sin(t*Math.PI/1.6)),12):0);
+    if(out){cv._o=cv._o||t;g*=Math.max(0,1-(t-cv._o)/.45)}
+    x.clearRect(0,0,W,H);const h=h0*g,w=w0*Math.min(1,.6+.4*g);
+    /* توهّج خلفي ينبض */
+    const gy=by-h*.32,gr0=Math.min(W*.48,h*.7+3),gl=x.createRadialGradient(cx,gy,1,cx,gy,gr0);gl.addColorStop(0,pal[Math.max(1,B-3)]+'77');gl.addColorStop(.55,pal[1]+'30');gl.addColorStop(1,pal[1]+'00');
+    x.globalAlpha=Math.min(1,g)*(.7+.3*Math.sin(t*5));x.fillStyle=gl;x.beginPath();x.arc(cx,gy,gr0,0,7);x.fill();x.globalAlpha=1;
+    /* موجة الاشتعال وأشعة خفيفة للإنجازات الكبيرة */
+    if(P>=4){if(t<1.1){const k=t/1.1;x.strokeStyle=pal[5];x.globalAlpha=(1-k)*.8;x.lineWidth=2*(1-k)+.4;x.beginPath();x.ellipse(cx,by-h0*.35,k*W*.7,k*W*.5,0,0,7);x.stroke()}
+      x.globalAlpha=.16*Math.min(1,g);x.strokeStyle=pal[4];x.lineWidth=.8;x.beginPath();for(let i=0;i<10;i++){const a=t*.5+i*Math.PI/5;x.moveTo(cx+Math.cos(a)*h*.28,by-h*.4+Math.sin(a)*h*.28);x.lineTo(cx+Math.cos(a)*h*.62,by-h*.4+Math.sin(a)*h*.62)}x.stroke();x.globalAlpha=1}
+    if(h>1){for(let i=0;i<B;i++){const k=i/(B-1),ws=1-k*.68,hs=1-k*.5,b1=by-i*1.2,lag=i*.33;
+      const gr=x.createLinearGradient(0,b1,0,b1-h*hs);gr.addColorStop(0,pal[i]);gr.addColorStop(.75,pal[i]);gr.addColorStop(1,pal[Math.max(0,i-1)]);
+      x.fillStyle=gr;x.beginPath();for(const q of TG){if(i===B-1&&q[0])continue;tongue(cx+q[0]*w*ws*1.6,b1,w*ws*q[1],h*hs*q[2],q[3]+lag,t-lag*.12)}x.fill()}}
+    /* شرار */
+    if(!out&&g>.3){const n=P*.32+(t<ign+.3?P*.8:0);for(let k=n;k>0;k--){if(Math.random()<k)sp.push({x:cx+(Math.random()-.5)*w*1.6,y:by-Math.random()*h*.45,vx:(Math.random()-.5)*.5,vy:-(.5+Math.random()*1.1)*(H/55),l:1,d:.012+Math.random()*.018,s:.7+Math.random()*(.6+P*.25),c:pal[B-1-Math.floor(Math.random()*Math.min(3,B-1))],ph:Math.random()*6})}}
+    for(let i=sp.length-1;i>=0;i--){const p=sp[i],px=p.x,py=p.y;p.vx+=Math.sin(t*3+p.ph)*.04;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0||p.y<-4){sp.splice(i,1);continue}
+      x.globalAlpha=Math.min(1,p.l*1.6);if(P>=3){x.strokeStyle=p.c;x.lineWidth=p.s*.5;x.beginPath();x.moveTo(px-p.vx*2,py-p.vy*2);x.lineTo(p.x,p.y);x.stroke()}
+      x.fillStyle=p.c;x.beginPath();star(p.x,p.y,p.s*p.l);x.fill()}x.globalAlpha=1;
+    if(!rm)ZCR=requestAnimationFrame(frame)}
+  if(rm){const f=frame;f(t0+1500)}else ZCR=requestAnimationFrame(frame)}
+celebrate=function(msg,a){let el=document.getElementById('zcele');if(!el){el=document.createElement('div');el.id='zcele';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
+  const P=zPower(msg,a),pal=ZPAL[P],[W,H]=ZSIZE[P];
+  const sub=a?a.d:'كمّل هيك';el.innerHTML=`<div class="zc-in zl${P}" style="--z1:${pal[1]};--z2:${pal[pal.length-3]};--z3:${pal[pal.length-2]}"><canvas class="zfc" style="--fw:${W}px;--fh:${H}px" aria-hidden="true"></canvas><span><small>${a?'إنجاز جديد':'تقدّم'}</small><b>${esc(String(msg).replace(/^إنجاز جديد:\s*/,''))}</b>${sub?`<em>${esc(sub)}</em>`:''}</span></div>`;
+  el.classList.remove('on','out');void el.offsetWidth;el.classList.add('on');try{navigator.vibrate&&navigator.vibrate(P>=3?[10,60,18]:12)}catch(_){}
+  el.style.setProperty('--lift',Math.max(0,H-40)+'px');zFlameRun(el.querySelector('.zfc'),P);
+  clearTimeout(ZCT);ZCT=setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.classList.remove('on','out'),520)},ZDUR[P])};
+document.addEventListener('click',e=>{const z=e.target.closest&&e.target.closest('#zcele');if(z){clearTimeout(ZCT);z.classList.add('out');setTimeout(()=>z.classList.remove('on','out'),520);try{if(curView()!=='stats')go('stats')}catch(_){}}});
 
 }
 </script>

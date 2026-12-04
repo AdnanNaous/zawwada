@@ -63,3 +63,26 @@ html:not(.dark) #shB .sgme{background:color-mix(in srgb,#fff 70%,var(--sec) 4%)!
 html.has-island #islandBg::after{display:none!important}
 html.has-island body :is(.tabbar,.view.on>.gpanes,.view.on>.hpanes,.view.on>.subnav){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.has-island body :is(.tabbar,.view.on>.gpanes,.view.on>.hpanes,.view.on>.subnav)::before{display:none!important}
+
+/* ===== السحب على الشريط: عدسة ضوء ناعمة تلحق الإصبع ===== */
+html.zscrub .tabbar,html.zscrub .view.on>:is(.gpanes,.hpanes,.subnav){touch-action:none}
+#zScrub{position:fixed;left:0;top:0;z-index:2000;pointer-events:none;opacity:0;transition:opacity .2s}
+#zScrub.on{opacity:1}
+#zScrub .zs-glow{position:fixed;left:var(--x);top:var(--y);width:var(--w);height:52px;margin:-26px 0 0 calc(var(--w) / -2);border-radius:18px;
+  background:radial-gradient(60% 70% at 50% 50%,color-mix(in srgb,var(--sec) 38%,transparent),transparent 75%);filter:blur(2px);
+  transition:left .28s cubic-bezier(.2,.9,.25,1.15),top .28s cubic-bezier(.2,.9,.25,1.15),width .28s}
+#zScrub .zs-lab{position:fixed;left:var(--x);top:calc(var(--y) - 62px);transform:translateX(-50%) scale(.9);white-space:nowrap;padding:7px 14px;border-radius:14px;font-size:14px;font-weight:700;color:var(--t1);
+  background:color-mix(in srgb,var(--bg1) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--sec) 30%,var(--hair));
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.5),0 0 20px -8px var(--sec);transition:left .28s cubic-bezier(.2,.9,.25,1.15),top .28s,transform .25s cubic-bezier(.2,.9,.25,1.3)}
+#zScrub.on .zs-lab{transform:translateX(-50%) scale(1)}
+#zScrub .zs-lab:empty{display:none}
+html.zscrub :is(.tabbar,.view.on>:is(.gpanes,.hpanes,.subnav))>button>svg{transition:transform .25s cubic-bezier(.2,.9,.25,1.3)!important}
+html.zscrub :is(.tabbar,.view.on>:is(.gpanes,.hpanes,.subnav))>button.zs-on>svg{transform:translateY(-6px) scale(1.28)!important;filter:drop-shadow(0 0 8px var(--sec))!important}
+html.zscrub :is(.tabbar,.view.on>:is(.gpanes,.hpanes,.subnav))>button:not(.zs-on)>svg{opacity:.55}
+/* أقوى من قواعد الزجاج القديمة: الصفين بلا خلفية ولا ضباب خاص فيهن، الزجاج واحد للجزيرة كلها */
+html.has-island.has-island.has-island body .view.on>:is(.subnav,.gpanes,.hpanes),html.has-island.has-island.has-island body .tabbar{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important}
+html.has-island.has-island.has-island body .view.on>:is(.subnav,.gpanes,.hpanes)::before,html.has-island.has-island.has-island body .view.on>:is(.subnav,.gpanes,.hpanes)::after{display:none!important}
+/* توهج المختار: ضوء على الأيقونة والكلمة نفسها (فلتر)، بلا مربعات ولا دوائر تنقص عند الحواف */
+html body :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button){background:none!important;background-image:none!important;box-shadow:none!important}
+html body :is(.tabbar>button[data-tab][aria-selected=true],.view.on>:is(.subnav,.gpanes,.hpanes)>button.on)>svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--sec) 80%,transparent)) drop-shadow(0 0 14px color-mix(in srgb,var(--sec) 45%,transparent))!important}
+html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on>span{text-shadow:0 0 12px color-mix(in srgb,var(--sec) 60%,transparent)!important}
