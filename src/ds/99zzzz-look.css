@@ -58,3 +58,6 @@ html.intro-out main.wrap{animation:inMain .7s var(--out,ease) both}
 html body #cmdk #ckr li .cki .ii{background:var(--brand)!important;opacity:1}
 html body #cmdk #ckr li .cki svg{color:var(--brand)}
 html body #cmdk .ckx svg{transform:rotate(-90deg)}
+/* إشعار الذكر تحت الأوراق، ويختفي وقت تكون ورقة أو بحث مفتوح */
+html body #edge{z-index:25!important}
+html body:has(#sheet.on) #edge,html body:has(#cmdk.on) #edge,html body:has(#intro) #edge{opacity:0!important;pointer-events:none!important;transform:translate3d(-50%,14px,0) scale(.96)!important}
