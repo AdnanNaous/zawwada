@@ -1,7 +1,7 @@
 /* ===== طبقة الحياة: انبثاق، لمعة، زجاج، ضبابية وتلاشي — للداكن والفاتح ===== */
 :root{--spring:cubic-bezier(.2,1.35,.35,1);--out:cubic-bezier(.22,1,.36,1);--glassA:78%;--glassBlur:20px}
-html.dark{--edge:rgba(255,255,255,.06);--edge2:rgba(255,255,255,.1);--glow:255 236 200}
-html:not(.dark){--edge:rgba(255,255,255,.75);--edge2:rgba(255,255,255,.9);--glow:176 120 40}
+/* حواف الضوء البيضاء على البطاقات انشالت (بلا إضاءات): المتغيرات شفافة فكل اللي بيستعملها بيصير بلا حافة */
+html{--edge:transparent;--edge2:transparent;--glow:0 0 0}
 
 /* 1) الضغط: انضغاط سريع ثم ارتداد نابض */
 :is(button,.pill,a.pill,label.pill,.hubt,.hubx,.lrow,.mgb>button,.ycard,.sucard,.spcard,.fpost .fbtn,[data-item]):not(:disabled){transition:transform .42s var(--spring),background-color .2s,box-shadow .25s,color .2s,opacity .2s}

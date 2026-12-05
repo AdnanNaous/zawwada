@@ -212,6 +212,13 @@
   #v-food .addf{grid-template-columns:repeat(2,minmax(0,1fr))}
   #v-food .addf:not([style]) input:first-child{grid-column:1/-1}
 }
+/* بطاقة الحلقة ضيقة (عمود جانبي على شاشات 1024–1366): حلقة أصغر بدل ما ينقص اسم المغذّي */
+#v-food .card:has(>.fring){container-type:inline-size}
+@container (max-width:340px){
+  #v-food .fring{grid-template-columns:116px minmax(0,1fr);gap:var(--sp4)}
+  #v-food .fring .bring{width:116px;height:116px}
+  #v-food .fring .bring b{font-size:var(--fs-xl)!important}
+}
 @media(prefers-reduced-motion:reduce){.bring .bv,#shB .wave{transition:none}}
 /* إلغاء ظل الأزرار الثلاثي القديم داخل منطقتي */
 #v-food .pill,#v-stats .pill,#shB .pill{box-shadow:none}
