@@ -42,16 +42,16 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
     /* الجيران: خطوط خفيفة */
     for(const g of G0.r){const b=g.bb;if(b[2]<vx0||b[0]>vx1||b[3]<vy0||b[1]>vy1)continue;if(own.includes(g))continue;path(g);x.globalAlpha=dark?.05:.04;x.fillStyle=ink;x.fill();x.globalAlpha=dark?.14:.12;x.strokeStyle=ink;x.lineWidth=.7;x.stroke()}
     if(own.length){
-      /* تعبئة لامعة + زخرفة هندسية (نجمة ثمانية) داخل حدود دولتك */
+      /* تعبئة بلون القسم + زخرفة هندسية (نجمة ثمانية) داخل حدود دولتك */
       const gr=x.createLinearGradient(mx,my,mx+boxW,my+boxH);gr.addColorStop(0,acc);gr.addColorStop(1,dark?'rgba(0,0,0,0)':'rgba(255,255,255,0)');
       x.save();x.beginPath();own.forEach(g=>{g.pts.forEach(([lo,la],i)=>{const[p,q]=P(lo,la);i?x.lineTo(p,q):x.moveTo(p,q)});x.closePath()});x.clip();
       x.globalAlpha=dark?.30:.22;x.fillStyle=gr;x.fillRect(0,0,W,H);
       const pc=document.createElement('canvas'),ps=W>600?34:26;pc.width=pc.height=ps*2;const px=pc.getContext('2d');px.strokeStyle=acc;px.lineWidth=.9;px.scale(2,2);
       const st=(cx,cy,R)=>{const q=R*.72;px.strokeRect(cx-q,cy-q,2*q,2*q);px.save();px.translate(cx,cy);px.rotate(Math.PI/4);px.strokeRect(-q,-q,2*q,2*q);px.restore();px.beginPath();px.arc(cx,cy,R*.2,0,7);px.stroke();px.beginPath();px.moveTo(cx,cy-R*1.02);px.lineTo(cx,0);px.moveTo(cx,cy+R*1.02);px.lineTo(cx,ps);px.moveTo(cx-R*1.02,cy);px.lineTo(0,cy);px.moveTo(cx+R*1.02,cy);px.lineTo(ps,cy);px.stroke()};
       st(ps/2,ps/2,ps*.46);x.globalAlpha=(dark?.17:.26)*(W>600?.7:1);x.fillStyle=x.createPattern(pc,'repeat');x.fillRect(0,0,W,H);
-      /* لمعة قطرية */
-      const gl=x.createLinearGradient(mx,my,mx+boxW*.6,my+boxH*.6);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.45,dark?'rgba(255,255,255,.16)':'rgba(255,255,255,.5)');gl.addColorStop(.55,'rgba(255,255,255,0)');x.globalAlpha=1;x.fillStyle=gl;x.fillRect(0,0,W,H);x.restore();
-      x.globalAlpha=.9;x.strokeStyle=acc;x.lineWidth=1.5;x.shadowColor=acc;x.shadowBlur=dark?10:4;own.forEach(g=>{path(g);x.stroke()});x.shadowBlur=0}
+      x.restore();
+      /* حدود دولتك: خط بلون القسم بلا وهج */
+      x.globalAlpha=.9;x.strokeStyle=acc;x.lineWidth=1.5;own.forEach(g=>{path(g);x.stroke()})}
     /* مدن دولتك */
     for(const k in CITIES){const c=CITIES[k];if(c[4]!==mine)continue;const[p,q]=P(c[2],c[1]);if(p<0||p>W||q<0||q>H)continue;x.globalAlpha=.45;x.fillStyle=ink;x.beginPath();x.arc(p,q,1.5,0,7);x.fill()}
     const[cx,cy]=P(lng,lat);x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4,0,7);x.fill();x.strokeStyle=dark?'#1d1c1a':'#fff';x.lineWidth=1.5;x.stroke();

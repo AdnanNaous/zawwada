@@ -40,10 +40,6 @@ function placeRosette(){const ph=document.querySelector('#prog .phero');if(!ph)r
 {const g0=go;go=function(...a){const r=g0.apply(this,a);if(a[0]==='stats')setTimeout(()=>{try{placeRosette();const w=document.querySelector('#prog .rosw');if(w){w.classList.remove('draw');void w.offsetWidth;w.classList.add('draw')}}catch(_){}},60);return r}}
 setTimeout(()=>{try{placeRosette()}catch(_){}},900);
 
-/* ---------- 5) لمعة الصدف على الأوسمة المفتوحة ---------- */
-function pearl(root){(root||document).querySelectorAll('.ach.ok>svg:not(.pw *)').forEach(s=>{if(s.parentElement.classList.contains('pw'))return;const w=document.createElement('span');w.className='pw';s.replaceWith(w);w.appendChild(s)})}
-new MutationObserver(()=>{clearTimeout(pearl._t);pearl._t=setTimeout(()=>pearl(),80)}).observe(document.body,{subtree:true,childList:true});
-document.addEventListener('pointermove',e=>{const a=e.target.closest&&e.target.closest('.ach.ok,.pnear');if(!a)return;const r=a.getBoundingClientRect();a.style.setProperty('--px',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');a.style.setProperty('--py',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')},{passive:true});
 
 /* ---------- 6) أرقام تتدحرج بدل ما تقفز ---------- */
 const ROLLSEL='#fire>b,#lvl>b,#hub .hubt small,#hub .hubx small,.quests .qn,#prog .phero b';

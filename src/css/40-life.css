@@ -9,12 +9,6 @@ html:not(.dark){--edge:rgba(255,255,255,.75);--edge2:rgba(255,255,255,.9);--glow
 .tabbar>button:active>svg{transform:scale(.86)!important}
 .sheet .pill.tgl:active{transform:none!important}
 
-/* 2) وهج اللمسة في مكان الإصبع */
-#tapfx{position:fixed;z-index:200;pointer-events:none;overflow:hidden;opacity:0;contain:strict}
-#tapfx i{position:absolute;left:var(--x);top:var(--y);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:radial-gradient(circle,rgb(var(--glow) / .32) 0,rgb(var(--glow) / .12) 40%,transparent 70%);transform:scale(.2)}
-#tapfx.go{animation:tfx .55s var(--out) forwards}#tapfx.go i{animation:tfxi .55s var(--out) forwards}
-@keyframes tfx{0%{opacity:1}60%{opacity:.9}100%{opacity:0}}
-@keyframes tfxi{to{transform:scale(1)}}
 
 /* 3) زجاج حقيقي على الأشرطة الثابتة (بالوضع الكامل فقط) */
 html:not(.fx-lite):not(.fx-off) body .tabbar,
@@ -26,19 +20,14 @@ html:not(.fx-lite):not(.fx-off) body .view.on>.subnav,html:not(.fx-lite):not(.fx
 html:not(.fx-lite):not(.fx-off) .sheet.on{-webkit-backdrop-filter:blur(calc(6px * var(--shk)));backdrop-filter:blur(calc(6px * var(--shk)))}
 .tabbar{box-shadow:inset 0 1px 0 var(--edge),0 -10px 30px rgba(0,0,0,.12)!important}
 
-/* 4) عمق: حافة ضوء رفيعة على البطاقات */
-.glass.card,.hubt,.ycard,.spcard,.fpost,.lgrp,.mgw,.hero{box-shadow:inset 0 1px 0 var(--edge),var(--card-sh,0 1px 2px rgba(0,0,0,.08))}
+/* 4) عمق: ظل خفيف بس (بلا حافة ضوء) */
+.glass.card,.hubt,.ycard,.spcard,.fpost,.lgrp,.mgw,.hero{box-shadow:var(--card-sh,0 1px 2px rgba(0,0,0,.08))}
 html:not(.dark){--card-sh:0 1px 2px rgba(60,40,10,.06),0 8px 24px -12px rgba(60,40,10,.18)}
 @media (hover:hover){
   .glass.card,.hubt,.hubx,.lrow,.ycard,.spcard,.fpost,.mgb>button{transition:transform .35s var(--out),box-shadow .35s var(--out),background-color .2s}
-  :is(.hubt,.ycard,.spcard,.fpost):hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--edge2),0 14px 34px -14px rgba(0,0,0,.35)}
+  :is(.hubt,.ycard,.spcard,.fpost):hover{transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(0,0,0,.35)}
 }
 
-/* 5) لمعة تمرّ على الأزرار الأساسية عند الضغط/المرور */
-:is(.pill.pri,.gogo,.lgps,[data-susave]){position:relative;overflow:hidden;isolation:isolate}
-:is(.pill.pri,.gogo,.lgps,[data-susave])::before{content:"";position:absolute;inset:0;z-index:-0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(120%);opacity:0}
-:is(.pill.pri,.gogo,.lgps,[data-susave]):is(:hover,.shine)::before{animation:sheen .9s var(--out)}
-@keyframes sheen{0%{transform:translateX(120%);opacity:1}100%{transform:translateX(-120%);opacity:0}}
 
 /* 7) الظهور مع التمرير: تلاشٍ + ضبابية خفيفة + صعود */
 html.rv-armed .rv{opacity:0;transform:translate3d(0,18px,0) scale(.985);filter:blur(6px)}
@@ -60,8 +49,7 @@ html:not(.fx-off) .sheet.on>.glass{animation:shPop .5s var(--spring) both}
 @keyframes popOk{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
 
 /* احترام تقليل الحركة وإعداد «بدون تأثيرات» */
-@media (prefers-reduced-motion:reduce){html *{animation-duration:.01ms!important;transition-duration:.01ms!important}html.rv-armed .rv{opacity:1;transform:none;filter:none}#tapfx{display:none}}
-html.fx-off #tapfx{transition:none}
+@media (prefers-reduced-motion:reduce){html *{animation-duration:.01ms!important;transition-duration:.01ms!important}html.rv-armed .rv{opacity:1;transform:none;filter:none}}
 html.fx-off.rv-armed .rv,html.fx-lite.rv-armed .rv{filter:none}
 html:not(.dark){--glassA:90%;--glassBlur:26px}
 html.dark{--glassA:80%}

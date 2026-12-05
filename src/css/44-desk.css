@@ -72,15 +72,12 @@ html.fx-off #wrail *,html.fx-off #wrail{animation:none!important}
   html body #sbar .sbfoot.icons>button svg{width:19px;height:19px;margin:0!important}
 }
 
-/* تأثيرات الكمبيوتر: توهج يتبع الماوس على البطاقات والصفوف */
+/* تأثيرات الكمبيوتر: الصفوف بالمرور (بلا ضوء يلحق الماوس) */
 @media (hover:hover) and (min-width:1024px){
-  :is(.glass.card,.lgrp,.mgw,.hubt,.ycard,.spcard,.quests,.pnear){--mx:50%;--my:50%}
-  :is(.glass.card,.lgrp,.mgw,.ycard,.spcard,.quests):hover{background-image:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--brand) 7%,transparent),transparent 60%)!important}
   .lrow{transition:background .2s,transform .35s var(--spring,ease)!important}
   .lrow:hover{background:color-mix(in srgb,var(--brand) 6%,transparent)!important}
   .lrow:hover .lic{transform:scale(1.08) rotate(-4deg)}
   .lic,#hub .hi{transition:transform .45s var(--spring,ease)}
-  #sbar .sbi:hover svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand) 55%,transparent))}
 }
 @media (min-width:1280px){
   html.rail-side #wrail.inside{display:flex;flex-direction:column;gap:14px;position:static;animation:railIn2 .6s var(--spring,ease) both}
@@ -154,7 +151,8 @@ html.fx-off #sbar .sbst .sbo,html.fx-lite #sbar .sbst .sbo{animation:none}
 .psug .psi svg{width:20px;height:20px}
 .psug .psc b{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .psug .psc small{font-size:12px;color:var(--t3)}
-@media (min-width:1024px){.psug .psl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.psug .psc{flex:auto}}
+/* بالكمبيوتر شبكة بتلتف حسب العرض: ما بتنزل البطاقة تحت 132 (كانت 4 أعمدة ثابتة وبعمود ضيق بتنكسر الكلمات) */
+@media (min-width:1024px){.psug .psl{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));overflow:visible}.psug .psc{flex:auto}}
 .psug .psh .fmore{border-radius:99px!important;padding:4px 12px!important;background:var(--s2)!important;border:0!important;color:var(--t2)!important;font-size:12px!important}
 
 /* ===== القائمة الجانبية: الأيقونة نفسها بارزة، بدون مربعات أو حواف ===== */

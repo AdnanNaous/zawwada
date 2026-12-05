@@ -30,12 +30,13 @@ html.pc-ltr .tabbar>button[data-tab=today] .hday{translate:-50% 0}
   :root{--side:252px}
   html.sb-mini{--side:76px}
   html.sb-hidden{--side:0px}
-  main.wrap{margin-inline-start:var(--side)!important;transition:margin .32s var(--rise)}
+  /* الهامش بيتغيّر مرة وحدة (تخطيط واحد)، والحركة نفسها بالتحويل على المركّب (shell2.js) — مو تخطيط كل إطار */
+  main.wrap{margin-inline-start:var(--side)!important}
   html.pc-ltr main.wrap{margin-left:var(--side)!important;margin-right:0!important}
   main.wrap{padding-top:var(--sp6,28px)!important}
   #sbar{display:flex;flex-direction:column;gap:6px;position:fixed;z-index:30;top:0;bottom:0;inset-inline-start:0;width:var(--side);padding:18px 12px 14px;
     background:color-mix(in srgb,var(--bg1) 90%,#000);border-inline-end:1px solid var(--hair);overflow:hidden auto;scrollbar-width:thin;
-    transition:width .32s var(--rise),translate .32s var(--rise),padding .32s var(--rise)}
+    transition:width .32s var(--rise),translate .32s var(--rise);contain:layout paint}
   html.pc-ltr #sbar{left:0;right:auto;border-inline-end:0;border-right:1px solid var(--hair)}
   html.sb-hidden #sbar{translate:100% 0;pointer-events:none}
   html.pc-ltr.sb-hidden #sbar{translate:-100% 0}

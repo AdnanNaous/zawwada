@@ -9,11 +9,11 @@ function setMeCard(){const B=$('#shB'),h=B&&B.querySelector('.sgh');if(!h||h.que
 
 /* ===== شريط مضفور (تشبيك إسلامي): خطّان يتقاطعان فوق وتحت بالتناوب ===== */
 
-/* ===== بطاقة اليوم: ضوء متحرك خلفها، تميل مع إصبعك، التاريخين بأرقام عربية بخط الرقعة، ومسار الشمس بين الصلوات ===== */
+/* ===== بطاقة اليوم: تميل مع إصبعك، التاريخين بأرقام عربية بخط الرقعة، ومسار الشمس بين الصلوات ===== */
 const dcAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function dayCardHtml(){const d=new Date(),L='ar-u-nu-latn';const f=(o,cal)=>{try{return zwDF(L+(cal?'-ca-islamic-umalqura':''),o).format(d)}catch(_){return''}};
   const wd=f({weekday:'long'}),gm=f({month:'long'}),gd=f({day:'numeric'}),gy=f({year:'numeric'}),hm=f({month:'long'},1),hd=f({day:'numeric'},1),hy=f({year:'numeric'},1).replace(/[^\d]/g,'');
-  return`<div class="dcard" id="dcard"><i class="dmlat" aria-hidden="true"></i><i class="dc-sheen" aria-hidden="true"></i>
+  return`<div class="dcard" id="dcard"><i class="dmlat" aria-hidden="true"></i>
     <div class="dc-in">
       <div class="dc-dates"><div class="dc-d h"><b>${dcAr(hd)}</b><span>${esc(hm)}<small>${dcAr(hy)} هـ</small></span></div>
         <b class="dcw">${esc(wd)}</b>
@@ -45,8 +45,8 @@ function dcTick(){const c=$('#dcL');if(!c)return;const K=['fajr','dhuhr','asr','
   const hh=Math.floor(s/3600),mm=String(Math.floor(s/60)%60).padStart(2,'0'),ss=String(s%60).padStart(2,'0');
   c.innerHTML=`<span>${PN[nx]} بعد</span><b>${hh?hh+':':''}${mm}<i>:${ss}</i></b>`;if(!(s%60))dcArc()}
 setInterval(dcTick,1000);
-/* الميلان: البطاقة تميل مع الإصبع أو الفأرة، واللمعة تتبعه */
-document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('#dcard');if(!c||zshOff())return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+/* الميلان: البطاقة تميل مع الإصبع أو الفأرة */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('#dcard');if(!c||document.documentElement.classList.contains('fx-off')||document.documentElement.classList.contains('fx-lite'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');c.classList.add('tilt')},{passive:true});
 document.addEventListener('pointerleave',e=>{},true);
 document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('#dcard');if(c&&!c.contains(e.relatedTarget)){c.classList.remove('tilt');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}},{passive:true});
@@ -69,7 +69,6 @@ function zMarkHs(){const hit=[];for(const e of document.querySelectorAll('.view.
 {const ds=drawSheet;drawSheet=function(...a){const r=ds.apply(this,a);zwCalm(zMarkHs,120);return r}}
 setTimeout(zMarkHs,1200);
 
-document.addEventListener('click',e=>{if(SH&&e.target.closest('#sheet [data-sg],#sheet .sgbk,#sheet [data-tab],#sheet .seg>button'))setTimeout(()=>{try{zshSheetFill()}catch(_){}},80)});
 
 /* ===== كل قسم إله لونه من البلاط الدمشقي (يتغير مع التنقل) ===== */
 const DM_SEC={today:'today',gym:'health',food:'health',life:'life',notes:'life',stats:'stats',more:'more',guide:'more',links:'more',wiki:'more',fatla:'fatla',mushaf:'faith',hisn:'faith'};

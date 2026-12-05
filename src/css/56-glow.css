@@ -5,25 +5,18 @@
     background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-tap-highlight-color:transparent;position:relative}
   html body .tabbar>button[data-tab]::after,html body .view.on>:is(.subnav,.gpanes,.hpanes)>button::after{display:none!important}
 
-  /* الأيقونة: بركة ضوء ناعمة خلفها تكبر من المركز */
-  html body :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{
-    background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 34%,transparent),color-mix(in srgb,var(--brand) 10%,transparent) 62%,transparent) center/0% 0% no-repeat!important;
-    border-radius:50%;transition:background-size .32s cubic-bezier(.2,.9,.25,1),color .2s,filter .25s,transform .14s ease-out!important;transform-origin:50% 55%}
-  html body :is(.tabbar>button[data-tab][aria-selected=true],.view.on>:is(.subnav,.gpanes,.hpanes)>button.on)>svg{
-    background-size:100% 100%!important;color:var(--brand)!important;
-    filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand) 70%,transparent)) drop-shadow(0 0 14px color-mix(in srgb,var(--brand) 35%,transparent))!important}
-  html:not(.dark) body :is(.tabbar>button[data-tab][aria-selected=true],.view.on>:is(.subnav,.gpanes,.hpanes)>button.on)>svg{
-    filter:drop-shadow(0 0 5px color-mix(in srgb,var(--brand) 45%,transparent)) drop-shadow(0 1px 0 #fff)!important}
+  /* المختار: لون القسم بس، بلا بركة ضوء ولا وهج */
+  html body :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{transition:color .2s,transform .14s ease-out!important;transform-origin:50% 55%}
+  html body :is(.tabbar>button[data-tab][aria-selected=true],.view.on>:is(.subnav,.gpanes,.hpanes)>button.on)>svg{color:var(--brand)!important}
   html body .tabbar>button[data-tab][aria-selected=true]{color:var(--brand)!important}
 
   /* الاسم بالتبويبات الفرعية: يطلع بسرعة وبنفس الوهج، بدون مطاردة */
   html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{transition:flex-grow .26s cubic-bezier(.2,.9,.25,1)!important;color:color-mix(in srgb,var(--t1,var(--ink)) 74%,transparent)}
   html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{transition:max-width .26s cubic-bezier(.2,.9,.25,1),opacity .18s .04s,margin .26s!important}
   html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on{color:var(--brand)!important}
-  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on>span{font-weight:700;text-shadow:0 0 12px color-mix(in srgb,var(--brand) 55%,transparent),0 0 2px color-mix(in srgb,var(--brand) 30%,transparent)!important}
-  html:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on>span{text-shadow:0 0 10px color-mix(in srgb,var(--brand) 30%,transparent),0 1px 0 rgba(255,255,255,.9)!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on>span{font-weight:700}
 
-  /* بدون خط تحت المختار: يكفي توهج الأيقونة والاسم */
+  /* بدون خط تحت المختار: يكفي لون الأيقونة والاسم */
   html body .tabbar>button[data-tab]::before,html body .tabbar>button[data-tab]::after{display:none!important}
 
   /* الضغطة: تنضغط لحظة ما تلمس، قبل أي تحميل */
@@ -35,9 +28,8 @@
 @media (max-width:1023.98px) and (prefers-reduced-motion:reduce){
   html body :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg,html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{transition:none!important;animation:none!important}
 }
-/* ضوء الحواف: خلف كل شي، والجسم شفاف حتى يبان */
-#zsh{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
-html.zsh-on body{background:transparent!important}
+/* الجسم شفاف: الأرضية على <html> */
+html body{background:transparent!important}
 
 /* ===== الحقول: حافة وحدة ناعمة وقت الكتابة بدل الإطار المزدوج ===== */
 :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select):focus,
@@ -117,7 +109,7 @@ html:not(.dark) :is(.zc,.menu,.mgb,#shB .sgh .zc)>button>svg:first-child,html:no
 /* الأسهم الصغيرة بآخر الصف تبقى هادية */
 :is(.zc,.menu,.mgb)>button>svg:last-child:not(:first-child){stroke:currentColor!important;filter:none!important;width:16px!important;height:16px!important;opacity:.45}
 /* المختار بالقائمة الجانبية: الأيقونة تضوي بدل البلاطة */
-#sbar .sbi.on>svg{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--brand) 70%,transparent)) drop-shadow(0 1.5px 0 rgba(0,0,0,.5))!important;transform:scale(1.08)}
+#sbar .sbi.on>svg{filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.5))!important;transform:scale(1.08)}
 :is(.lrow,.hubx,.mgb>button,.zc>button,#sbar .sbi):hover>:is(svg:first-child,.lic>svg,.hi>svg){transform:translateY(-1px) scale(1.07)}
 /* الصف ما يحتاج مكان للبلاطة: الأيقونة بعرضها الطبيعي */
 .sday .sdi,.lic,.mfi,#hub .hi,.hubx>.hi,.dl>.dic,.ntic,.psi,.wpi{width:30px!important;height:30px!important;min-width:30px;display:grid!important;place-items:center}
@@ -157,7 +149,7 @@ html:not(.dark) :is(.zc,.menu,.mgb,#shB .sgh .zc)>button>svg:first-child,html:no
 /* الأسهم الصغيرة بآخر الصف تبقى هادية */
 :is(.zc,.menu,.mgb)>button>svg:last-child:not(:first-child){stroke:currentColor!important;filter:none!important;width:16px!important;height:16px!important;opacity:.45}
 /* المختار بالقائمة الجانبية: الأيقونة تضوي بدل البلاطة */
-#sbar .sbi.on>svg{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--brand) 70%,transparent)) drop-shadow(0 1.5px 0 rgba(0,0,0,.5))!important;transform:scale(1.08)}
+#sbar .sbi.on>svg{filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.5))!important;transform:scale(1.08)}
 :is(.lrow,.hubx,.mgb>button,.zc>button,#sbar .sbi):hover>:is(svg:first-child,.lic>svg,.hi>svg){transform:translateY(-1px) scale(1.07)}
 /* الصف ما يحتاج مكان للبلاطة: الأيقونة بعرضها الطبيعي */
 .sday .sdi,.lic,.mfi,#hub .hi,.hubx>.hi,.dl>.dic,.ntic,.psi,.wpi{width:30px!important;height:30px!important;min-width:30px;display:grid!important;place-items:center}
@@ -189,9 +181,6 @@ html:not(.dark) :is(.zc,.menu,.mgb,#shB .sgh .zc)>button>svg:first-child,html:no
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.9,.25,1);will-change:transform;--kbg:transparent}
 .dcard.tilt{transition:transform .12s ease-out}
 html:not(.dark) .dcard{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--brand) 12%,#fff),color-mix(in srgb,#fff 60%,var(--bg1)));box-shadow:inset 0 1px 0 #fff,0 22px 44px -26px rgba(90,60,20,.45)}
-.dc-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;border-radius:inherit;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.13),transparent 60%)}
-.dcard.tilt .dc-sheen{opacity:1}
 .dc-in{position:relative;z-index:1;padding:20px 16px 4px}
 .dc-dates{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
 .dc-d{display:flex;flex-direction:column;align-items:center;gap:0;transform:translateZ(30px)}
@@ -208,11 +197,11 @@ html:not(.dark) .dcw{text-shadow:0 1px 0 #fff,0 0 24px color-mix(in srgb,var(--b
 .dc-arc{position:relative;margin:12px 6px 0;padding-bottom:26px}
 .dc-arc svg{display:block;width:100%;height:auto;overflow:visible}
 .dca-bg{fill:none;stroke:color-mix(in srgb,var(--t1) 12%,transparent);stroke-width:1.5;stroke-dasharray:2 5}
-.dca-run{fill:none;stroke:url(#dcg);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,210,130,.45));transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.25,1)}
+.dca-run{fill:none;stroke:url(#dcg);stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.25,1)}
 .dca-hz{stroke:color-mix(in srgb,var(--t1) 10%,transparent);stroke-width:1}
 .dcp circle{fill:var(--bg1);stroke:color-mix(in srgb,var(--t1) 45%,transparent);stroke-width:1.5}
 .dcp.past circle{fill:color-mix(in srgb,var(--brand) 70%,#fff);stroke:none}
-.dcp.on circle{fill:var(--brand);stroke:#fff6dc;stroke-width:1.5;filter:drop-shadow(0 0 6px var(--brand))}
+.dcp.on circle{fill:var(--brand);stroke:#fff6dc;stroke-width:1.5;}
 .dcp.on .dcp-ring{fill:none;stroke:var(--brand);stroke-width:1.2;filter:none;transform-box:fill-box;transform-origin:center;animation:dcRing 2.2s ease-out infinite}
 @keyframes dcRing{from{transform:scale(.6);opacity:.9}to{transform:scale(2.2);opacity:0}}
 .dcsun{animation:dcSun 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -222,18 +211,14 @@ html:not(.dark) .dcw{text-shadow:0 1px 0 #fff,0 0 24px color-mix(in srgb,var(--b
 .dca-l small{font-size:10.5px;color:var(--t3,var(--mut))}
 .dca-l b{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
 .dca-l .on small{color:var(--brand)}
-.dca-l .on b{color:var(--brand);font-size:14px;text-shadow:0 0 12px color-mix(in srgb,var(--brand) 55%,transparent)}
+.dca-l .on b{color:var(--brand);font-size:14px}
 .dca-l .sr{opacity:.65}
 .dcl{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 4px;font-size:14px;color:var(--t2,var(--mut))}
-.dcl b{font-size:30px;font-weight:300;letter-spacing:1px;color:var(--t1);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;text-shadow:0 0 18px color-mix(in srgb,var(--brand) 30%,transparent)}
+.dcl b{font-size:30px;font-weight:300;letter-spacing:1px;color:var(--t1);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .dcl b i{font-style:normal;font-size:.62em;opacity:.55}
 
 
 
 
 
-/* فراغ الأوراق: ضوء من تحت */
-.zshx{position:relative;pointer-events:none;animation:zshxIn .6s ease both;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
-@keyframes zshxIn{from{opacity:0}}
-.zshx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.dcard,.dcsun,.dcp-ring{animation:none!important;transition:none!important}}

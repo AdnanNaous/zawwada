@@ -72,7 +72,6 @@ JS_ORDER = [
     'foodx.js',      # أطباق العالم الإسلامي
     'routine.js',    # الروتينات
     'quran.js',      # قارئ المصحف
-    'shade.js',      # خلفية WebGL
     'polish6.js',    # بطاقة الإعدادات
     'prog2.js',      # صفحة الإنجازات
     'faith2.js',     # قسم الختمة

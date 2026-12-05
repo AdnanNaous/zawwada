@@ -75,13 +75,6 @@ document.querySelectorAll('#prev,#next').forEach(b=>{b.innerHTML=I('chev');b.cla
     const y=back?(SCR[now]||0):0;/* go() رجع للأعلى أصلاً */if(y)requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
 /* ===== طبقة الحياة (تفاعل) ===== */
 {const RMQ=matchMedia('(prefers-reduced-motion: reduce)');const fxOn=()=>!RMQ.matches&&!document.documentElement.classList.contains('fx-off');
-/* وهج اللمسة */
-const fx=document.createElement('div');fx.id='tapfx';fx.innerHTML='<i></i>';document.body.appendChild(fx);
-const TFX='button,.pill,a.pill,label.pill,.hubt,.hubx,.lrow,.ycard,.sucard,.spcard,[data-item],[data-sheet],[data-go]';
-document.addEventListener('pointerdown',e=>{if(!fxOn()||e.button>0)return;const t=e.target.closest(TFX);if(!t||t.disabled||t.closest('.tabbar')||t.matches('.tgl'))return;const r=t.getBoundingClientRect();if(r.width<24||r.height<20||r.width>innerWidth*1.2)return;
-  const cs=getComputedStyle(t);fx.className='';fx.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${cs.borderRadius};--x:${e.clientX-r.left}px;--y:${e.clientY-r.top}px;--d:${Math.max(r.width,r.height)*2.2}px`;void fx.offsetWidth;fx.className='go';
-  if(t.matches('.pill.pri,.gogo,.lgps,[data-susave]')){t.classList.remove('shine');void t.offsetWidth;t.classList.add('shine');setTimeout(()=>t.classList.remove('shine'),900)}},{passive:true});
-addEventListener('scroll',()=>{if(fx.className)fx.className=''},{passive:true,capture:true});
 /* (المؤشر المنزلق انشال: الاختيار يبان بالتوهّج فقط، وما في مراقب على كل الصفحة) */
 /* الظهور مع التمرير */
 const RVSEL='.view.on .glass.card,.view.on .hubt,.view.on .ycard,.view.on .fpost,.view.on .lgrp,.view.on .mgw,.view.on .spcard,.view.on .quests,.view.on .pnear,.view.on .xrow,.view.on .nc';

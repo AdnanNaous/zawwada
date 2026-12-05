@@ -491,7 +491,6 @@ html.dark .fpost.k-med{--fc:#e07c76}
 
 
 
-@keyframes shine{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
 
 /* شارة النار والمستوى: أكبر وأوضح */
 #v-today .fire,#v-today .lvl{min-height:34px!important;padding:0 12px!important;border-radius:999px!important;font-weight:700}

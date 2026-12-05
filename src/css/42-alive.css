@@ -35,16 +35,14 @@ html:not(.dark) #v-today .glass.hero[data-sky=asr]{--sk1:rgba(240,200,140,.2);--
 html:not(.dark) #v-today .glass.hero[data-sky=sunset]{--sk1:rgba(250,160,120,.24);--sk2:rgba(240,170,190,.08);--skg:rgba(255,140,90,.3)}
 html:not(.dark) #v-today .glass.hero[data-sky=dusk]{--sk1:rgba(160,130,190,.2);--sk2:rgba(255,255,255,0);--skg:rgba(200,130,170,.18)}
 
-/* 2) دخول وقت الصلاة: ضوء يمرّ ونبضة */
-#v-today .glass.hero.pentry::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgb(var(--glow,255 236 200) / .35) 50%,transparent 70%);animation:pentry 1.6s var(--out,ease) both}
+/* 2) دخول وقت الصلاة: نبضة على الصلاة بس (بلا ضوء يمرّ) */
 #v-today .glass.hero.pentry #prs .nx,#v-today .glass.hero.pentry #prs button[aria-current]{animation:pnow 1.2s var(--spring,ease) 2}
-@keyframes pentry{from{transform:translateX(100%);opacity:1}to{transform:translateX(-100%);opacity:.6}}
 @keyframes pnow{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}}
 
 /* 3) الخاتم يرسم نفسه */
 .kdraw{position:fixed;z-index:300;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;color:var(--brand)}
 .kdraw.big{width:88px;height:88px;margin:-44px 0 0 -44px}
-.kdraw svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand) 60%,transparent))}
+.kdraw svg{width:100%;height:100%;overflow:visible;}
 .kdraw :is(rect,circle){stroke-dasharray:100;stroke-dashoffset:100;animation:kd .55s var(--out,ease) forwards}
 .kdraw .k2{animation-delay:.12s}.kdraw .k3{animation-delay:.24s}.kdraw .k4{animation-delay:.3s;stroke-width:1;opacity:.6}
 .kdraw{animation:kfade 1.25s ease forwards}
@@ -66,13 +64,6 @@ html:not(.dark) #prog .phero>.rosw{opacity:.32}
 html.fx-lite #prog .phero>.rosw svg,html.fx-off #prog .phero>.rosw svg{animation:none}
 @keyframes rosSpin{to{transform:rotate(360deg)}}
 
-/* 5) الصدف */
-.pw{position:relative;display:inline-block;line-height:0}
-.ach.ok .pw::after{content:"";position:absolute;inset:0;pointer-events:none;clip-path:polygon(50% 6.25%,85.4% 27%,85.4% 72.9%,50% 93.75%,14.6% 72.9%,14.6% 27%);
-  background:linear-gradient(115deg,transparent 20%,rgba(255,120,200,.55) 35%,rgba(120,220,255,.55) 45%,rgba(180,255,170,.5) 55%,rgba(255,230,140,.55) 65%,transparent 80%);background-size:260% 260%;background-position:var(--px,30%) var(--py,30%);mix-blend-mode:overlay;opacity:.75;transition:background-position .25s ease-out}
-html:not(.dark) .ach.ok .pw::after{mix-blend-mode:soft-light;opacity:.9}
-.sheet.on .ach.ok .pw::after{animation:pearlSweep 1.6s var(--out,ease) .3s both}
-@keyframes pearlSweep{from{background-position:100% 100%}to{background-position:var(--px,30%) var(--py,30%)}}
 .ach.ok{transition:transform .4s var(--spring,ease),box-shadow .3s}
 @media (hover:hover){.ach.ok:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(0,0,0,.45)}}
 
@@ -211,12 +202,6 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
 @media (max-width:1023.98px){
   html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){touch-action:none;transition:bottom .45s var(--spring,ease),border-radius .3s,box-shadow .3s,transform .45s var(--spring,ease)!important}
   html body .tabbar>button[data-tab]{transition:min-height .45s var(--spring,ease),height .45s var(--spring,ease)!important}
-  /* لمعة زجاجية على أعلى الجزيرة */
-  html body .tabbar::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
-    background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 42%)}
-  html:not(.dark) body .tabbar::before{background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 46%)}
-  html body .view.on>:is(.subnav,.gpanes,.hpanes)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 50%)}
-  html:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)::before{background:linear-gradient(180deg,rgba(255,255,255,.65),transparent 50%)}
   /* السحب: الشريط يبرز والعنصر تحت الإصبع يكبر */
   
   
@@ -363,10 +348,9 @@ html:not(.dark) .hi3d .w3{color:#3a2814;
   html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on>span{max-width:9em;opacity:1;margin-inline-start:8px}
   html body .view.on>:is(.subnav,.gpanes,.hpanes){justify-content:space-between!important}
 }
-/* بروز الأيقونات بالأشرطة: ظل ناعم دائم، ووهج للمختار */
+/* بروز الأيقونات بالأشرطة: ظل ناعم دائم بس */
 :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 html:not(.dark) :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 3px rgba(80,50,15,.22))}
-:is(.tabbar>button[data-tab][aria-selected=true],.view.on>:is(.subnav,.gpanes,.hpanes)>button.on)>svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--brand) 55%,transparent)) drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 /* الكمبيوتر: أيقونات القائمة الجانبية بلاطات بارزة */
 @media (min-width:1024px){
   html body #sbar .sbi>svg{box-sizing:content-box;width:18px!important;height:18px!important;padding:7px;border-radius:11px;background:var(--s2);flex:none;

@@ -31,14 +31,13 @@ html.fx-off :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.
 /* ٣) الأرقام: لاتينية ومتساوية العرض بكل مكان */
 body{font-variant-numeric:tabular-nums}
 
-/* ٤) الكمبيوتر: نفس النظام بوزن أثقل — البطاقات زجاج بضبابية قوية فوق الهاف‌تون (النقاط تبان من تحتها مثل بوكيه) */
+/* ٤) الكمبيوتر: نفس النظام بوزن أثقل — بطاقات شفافة شوي فوق الأرضية (بلا ضبابية: ما في شي وراها، وبلا حافة ضوء) */
 @media (min-width:1024px){
-  html.zsh-on body .view.on :is(.glass.card,.glass.hero,.hubt,.mshf .mhero,.sptools,.kcard){
+  html body .view.on :is(.glass.card,.glass.hero,.hubt,.mshf .mhero,.sptools,.kcard){
     background:color-mix(in srgb,var(--bg1,var(--bg)) 58%,transparent)!important;
-    -webkit-backdrop-filter:blur(34px) saturate(1.6)!important;backdrop-filter:blur(34px) saturate(1.6)!important;
     border:1px solid color-mix(in srgb,var(--t1) 10%,transparent)!important;
-    box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 7%,transparent),0 24px 60px -30px rgba(0,0,0,.55)!important}
-  html.zsh-on:not(.dark) body .view.on :is(.glass.card,.glass.hero,.hubt,.mshf .mhero,.sptools,.kcard){background:color-mix(in srgb,#fff 62%,transparent)!important;box-shadow:inset 0 1px 0 #fff,0 24px 60px -30px rgba(40,30,15,.25)!important}
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.55)!important}
+  html:not(.dark) body .view.on :is(.glass.card,.glass.hero,.hubt,.mshf .mhero,.sptools,.kcard){background:color-mix(in srgb,#fff 62%,transparent)!important;box-shadow:0 24px 60px -30px rgba(40,30,15,.25)!important}
   /* عنوان الصفحة على الكمبيوتر: كبير، وتحته خط حبر يرسم نفسه */
   html body .view.on>.pgt{font-size:44px!important;letter-spacing:-.01em}
 }

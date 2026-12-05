@@ -31,8 +31,6 @@
   /* حماية: ما يضل المحتوى مخفي لو صار خطأ */
   setInterval(()=>{if(root.classList.contains('zw-nav')&&!busy)root.classList.remove('zw-nav')},1500)}
 /* الفن الخلفي: ما يرسم وقت الإيقاف، وعلى الجوال 24 إطار كفاية لحركة بطيئة */
-{const d1=zshDraw;zshDraw=function(S,ts){if(S.o&&S.o.wr&&performance.now()<ZWNAV.pause)return;return d1(S,ts)}
-  if(innerWidth<1024)try{zshFps=24}catch(_){}}
 /* صفوف الأيقونات: أيقونة بس (الاسم بيضل للقارئ الصوتي وكتلميح بالكمبيوتر) */
 {const SEL='.hubs>.hubx,.fngrid>button,.ttabs>button,#vaultBar>button,#vaultBar>label,.tpls>button';
   function icoOnly(){document.querySelectorAll(SEL).forEach(b=>{if(b.classList.contains('zw-ico'))return;
