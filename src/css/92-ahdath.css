@@ -1,0 +1,94 @@
+/* ===== الأحداث الدينية: ورق المصحف نفسه (لون وحبر وإطار مزدوج ونجمة ثمانية) بالثيمين =====
+   الورق ثابت بالفاتح والغامق متل صفحة المصحف؛ الظلال طبقات واقعية تحت الورقة، بلا وهج. */
+#v-din .evp.evp{--ev-pp:#f6edd7;--ev-pp2:#efe2c4;--ev-pi:#2b241a;--ev-pm:#6b5a40;--ev-pa:#8a5a1c;--ev-pf:#b69c74;
+  background:radial-gradient(120% 80% at 50% 0%,var(--ev-pp),var(--ev-pp2));color:var(--ev-pi);
+  box-shadow:inset 0 0 0 1px rgba(120,90,40,.18),inset 0 0 0 5px var(--ev-pp),inset 0 0 0 6px rgba(138,90,28,.32),0 1px 2px rgba(40,28,10,.18),0 14px 30px -16px rgba(40,28,10,.55)}
+#v-din .evp .evst{color:var(--ev-pa)}
+.evst{width:100%;height:100%;display:block}
+/* البطل: الحدث الجاي أو الحالي */
+#v-din .evhero{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;justify-items:center;gap:6px;width:100%;padding:26px 18px 18px;border-radius:10px;text-align:center;overflow:hidden;
+  transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+#v-din .evhero>.evst{position:absolute;width:190px;height:190px;inset-inline-end:-46px;top:-46px;opacity:.16;pointer-events:none}
+#v-din .evhero>small{font-size:13px;color:var(--ev-pm);font-weight:600}
+#v-din .evhero .evt{font:700 40px/1.9 zwq,Amiri,serif;color:var(--ev-pi)}
+#v-din .evcd{display:flex;align-items:baseline;gap:6px;margin-top:10px;color:var(--ev-pa)}
+#v-din .evcd b{font:800 46px/1 Alx,Alexandria,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#v-din .evcd small{font-size:15px;font-weight:700}
+#v-din .evnow{margin-top:8px;padding:5px 14px;border-radius:14px;background:rgba(138,90,28,.12);color:var(--ev-pa);font-weight:700;font-size:15px}
+#v-din .evbar{width:min(260px,80%);height:6px;border-radius:3px;background:rgba(138,90,28,.16);overflow:hidden}
+#v-din .evbar i{display:block;height:100%;width:calc(var(--f)*100%);background:var(--ev-pa);border-radius:inherit}
+#v-din .evdt{font-size:13px;color:var(--ev-pm);line-height:1.6}
+#v-din .evgo{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--ev-pa)}
+#v-din .evgo .ic{width:16px;height:16px;transform:scaleX(-1)}
+@media (hover:hover){#v-din .evhero:hover,#v-din button.evrow:hover{transform:translateY(-2px)}}
+#v-din .evhero:active,#v-din button.evrow:active{transform:scale(.98);transition-duration:.08s}
+/* القائمة */
+#v-din .evlist{display:grid;gap:10px}
+#v-din .evrow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;
+  transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+#v-din button.evrow{cursor:pointer}
+#v-din .evwk .evrow{grid-template-columns:minmax(0,1fr);padding:14px 16px}
+#v-din .evmd{position:relative;width:52px;height:52px;display:grid;place-items:center}
+#v-din .evmd>.evst{position:absolute;inset:0}
+#v-din .evmd b{position:relative;font:800 15px/1 Alx,Alexandria,system-ui,sans-serif;color:var(--ev-pa);font-variant-numeric:tabular-nums}
+#v-din .evtx{min-width:0;display:grid;gap:0}
+#v-din .evtx b{font:700 19px/1.95 zwq,Amiri,serif;color:var(--ev-pi)}
+#v-din .evtx small{font-size:12.5px;line-height:1.6;color:var(--ev-pm)}
+#v-din .evrow>em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--ev-pa);white-space:nowrap;padding:4px 10px;border-radius:12px;background:rgba(138,90,28,.1)}
+#v-din .evrow>em.on{background:var(--ev-pa);color:var(--ev-pp)}
+#v-din .evsrc{margin-top:var(--sp5)!important}
+/* صفحة الحدث: ورقة واحدة كصفحة المصحف */
+#v-din .evsheet{padding:26px 20px 22px;border-radius:10px;display:grid;gap:14px}
+#v-din .evh{display:grid;justify-items:center;gap:6px;text-align:center}
+#v-din .evh>.evst{width:46px;height:46px}
+#v-din .evh h3{font:700 34px/1.9 zwq,Amiri,serif!important;color:var(--ev-pi)!important}
+#v-din .evwhen{padding:4px 12px;border-radius:12px;background:rgba(138,90,28,.12);color:var(--ev-pa);font-weight:700;font-size:14px}
+#v-din .evh .evdt{display:block}
+#v-din .evay,#v-din .evin{text-align:center;padding:14px 10px;border-block:1px solid rgba(138,90,28,.28)}
+#v-din .evay{font:400 25px/2 zwq,Amiri,serif;color:var(--ev-pi)}
+#v-din .evin{font-size:15px;line-height:1.8;color:var(--ev-pi)}
+#v-din .evay cite,#v-din .evin cite{display:block;font:600 12px/1.6 Alx,Alexandria,system-ui,sans-serif;font-style:normal;color:var(--ev-pm);margin-top:2px}
+#v-din .evbt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#v-din .evsheet .evbt .pill{background:rgba(138,90,28,.1)!important;color:var(--ev-pi)!important;border:1px solid rgba(138,90,28,.3)!important;box-shadow:0 1px 2px rgba(40,28,10,.15),0 6px 14px -8px rgba(40,28,10,.4)!important}
+#v-din .evsheet .evbt .pill.pri{background:var(--ev-pa)!important;color:var(--ev-pp)!important;border-color:transparent!important}
+#v-din .evh4{display:flex;align-items:center;gap:10px;font:700 15px/1.5 Alx,Alexandria,system-ui,sans-serif;color:var(--ev-pa);margin:4px 0 0}
+#v-din .evsheet .evh4::before,#v-din .evsheet .evh4::after{content:"";flex:1;height:1px;background:rgba(138,90,28,.3)}
+#v-din .evacts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#v-din .evacts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+#v-din .evno{width:24px;height:24px;margin-top:3px}
+#v-din .evacts b{font-size:16px;color:var(--ev-pi)}
+#v-din .evacts p{font-size:15px;line-height:1.85;color:var(--ev-pi);margin-top:2px!important}
+#v-din .evacts cite,#v-din .evdu cite{display:block;font-style:normal;font-size:12px;line-height:1.6;color:var(--ev-pm);margin-top:2px}
+#v-din .evdu{text-align:center;padding:16px 12px 12px;border-radius:8px;background:rgba(138,90,28,.08);box-shadow:inset 0 0 0 1px rgba(138,90,28,.22)}
+#v-din .evdu p{font:400 23px/1.9 zwq,Amiri,serif;color:var(--ev-pi)}
+#v-din .evdu .dlink{margin:6px auto 0;color:var(--ev-pa)}
+/* صانع البطاقة */
+#v-din .evmk{display:grid;gap:18px}
+#v-din .evpv{display:grid;place-items:center}
+#v-din .evpv canvas{width:min(100%,380px);height:auto;aspect-ratio:4/5;border-radius:10px;box-shadow:0 2px 4px rgba(0,0,0,.25),0 22px 44px -18px rgba(0,0,0,.6)}
+#v-din .evctl{display:grid;gap:12px;align-content:start}
+#v-din .evctl .evh4{color:var(--key)}
+#v-din .evph{display:flex;flex-wrap:wrap;gap:6px}
+#v-din .evph button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:2px 14px;border-radius:20px;background:var(--s1);border:1px solid var(--hair);font:400 18px/1.95 zwq,Amiri,serif;color:var(--t1);transition:transform .12s}
+#v-din .evph button.on{background:var(--key);color:var(--on-key);border-color:transparent}
+#v-din .evph button:active{transform:scale(.95)}
+#v-din .evf{display:grid;gap:6px;min-width:0}
+#v-din .evf span{font-size:13px;font-weight:600;color:var(--t2)}
+#v-din .evf input{box-sizing:border-box;width:100%;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font:inherit;font-size:16px}
+#v-din .evf input:focus{outline:2px solid var(--key);outline-offset:1px}
+#v-din .evf2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#v-din .evsty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#v-din .evsty button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:6px;padding:8px 2px;border-radius:12px;font-size:12.5px;color:var(--t2)}
+#v-din .evsty i{width:44px;height:55px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35),0 3px 6px -2px rgba(0,0,0,.4)}
+#v-din .evsty button.on{color:var(--t1);font-weight:700}
+#v-din .evsty button.on i{box-shadow:0 0 0 2px var(--bg1),0 0 0 4px var(--key),0 3px 6px -2px rgba(0,0,0,.4)}
+#v-din .evctl .evbt{justify-content:stretch}
+#v-din .evctl .evbt .pill{flex:1;justify-content:center}
+@media (max-width:374px){#v-din .evf2{grid-template-columns:minmax(0,1fr)}#v-din .evhero .evt{font-size:34px}}
+@media (min-width:1024px){
+  #v-din .evlist:not(.evwk){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #v-din .evwk{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #v-din .evsheet{max-width:760px;margin:0 auto;padding:34px 40px 28px}
+  #v-din .evmk{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}
+  #v-din .evpv{position:sticky;top:24px}}
+@media (prefers-reduced-motion:reduce){#v-din .evhero,#v-din .evrow{transition:none}}
