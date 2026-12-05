@@ -111,15 +111,6 @@ html body main .ttabs>.zw-ico{min-height:44px!important;padding:0!important}
 html body main #vaultBar:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
 html body main .tpls:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
 html body main .tpls>.zw-ico{min-height:56px!important}
-/* ---------- المصحف بالكمبيوتر: صفحتين متقابلتين ---------- */
-#qr.qspr .qspread{flex:0 0 auto;display:flex;justify-content:center;align-items:stretch;height:calc(100% - 30px);width:100%;gap:0;align-self:center}
-#qr.qspr .qspread>.qsheet{height:100%!important;aspect-ratio:.68;width:auto!important;max-width:calc(50% - 4px)!important;flex:0 1 auto!important;margin:0!important;align-self:stretch}
-#qr.qspr .qspread>.qsheet::before{inset:14px 0 -4px}
-/* الكعب بالنص: الصفحة اليمين زاويتها الداخلية يسار، واليسار زاويتها الداخلية يمين */
-#qr.qspr .qspread>.qsheet:not(.ev) .qpaper{border-radius:10px 3px 3px 10px!important}
-#qr.qspr .qspread>.qsheet.ev .qpaper{border-radius:3px 10px 10px 3px!important}
-#qr.qspr .qrpg.inp .qspread .qpaper{animation:none}
-#qr.qspr .qrpg.inp .qspread{animation:zwIn .26s cubic-bezier(.2,.7,.2,1) both}
 /* ---------- الكمبيوتر: الصفحة تملى عمودها، والقوائم الطويلة عمودين (مثل صفحتين) ---------- */
 @media (min-width:1024px){
   html.rail-on body main.wrap>.view{margin-inline:0!important;width:100%!important;justify-self:stretch!important}

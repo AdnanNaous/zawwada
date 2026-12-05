@@ -53,5 +53,8 @@ celebrate=function(msg,a){let el=document.getElementById('zcele');if(!el){el=doc
   clearTimeout(ZCT);ZCT=setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.classList.remove('on','out'),520)},ZDUR[P])};
 document.addEventListener('click',e=>{const z=e.target.closest&&e.target.closest('#zcele');if(z){clearTimeout(ZCT);z.classList.add('out');setTimeout(()=>z.classList.remove('on','out'),520);try{if(curView()!=='stats')go('stats')}catch(_){}}});
 /* الاحتفال ما بيقاطع الأذكار أو أي ورقة مفتوحة: بيستنى لحد ما تتسكّر (آخر واحد بس) */
-{let Q=null;const c1=celebrate;celebrate=function(...a){if(SH){Q=a;return}return c1.apply(this,a)};
-  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH&&Q){const q=Q;Q=null;setTimeout(()=>{try{celebrate(...q)}catch(_){}},450)}return r}}
+{let Q=null;const c1=celebrate,busy=()=>SH||document.documentElement.classList.contains('qr-on');celebrate=function(...a){if(busy()){Q=a;return}return c1.apply(this,a)};
+  const flush=()=>{if(!busy()&&Q){const q=Q;Q=null;setTimeout(()=>{try{celebrate(...q)}catch(_){}},450)}};
+  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);flush();return r};
+  /* والمصحف كمان: ما منقاطع القراءة */
+  const qc=qrClose;qrClose=function(...a){const r=qc.apply(this,a);flush();return r}}

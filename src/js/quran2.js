@@ -62,7 +62,7 @@ function qauFollow(){if(!QAU.on)return;const el=$('#qr');if(!el||!el.classList.c
   if(!qShown().includes(p)){const d=p>MU().p?1:-1;setPage(p,true);qrDraw(d);return}qauMark()}
 function qauMark(){document.querySelectorAll('#qr .qa.play').forEach(x=>x.classList.remove('play'));if(!QAU.on)return;
   const sp=document.querySelector(`#qr .qa[data-qs="${QAU.s}"][data-qa="${QAU.a}"]`);if(!sp)return;sp.classList.add('play');
-  const q=sp.closest('.qin');if(q&&q.scrollHeight>q.clientHeight+2){const r=sp.getBoundingClientRect(),Q=q.getBoundingClientRect();if(r.top<Q.top||r.bottom>Q.bottom)q.scrollTop+=r.top-Q.top-Q.height/3}}
+  const q=sp.closest('.qslide');if(q&&q.scrollHeight>q.clientHeight+2){const r=sp.getBoundingClientRect(),Q=q.getBoundingClientRect();if(r.top<Q.top||r.bottom>Q.bottom)q.scrollTop+=r.top-Q.top-Q.height/3}}
 function qauBar(){if(!QAU.on)return;let b=$('#qrAu');const el=$('#qr');if(!el)return;
   el.classList.add('qau-on');if(!b){b=document.createElement('div');b.id='qrAu';b.className='qau';b.setAttribute('role','group');b.setAttribute('aria-label','التلاوة');el.appendChild(b)}
   b.innerHTML=`<button type="button" class="qau-r" data-qaur title="غيّر القارئ"><b>${esc(qauRc()[1])}</b><small>${esc(MS[QAU.s-1][0])} · ${qAr(QAU.a)}</small></button>
@@ -77,7 +77,7 @@ function qauMedia(){if(!('mediaSession' in navigator))return;try{const M=navigat
     M.setActionHandler('nexttrack',()=>qauSkip(1));M.setActionHandler('previoustrack',()=>qauSkip(-1));M.setActionHandler('stop',qauStop)}}catch(_){}}
 /* زر الاستماع بأسفل المصحف (جنب رقم الصفحة) */
 {const o0=qrOpen;qrOpen=function(...a){const r=o0.apply(this,a);const f=document.querySelector('#qr .qrf');
-  if(f&&!f.querySelector('[data-qau]')){const no=f.querySelector('.qrno');no.insertAdjacentHTML('afterend',`<button type="button" class="qnav qlis" data-qau aria-label="استمع للتلاوة" title="استمع">${I('headphones')}</button>`)}return r}}
+  if(f&&!f.querySelector('[data-qau]')){f.insertAdjacentHTML('afterbegin',`<button type="button" class="qnav qlis" data-qau aria-label="استمع للتلاوة" title="استمع">${I('headphones')}</button>`)}return r}}
 /* بعد أي رسم للصفحة: نرجع نظلل الآية اللي عم تنقرا */
 {const d0=qrDraw;qrDraw=function(...a){const r=d0.apply(this,a);try{if(QAU.on)qauMark()}catch(_){}return r}}
 /* سكّرت المصحف: بتوقف التلاوة والتفسير */
@@ -110,7 +110,7 @@ function qsRun(q){const R=$('#qsR');if(!R)return;q=String(q||'').trim();if(q.len
 /* نروح عالآية ونومّضها */
 function qGoAya(s,a){$('#qrL')&&$('#qrL').remove();$('#qrT')&&$('#qrT').remove();setPage(pageOf(s,a),true,true);qrDraw();
   setTimeout(()=>{const sp=document.querySelector(`#qr .qa[data-qs="${s}"][data-qa="${a}"]`);if(!sp)return;sp.classList.add('flash');
-    const q=sp.closest('.qin');if(q&&q.scrollHeight>q.clientHeight+2){const r=sp.getBoundingClientRect(),Q=q.getBoundingClientRect();q.scrollTop+=r.top-Q.top-Q.height/3}setTimeout(()=>sp.classList.remove('flash'),2200)},120)}
+    const q=sp.closest('.qslide');if(q&&q.scrollHeight>q.clientHeight+2){const r=sp.getBoundingClientRect(),Q=q.getBoundingClientRect();q.scrollTop+=r.top-Q.top-Q.height/3}setTimeout(()=>sp.classList.remove('flash'),2200)},120)}
 
 /* ---------- الضغطات ---------- */
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#qr'))return;

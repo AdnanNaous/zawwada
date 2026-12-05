@@ -1,0 +1,206 @@
+/* ===== المصحف (القارئ) — ملف واحد لكل شكله =====
+   ورق حقيقي بحبر، شريط صفحات أفقي بالتمرير الأصلي (القلب بالإصبع مباشرة)، حجم خط محسوب من عرض الصفحة × تكبيرك،
+   أربع ألوان للصفحة وخمس خلفيات ورا المصحف، وتحديد الآية شريط جوّا سطرها (ما بيطلع على السطر اللي فوقه). */
+@font-face{font-family:zwq;src:url(vendor/amiri-quran.woff2) format('woff2');font-display:swap}
+#qr{--qgrain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .24  0 0 0 0 .15  0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23f%29'/%3E%3C/svg%3E");
+  --paper:#f6edd7;--qink:#1e1810;--qnum:#8a5a2b;--qhd:#6b4423;--qfr:#a07a4c;--qpm:#8a7658;--qhl:226,168,60;
+  --qbgi:#141311;--qbar:rgba(20,19,17,.88);--qfg:#ece5d6;--qmut:rgba(236,229,214,.62);--qline:rgba(236,229,214,.09);--qbtn:rgba(236,229,214,.08);--qacc:#e0c27a;
+  position:fixed;inset:0;z-index:960;display:flex;flex-direction:column;background:var(--qbgi);color:var(--qfg);
+  opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .16s ease,transform .2s cubic-bezier(.2,.9,.3,1),visibility 0s .2s}
+#qr.on{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .2s cubic-bezier(.2,.9,.3,1)}
+html.qr-on body{overflow:hidden}
+html.qr-on .tabbar,html.qr-on #bfade{visibility:hidden}
+
+/* ---------- الخلفية ورا المصحف ---------- */
+#qr[data-qbg=walnut]{--qbgi:radial-gradient(120% 90% at 50% 0%,#3b2b1f,#1f1610 72%);--qbar:rgba(31,22,16,.9);--qfg:#f0e3cc;--qmut:rgba(240,227,204,.62);--qline:rgba(240,227,204,.1);--qbtn:rgba(240,227,204,.08);--qacc:#e2b978}
+#qr[data-qbg=slate]{--qbgi:#1d2024;--qbar:rgba(29,32,36,.9);--qfg:#e7e9ec;--qmut:rgba(231,233,236,.6);--qline:rgba(231,233,236,.1);--qbtn:rgba(231,233,236,.08);--qacc:#d9c08a}
+#qr[data-qbg=linen]{--qbgi:linear-gradient(#ebe5d8,#e2dbcb);--qbar:rgba(235,229,216,.92);--qfg:#2b241a;--qmut:rgba(43,36,26,.62);--qline:rgba(43,36,26,.12);--qbtn:rgba(43,36,26,.07);--qacc:#8a5a1c}
+
+/* ---------- لون الصفحة ---------- */
+#qr[data-qth=white]{--paper:#fdfcf9;--qink:#121110;--qnum:#8a6a3c;--qhd:#5a4128;--qfr:#b69c74;--qpm:#8c8475;--qhl:236,182,70}
+#qr[data-qth=sepia]{--paper:#ead6ae;--qink:#2b1d0d;--qnum:#7a4f22;--qhd:#5a3714;--qfr:#8f6a3e;--qpm:#7a6646;--qhl:214,140,40}
+#qr[data-qth=night]{--paper:#1f1d1a;--qink:#ebe3d0;--qnum:#d4ab68;--qhd:#e2c48f;--qfr:#7a6544;--qpm:#a09580;--qhl:212,171,104}
+
+/* ---------- الرأس: إغلاق | العنوان | مجموعة أدوات ---------- */
+#qr .qrh{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;
+  background:transparent;z-index:2}
+/* الإغلاق كبسولة متل مجموعة الأدوات: رأس خفيف بلا شريط */
+#qr .qrh>[data-qrx]{width:48px;height:48px;border-radius:16px;background:var(--qbtn);border:1px solid var(--qline)}
+#qr .qrh>[data-qrx]:hover{background:color-mix(in srgb,var(--qfg) 14%,transparent)}
+#qr .qrt{min-width:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.35;padding-inline:2px}
+#qr .qrt b{max-width:100%;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qr .qrt small{max-width:100%;font-size:12.5px;color:var(--qmut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qr .qib{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;transition:background-color .15s,color .15s}
+#qr .qib:hover{background:var(--qbtn)}
+#qr .qib:active{transform:scale(.94)}
+#qr :is(.qib,.qnav,button):focus-visible{outline:2px solid var(--qacc);outline-offset:1px}
+#qr .qib .ic{width:22px;height:22px;flex:none}
+#qr :is([data-qrx],[data-qrsx],.qrlh .qib) .ic{transform:rotate(45deg)}
+#qr .qtools{display:flex;align-items:center;gap:2px;padding:3px;border-radius:16px;background:var(--qbtn);border:1px solid var(--qline)}
+#qr .qtools .qib{width:42px;height:40px;border-radius:12px}
+#qr .qtools .qib span{display:none}
+#qr .qmk.on{color:var(--qacc)}
+#qr .qmk.on .ic{fill:currentColor}
+/* ---------- الذيل: كبسولة عايمة — السابق | شريط سحب بعلامات الأجزاء | التالي — والفقاعة فوقها ---------- */
+#qr{--qaccfg:#1b150d}
+#qr[data-qbg=linen]{--qaccfg:#fbf6ea}
+#qr .qrf{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:520px;margin:0 auto;z-index:3;display:flex;align-items:center;gap:2px;padding:4px;
+  border-radius:22px;background:var(--qbar);border:1px solid var(--qline);box-shadow:0 12px 30px rgba(0,0,0,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#qr .qnav{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:44px;height:44px;border-radius:17px;display:grid;place-items:center;color:var(--qfg);transition:background-color .15s}
+#qr .qnav:hover{background:var(--qbtn)}
+#qr .qnav:active{transform:scale(.92)}
+#qr .qnav:disabled{opacity:.28;cursor:default;transform:none;background:none}
+#qr .qnav .ic{width:22px;height:22px}
+#qr [data-qrn="-1"] .ic{transform:scaleX(-1)}
+#qr .qrf .qlis .ic{width:21px;height:21px}
+#qr .qscr{position:relative;flex:1;min-width:0;height:44px;cursor:grab;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#qr .qscr.drag{cursor:grabbing}
+#qr .qscr-t{position:absolute;inset-inline:23px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:color-mix(in srgb,var(--qfg) 15%,transparent)}
+#qr .qscr-t i{position:absolute;top:50%;width:2px;height:8px;margin:-4px 0 0 -1px;border-radius:1px;inset-inline-start:calc(var(--t)*100%);background:color-mix(in srgb,var(--qfg) 24%,transparent)}
+#qr .qscr-t .qscr-f{top:0;height:100%;margin:0;inset-inline-start:0;width:calc(var(--f,0)*100%);border-radius:inherit;background:color-mix(in srgb,var(--qacc) 70%,transparent)}
+@media (max-width:700px){#qr .qscr-t i:not(.qscr-f):not(:nth-child(5n)){display:none}}
+#qr .qscr-k{position:absolute;top:50%;inset-inline-start:calc(var(--f,0)*(100% - 46px));width:46px;height:30px;margin-top:-15px;border-radius:15px;display:grid;place-items:center;
+  background:var(--qacc);color:var(--qaccfg);box-shadow:0 3px 10px rgba(0,0,0,.28);transition:transform .14s}
+#qr .qscr.drag .qscr-k{transform:scale(1.12)}
+#qr .qscr:focus-visible .qscr-k{outline:2px solid var(--qfg);outline-offset:2px}
+#qr .qrno{font-weight:800;font-size:14.5px;line-height:1;font-variant-numeric:tabular-nums}
+#qr .qbub{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:5;transform:translate(-50%,6px) scale(.96);opacity:0;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 18px 11px;border-radius:18px;white-space:nowrap;
+  background:var(--qbar);border:1px solid var(--qline);box-shadow:0 14px 34px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .16s,transform .16s}
+#qr .qbub.on{opacity:1;transform:translate(-50%,0)}
+#qr .qbub b{font-size:16.5px;font-weight:800;color:var(--qfg)}
+#qr .qbub small{font-size:12.5px;color:var(--qmut);font-variant-numeric:tabular-nums}
+#qr.qau-on .qbub{bottom:calc(env(safe-area-inset-bottom) + 132px)}
+
+/* ---------- شريط الصفحات ---------- */
+#qr .qrpg{flex:1;min-height:0;position:relative;overflow:hidden}
+#qr .qtrack{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#qr .qtrack::-webkit-scrollbar{display:none}
+html body #qr .qslide:is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+#qr .qslide{flex:0 0 100%;width:100%;height:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:center;scroll-snap-stop:always;
+  padding:10px 8px 84px;outline:none;contain:layout paint style;scrollbar-width:thin;scrollbar-color:var(--qline) transparent}
+#qr .qspread{display:flex;justify-content:center;align-items:stretch;min-height:calc(100% - 26px);max-width:860px;margin:0 auto}
+#qr .qspread.two{max-width:1340px}
+#qr .qsheet{flex:1 1 0;min-width:0;display:flex}
+#qr .qspread.two .qsheet{max-width:670px}
+
+/* ---------- الورقة والحبر ---------- */
+#qr .qpaper{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;box-sizing:border-box;padding:clamp(24px,4.6vw,40px) clamp(22px,4vw,44px) 14px;border-radius:8px;
+  background:var(--qgrain),linear-gradient(var(--paper),var(--paper));color:var(--qink);
+  box-shadow:inset 0 0 0 1px rgba(90,60,20,.12),inset 0 0 80px rgba(120,84,36,.15),0 1px 2px rgba(0,0,0,.2),0 20px 44px -20px rgba(0,0,0,.6)}
+#qr[data-qth=night] .qpaper{box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),inset 0 0 80px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3),0 20px 44px -20px rgba(0,0,0,.7)}
+#qr .qpaper::before{content:'';position:absolute;inset:10px;border:1.5px solid color-mix(in srgb,var(--qfr) 80%,transparent);border-radius:4px;pointer-events:none;
+  box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px color-mix(in srgb,var(--qfr) 40%,transparent)}
+/* الكعب بالنص بين الصفحتين */
+#qr .qspread.two .qsheet:not(.ev) .qpaper{border-radius:3px 8px 8px 3px}
+#qr .qspread.two .qsheet.ev .qpaper{border-radius:8px 3px 3px 8px}
+#qr .qspread.two .qpaper::after{content:'';position:absolute;top:0;bottom:0;width:46px;pointer-events:none}
+#qr .qspread.two .qsheet:not(.ev) .qpaper::after{left:0;border-radius:3px 0 0 3px;background:linear-gradient(90deg,rgba(70,45,15,.24),transparent)}
+#qr .qspread.two .qsheet.ev .qpaper::after{right:0;border-radius:0 3px 3px 0;background:linear-gradient(270deg,rgba(70,45,15,.24),transparent)}
+/* النص: حبر غامق بحواف ناعمة شوي متل الحبر عالورق */
+#qr .qin{flex:1;font-family:zwq,'Amiri',serif;font-size:var(--qfs,24px);line-height:2.15;text-align:justify;text-align-last:center;color:var(--qink);word-spacing:.04em;padding:0 2px;
+  text-shadow:0 0 .6px color-mix(in srgb,var(--qink) 50%,transparent)}
+#qr .qopen .qin{display:flex;flex-direction:column;justify-content:center;text-align:center}
+#qr .qtx{margin:0 0 .2em}
+#qr .qbs{margin:.05em 0 .1em;text-align:center;color:var(--qink)}
+#qr .qn{font-style:normal;color:var(--qnum);padding:0 .1em;text-shadow:none}
+#qr .qsh{display:flex;flex-direction:column;align-items:center;margin:.35em 0 .1em;padding:.15em 0;text-align:center}
+#qr .qsh small{font-family:Alx,Alexandria,sans-serif;font-size:max(11px,.42em);color:var(--qpm);line-height:1.7;text-shadow:none}
+#qr .qsh span{display:flex;align-items:center;gap:.6em;width:100%;font-size:1.06em;color:var(--qhd);line-height:1.8}
+#qr .qsh span::before,#qr .qsh span::after{content:'';flex:1;height:1px;transform:translateY(.28em);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--qfr) 80%,transparent))}
+#qr .qsh span::after{background:linear-gradient(270deg,transparent,color-mix(in srgb,var(--qfr) 80%,transparent))}
+#qr .qfoot{flex:none;text-align:center;padding:12px 0 2px;font-size:13px;color:var(--qpm)}
+#qr .qfoot span{display:inline-block;min-width:44px;padding:2px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--qfr) 60%,transparent)}
+#qr .qsrc{margin:10px auto 2px;text-align:center;font-size:11px;color:var(--qmut)}
+#qr .qsrc a{color:inherit}
+.qrib{position:absolute;top:-4px;left:30px;width:16px;height:64px;z-index:3;pointer-events:none;background:linear-gradient(90deg,#6a2a1d,#9a4532 45%,#6a2a1d);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.qpaper.ev .qrib{left:auto;right:30px}
+
+/* ---------- الآية: تحديد بشريط جوّا السطر (من 30% لـ 92% من ارتفاع الحرف) ---------- */
+#qr .qa{cursor:pointer;border-radius:.3em;-webkit-tap-highlight-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (hover:hover){#qr .qa:hover{background-image:linear-gradient(transparent 30%,rgba(var(--qhl),.1) 30%,rgba(var(--qhl),.1) 92%,transparent 92%)}}
+#qr .qa.mk{background-image:linear-gradient(transparent 88%,rgba(var(--qhl),.7) 88%,rgba(var(--qhl),.7) 93%,transparent 93%)}
+#qr .qa:is(.sel,.flash){background-image:linear-gradient(transparent 30%,rgba(var(--qhl),.36) 30%,rgba(var(--qhl),.36) 92%,transparent 92%)}
+#qr .qa.play{background-image:linear-gradient(transparent 30%,rgba(var(--qhl),.24) 30%,rgba(var(--qhl),.24) 92%,transparent 92%)}
+
+/* ---------- اللوحات (بلون التطبيق) ---------- */
+#qr :is(.qrmk,.qrs-in,.qrl-in){--qfg:var(--ink);--qmut:var(--mut);--qbtn:color-mix(in srgb,var(--ink) 8%,transparent);--qline:color-mix(in srgb,var(--ink) 11%,transparent);--qacc:var(--key,#e3c976);color:var(--ink)}
+/* لوحة الآية: تحت فوق الذيل، ما بتغطّي النص */
+#qr .qrmk{position:absolute;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);margin:0 auto;max-width:520px;z-index:4;display:flex;flex-direction:column;gap:2px;padding:8px 6px 6px;border-radius:18px;
+  background:color-mix(in srgb,var(--bg1) 94%,transparent);border:1px solid var(--qline);box-shadow:0 14px 36px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:qpop .16s cubic-bezier(.2,.9,.3,1)}
+#qr .qrmk>b{font-size:12.5px;font-weight:600;color:var(--qmut);text-align:center}
+#qr .qrmk-b{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+#qr .qrmk-b button{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border-radius:12px;font-size:12px;font-weight:600;color:var(--qfg);text-align:center}
+#qr .qrmk-b button:hover{background:var(--qbtn)}
+#qr .qrmk-b button:active{transform:scale(.94)}
+#qr .qrmk-b .ic{width:22px;height:22px}
+#qr .qrmk-b button.on{color:var(--qacc)}
+#qr .qrmk-b button.on .ic{fill:currentColor}
+#qr .qrmk-b span{max-width:100%;white-space:nowrap}
+#qr.qau-on .qrmk{bottom:calc(env(safe-area-inset-bottom) + 136px)}
+#qr.qau-on .qslide{padding-bottom:150px}
+/* الخط والألوان */
+#qr .qrs{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.25);animation:qfade .14s}
+#qr .qrs-in{position:absolute;top:calc(env(safe-area-inset-top) + 60px);inset-inline-end:10px;width:min(380px,calc(100% - 20px));max-height:calc(100% - 150px);overflow:auto;box-sizing:border-box;
+  padding:10px 14px 14px;border-radius:18px;background:var(--bg1);border:1px solid var(--qline);box-shadow:0 18px 44px rgba(0,0,0,.45);animation:qpop .16s cubic-bezier(.2,.9,.3,1)}
+#qr .qrs-h{display:flex;align-items:center;justify-content:space-between}
+#qr .qrs-h b{font-size:16px}
+#qr .qrs-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 4px}
+#qr :is(.qrs-r,.qrs-c)>span{font-size:14px;font-weight:600}
+#qr .qrs-z{display:flex;align-items:center;gap:6px}
+#qr .qrs-z button{all:unset;box-sizing:border-box;cursor:pointer;width:52px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--qbtn);color:var(--qfg)}
+#qr .qrs-z button:hover{background:color-mix(in srgb,var(--ink) 13%,transparent)}
+#qr .qrs-z button:disabled{opacity:.3;cursor:default}
+#qr .qrs-z .ic{width:22px;height:22px}
+#qr .qrs-z b{min-width:60px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
+#qr .qrs-tip{margin:0 0 6px;font-size:12px;line-height:1.6;color:var(--qmut)}
+#qr .qrs-c{padding:10px 0 2px;border-top:1px solid var(--qline)}
+#qr .qrs-src{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--qline);font-size:11.5px;line-height:1.7;color:var(--qmut)}
+#qr .qrs-src a{color:inherit}
+#qr .qrs-sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:4px;margin-top:8px}
+#qr .qrs-sw button{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px 6px;border-radius:12px;font-size:12px;color:var(--qmut)}
+#qr .qrs-sw button:hover{background:var(--qbtn)}
+#qr .qrs-sw button.on{color:var(--qfg);font-weight:600}
+#qr .qrs-sw i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.4)}
+#qr .qrs-sw button.on i{box-shadow:0 0 0 2px var(--bg1),0 0 0 4px var(--qacc)}
+#qr .pv-paper{background:#f6edd7}#qr .pv-white{background:#fdfcf9}#qr .pv-sepia{background:#ead6ae}#qr .pv-night{background:#1f1d1a}
+#qr .bv-auto{background:linear-gradient(135deg,#141311 50%,#e6e0d3 50%)}#qr .bv-ink{background:#141311}#qr .bv-walnut{background:radial-gradient(circle at 50% 20%,#4a3626,#1f1610)}#qr .bv-slate{background:#1d2024}#qr .bv-linen{background:#e6e0d3}
+/* الفهرس والتفسير */
+#qr .qrl{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.35);display:flex;justify-content:flex-end;animation:qfade .14s}
+#qr .qrl-in{width:min(440px,100%);height:100%;box-sizing:border-box;background:var(--bg1);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 12px 12px;box-shadow:0 0 40px rgba(0,0,0,.35);animation:qpop .16s cubic-bezier(.2,.9,.3,1)}
+#qr .qrlh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#qr .qrlh b{font-size:16px}
+#qr .qrlt{margin-bottom:10px}
+#qr .qrl-b{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#qr .qempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:50px 20px;text-align:center;color:var(--qmut)}
+#qr .qempty .ic{width:30px;height:30px;color:var(--qacc)}
+#qr .qload{display:flex;flex-direction:column;align-items:center;gap:10px;padding:80px 20px;text-align:center;color:var(--qmut)}
+#qr .qload span{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--qline);border-top-color:var(--qacc);animation:qspin .8s linear infinite}
+@keyframes qspin{to{transform:rotate(1turn)}}
+@keyframes qfade{from{opacity:0}}
+@keyframes qpop{from{opacity:0;transform:scale(.96)}}
+
+/* ---------- الكمبيوتر: العنوان بالنص، الأدوات بأسمائها، أسهم كبيرة جنب الصفحتين، والصفحة بطول الشاشة ---------- */
+@media (min-width:1024px){
+  #qr .qrh{grid-template-columns:1fr auto 1fr;padding:10px 20px}
+  #qr .qrt{align-items:center;text-align:center}
+  #qr .qrt b{font-size:17px}
+  #qr .qtools{justify-self:end}
+  #qr .qtools .qib{width:auto;padding:0 14px;font-size:13.5px;font-weight:600}
+  #qr .qtools .qib span{display:inline}
+  #qr .qtools .qib .ic{width:19px;height:19px}
+  #qr .qrf .qnav:not(.qlis){position:fixed;top:50%;margin-top:-44px;width:60px;height:88px;border-radius:20px;background:var(--qbar);border:1px solid var(--qline);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  #qr .qrf .qnav:not(.qlis):hover{background:color-mix(in srgb,var(--qfg) 14%,var(--qbar))}
+  #qr .qrf [data-qrn="-1"]{right:18px}
+  #qr .qrf [data-qrn="1"]{left:18px}
+  #qr .qrf{max-width:min(620px,52vw);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #qr .qslide{padding:16px 96px 74px}
+  #qr .qrmk{bottom:76px}
+  #qr.qau-on .qrmk{bottom:140px}
+  /* الصفحة بطول الشاشة: الخط بيتظبط (qFit) بدل ما الصفحة تطول وتنقص من تحت */
+  #qr.qfit .qspread{height:100%;min-height:0}
+  #qr.qfit .qpaper{height:100%}
+  #qr.qfit .qin{flex:1 1 0;min-height:0;overflow:hidden}
+  #qr.qfit .qslide{overflow-y:hidden}
+}
+@media (prefers-reduced-motion:reduce){#qr,#qr .qrmk,#qr .qrs-in,#qr .qrl-in,#qr .qrs,#qr .qrl,#qr .qbub,#qr .qscr-k{animation:none!important;transition:none!important}}
