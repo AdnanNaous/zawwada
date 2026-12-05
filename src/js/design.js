@@ -23,7 +23,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fsha
 document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof DESK!=='undefined'&&DESK)){e.stopPropagation();openSheet('install')}},true);
 /* مكان الحلقة بالجوال: بنفس سطر شارات المستوى */
 function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.offsetParent===h?g.offsetTop:(g.getBoundingClientRect().top-h.getBoundingClientRect().top);if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
-{const rt=renderToday;renderToday=function(){rt();try{ringSpot()}catch(_){}}}
+/* اليوم مخفي؟ لا تجبر تخطيط صفحة مخفية؛ علّم إنها بدها قياس وقيسها أول ما ترجع */
+{const rt=renderToday;renderToday=function(){rt();const v=document.getElementById('v-today');if(v&&!v.classList.contains('on')){ringSpot._d=1;return}try{ringSpot()}catch(_){}}}
+{const g0=go;go=function(...a){const x=g0.apply(this,a);if(ringSpot._d&&a[0]==='today'){ringSpot._d=0;requestAnimationFrame(()=>{try{ringSpot()}catch(_){}})}return x}}
 addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
 /* الكمبيوتر: عنوان واضح لكل صفحة فوق شريط تبويباتها */
 const PGT={gym:'الصحة',food:'الصحة',life:'الحياة',notes:'الحياة',stats:'الإنجازات',more:'المزيد',wiki:'الموسوعة',guide:'الدليل',links:'روابط مهمة',browse:'المتصفح'};

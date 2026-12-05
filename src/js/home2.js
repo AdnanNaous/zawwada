@@ -20,7 +20,9 @@ let GEO=null,GEOL=null;
 function loadGeo(){if(GEO)return Promise.resolve(GEO);if(GEOL)return GEOL;GEOL=fetch('data/geo.json').then(r=>r.json()).then(j=>{
   GEO={c:j.c,r:j.r.map(([fi,s])=>{const a=s.split(',').map(Number),pts=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];pts.push([x/100,y/100])}let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;for(const[px,py]of pts){if(px<mnx)mnx=px;if(px>mxx)mxx=px;if(py<mny)mny=py;if(py>mxy)mxy=py}return{fi,pts,bb:[mnx,mny,mxx,mxy]}})};return GEO}).catch(()=>{GEOL=null;return null});return GEOL}
 function myCountry(){if(typeof CC!=='undefined'&&CC)return CC;return''}
-function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(!hero)return;let cv=hero.querySelector('canvas.pmap');
+function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(!hero)return;
+  /* اليوم مخفي: رسمها هلق بيجبر تخطيط وبيطلع بحجم صفر؛ منرسمها لما ترجع */
+  if(!hero.closest('.view.on')){drawMap._d=1;return}drawMap._d=0;let cv=hero.querySelector('canvas.pmap');
   if(!cv){cv=document.createElement('canvas');cv.className='pmap';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const tag=document.createElement('div');tag.className='ploc';hero.prepend(tag)}
   const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
@@ -58,4 +60,5 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
     if(tag){const cn=(CTRY[mine]||[])[0]||'';tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>${cn&&!locName().includes(cn)?`<small>${esc(cn)}</small>`:''}<small class="pxy">${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'} ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}</small>`}})}
 addEventListener('resize',()=>{clearTimeout(drawMap._t);drawMap._t=setTimeout(drawMap,150)});
 {const rt=renderToday;renderToday=function(){rt();try{markHome();drawMap()}catch(e){}}}
+{const g0=go;go=function(...a){const x=g0.apply(this,a);if(drawMap._d&&a[0]==='today')zwCalm(drawMap,420);return x}}
 setTimeout(()=>{try{markHome();drawMap()}catch(e){}},700);

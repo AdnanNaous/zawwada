@@ -32,6 +32,8 @@ function mpFrom(id){const t=MPT.find(x=>x[0]===id);if(!t)return null;return{id,n
 const mpLogged=i=>((S.mpl||[]).includes(i));
 function logMeal(i){const m=MPL()&&MPL().meals[i];if(!m)return;for(const f of m.items)S.food.push(Object.assign({q:1,mp:i},f));S.mpl=(S.mpl||[]).concat(i);save();try{renderFood();renderToday()}catch(_){}
   try{snack('سجّلنا '+m.n+' · '+mealK(m)+' سعرة',()=>{S.food=S.food.filter(f=>f.mp!==i);S.mpl=(S.mpl||[]).filter(x=>x!==i);save();renderFood();renderToday()})}catch(_){toast('سجّلنا '+m.n)}}
+/* إعادة رسم الصفحات ورا الورقة بعد ما تخلص حركة فتحها (كانت تجبر تخطيط ثلاث مرات قبل أول إطار) */
+const mpRe=()=>{renderFood();renderToday()};
 function mpCard(){const s=$('#fSearch');const host=s&&s.closest('.glass.card');const col=host&&host.parentElement;if(!col)return;let c=$('#mpCard');
   if(!c){c=document.createElement('div');c.id='mpCard';c.className='glass card mpcard';col.prepend(c)}const p=MPL();
   if(!p){c.innerHTML=`<div class="pempty"><span class="pei">${I('utensils')}</span><b>ما عندك خطة أكل</b><small>اختار خطة جاهزة وعدّلها، أو ركّب خطتك وجبة وجبة. وبعدها بتسجّل كل وجبة بلمسة</small></div>
@@ -42,7 +44,7 @@ function mpCard(){const s=$('#fSearch');const host=s&&s.closest('.glass.card');c
     <div class="mpl">${p.meals.map((m,i)=>`<div class="mpm${mpLogged(i)?' ok':''}"><div class="mpt"><b>${esc(m.n)}</b><small>${fmt(m.t)} · ${mealK(m)} سعرة · ${mealP(m)} غ بروتين</small><span class="mpi">${(m.items||[]).map(f=>esc(f.n)).join('، ')||'فاضية'}</span></div>
       <button type="button" class="mpdo${mpLogged(i)?' on':''}" data-mpeat="${i}" aria-label="أكلتها">${I('check')}</button></div>`).join('')}</div>`}
 document.addEventListener('click',e=>{const t=e.target;
-  const tp=t.closest('[data-mpt]');if(tp){G.mp=mpFrom(tp.dataset.mpt);saveG();try{renderFood();renderToday()}catch(_){}openSheet('mplan');toast('هاي خطتك، عدّلها متل ما بدك');return}
+  const tp=t.closest('[data-mpt]');if(tp){G.mp=mpFrom(tp.dataset.mpt);saveG();openSheet('mplan');toast('هاي خطتك، عدّلها متل ما بدك');zwCalm(mpRe,420);return}
   if(t.closest('[data-mpnew]')){G.mp={id:'mine',n:'خطتي',meals:[{n:'الفطور',t:450,items:[]},{n:'الغدا',t:840,items:[]},{n:'العشا',t:1230,items:[]}]};saveG();openSheet('mplan');return}
   const ea=t.closest('[data-mpeat]');if(ea){const i=+ea.dataset.mpeat;if(mpLogged(i)){S.food=S.food.filter(f=>f.mp!==i);S.mpl=(S.mpl||[]).filter(x=>x!==i);save();renderFood();renderToday();return}logMeal(i)}});
 {const rf=renderFood;renderFood=function(...a){const r=rf.apply(this,a);try{mpCard()}catch(_){}return r}}
