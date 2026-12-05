@@ -1,6 +1,8 @@
 /* ===== الجسر للتطبيقات الأصلية: حفظ بملف حقيقي، وإشعارات مجدولة تشتغل والتطبيق مسكّر ===== */
 const REPO='AdnanNaous/zawwada',ZW_WEB='https://adnannaous.github.io/zawwada/',ZW_DL=f=>`https://github.com/${REPO}/releases/latest/download/${f}`;
 const NAT=window.zwNative?'desktop':(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?'android':null;
+/* رقم الإصدار: البناء على GitHub بيحط الرقم مكان العلامة بنسخة أندرويد (بالويب بيضل 0) */
+const ZW_RUN=+'__ZW_RUN__'||0;
 const natSnap=()=>{try{return JSON.stringify(backupDoc())}catch(_){return null}};
 let natLast='';
 async function natSave(force){const s=natSnap();if(!s||(!force&&s===natLast))return;natLast=s;
@@ -113,3 +115,20 @@ if(NAT==='android'){
   const AP=CP('App');if(AP){AP.addListener('backButton',({canGoBack})=>{try{if(document.querySelector('#qr.on')){qrClose();return}if(document.querySelector('#cmdk.on,#ck.on')){cmdClose();return}if(SH){dismissSheet();return}
     if(canGoBack&&history.state&&history.state.zw&&history.length>1){history.back();return}if(curView()!=='today'){go('today');return}AP.minimizeApp()}catch(_){}});
     AP.addListener('appStateChange',({isActive})=>{if(isActive){try{load();renderToday()}catch(_){}}else{natSave(true);natSchedule()}})}}
+
+/* ===== التحديث: إذا نزل إصدار أحدث من التطبيق، منقلّك مرة وبتلاقي الرابط بصفحة «حمّل زوّادة» ===== */
+let natUpd=null;
+async function natCheckUpd(){try{
+  if(NAT==='desktop'&&window.zwNative.update){const r=await window.zwNative.update();natUpd=r&&r.latest&&r.latest>r.cur?{cur:r.cur,v:r.latest}:null;return}
+  if(NAT!=='android'||!ZW_RUN)return;const u=UI();if(Date.now()-(u.updChk||0)<6*36e5&&u.updV==null)return;
+  u.updChk=Date.now();const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;
+  const m=/^v1\.(\d+)$/.exec(String((await r.json()).tag_name||''));if(!m)return;const v=+m[1];
+  natUpd=v>ZW_RUN?{cur:ZW_RUN,v}:null;u.updV=natUpd?v:null;
+  if(natUpd&&Date.now()-(u.updToast||0)>3*864e5){u.updToast=Date.now();toast('في نسخة أحدث من زوّادة · من المزيد ← «حمّل زوّادة»')}saveG()}catch(_){}}
+if(NAT){setTimeout(natCheckUpd,25000);setInterval(natCheckUpd,6*36e5)}
+{const da=drawApps;drawApps=function(B){da(B);if(!NAT)return;const cur=NAT==='android'?ZW_RUN:(natUpd&&natUpd.cur)||0;
+  const f=NAT==='android'?'Zawwada.apk':null;
+  const h=natUpd?`<div class="dupd"><span>${I('download')}<b>في نسخة أحدث: 1.${natUpd.v}</b><small>عندك 1.${natUpd.cur}. التحديث بينزل فوق القديم وبياناتك بتضل.</small></span>${f?`<a class="pill sm" href="${ZW_DL(f)}" rel="noopener">نزّلها</a>`:'<button type="button" class="pill sm" data-natdl>نزّلها</button>'}</div>`
+    :cur?`<p class="note dver">${I('check')} عندك آخر إصدار (1.${cur}).</p>`:'';
+  if(h)B.insertAdjacentHTML('afterbegin',h)}}
+document.addEventListener('click',e=>{if(SH==='apps'&&e.target.closest('[data-natdl]')&&window.zwNative&&window.zwNative.download)window.zwNative.download()},true);

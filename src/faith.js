@@ -22,5 +22,5 @@ function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const n
   notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;const t0=now+i*.22;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+1.6);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+1.7)})}
 {const sa=showAlert;showAlert=function(t,s){sa(t,s);try{chime(/بعد|قبل/.test(t+(s||''))?'pre':'')}catch(e){}}}
 /* الإشعار يعمل في المتصفح أيضاً، لا في التطبيق المثبّت فقط */
-sysNotify=function(body){try{if('Notification' in window&&Notification.permission==='granted'){const o={body,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200],silent:false,requireInteraction:true,tag:'zw-prayer'};
+sysNotify=function(body){try{if('Notification' in window&&Notification.permission==='granted'){const o={body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',vibrate:[200,100,200],silent:false,requireInteraction:true,tag:'zw-prayer'};
   if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('زوّادة',o));else new Notification('زوّادة',o)}}catch(e){}};

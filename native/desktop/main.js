@@ -17,13 +17,16 @@ const DATA_FILE = () => path.join(DATA_DIR(), 'zawwada-data.json');
 const BK_DIR = () => path.join(DATA_DIR(), 'backups');
 const STATE_FILE = () => path.join(app.getPath('userData'), 'window-state.json');
 const MOD = process.platform === 'darwin' ? 'Command' : 'Control';
+const BUILD = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'build.json'), 'utf8')).run | 0; } catch (_) { return 0; } })();
+const REPO = 'AdnanNaous/zawwada';
+const DL = { win32: 'Zawwada-Setup.exe', darwin: 'Zawwada-mac.dmg', linux: 'Zawwada-linux.AppImage' };
 const GO_OK = ['today', 'health', 'gym', 'food', 'stats', 'more', 'hisn', 'notes', 'life', 'fatla', 'mushaf', 'search', 'focus', 'prayers', 'water', 'settings', 'apps'];
 
 app.setAppUserModelId('com.zawwada.app');
 if (!app.requestSingleInstanceLock()) { app.exit(0); }
 try { app.setAsDefaultProtocolClient('zawwada'); } catch (_) {}
 
-let win = null, mini = null, tray = null, quitting = false, awakeId = -1, lastStatus = null;
+let win = null, mini = null, tray = null, quitting = false, awakeId = -1, lastStatus = null, upd = null;
 
 /* ---------- حالة النافذة ---------- */
 function readState() { try { return JSON.parse(fs.readFileSync(STATE_FILE(), 'utf8')) || {}; } catch (_) { return {}; } }
@@ -115,6 +118,7 @@ function toggleMini(force) {
 function refreshTray() {
   if (!tray) return;
   const s = lastStatus, T = [{ label: 'افتح زوّادة', click: show }];
+  if (upd) T.push({ label: 'نزّل النسخة الجديدة (1.' + upd + ')', click: openDownload });
   if (s && s.list && s.list.length) {
     T.push({ type: 'separator' });
     for (const p of s.list) T.push({ label: (p.next ? '◂ ' : '') + p.n + '   ' + p.t, enabled: false });
@@ -147,6 +151,27 @@ function jumpLists() {
   if (process.platform === 'darwin' && app.dock) {
     app.dock.setMenu(Menu.buildFromTemplate(items.map(([k, t]) => ({ label: t, click: () => k === 'mini' ? toggleMini() : (show(), send({ go: k })) }))));
   }
+}
+
+/* ---------- التحديث: كل كم ساعة منشوف إذا نزل إصدار أحدث على GitHub ---------- */
+function dlUrl() { return 'https://github.com/' + REPO + '/releases/latest/download/' + (DL[process.platform] || ''); }
+function openDownload() { shell.openExternal(DL[process.platform] ? dlUrl() : 'https://github.com/' + REPO + '/releases/latest'); }
+async function checkUpdate() {
+  if (!BUILD) return;
+  try {
+    const r = await net.fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'Zawwada-Desktop' } });
+    if (!r.ok) return;
+    const m = /^v1\.(\d+)$/.exec(String((await r.json()).tag_name || ''));
+    if (!m || +m[1] <= BUILD) return;
+    upd = +m[1]; refreshTray();
+    // إشعار وحيد كل 3 أيام كحد أقصى، مش مع كل إصدار
+    const st = readState();
+    if (Notification.isSupported() && Date.now() - (st.updAt || 0) > 3 * 864e5) {
+      writeState({ updAt: Date.now() });
+      const n = new Notification({ title: 'في نسخة أحدث من زوّادة', body: 'اضغط لتنزّلها، وبياناتك بتضل متل ما هي.', icon: ICON });
+      n.on('click', openDownload); n.show();
+    }
+  } catch (_) {}
 }
 
 /* ---------- اختصارات على مستوى النظام ---------- */
@@ -271,6 +296,8 @@ app.whenReady().then(() => {
     try { if (win) win.setProgressBar(clean.prog >= 0 && clean.prog <= 1 ? clean.prog : -1); } catch (_) {}
     try { if (process.platform !== 'win32') app.setBadgeCount(Math.max(0, clean.total - clean.done)); } catch (_) {}
   });
+  ipcMain.handle('zw:update', async (e) => fromApp(e) ? { cur: BUILD, latest: upd } : null);
+  ipcMain.handle('zw:download', async (e) => { if (!fromApp(e)) return false; openDownload(); return true; });
   ipcMain.handle('zw:mini', async (e) => { if (!fromApp(e)) return false; toggleMini(); return !!mini; });
   ipcMain.on('zw:miniclose', e => { if (fromMini(e) && mini) mini.close(); });
   ipcMain.on('zw:show', (e, v) => { if (!fromMini(e) && !fromApp(e)) return; show(); if (v && GO_OK.includes(v)) send({ go: v }); });
@@ -283,6 +310,12 @@ app.whenReady().then(() => {
   keyState = shortcuts();
   if (readState().miniOn) setTimeout(() => toggleMini(true), 1500);
   setTimeout(() => routeArgs(process.argv), 1200);
+  setTimeout(checkUpdate, 20000); setInterval(checkUpdate, 6 * 3600e3);
+});
+
+/* أي محتوى جديد (نوافذ أو webview): ما بيفتح نوافذ ولا بيتنقّل لبروتوكولات غريبة */
+app.on('web-contents-created', (_e, wc) => {
+  wc.on('will-navigate', (ev, url) => { if (!/^(zw:|https?:|file:)/.test(url)) ev.preventDefault(); });
 });
 
 app.on('window-all-closed', () => { /* تبقى بالخلفية للتنبيهات؛ الإنهاء من أيقونة الساعة */ });

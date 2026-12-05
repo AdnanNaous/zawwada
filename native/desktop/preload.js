@@ -2,7 +2,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 const on = (ch, cb) => { if (typeof cb !== 'function') return; ipcRenderer.removeAllListeners(ch); ipcRenderer.on(ch, (_e, v) => { try { cb(v); } catch (_) {} }); };
 contextBridge.exposeInMainWorld('zwNative', {
   kind: 'desktop',
-  ver: 2,
+  ver: 3,
   platform: process.platform,
   mini: location.protocol === 'file:',
   save: json => ipcRenderer.invoke('zw:save', json),
@@ -20,6 +20,8 @@ contextBridge.exposeInMainWorld('zwNative', {
   miniClose: () => ipcRenderer.send('zw:miniclose'),
   showMain: v => ipcRenderer.send('zw:show', v || ''),
   shortcuts: () => ipcRenderer.invoke('zw:keys'),
+  update: () => ipcRenderer.invoke('zw:update'),
+  download: () => ipcRenderer.invoke('zw:download'),
   onCmd: cb => on('zw:cmd', cb),
   onMini: cb => on('zw:minidata', cb)
 });

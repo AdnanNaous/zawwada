@@ -1,5 +1,5 @@
 /* ---------- زوّادة 6: تنظيم، تخصيص، أداء ---------- */
-const WORD='logo-word.png';
+const WORD='icons/logo-word.png';
 /* الشعار: الكلمة نفسها */
 {const bi=document.querySelector('.brand i');if(bi){bi.style.background='url('+WORD+') center/contain no-repeat';bi.classList.add('wordi')}const sp=document.querySelector('#splash img');if(sp){sp.src=WORD;sp.classList.add('wordi')}const tb=document.querySelector('.tabbar');if(tb)tb.style.setProperty('--zi','url('+WORD+')')}
 /* أيقونات خطية موحّدة */

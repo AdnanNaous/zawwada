@@ -1,3 +1,14 @@
 node_modules/
 shots/
 src/shots/
+# مخرجات بناء التطبيقات الأصلية (بتنعمل على GitHub Actions)
+native/desktop/web/
+native/desktop/dist/
+native/desktop/icon.png
+native/desktop/build.json
+native/android/www/
+native/android/assets/
+native/android/android/
+native/android/*.apk
+__pycache__/
+.DS_Store

@@ -1,10 +1,11 @@
 name: Native apps
 
 # يبني تطبيقات زوّادة (ويندوز، ماك، لينكس، أندرويد) وينشرها كـ Release بروابط تحميل مباشرة.
+# رقم الإصدار = رقم التشغيل (v1.N). التطبيقات بتعرف رقمها وبتنبّه إذا نزل إصدار أحدث.
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'src/**', 'native/**', 'data/**', '.github/workflows/native.yml']
+    paths: ['index.html', 'src/**', 'native/**', 'data/**', 'vendor/**', 'icons/**', '.github/workflows/native.yml']
   workflow_dispatch:
 
 permissions:
@@ -14,6 +15,9 @@ concurrency:
   group: native-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  KEEP_RELEASES: 5
+
 jobs:
   desktop:
     strategy:
@@ -21,6 +25,7 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,9 +35,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p native/desktop/web
-          cp index.html manifest.webmanifest sw.js *.png native/desktop/web/
-          cp -r data vendor native/desktop/web/
-          cp icon-512.png native/desktop/icon.png
+          cp index.html manifest.webmanifest sw.js native/desktop/web/
+          cp -r data vendor icons native/desktop/web/
+          cp icons/icon-512.png native/desktop/icon.png
+          echo "{\"run\":${{ github.run_number }},\"sha\":\"${GITHUB_SHA::7}\"}" > native/desktop/build.json
       - name: Build
         working-directory: native/desktop
         shell: bash
@@ -40,7 +46,9 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          npm pkg set version="1.${{ github.run_number }}.0"
           npm install --no-audit --no-fund
+          node --check main.js && node --check preload.js
           npx electron-builder --publish never
       - uses: actions/upload-artifact@v4
         with:
@@ -49,10 +57,11 @@ jobs:
             native/desktop/dist/Zawwada-Setup.exe
             native/desktop/dist/Zawwada-mac.dmg
             native/desktop/dist/Zawwada-linux.AppImage
-          if-no-files-found: ignore
+          if-no-files-found: error
 
   android:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -65,14 +74,17 @@ jobs:
       - name: Copy web app (without CSP meta so the native bridge can load)
         run: |
           mkdir -p native/android/www native/android/assets
-          cp index.html manifest.webmanifest *.png native/android/www/
-          cp -r data vendor native/android/www/
+          cp index.html manifest.webmanifest native/android/www/
+          cp -r data vendor icons native/android/www/
           sed -i '/http-equiv="Content-Security-Policy"/d' native/android/www/index.html
-          cp icon-512.png native/android/assets/icon-only.png
-          cp icon-maskable.png native/android/assets/icon-foreground.png
+          # رقم الإصدار للتطبيق حتى يعرف إذا في أحدث منه
+          sed -i "s/__ZW_RUN__/${{ github.run_number }}/" native/android/www/index.html
+          grep -q "ZW_RUN=+'${{ github.run_number }}'" native/android/www/index.html || { echo "run number not injected"; exit 1; }
+          cp icons/icon-512.png native/android/assets/icon-only.png
+          cp icons/icon-maskable.png native/android/assets/icon-foreground.png
           cp native/android/icon-background.png native/android/assets/icon-background.png
-          cp icon-maskable.png native/android/assets/logo.png
-          cp icon-maskable.png native/android/assets/logo-dark.png
+          cp icons/icon-maskable.png native/android/assets/logo.png
+          cp icons/icon-maskable.png native/android/assets/logo-dark.png
       - name: Build APK
         working-directory: native/android
         env:
@@ -81,20 +93,43 @@ jobs:
           npm install --no-audit --no-fund
           npx cap add android
           npx @capacitor/assets generate --android --iconBackgroundColor '#3d3b38' --iconBackgroundColorDark '#3d3b38' --splashBackgroundColor '#2a2927' --splashBackgroundColorDark '#2a2927'
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' android/app/src/main/AndroidManifest.xml
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />#' android/app/src/main/AndroidManifest.xml
-          grep -q USE_EXACT_ALARM android/app/src/main/AndroidManifest.xml || { echo "manifest permissions not injected"; exit 1; }
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />#' $M
+          grep -q USE_EXACT_ALARM $M || { echo "manifest permissions not injected"; exit 1; }
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -q "versionCode ${{ github.run_number }}" android/app/build.gradle || { echo "versionCode not set"; exit 1; }
+          # نسخة release (أسرع، أصغر، بلا وضع تصحيح) موقّعة بنفس المفتاح: التحديث بينزل فوق القديم والبيانات بتضل
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  zw {
+                      storeFile file(System.getProperty('user.home') + '/.android/debug.keystore')
+                      storePassword 'android'
+                      keyAlias 'androiddebugkey'
+                      keyPassword 'android'
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.zw
+                      minifyEnabled false
+                  }
+              }
+          }
+          GRADLE
           npx cap sync android
-          # مفتاح توقيع ثابت حتى كل تحديث ينثبت فوق القديم بدون ما تنمسح البيانات
           mkdir -p ~/.android
           if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > ~/.android/debug.keystore; else cp zawwada-debug.keystore ~/.android/debug.keystore; fi
-          cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../Zawwada.apk
+          cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -f $APK || { ls -R app/build/outputs/apk; echo "no signed release apk"; exit 1; }
+          cp $APK ../Zawwada.apk
       - uses: actions/upload-artifact@v4
         with:
           name: android
           path: native/android/Zawwada.apk
+          if-no-files-found: error
 
   release:
     needs: [desktop, android]
@@ -105,18 +140,28 @@ jobs:
         with:
           path: out
           merge-multiple: true
-      - run: ls -la out
+      - name: Checksums
+        run: cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: زوّادة ${{ github.run_number }}
+          name: زوّادة 1.${{ github.run_number }}
           make_latest: 'true'
           body: |
             ## تحميل زوّادة
             - **ويندوز:** Zawwada-Setup.exe
             - **ماك:** Zawwada-mac.dmg (غير موقّع من آبل: أول مرة افتحه، ثم إعدادات النظام ← الخصوصية والأمان ← «افتح على أي حال»)
             - **لينكس:** Zawwada-linux.AppImage (اعطه صلاحية تشغيل)
-            - **أندرويد:** Zawwada.apk (اسمح بالتثبيت من مصادر غير معروفة)
+            - **أندرويد:** Zawwada.apk (اسمح بالتثبيت من مصادر غير معروفة). بينزل فوق النسخة القديمة وبياناتك بتضل.
             - **آيفون والويب:** https://adnannaous.github.io/zawwada/ ← مشاركة ← إضافة إلى الشاشة الرئيسية
+
+            للتأكد من الملفات: `SHA256SUMS.txt`.
           files: out/*
+      - name: Keep only the latest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list -R "$GITHUB_REPOSITORY" --limit 200 --json tagName,createdAt \
+            -q "sort_by(.createdAt) | reverse | .[${KEEP_RELEASES}:] | .[].tagName" |
+          while read -r t; do echo "delete $t"; gh release delete "$t" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true; done

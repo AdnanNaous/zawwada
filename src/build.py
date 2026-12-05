@@ -14,7 +14,7 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 JS_ORDER = ['icons.js', 'prayer.js', 'surah.js', 'hisn.js', 'workout.js', 'T.js', 'food.js', 'wiki1.js', 'wiki2.js',
             'game.js', 'app.js', 'loc.js', 'extra.js', 'notes.js', 'os.js', 'security.js', 'ui5.js', 'home.js', 'system.js',
-            'role.js', 'nutri.js', 'notif.js', 'health.js', 'exdb.js', 'sportprog.js', 'sport.js', 'home2.js', 'faith.js', 'planner.js', 'glow.js', 'mushaf-data.js', 'mushaf.js', 'year.js', 'feedx.js', 'feed.js', 'fixes.js', 'shell2.js', 'native.js', 'browser.js', 'vault.js', 'focus.js', 'polish.js', 'setup.js', 'life.js', 'design.js', 'alive.js', 'desk.js', 'gymx.js', 'look.js', 'manage.js', 'plans.js', 'foodx.js', 'routine.js', 'quran.js', 'shade.js', 'polish6.js', 'prog2.js', 'faith2.js', 'scrub.js', 'celeb.js', 'dock.js', 'inkorb.js', 'fatla2.js', 'wrap.js','nav.js','sb2.js','flame2.js']
+            'role.js', 'nutri.js', 'notif.js', 'health.js', 'exdb.js', 'sportprog.js', 'sport.js', 'home2.js', 'faith.js', 'planner.js', 'glow.js', 'mushaf-data.js', 'mushaf.js', 'year.js', 'feedx.js', 'feed.js', 'fixes.js', 'shell2.js', 'native.js', 'browser.js', 'vault.js', 'focus.js', 'polish.js', 'setup.js', 'life.js', 'design.js', 'alive.js', 'desk.js', 'gymx.js', 'look.js', 'manage.js', 'plans.js', 'foodx.js', 'routine.js', 'quran.js', 'shade.js', 'polish6.js', 'prog2.js', 'faith2.js', 'scrub.js', 'celeb.js', 'dock.js', 'inkorb.js', 'fatla2.js', 'wrap.js','nav.js','sb2.js','flame2.js','quran2.js']
 
 
 def rd(name):
@@ -47,7 +47,7 @@ def build():
         f.write(json.dumps({'v': bver}))
     digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
     csp = ("default-src 'self'; script-src 'self' 'sha256-%s'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-           "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob:; "
+           "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob: https://everyayah.com; "
            "worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'") % digest
     html = '''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -61,8 +61,8 @@ def build():
 <meta name="theme-color" content="#1c1c1c">
 <title>زوّادة</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="word-48.png" sizes="48x48"><link rel="icon" href="word-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icons/word-48.png" sizes="48x48"><link rel="icon" href="icons/word-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="زوّادة: صلاتك، أذكارك، تمرينك، أكلك، ودراستك بمكان واحد">
@@ -85,9 +85,9 @@ def build():
         "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone",
         "display_override": ["fullscreen", "standalone"], "background_color": "#1c1c1c", "theme_color": "#1c1c1c",
         "icons": [{"src": "word-%d.png" % s, "sizes": "%dx%d" % (s, s), "type": "image/png", "purpose": "any"} for s in (48, 96, 144, 192, 512)]
-        + [{"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+        + [{"src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
         "categories": ["lifestyle", "health", "productivity"],
-        "shortcuts": [{"name": n, "url": "./?go=" + g, "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+        "shortcuts": [{"name": n, "url": "./?go=" + g, "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
                       for n, g in (("الأذكار", "hisn"), ("التمرين", "gym"), ("الأكل", "food"), ("الموسوعة", "wiki"))],
         "file_handlers": [{"action": "./", "accept": {"application/json": [".json"]}}],
         "launch_handler": {"client_mode": "focus-existing"},
@@ -97,7 +97,7 @@ def build():
 
     ver = hashlib.md5(html.encode()).hexdigest()[:8]
     sw = r'''const V='zw-%s';
-const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','word-192.png','word-512.png','logo-word.png'];
+const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable.png','icons/word-192.png','icons/word-512.png','icons/logo-word.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

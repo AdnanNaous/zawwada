@@ -24,6 +24,7 @@
       "mini.html",
       "mini.js",
       "icon.png",
+      "build.json",
       "web/**/*"
     ],
     "directories": {

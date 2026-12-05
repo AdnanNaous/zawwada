@@ -45,7 +45,7 @@
    "purpose": "any"
   },
   {
-   "src": "icon-maskable.png",
+   "src": "icons/icon-maskable.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
@@ -62,7 +62,7 @@
    "url": "./?go=hisn",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "icons/icon-192.png",
      "sizes": "192x192"
     }
    ]
@@ -72,7 +72,7 @@
    "url": "./?go=gym",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "icons/icon-192.png",
      "sizes": "192x192"
     }
    ]
@@ -82,7 +82,7 @@
    "url": "./?go=food",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "icons/icon-192.png",
      "sizes": "192x192"
     }
    ]
@@ -92,7 +92,7 @@
    "url": "./?go=wiki",
    "icons": [
     {
-     "src": "icon-192.png",
+     "src": "icons/icon-192.png",
      "sizes": "192x192"
     }
    ]

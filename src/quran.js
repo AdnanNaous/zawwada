@@ -10,18 +10,23 @@ const qAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function qrLoad(){if(QRT)return Promise.resolve(QRT);if(QRL)return QRL;
   QRL=fetch('data/quran-uthmani.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const A=new Array(6236);for(const l of t.split('\n')){const m=/^(\d+)\|(\d+)\|(.+)$/.exec(l);if(m)A[QOFF[m[1]-1]+(+m[2])-1]=m[3].trim()}QRT=A;if(A[0])QRB=A[0];return A}).catch(e=>{QRL=null;throw e});return QRL}
 const qAya=(s,a)=>QRT?QRT[QOFF[s-1]+a-1]||'':'';
+/* نص الآية بدون البسملة: تنزيل بيحط البسملة ببداية الآية الأولى من كل سورة (غير الفاتحة والتوبة)،
+   وبسورتي التين (95) والقدر (97) مكتوبة «بِّسْمِ» بشدّة زيادة — فمنقارن الكلمات الأربع بدون الشدّات */
+const qNoSh=t=>t.replace(/\u0651/g,'');
+function qBody(s,a){const t=qAya(s,a);if(a!==1||s===1||s===9)return t;const w=t.split(' ');
+  return qNoSh(w.slice(0,4).join(' '))===qNoSh(QRB)?w.slice(4).join(' ').trim():t}
 /* آيات الصفحة: من بداية الصفحة لحد بداية اللي بعدها */
 function qPage(p){const st=MP[p-1],nx=MP[p]||[115,1],out=[];let s=st[0],a=st[1];while(s<115&&cmpA([s,a],nx)<0){out.push([s,a]);a++;if(a>MS[s-1][1]){s++;a=1}}return out}
 const QFS=[20,23,26,29,33];
 function qrFs(){const i=Math.max(0,Math.min(4,G.qfs==null?1:G.qfs));return QFS[i]}
 function qMarked(p){return MU().marks.find(x=>x.p===p&&!x.a)}
 function qrHtml(p){const V=qPage(p);let h='',cur=0;
-  for(const[s,a]of V){let tx=qAya(s,a);
+  for(const[s,a]of V){const tx=qBody(s,a);
     if(a===1){if(cur)h+='</p>';h+=`<div class="qsh"><small>${MS[s-1][2]?'مدنية':'مكية'} · ${qAr(MS[s-1][1])} آية</small><span>سورة ${esc(MS[s-1][0])}</span></div>`;
-      if(s!==1&&s!==9){if(tx.startsWith(QRB))tx=tx.slice(QRB.length).trim();h+=`<p class="qbs">${QRB}</p>`}h+='<p class="qtx">';cur=s}
+      if(s!==1&&s!==9){h+=`<p class="qbs">${QRB}</p>`}h+='<p class="qtx">';cur=s}
     else if(!cur){h+='<p class="qtx">';cur=s}
     const mk=MU().marks.some(x=>x.p===p&&x.s===s&&x.a===a);
-    h+=`<span class="qa${mk?' mk':''}" data-qs="${s}" data-qa="${a}">${esc(tx)}<i class="qn">۝${qAr(a)}</i></span> `}
+    h+=`<span class="qa${mk?' mk':''}" data-qs="${s}" data-qa="${a}">${esc(tx).replace(/ (?=[\u06D6-\u06DC])/g,'\u00A0')}<i class="qn">۝${qAr(a)}</i></span> `}
   return h+(cur?'</p>':'')}
 function qrHead(p){const V=qPage(p),s=V.length?V[0][0]:1,pi=pageInfo(p);return{t:'سورة '+MS[s-1][0],j:pi.j}}
 function qrDraw(dir){const el=$('#qr');if(!el)return;const m=MU(),p=m.p,pg=$('#qrPg'),hd=qrHead(p);QSEL=null;
@@ -81,9 +86,9 @@ function qrListTab(k){const box=$('#qrL');if(!box)return;const m=MU();box.queryS
 /* اختيار آية: علامة، نسخ، مشاركة */
 function qrPick(sp){$('#qrMk')&&$('#qrMk').remove();document.querySelectorAll('#qr .qa.sel').forEach(x=>x.classList.remove('sel'));if(!sp)return;
   sp.classList.add('sel');const s=+sp.dataset.qs,a=+sp.dataset.qa;QSEL={s,a};const has=MU().marks.some(x=>x.s===s&&x.a===a);
-  const b=document.createElement('div');b.id='qrMk';b.className='qrmk';b.innerHTML=`<b>${esc(MS[s-1][0])} · ${qAr(a)}</b><button type="button" data-qam>${I('bookmark')} ${has?'شيل العلامة':'علامة'}</button><button type="button" data-qac>${I('copy')} نسخ</button><button type="button" data-qai>${I('image')} صورة</button><button type="button" data-qas>${I('share')} نص</button>`;
+  const b=document.createElement('div');b.id='qrMk';b.className='qrmk';b.innerHTML=`<b>${esc(MS[s-1][0])} · ${qAr(a)}</b><button type="button" data-qam>${I('bookmark')} ${has?'شيل العلامة':'علامة'}</button><button type="button" data-qtf>${I('book')} تفسير</button><button type="button" data-qpl>${I('headphones')} استمع</button><button type="button" data-qac>${I('copy')} نسخ</button><button type="button" data-qai>${I('image')} صورة</button><button type="button" data-qas>${I('share')} نص</button>`;
   $('#qr').appendChild(b);const r=sp.getBoundingClientRect(),R=$('#qr').getBoundingClientRect();const top=Math.max(64,Math.min(R.height-120,r.top-R.top-56));b.style.top=top+'px'}
-const qTxt=({s,a})=>`${qAya(s,a).replace(QRB+' ','')} ﴿${MS[s-1][0]}: ${a}﴾`;
+const qTxt=({s,a})=>`${qBody(s,a)} ﴿${MS[s-1][0]}: ${a}﴾`;
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#qr'))return;
   if(t.closest('[data-qrx]')){qrClose();return}
   const n=t.closest('[data-qrn]');if(n){qrTurn(+n.dataset.qrn);return}
@@ -103,7 +108,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#qr'
   const sp=t.closest('.qa');if(sp&&!t.closest('#qrMk')){qrPick(sp.classList.contains('sel')?null:sp);return}
   if(!t.closest('#qrMk'))qrPick(null)});
 document.addEventListener('keydown',e=>{const el=$('#qr');if(!el||!el.classList.contains('on')||e.target.closest('input,textarea'))return;
-  if(e.key==='Escape'){if($('#qrL')){$('#qrL').remove()}else qrClose();e.preventDefault();e.stopPropagation()}
+  if(e.key==='Escape'){if($('#qrL')){$('#qrL').remove()}else if($('#qrT')){$('#qrT').remove()}else qrClose();e.preventDefault();e.stopPropagation()}
   else if(e.key==='ArrowLeft'||e.key==='PageDown'){qrTurn(1);e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='PageUp'){qrTurn(-1);e.preventDefault()}},true);
 /* كل مداخل المصحف تفتح القارئ هون بدل موقع خارجي */
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#v-mushaf'))return;
@@ -127,7 +132,7 @@ async function qShareImg({s,a}){const W=1080,H=1350,c=document.createElement('ca
   x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
   x.fillStyle='#1d6b4f';x.font='700 58px zwq, Amiri, serif';x.fillText('سورة '+MS[s-1][0],W/2,170);star(W/2-260,170,14,'#b08a3e');star(W/2+260,170,14,'#b08a3e');
   x.fillStyle='rgba(176,138,62,.6)';x.fillRect(W/2-200,222,400,2);
-  const tx=qAya(s,a).replace(QRB+' ','')+' ﴿'+qAr(a)+'﴾',words=tx.split(/\s+/);let fs=70,lines=[];
+  const tx=qBody(s,a)+' ﴿'+qAr(a)+'﴾',words=tx.split(/\s+/);let fs=70,lines=[];
   const wrap=()=>{x.font=fs+'px zwq, Amiri, serif';lines=[];let ln='';for(const w of words){const t2=ln?ln+' '+w:w;if(x.measureText(t2).width>W-220&&ln){lines.push(ln);ln=w}else ln=t2}if(ln)lines.push(ln)};
   wrap();while(lines.length*fs*1.95>H-560&&fs>34){fs-=4;wrap()}
   x.fillStyle='#1d1912';const lh=fs*1.95,y0=H/2+40-(lines.length-1)*lh/2;lines.forEach((l,i)=>x.fillText(l,W/2,y0+i*lh));
@@ -146,13 +151,13 @@ function qrTheme(){const el=$('#qr');if(el)el.dataset.qth=QTH.some(x=>x[0]===G.q
    إذا ما ساع حتى بأصغر خط مقروء، الصفحة بتنزل بالتمرير جوّاها — النص ما بينقص ولا بيطلع على الإطار أبداً. */
 function qrFixed(){return innerWidth>=1024}
 function qrFit(){const el=$('#qr');if(!el||!el.classList.contains('on'))return;qrTheme();
-  const P=[...el.querySelectorAll('.qpaper')];el.classList.remove('qscroll');el.classList.toggle('qfix',qrFixed());
+  const P=[...el.querySelectorAll('.qpaper')];el.classList.remove('qscroll','qtight');el.classList.toggle('qfix',qrFixed());
   if(!P.length||!qrFixed()){el.style.setProperty('--qfs',qrFs()+'px');return}
   const set=f=>el.style.setProperty('--qfs',f+'px');
   /* طول النص الحقيقي (مش scrollHeight لأنه بيساوي الطول لما النص بالنص) مع هامش 6px عن الإطار */
   const ov=()=>P.some(x=>{const q=x.querySelector('.qin');if(!q)return false;const r=document.createRange();r.selectNodeContents(q);const b=r.getBoundingClientRect(),Q=q.getBoundingClientRect();return q.scrollHeight>q.clientHeight+1||b.height>Q.height-6||b.top<Q.top-1||b.bottom>Q.bottom+1});
   let hi=qrFs()+4,lo=16;set(hi);if(!ov())return;
-  set(lo);if(ov()){el.classList.add('qscroll');return}
+  set(lo);if(ov()){/* صفحات فيها كذا سورة (جزء عمّ): منضغّط عناوين السور قبل ما نلجأ للتمرير */el.classList.add('qtight');if(ov()){el.classList.add('qscroll');return}}
   while(hi-lo>.25){const m=(hi+lo)/2;set(m);if(ov())hi=m;else lo=m}
   set(Math.floor(lo*4)/4);if(ov())el.classList.add('qscroll')}
 {const d0=qrDraw;qrDraw=function(...a){const r=d0.apply(this,a);try{qrFit()}catch(_){}requestAnimationFrame(qrFit);try{document.fonts.ready.then(()=>requestAnimationFrame(qrFit))}catch(_){}return r}}

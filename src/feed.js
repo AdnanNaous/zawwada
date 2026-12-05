@@ -25,7 +25,7 @@ function feedPools(){if(FEED.pools)return FEED.pools;const P={dhikr:[],health:[]
 function feedCount(){const P=feedPools();return Object.values(P).reduce((a,x)=>a+x.length,0)+6236}
 /* القرآن: يُحمَّل عند الحاجة فقط، ويُعرض بالترتيب من حيث توقفت */
 function loadQ(){if(FEED.Q)return Promise.resolve(FEED.Q);if(FEED.qLoad)return FEED.qLoad;
-  FEED.qLoad=fetch('data/quran-simple.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const Q=[];for(const l of t.split('\n')){const m=/^(\d+)\|(\d+)\|(.+)$/.exec(l);if(m){let tx=m[3].trim(),bs=0;const S0=+m[1],A0=+m[2];if(S0!==1&&A0===1&&tx.startsWith(BASM+' ')){tx=tx.slice(BASM.length+1);bs=1}Q.push([S0,A0,tx,bs])}}FEED.Q=Q;return Q}).catch(()=>{FEED.qLoad=null;return null});return FEED.qLoad}
+  FEED.qLoad=fetch('data/quran-simple.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const Q=[];for(const l of t.split('\n')){const m=/^(\d+)\|(\d+)\|(.+)$/.exec(l);if(m){let tx=m[3].trim(),bs=0;const S0=+m[1],A0=+m[2];if(S0!==1&&S0!==9&&A0===1){const w=tx.split(' '),ns=x=>x.replace(/\u0651/g,'');if(ns(w.slice(0,4).join(' '))===ns(BASM)){tx=w.slice(4).join(' ');bs=1}}Q.push([S0,A0,tx,bs])}}FEED.Q=Q;return Q}).catch(()=>{FEED.qLoad=null;return null});return FEED.qLoad}
 const qPos=()=>(+ls.get('yawmi:fq',0)||0);
 function nextQ(){const Q=FEED.Q;if(!Q)return null;let i=qPos()%Q.length;const s=Q[i][0],a0=Q[i][1];let b=Q[i][2],a1=a0,j=i+1;
   while(j<Q.length&&Q[j][0]===s&&b.length<140&&j-i<4){b+=' ﴿'+arN(Q[j-1][1])+'﴾ '+Q[j][2];a1=Q[j][1];j++}

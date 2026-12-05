@@ -1,0 +1,70 @@
+/* ===== المصحف: التفسير، الاستماع، البحث ===== */
+/* لوحة الآية: صارت 6 أزرار، فبتلتف على سطرين بالجوال */
+#qr .qrmk{flex-wrap:wrap;justify-content:center;max-width:460px}
+#qr .qrmk b{flex:1 1 100%;text-align:center;padding:4px 0 2px}
+/* الآية اللي عم تنقرا + الآية اللي رحت عليها من البحث */
+#qr .qa.play{background:color-mix(in srgb,var(--qg,#b08a3e) 22%,transparent);border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .3s}
+#qr .qa.flash{animation:qflash 2.2s ease-out}
+@keyframes qflash{0%,40%{background:color-mix(in srgb,var(--qg,#b08a3e) 30%,transparent)}100%{background:transparent}}
+/* زر الاستماع جنب رقم الصفحة */
+#qr .qrf .qlis{width:44px}
+#qr .qrf .qlis .ic{width:20px;height:20px}
+/* شريط التلاوة */
+#qr .qau{position:absolute;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom) + 72px);margin:0 auto;max-width:440px;z-index:3;display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;
+  background:color-mix(in srgb,#221b14 88%,transparent);color:#efe4cc;border:1px solid rgba(255,240,210,.1);box-shadow:0 10px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:qfade .2s}
+html:not(.dark) #qr .qau{background:color-mix(in srgb,#efe6d2 92%,transparent);color:#2a2217;border-color:rgba(80,60,30,.14)}
+#qr .qau button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;display:grid;place-items:center;color:inherit}
+#qr .qau button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#qr .qau-r{flex:1;min-width:0;display:flex!important;flex-direction:column;align-items:flex-start!important;padding:4px 10px;text-align:start}
+#qr .qau-r b{font-size:13.5px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qr .qau-r small{font-size:12px;opacity:.7}
+#qr .qau-r:hover,#qr .qau-b:hover{background:rgba(255,240,210,.08)}
+html:not(.dark) #qr .qau-r:hover,html:not(.dark) #qr .qau-b:hover{background:rgba(80,60,30,.07)}
+#qr .qau-b{width:40px;height:40px;flex:none}
+#qr .qau-b .ic{width:20px;height:20px}
+#qr .qau-b.nx .ic{transform:scaleX(-1)}
+#qr .qau-b.pp{background:color-mix(in srgb,currentColor 12%,transparent)}
+#qr .qau-b.x .ic{transform:rotate(45deg);width:18px;height:18px}
+/* التفسير */
+#qr .qtf .qtf-b{padding:4px 4px 12px}
+#qr .qtf-ref{margin:0 0 10px;font-size:12.5px;font-weight:600;color:var(--mut)}
+#qr .qtf-ay{margin:0 0 14px;padding:14px 16px;border-radius:14px;font-family:zwq,Amiri,serif;font-size:22px;line-height:2;text-align:center;
+  background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+#qr .qtf-ay .qn{font-style:normal;color:color-mix(in srgb,var(--ink) 60%,transparent)}
+#qr .qtf-tx{margin:0 0 16px;font-size:16px;line-height:1.95;color:var(--ink)}
+#qr .qtf-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-bottom:12px}
+#qr .qtf-bt{all:unset;box-sizing:border-box;cursor:pointer;height:44px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:14px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#qr .qtf-bt:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#qr .qtf-bt:disabled{opacity:.35;cursor:default}
+#qr .qtf-bt .ic{width:18px;height:18px}
+#qr .qtf-bt.nx .ic{transform:scaleX(-1)}
+#qr .qtf-bt.pl{color:var(--key);background:color-mix(in srgb,var(--key) 12%,transparent)}
+#qr .qtf .qsrc{font-size:11.5px}
+/* البحث */
+#qr .qs-f{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;margin:2px 0 10px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);
+  border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);color:var(--mut)}
+#qr .qs-f:focus-within{border-color:var(--key)}
+#qr .qs-f .ic{width:18px;height:18px;flex:none}
+#qr .qs-f input{all:unset;flex:1;min-width:0;font-size:16px;color:var(--ink)}
+#qr .qs-h,#qr .qs-n{margin:4px 4px 10px;font-size:13px;line-height:1.7;color:var(--mut)}
+#qr .qs-r .mt small{display:block;white-space:normal;line-height:1.9;font-size:14px;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+#qr .qs-r mark{background:color-mix(in srgb,var(--key) 24%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+#qr .qrlt [data-qlt=find] .ic{width:15px;height:15px;vertical-align:-3px}
+@media (prefers-reduced-motion:reduce){#qr .qa.flash{animation:none;background:color-mix(in srgb,var(--qg,#b08a3e) 22%,transparent)}}
+/* الكمبيوتر بشاشة قصيرة: صفحات جزء عمّ فيها كذا سورة، فمنصغّر العناوين بدل ما يطلع تمرير */
+@media (min-width:1024px){
+  #qr.qtight .qsh{padding:.1em 0 0!important;margin:0!important}
+  #qr.qtight .qsh small{display:none!important}
+  #qr.qtight .qsh span{line-height:1.45!important}
+  #qr.qtight .qbs{margin:0!important;line-height:1.55}
+  #qr.qtight .qpaper{padding-top:26px!important;padding-bottom:12px!important}
+}
+/* وقت التلاوة: بالجوال منترك مكان تحت الصفحة للشريط، وبالكمبيوتر الشريط بيقعد بنص الشريط السفلي مكان رقم الصفحة */
+#qr.qau-on .qrpg{padding-bottom:84px}
+#qsI::-webkit-search-cancel-button{display:none}
+@media (min-width:1024px){
+  #qr.qau-on .qrpg{padding-bottom:0}
+  #qr .qau{bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:460px;height:52px;padding:4px 6px;box-shadow:none}
+  #qr.qau-on .qrf .qrno,#qr.qau-on .qrf .qlis{visibility:hidden}
+}

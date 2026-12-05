@@ -465,7 +465,7 @@ const VERSION='9.0';
 const NEWS=[['يومك ببلوكات','من «جدولي» اضغط «أضف بلوك»: قراءة، مشي، اتصال بالأهل، مشروع، قيلولة، دواء… لليوم بس أو عادة ثابتة. وأي عنصر بجدولك: أبكر، أأخر، أقصر، أطول، أو شيله، بأزرار بدون كتابة.'],['اقتراحات بلمسة','بالرئيسية: كاسة ماء إذا متأخر، أذكار الصباح والمساء بوقتها، جهّز للصلاة، واستغل وقتك الفاضي ببلوك مناسب.'],['أقل كتابة','أكلاتك المتكررة بلمسة، المواد الشائعة بجلسة التركيز، وكبسات جاهزة لدفتر اليوم.'],['بحث وانترو جديدين','البحث صار شبكة أقسام بأيقونات قبل ما تكتب، والانترو ينكتب فيه اسم زوّادة مع تحيتك وصلاتك الجاية.'],['فيديو لكل تمرين','166 تمرين صار إلهم مقطع شرح مخصص من مدربين رجال، ومجسّم الحركة صار جسم رجل بعضلات، واقتراحات برامج على قدّك.'],['شريط ثابت وأيقونات بارزة','الشريط السفلي ما عاد يتحرك مع التمرير والضغطات دقيقة، والتنقل بالسحب عليه، والجوال بالعرض بشريط جانبي.']];
 /* ---------- desktop app ---------- */
 let DESK=null;
-const ICON='icon-192.png';
+const ICON='icons/icon-192.png';
 function iconData(){return ICON}
 (async()=>{try{if(!window.claude||!claude.use)return;DESK=await claude.use('desktop');if(!DESK)return;
   if(DESK.app&&DESK.app.dock){DESK.app.dock.setIcon(iconData()).catch(()=>{});DESK.window.setOptions({titleBarStyle:'hiddenInset',dragHeight:40,width:1240,height:860,minWidth:420,minHeight:600,backgroundColor:'#212121'}).catch(()=>{});document.documentElement.classList.add('desk');deskTray()}
@@ -480,7 +480,7 @@ function checkReminders(){if(VK!==todayKey())return;const nm=nowM(),k=ksa(),dow=
 /* ---------- prayer alerts ---------- */
 const ALERTED=new Set();
 function prayerAlert(){if(VK!==todayKey())return;const nm=nowM();for(const p of PK){const k=todayKey()+p;if(nm>=P[p]&&nm<P[p]+3&&!ALERTED.has(k)){ALERTED.add(k);showAlert('حان وقت صلاة '+PN[p]+'','قم فتوضأ وصلِّ، وكل شيء آخر ينتظر.');try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(e){}if(DESK&&DESK.notification)DESK.notification.show({body:'حان وقت صلاة '+PN[p]+' · زوّادة'}).catch(()=>{})}}}
-function sysNotify(body){try{if(STANDALONE&&'Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('زوّادة',{body,icon:'icon-192.png',badge:'icon-192.png',vibrate:[200,100,200]}));else new Notification('زوّادة',{body})}}catch(e){}}
+function sysNotify(body){try{if(STANDALONE&&'Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('زوّادة',{body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',vibrate:[200,100,200]}));else new Notification('زوّادة',{body})}}catch(e){}}
 function showAlert(t,s){sysNotify(t+(s?' · '+s:''));const b=$('#alert');b.innerHTML=`<b>${esc(t)}</b><span>${esc(s)}</span><button class="pill sm" id="alX">حسناً</button>`;b.classList.add('on')}
 /* ---------- live guided workout ---------- */
 let LIVE=null,LT=0;
