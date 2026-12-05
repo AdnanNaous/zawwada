@@ -39,7 +39,7 @@ if(SHG){let y0=0,dy=0,drag=false,armed=false,raf=0,samples=[],h=1;
     if(dy>h*.28||(v>.45&&dy>24)){dismissSheet(Math.max(v,.8))}
     else{SHG.style.transition=RM2()?'none':'transform .42s cubic-bezier(.2,.9,.25,1.12)';SHG.style.transform='translate3d(0,0,0)';SHEET.style.transition='background-color .3s';SHEET.style.setProperty('--shk','1');
       setTimeout(()=>{if(!drag){SHG.style.transition='';SHG.style.transform='';SHG.style.borderRadius='';SHEET.style.transition=''}},440)}};
-  SHG.addEventListener('touchstart',e=>{if(e.touches.length>1){armed=false;return}const onH=!!e.target.closest('.grab,.shd');if(e.target.closest('input,textarea,select,[contenteditable],.lclist,.hscroll'))return;begin(e.touches[0].clientY);SHG._force=onH},{passive:true});
+  SHG.addEventListener('touchstart',e=>{if(e.touches.length>1){armed=false;return}const onH=!!e.target.closest('.grab,.shd');if(e.target.closest('input,textarea,select,[contenteditable],.lclist,.hscroll,[data-dgrip]'))return;begin(e.touches[0].clientY);SHG._force=onH},{passive:true});
   SHG.addEventListener('touchmove',e=>move(e.touches[0].clientY,e,SHG._force),{passive:false});
   SHG.addEventListener('touchend',end);SHG.addEventListener('touchcancel',end);
   /* بالفأرة: من الشريط أو العنوان */

@@ -28,7 +28,6 @@ renderSb=function(){let a=$('#sbar');
   if(a.dataset.sig!==sig||!a.querySelector('.zsb')){a.dataset.sig=sig;const pins=sbPins();const tools=SB_ORDER.filter(k=>SBALL[k]&&!pins.includes(k));
     a.innerHTML=`<div class="zsb">
       <div class="zsb-top"><span class="zlogo sbl" role="img" aria-label="زوّادة"><b>زوّادة</b></span>
-        <button type="button" class="zsb-ib" data-sbk="settings" title="الإعدادات" aria-label="الإعدادات">${I('settings')}</button>
         <button type="button" class="zsb-ib sbm" data-sbmode title="صغّر القائمة" aria-label="صغّر أو كبّر القائمة">${I('chev')}</button></div>
       <div id="sbDay" class="sbday"></div>
       <button type="button" class="zsb-search" data-sbk="search" title="البحث">${I('search')}<span>البحث</span><kbd>Ctrl K</kbd></button>
@@ -39,7 +38,7 @@ renderSb=function(){let a=$('#sbar');
         ${tools.length?`<div class="zsb-g zsb-all"><div class="zsb-h"><span>كل الأقسام</span></div>
           <div class="zsb-grid">${tools.map(k=>{const[n,ic]=SBALL[k];return`<div class="zsb-t" data-k="${k}"><button type="button" class="zsb-ti" data-sbk="${k}" title="${n}" aria-label="${n}">${I(ic)}</button><button type="button" class="zsb-p" data-sbpin="${k}" title="ثبّت ${n}" aria-label="ثبّت ${n}">${I('pushpin')}</button></div>`}).join('')}</div></div>`:''}
       </nav>
-      <div class="zsb-quick" role="group" aria-label="إجراءات سريعة">${SB_QUICK.map(([k,n,ic])=>`<button type="button" data-sbq="${k}" title="${n}" aria-label="${n}">${I(ic)}</button>`).join('')}</div></div>`;
+      <div class="zsb-quick" role="group" aria-label="إجراءات سريعة">${SB_QUICK.map(([k,n,ic])=>`<button type="button" data-sbq="${k}" title="${n}" aria-label="${n}">${I(ic)}</button>`).join('')}<button type="button" class="zsb-set" data-sbk="settings" title="الإعدادات" aria-label="الإعدادات">${I('settings')}</button></div></div>`;
     try{placeDayNav()}catch(_){}requestAnimationFrame(sbFitH)}
   sbMark();try{dedupe()}catch(_){}};
 /* المحدد: لون القسم بدون مؤشر منزلق */

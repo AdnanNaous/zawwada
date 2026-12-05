@@ -1,0 +1,30 @@
+/* ===== الشريط السفلي: أيقونات أكبر بظل، المحددة بتضوي بلون القسم وبتنبثق، بلا كبسولة خلفها =====
+   (طبقة فوق 72-nav.css؛ نفس القواعد: أيقونات بس، كل زر نفس العرض، بلا مؤشر منزلق، بلا هالة 0 0) */
+html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button),
+html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button):is([aria-selected=true],.on,.zw-pick){
+  background:transparent!important;box-shadow:none!important;position:relative!important;overflow:visible!important}
+/* الحجم والظل */
+html.dk.dk.dk.dk body nav.tabbar>button[data-tab]>svg{width:30px!important;height:30px!important}
+html.dk.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg{width:28px!important;height:28px!important}
+html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{
+  color:var(--t2)!important;opacity:.7!important;stroke-width:1.9!important;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))!important;
+  transform:translateY(0) scale(1)!important;transition:transform .32s cubic-bezier(.34,1.56,.64,1),opacity .18s ease,color .18s ease!important}
+html.dk.dk.dk.dk:not(.dark) body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{filter:drop-shadow(0 2px 2px rgba(60,45,20,.22))!important}
+/* المحددة: لون القسم كامل، أكبر شوي ومرفوعة، ونقطة صغيرة ثابتة تحتها */
+html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button):is([aria-selected=true],.on,.zw-pick)>svg{
+  color:var(--key)!important;opacity:1!important;stroke-width:2.1!important;transform:translateY(-3px) scale(1.14)!important;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.55))!important;animation:dkPop .42s cubic-bezier(.34,1.56,.64,1)!important}
+html.dk.dk.dk.dk:not(.dark) body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button):is([aria-selected=true],.on,.zw-pick)>svg{
+  filter:drop-shadow(0 4px 4px rgba(60,45,20,.3))!important}
+html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)::after{
+  content:""!important;display:block!important;position:absolute!important;left:50%!important;bottom:5px!important;top:auto!important;right:auto!important;
+  width:5px!important;height:5px!important;margin-left:-2.5px!important;border-radius:50%!important;background:var(--key)!important;
+  opacity:0!important;transform:scale(0)!important;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s!important;box-shadow:none!important;filter:none!important}
+html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button):is([aria-selected=true],.on,.zw-pick)::after{opacity:1!important;transform:scale(1)!important}
+html.dk.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button::after{bottom:2px!important;width:4px!important;height:4px!important;margin-left:-2px!important}
+/* الضغط: بتنكبس لحظياً وبترجع بنطّة ناعمة */
+html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button):active>svg{transform:translateY(0) scale(.84)!important;transition:transform .08s ease!important}
+@media (hover:hover){html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button):not([aria-selected=true]):not(.on):hover>svg{opacity:.95!important;transform:translateY(-2px) scale(1.06)!important}}
+@keyframes dkPop{0%{transform:translateY(0) scale(.84)}55%{transform:translateY(-4px) scale(1.24)}100%{transform:translateY(-3px) scale(1.14)}}
+@media (prefers-reduced-motion:reduce){html.dk.dk.dk.dk body :is(nav.tabbar>button,.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{animation:none!important;transition:none!important}}
