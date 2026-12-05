@@ -1,0 +1,408 @@
+/* ===== زوّادة حيّة ===== */
+@property --sk1{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --sk2{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --skg{syntax:'<color>';inherits:true;initial-value:transparent}
+
+/* 1) السماء: طبقة خلف الخريطة، ألوانها تنتقل ببطء بين أوقات اليوم */
+#v-today .glass.hero{transition:--sk1 2.4s ease,--sk2 2.4s ease,--skg 2.4s ease}
+#v-today .glass.hero>.hsky{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;overflow:hidden;
+  background:radial-gradient(120% 90% at 85% -10%,var(--skg),transparent 60%),linear-gradient(180deg,var(--sk1),var(--sk2) 85%)}
+#v-today .glass.hero>.hsky .sun{position:absolute;top:-70px;right:8%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--skg),transparent 65%);opacity:.9;transition:translate .3s linear}
+#v-today .glass.hero>.hsky .stars{position:absolute;inset:0;opacity:0;transition:opacity 2.4s;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 42%,#fff,transparent),radial-gradient(1.4px 1.4px at 46% 12%,#fff,transparent),radial-gradient(1px 1px at 63% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 78% 16%,#fff,transparent),radial-gradient(1px 1px at 88% 44%,#fff,transparent),radial-gradient(1px 1px at 36% 70%,#fff,transparent),radial-gradient(1.3px 1.3px at 70% 64%,#fff,transparent),radial-gradient(1px 1px at 9% 58%,#fff,transparent),radial-gradient(1px 1px at 54% 52%,#fff,transparent)}
+#v-today .glass.hero>:not(.hsky){position:relative;z-index:1}
+#v-today .glass.hero>canvas.pmap{position:absolute!important;z-index:0!important}
+#v-today .glass.hero>i.ppulse{position:absolute!important;z-index:1!important}
+/* الداكن */
+html.dark #v-today .glass.hero[data-sky=night]{--sk1:rgba(18,24,48,.55);--sk2:rgba(10,12,24,.2);--skg:rgba(120,140,220,.14)}
+html.dark #v-today .glass.hero[data-sky=night]>.hsky .stars{opacity:.55}
+html.dark #v-today .glass.hero[data-sky=fajr]{--sk1:rgba(54,44,96,.5);--sk2:rgba(120,70,90,.18);--skg:rgba(255,170,150,.16)}
+html.dark #v-today .glass.hero[data-sky=fajr]>.hsky .stars{opacity:.2}
+html.dark #v-today .glass.hero[data-sky=sunrise]{--sk1:rgba(120,70,50,.35);--sk2:rgba(60,40,30,.1);--skg:rgba(255,190,120,.22)}
+html.dark #v-today .glass.hero[data-sky=morning]{--sk1:rgba(70,90,110,.22);--sk2:rgba(40,40,40,.05);--skg:rgba(255,230,180,.14)}
+html.dark #v-today .glass.hero[data-sky=noon]{--sk1:rgba(90,110,130,.2);--sk2:rgba(40,40,40,.04);--skg:rgba(255,245,220,.16)}
+html.dark #v-today .glass.hero[data-sky=asr]{--sk1:rgba(120,90,50,.28);--sk2:rgba(50,40,30,.06);--skg:rgba(255,200,120,.2)}
+html.dark #v-today .glass.hero[data-sky=sunset]{--sk1:rgba(140,60,40,.4);--sk2:rgba(70,30,50,.16);--skg:rgba(255,140,90,.26)}
+html.dark #v-today .glass.hero[data-sky=dusk]{--sk1:rgba(60,40,80,.45);--sk2:rgba(20,20,40,.16);--skg:rgba(200,120,160,.14)}
+html.dark #v-today .glass.hero[data-sky=dusk]>.hsky .stars{opacity:.3}
+/* الفاتح */
+html:not(.dark) #v-today .glass.hero[data-sky=night]{--sk1:rgba(70,80,130,.16);--sk2:rgba(255,255,255,0);--skg:rgba(120,130,200,.12)}
+html:not(.dark) #v-today .glass.hero[data-sky=fajr]{--sk1:rgba(150,130,200,.18);--sk2:rgba(255,200,190,.08);--skg:rgba(255,170,150,.2)}
+html:not(.dark) #v-today .glass.hero[data-sky=sunrise]{--sk1:rgba(255,190,140,.2);--sk2:rgba(255,240,220,.05);--skg:rgba(255,190,110,.28)}
+html:not(.dark) #v-today .glass.hero[data-sky=morning]{--sk1:rgba(170,205,235,.18);--sk2:rgba(255,255,255,0);--skg:rgba(255,236,190,.26)}
+html:not(.dark) #v-today .glass.hero[data-sky=noon]{--sk1:rgba(180,215,240,.2);--sk2:rgba(255,255,255,0);--skg:rgba(255,248,225,.3)}
+html:not(.dark) #v-today .glass.hero[data-sky=asr]{--sk1:rgba(240,200,140,.2);--sk2:rgba(255,245,230,.04);--skg:rgba(255,205,120,.3)}
+html:not(.dark) #v-today .glass.hero[data-sky=sunset]{--sk1:rgba(250,160,120,.24);--sk2:rgba(240,170,190,.08);--skg:rgba(255,140,90,.3)}
+html:not(.dark) #v-today .glass.hero[data-sky=dusk]{--sk1:rgba(160,130,190,.2);--sk2:rgba(255,255,255,0);--skg:rgba(200,130,170,.18)}
+
+/* 2) دخول وقت الصلاة: ضوء يمرّ ونبضة */
+#v-today .glass.hero.pentry::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgb(var(--glow,255 236 200) / .35) 50%,transparent 70%);animation:pentry 1.6s var(--out,ease) both}
+#v-today .glass.hero.pentry #prs .nx,#v-today .glass.hero.pentry #prs button[aria-current]{animation:pnow 1.2s var(--spring,ease) 2}
+@keyframes pentry{from{transform:translateX(100%);opacity:1}to{transform:translateX(-100%);opacity:.6}}
+@keyframes pnow{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}}
+
+/* 3) الخاتم يرسم نفسه */
+.kdraw{position:fixed;z-index:300;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;color:var(--brand)}
+.kdraw.big{width:88px;height:88px;margin:-44px 0 0 -44px}
+.kdraw svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand) 60%,transparent))}
+.kdraw :is(rect,circle){stroke-dasharray:100;stroke-dashoffset:100;animation:kd .55s var(--out,ease) forwards}
+.kdraw .k2{animation-delay:.12s}.kdraw .k3{animation-delay:.24s}.kdraw .k4{animation-delay:.3s;stroke-width:1;opacity:.6}
+.kdraw{animation:kfade 1.25s ease forwards}
+.kdraw svg{animation:kspin 1.2s var(--out,ease) forwards}
+@keyframes kd{to{stroke-dashoffset:0}}
+@keyframes kspin{from{transform:scale(.6) rotate(-30deg)}60%{transform:scale(1.08) rotate(0)}to{transform:scale(1.25) rotate(8deg)}}
+@keyframes kfade{0%,65%{opacity:1}to{opacity:0}}
+.sburst{display:none!important}
+
+/* 4) وردة السلسلة */
+#prog .phero{position:relative;isolation:isolate;overflow:hidden}
+#prog .phero>.rosw{position:absolute;z-index:-1;inset-inline-start:-30px;top:50%;width:220px;height:220px;margin-top:-110px;color:var(--brand);opacity:.28;pointer-events:none}
+html:not(.dark) #prog .phero>.rosw{opacity:.32}
+#prog .phero>.rosw svg{width:100%;height:100%}
+
+#prog .phero>.rosw.draw :is(rect,circle){stroke-dasharray:100;stroke-dashoffset:100;animation:kd 1.1s var(--out,ease) forwards}
+#prog .phero>.rosw.draw .rg1 rect{animation-delay:.15s}#prog .phero>.rosw.draw .rg2 rect{animation-delay:.35s}#prog .phero>.rosw.draw .rg3 rect{animation-delay:.55s}
+#prog .phero>.rosw svg{animation:rosSpin 120s linear infinite}
+html.fx-lite #prog .phero>.rosw svg,html.fx-off #prog .phero>.rosw svg{animation:none}
+@keyframes rosSpin{to{transform:rotate(360deg)}}
+
+/* 5) الصدف */
+.pw{position:relative;display:inline-block;line-height:0}
+.ach.ok .pw::after{content:"";position:absolute;inset:0;pointer-events:none;clip-path:polygon(50% 6.25%,85.4% 27%,85.4% 72.9%,50% 93.75%,14.6% 72.9%,14.6% 27%);
+  background:linear-gradient(115deg,transparent 20%,rgba(255,120,200,.55) 35%,rgba(120,220,255,.55) 45%,rgba(180,255,170,.5) 55%,rgba(255,230,140,.55) 65%,transparent 80%);background-size:260% 260%;background-position:var(--px,30%) var(--py,30%);mix-blend-mode:overlay;opacity:.75;transition:background-position .25s ease-out}
+html:not(.dark) .ach.ok .pw::after{mix-blend-mode:soft-light;opacity:.9}
+.sheet.on .ach.ok .pw::after{animation:pearlSweep 1.6s var(--out,ease) .3s both}
+@keyframes pearlSweep{from{background-position:100% 100%}to{background-position:var(--px,30%) var(--py,30%)}}
+.ach.ok{transition:transform .4s var(--spring,ease),box-shadow .3s}
+@media (hover:hover){.ach.ok:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(0,0,0,.45)}}
+
+/* 6) أرقام تتدحرج */
+.rd{display:inline-block;font:inherit!important;font-style:normal;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:none!important;animation:rollIn .5s var(--spring,ease) both;animation-delay:var(--d,0ms)}
+@keyframes rollIn{from{transform:translateY(.55em);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
+
+/* 7) الفراغ */
+.emptyg{display:flex!important;flex-direction:column;align-items:center;gap:10px;padding:18px 8px!important;text-align:center!important;color:var(--t2)!important}
+.emptyg::before{content:"";width:56px;height:56px;background:var(--brand);opacity:.45;-webkit-mask:var(--star8big) center/contain no-repeat;mask:var(--star8big) center/contain no-repeat;animation:emptyIn .9s var(--out,ease) both}
+@keyframes emptyIn{from{transform:scale(.7) rotate(-25deg);opacity:0}to{transform:none;opacity:.45}}
+
+/* 8) الخريطة */
+#v-today .glass.hero canvas.pmap{will-change:transform;transform:scale(1.04)}
+
+/* 9) الأيام الخاصة */
+.sday{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);
+  background:linear-gradient(100deg,color-mix(in srgb,var(--brand) 16%,transparent),color-mix(in srgb,var(--brand) 4%,transparent));color:var(--t1);font:inherit;text-align:start;cursor:pointer;box-shadow:inset 0 1px 0 var(--edge,transparent)}
+.sday .sdi{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--brand) 22%,transparent);color:var(--brand)}
+.sday .sdi svg{width:20px;height:20px}
+.sday>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.sday b{font-size:15px}.sday small{font-size:13px;color:var(--t2)}
+.sday>svg{width:16px;height:16px;color:var(--t3)}
+.sday[data-k=eid]{background:linear-gradient(100deg,color-mix(in srgb,var(--brand) 26%,transparent),color-mix(in srgb,#c06aa0 12%,transparent))}
+.sday[data-k=ram]{background:linear-gradient(100deg,rgba(60,70,140,.22),color-mix(in srgb,var(--brand) 10%,transparent))}
+@media (min-width:1024px){html #v-today.on[data-hp]>.sday{grid-column:1/-1;margin:0!important}}
+
+/* 11) القائمة الجانبية بعمق */
+@media (min-width:1024px){
+  html body #sbar{box-shadow:inset 1px 0 0 var(--edge,transparent),-18px 0 40px -28px rgba(0,0,0,.45)!important;border-inline-start:1px solid var(--hair)!important}
+  html.dark body #sbar{background:linear-gradient(180deg,color-mix(in srgb,var(--bg1) 90%,#fff 2%),var(--bg1))!important}
+  #sbar{position:fixed}
+  #sbar>.sbind{position:absolute;z-index:0;top:0;pointer-events:none;border-radius:12px;background:var(--brand-soft);box-shadow:inset 0 1px 0 var(--edge,transparent),0 6px 18px -10px color-mix(in srgb,var(--brand) 60%,transparent);transition:transform .5s var(--spring,ease),height .3s,opacity .2s;will-change:transform}
+  #sbar .sbi{position:relative;z-index:1;transition:color .2s,transform .35s var(--spring,ease)!important}
+  #sbar .sbi.on{background:transparent!important}
+  #sbar .sbi:not(.on):hover{transform:translateX(-3px)}
+  #sbar .sbi svg{transition:transform .4s var(--spring,ease)}
+  #sbar .sbi.on svg{transform:scale(1.1)}
+  #sbar .sbi:active{transform:scale(.97)!important}
+}
+
+/* 12) الشريط السفلي: انبثاق ناعم */
+@media (max-width:1023.98px){
+  html body .tabbar{box-shadow:inset 0 1px 0 var(--edge,transparent),0 -14px 40px -18px rgba(0,0,0,.45)!important}
+  .tabbar>button[data-tab]>svg{transition:transform .5s var(--spring,ease),color .25s,stroke .25s!important}
+  .tabbar>button[data-tab] .tlab{transition:color .25s,transform .4s var(--spring,ease),font-weight .2s}
+  .tabbar>button[data-tab][aria-selected=true] .tlab{transform:translateY(-1px)}
+  
+  .tabind{transition:transform .55s var(--spring,ease),width .45s var(--spring,ease),opacity .2s!important}
+}
+
+
+@media (prefers-reduced-motion:reduce){.kdraw,.rd,.emptyg::before,#prog .phero>.rosw svg{animation:none!important}.kdraw{display:none}.kdraw :is(rect,circle){stroke-dashoffset:0}}
+html.fx-off .kdraw{display:none}
+
+/* ===== إصلاح: تبويبات الصفحة بالجوال متساوية والنص بالنص تماماً ===== */
+@media (max-width:1023.98px){
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){display:flex!important;gap:4px!important;padding-inline:10px!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:0 4px!important;font-size:clamp(11px,3.45vw,15px)!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{text-align:center;white-space:nowrap;overflow:visible;line-height:1.7}
+}
+
+/* ===== إشعار الذكر داخل التطبيق: تعريف واحد نظيف لكل المقاسات ===== */
+html body #edge{position:fixed!important;z-index:40!important;top:auto!important;right:auto!important;inset-inline:auto!important;
+  left:var(--edgex,50%)!important;bottom:var(--edgeb,calc(140px + env(safe-area-inset-bottom)))!important;
+  width:max-content!important;max-width:min(520px,calc(100vw - 32px))!important;margin:0!important;
+  display:flex!important;align-items:center;gap:10px;padding:12px 16px!important;border-radius:18px!important;
+  background:color-mix(in srgb,var(--bg1,var(--bg)) 88%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid var(--hair)!important;box-shadow:inset 0 1px 0 var(--edge,transparent),0 16px 40px -14px rgba(0,0,0,.5)!important;
+  transform:translate3d(calc(-50% + var(--edx,0px)),14px,0) scale(.96)!important;opacity:0!important;pointer-events:none!important;
+  transition:transform .5s var(--spring,ease),opacity .3s ease!important;white-space:normal!important}
+html body #edge.on{transform:translate3d(calc(-50% + var(--edx,0px)),0,0)!important;opacity:var(--edo,1)!important;pointer-events:auto!important}
+html body #edge.drag{transition:none!important}
+html body #edge>span{display:flex;align-items:center;gap:10px;min-width:0}
+html body #edge>span>svg{width:20px;height:20px;flex:none;color:var(--brand)}
+html body #edge>span em{font-style:normal;font-size:15px;line-height:1.6;color:var(--t1);overflow-wrap:anywhere;text-wrap:balance}
+.rnum{unicode-bidi:isolate;direction:ltr;display:inline}
+
+/* ===== حواف ناعمة بدل القصّ الحاد ===== */
+/* 1) الصفوف الأفقية: تتلاشى عند الحافة اللي وراها محتوى */
+.hfade{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)!important;mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)!important;transition:--fl .25s,--fr .25s}
+.hfade.fl{--fl:36px}.hfade.fr{--fr:36px}
+@property --fl{syntax:'<length>';inherits:false;initial-value:0px}
+@property --fr{syntax:'<length>';inherits:false;initial-value:0px}
+
+/* 2) منطقة ضبابية متدرجة فوق الشريط وتحت حافة الشاشة العليا */
+#bfade,#tfade{position:fixed;left:0;right:0;z-index:22;pointer-events:none;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+#bfade{bottom:0;height:var(--fadeH,140px);background:linear-gradient(to top,color-mix(in srgb,var(--bg) 72%,transparent) 0,color-mix(in srgb,var(--bg) 40%,transparent) 55%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to top,#000 0,#000 calc(100% - 64px),transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 calc(100% - 64px),transparent 100%)}
+#tfade{top:0;height:calc(env(safe-area-inset-top) + 30px);opacity:0;transition:opacity .3s;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 75%,transparent),transparent);
+  -webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+html.scrolled #tfade{opacity:1}
+@media (min-width:1024px){#bfade{display:none}#tfade{inset-inline-start:calc(var(--side,240px) + 24px);height:34px}}
+html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* 3) الجوال: الشريطان جزيرة واحدة طافية */
+@media (max-width:1023.98px){
+  :root{--isl:10px}
+  html body .tabbar{bottom:calc(var(--isl) + env(safe-area-inset-bottom))!important;padding:6px 6px 6px!important;border-radius:28px!important;border:1px solid var(--hair)!important;
+    box-shadow:inset 0 1px 0 var(--edge,transparent),0 20px 50px -12px rgba(0,0,0,.55),0 4px 14px -6px rgba(0,0,0,.3)!important}
+  html:not(.dark) body .tabbar{box-shadow:inset 0 1px 0 var(--edge,transparent),0 20px 44px -14px rgba(70,45,10,.32),0 4px 12px -6px rgba(70,45,10,.18)!important}
+  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:0 0 28px 28px!important;border-top:0!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){bottom:calc(var(--dock-h) + 12px + var(--isl) + env(safe-area-inset-bottom))!important;border-radius:28px 28px 0 0!important;border:1px solid var(--hair)!important;border-bottom:0!important;box-shadow:inset 0 1px 0 var(--edge,transparent),0 -10px 30px -16px rgba(0,0,0,.4)!important}
+  main.wrap{padding-bottom:calc(var(--dock-h) + 60px + var(--isl) + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:699.98px){
+  html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){left:var(--isl)!important;right:var(--isl)!important;width:auto!important}
+}
+/* الشريط يطلع لما تفتح الصفحة */
+@media (max-width:1023.98px){html:not(.fx-off) body .tabbar{animation:barIn .7s var(--spring,ease) both}}
+@keyframes barIn{from{transform:translate3d(0,30px,0);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:700px) and (max-width:1023.98px){html:not(.fx-off) body .tabbar{animation-name:barInC}@keyframes barInC{from{translate:-50% 30px;opacity:0}to{translate:-50% 0;opacity:1}}}
+
+/* 4) الكمبيوتر: القائمة الجانبية لوحة طافية */
+@media (min-width:1024px){
+  :root{--sbi:12px}
+  html body #sbar{top:var(--sbi)!important;bottom:var(--sbi)!important;inset-inline-start:var(--sbi)!important;border-radius:24px!important;border:1px solid var(--hair)!important;
+    box-shadow:inset 0 1px 0 var(--edge,transparent),0 24px 60px -20px rgba(0,0,0,.55),0 4px 16px -8px rgba(0,0,0,.3)!important;overflow:hidden auto}
+  html:not(.dark) body #sbar{box-shadow:inset 0 1px 0 var(--edge,transparent),0 24px 50px -22px rgba(70,45,10,.3),0 4px 14px -8px rgba(70,45,10,.16)!important}
+  html body main.wrap{margin-inline-start:calc(var(--side) + var(--sbi) * 2)!important}
+  html.sb-hidden body main.wrap{margin-inline-start:0!important}
+  html.sb-hidden body #sbar{translate:calc(100% + var(--sbi) * 2) 0}
+  html.pc-ltr.sb-hidden body #sbar{translate:calc(-100% - var(--sbi) * 2) 0}
+  html:not(.fx-off) body #sbar{animation:sbIn .7s var(--spring,ease) both}
+}
+@keyframes sbIn{from{transform:translate3d(24px,0,0);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:1024px){
+  html.pc-ltr body #sbar{left:var(--sbi)!important;right:auto!important;inset-inline-start:auto!important}
+  html.pc-ltr body main.wrap{margin-left:calc(var(--side) + var(--sbi) * 2)!important;margin-right:0!important;margin-inline-start:0!important}
+  html.pc-ltr.sb-hidden body main.wrap{margin-left:0!important}
+  html.pc-ltr #tfade{inset-inline-start:0;left:calc(var(--side,240px) + 24px);right:0}
+  html.pc-ltr:not(.fx-off) body #sbar{animation-name:sbInL}
+}
+@keyframes sbInL{from{transform:translate3d(-24px,0,0);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:1024px){html body #sbar .sbi::before,html body #sbar .sbi.on::before,html body #sbar .sbi.on::after{content:none!important;display:none!important}}
+
+/* ===== الشريط السفلي: أحدث وأكثر انبثاقاً + تنقل بالسحب ===== */
+@media (max-width:1023.98px){
+  html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){touch-action:none;transition:bottom .45s var(--spring,ease),border-radius .3s,box-shadow .3s,transform .45s var(--spring,ease)!important}
+  html body .tabbar>button[data-tab]{transition:min-height .45s var(--spring,ease),height .45s var(--spring,ease)!important}
+  /* لمعة زجاجية على أعلى الجزيرة */
+  html body .tabbar::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 42%)}
+  html:not(.dark) body .tabbar::before{background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 46%)}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 50%)}
+  html:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)::before{background:linear-gradient(180deg,rgba(255,255,255,.65),transparent 50%)}
+  /* المؤشر بوهج */
+  .tabbar>.tabind{box-shadow:inset 0 1px 0 var(--edge,transparent),0 6px 16px -6px color-mix(in srgb,var(--brand) 55%,transparent)!important}
+  /* السحب: الشريط يبرز والعنصر تحت الإصبع يكبر */
+  
+  
+  
+  
+  /* وضع مصغّر أثناء التمرير لتحت */
+  
+  
+  html body .tabbar>button .tlab{transition:opacity .25s,transform .35s var(--spring,ease),max-height .35s;max-height:20px}
+}
+
+/* ===== الجوال بالعرض: شريط عمودي جانبي (قريب من الإبهام) وتبويبات الصفحة كبسولة صغيرة ===== */
+@media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){
+  :root{--rail:76px;--railg:max(8px,env(safe-area-inset-right))}
+  html body .tabbar{top:8px!important;bottom:8px!important;right:var(--railg)!important;left:auto!important;width:var(--rail)!important;height:auto!important;translate:none!important;
+    display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;padding:8px 4px!important;border-radius:26px!important;border:1px solid var(--hair)!important;animation:railIn .6s var(--spring,ease) both!important}
+  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:26px!important;border-top:1px solid var(--hair)!important}
+  html body .tabbar>button[data-tab]{min-height:0!important;height:auto!important}
+  html body .tabbar>button .tlab{font-size:10.5px!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){left:calc(50% - var(--rail) / 2)!important;right:auto!important;width:auto!important;max-width:calc(100vw - var(--rail) - 48px)!important;translate:-50% 0!important;
+    bottom:max(8px,env(safe-area-inset-bottom))!important;border-radius:22px!important;border:1px solid var(--hair)!important;padding:4px 6px!important;display:flex!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{flex:0 0 auto!important;padding:0 14px!important;min-height:38px!important;font-size:13px!important}
+  html body main.wrap{margin-inline-start:calc(var(--rail) + var(--railg) + 12px)!important;padding-bottom:90px!important;max-width:none!important}
+  
+  #bfade{height:80px!important}
+  #tfade{right:calc(var(--rail) + var(--railg) + 8px)}
+}
+@keyframes railIn{from{transform:translate3d(30px,0,0);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:1023.98px){
+  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar::before{display:none!important}
+  html:not(.fx-lite):not(.fx-off) body .tabbar,html:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 86%,transparent)!important}
+  html.dark:not(.fx-lite):not(.fx-off) body .tabbar,html.dark:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 80%,transparent)!important}
+}
+@media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){html body .tabbar::before{display:block!important}}
+
+/* ===== الجزيرة: خلفية واحدة خلف الصفّين + فاصل ناعم ===== */
+
+
+
+
+/* الفاصل: خط رفيع بالنص يتلاشى عند الطرفين */
+
+
+
+
+/* ===== بروز دائم للأيقونات والأسماء بكل الواجهة ===== */
+/* حاويات الأيقونات: نقش بارز (ضوء من فوق وظل خفيف تحت) */
+:is(#hub .hi,.lic,.mfi,.sday .sdi,.lchead .lpin,.sucard .suic,.dl>span:first-child,.prm>i,.ntit>i){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.25),0 4px 10px -4px rgba(0,0,0,.45)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.06))!important}
+html:not(.dark) :is(#hub .hi,.lic,.mfi,.sday .sdi,.lchead .lpin,.sucard .suic,.dl>span:first-child,.prm>i,.ntit>i){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,40,10,.08),0 4px 10px -5px rgba(60,40,10,.3)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))!important}
+/* الأيقونات نفسها: خط أوضح وظل رفيع يعطيها عمق */
+:is(.tabbar>button,#sbar .sbi,.mgb>button,.view.on>:is(.gpanes,.subnav,.hpanes)>button,.lrow,.hubx,.fbtn,.setm>button,#shB .menu button)>svg,
+:is(#hub .hi,.lic,.mfi,.sdi,.lpin,.suic)>svg{stroke-width:1.9;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+html:not(.dark) :is(.tabbar>button,#sbar .sbi,.mgb>button,.view.on>:is(.gpanes,.subnav,.hpanes)>button,.lrow,.hubx,.fbtn,.setm>button,#shB .menu button)>svg,
+html:not(.dark) :is(#hub .hi,.lic,.mfi,.sdi,.lpin,.suic)>svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+/* الأسماء: تباين أعلى ووزن أوضح حتى لو مو مختارة */
+@media (max-width:1023.98px){
+  html body .tabbar>button[data-tab]:not([aria-selected=true]){color:color-mix(in srgb,var(--t1) 72%,var(--t3))!important}
+  html body .tabbar>button[data-tab] .tlab{font-weight:650!important;letter-spacing:0;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+  html:not(.dark) body .tabbar>button[data-tab] .tlab{text-shadow:0 1px 0 rgba(255,255,255,.85)}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on){color:color-mix(in srgb,var(--t1) 72%,var(--t3))!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{font-weight:650!important;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+  html:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)>button{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on{font-weight:750!important}
+}
+@media (min-width:1024px){
+  html body #sbar .sbi:not(.on){color:color-mix(in srgb,var(--t1) 78%,var(--t3))!important}
+  html body #sbar .sbi span{font-weight:600}
+  html body #sbar .sbi.on span{font-weight:750}
+}
+
+/* ===== اسم زوّادة ثلاثي الأبعاد (بدون زخرفة) ===== */
+.hi3d{position:relative;display:grid;place-items:center;padding:18px 0 6px;isolation:isolate}
+.hi3d::before{content:"";position:absolute;z-index:-1;width:min(260px,70%);height:90px;top:50%;left:50%;translate:-50% -45%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 38%,transparent),transparent);filter:blur(18px);opacity:.8}
+.hi3d .w3{font:800 clamp(56px,17vw,84px)/1.15 var(--font);letter-spacing:0;color:var(--t1);
+  text-shadow:0 1px 0 color-mix(in srgb,var(--brand) 55%,#3a2a18),0 2px 0 color-mix(in srgb,var(--brand) 48%,#2e2113),0 3px 0 color-mix(in srgb,var(--brand) 40%,#251a0f),0 4px 0 color-mix(in srgb,var(--brand) 32%,#1d140b),0 10px 18px rgba(0,0,0,.45),0 22px 38px rgba(0,0,0,.3);
+  animation:w3in .9s var(--spring,ease) both}
+html:not(.dark) .hi3d .w3{color:#3a2814;
+  text-shadow:0 1px 0 #f6e9d2,0 2px 0 #e9d4b0,0 3px 0 #dcc193,0 4px 0 #cfae79,0 10px 16px rgba(80,50,15,.28),0 20px 34px rgba(80,50,15,.18)}
+/* text-shadow لا يظهر مع نص شفاف في بعض المتصفحات: نرسمه بطبقة خلفية */
+@keyframes w3in{from{opacity:0;transform:translateY(14px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hi3d.sm .w3{font-size:44px}
+.hi3d.sm{padding:4px 0 0}
+.hisub{text-align:center;color:var(--t2);font-size:15px;line-height:1.75;margin:6px auto 4px;max-width:34ch}
+.onbh.welcome{text-align:center}
+.hiacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 6px}
+.hiacts .hia{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;padding:0 20px!important;border-radius:99px!important;font-weight:700;width:auto!important;cursor:pointer}
+.hiacts .hia svg{width:17px;height:17px}
+
+/* ===== الترحيب اليومي ===== */
+#dayhi{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:24px;opacity:0;pointer-events:auto;
+  background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);transition:opacity .45s ease}
+#dayhi.on{opacity:1}#dayhi.off{opacity:0;transition-duration:.4s}
+#dayhi .dhin{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transform:translateY(10px) scale(.97);transition:transform .7s var(--spring,ease)}
+#dayhi.on .dhin{transform:none}#dayhi.off .dhin{transform:translateY(-8px) scale(.98)}
+#dayhi .dhg{font-size:26px;font-weight:800;color:var(--t1);margin-top:4px}
+#dayhi .dhd{font-size:14px;color:var(--t2)}
+#dayhi .dhp,#dayhi .dhs,#dayhi .dhk{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 14px;border-radius:99px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);font-weight:700;font-size:14px;box-shadow:inset 0 1px 0 var(--edge,transparent)}
+#dayhi .dhk{background:var(--s2);color:var(--t1);font-weight:600}
+#dayhi .dhp svg{width:16px;height:16px}
+#dayhi .dhin>*{animation:enter .6s var(--out,ease) both}#dayhi .dhin>*:nth-child(2){animation-delay:.12s}#dayhi .dhin>*:nth-child(3){animation-delay:.2s}#dayhi .dhin>*:nth-child(n+4){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){#dayhi,#dayhi .dhin{transition:none}#dayhi .dhin>*{animation:none}}
+
+/* ===== شريط تحديث التطبيقات المثبتة ===== */
+#updbar{position:fixed;z-index:120;top:calc(env(safe-area-inset-top) + 12px);left:50%;translate:-50% -20px;opacity:0;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--brand) 40%,transparent);
+  background:color-mix(in srgb,var(--bg1,var(--bg)) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--t1);font:inherit;text-align:start;cursor:pointer;box-shadow:0 16px 40px -14px rgba(0,0,0,.5);transition:translate .5s var(--spring,ease),opacity .3s}
+#updbar.on{translate:-50% 0;opacity:1}
+#updbar svg{width:20px;height:20px;color:var(--brand);flex:none}
+#updbar span{display:flex;flex-direction:column}#updbar small{color:var(--t2);font-size:12px}
+
+/* ===== الجوال: الصلاة أول شي تشوفه (الترحيب ← بطاقة الصلاة ← الباقي) ===== */
+@media (max-width:1023.98px){
+  html #v-today.on[data-hp=ov]{display:flex!important;flex-direction:column}
+  html #v-today.on[data-hp=ov]>*{order:20}
+  html #v-today.on[data-hp=ov]>#greet{display:contents!important}
+  html #v-today.on[data-hp=ov]>#greet>#grH{order:1;margin-bottom:0!important}
+  html #v-today.on[data-hp=ov]>#greet>#grS{order:2;margin-bottom:14px!important}
+  html #v-today.on[data-hp=ov]>.glass.hero{order:3}
+  html #v-today.on[data-hp=ov]>.sday{order:4;margin-top:12px!important}
+  html #v-today.on[data-hp=ov]>#suCard{order:5;margin-top:12px!important}
+  html #v-today.on[data-hp=ov]>#greet>.gask{order:6;margin-top:14px!important}
+  html #v-today.on[data-hp=ov]>#greet>.gsug{order:7}
+  html #v-today.on[data-hp=ov]>#greet>#grH{font-size:clamp(26px,7.4vw,34px)!important}
+}
+@media (max-width:1023.98px){
+  html #v-today.on[data-hp=ov]>:not(#greet),html #v-today.on[data-hp=ov]>#greet>*{align-self:stretch!important;width:auto!important;max-width:none!important;margin-inline:0!important}
+}
+
+/* ===== أقل كلام، أيقونات بارزة ===== */
+@media (max-width:1023.98px){
+  /* الشريط الرئيسي: أيقونات فقط دائماً */
+  html body .tabbar>button[data-tab] .tlab,html body .tabbar>button[data-tab=today]::before{display:none!important}
+  :root{--dock-h:52px}
+  html body .tabbar>button[data-tab]>svg{width:25px!important;height:25px!important;padding:8px 18px!important;stroke-width:2!important}
+  /* التبويبات الفرعية: أيقونة لكل واحد، والاسم للمختار فقط ويتمدد بنعومة */
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){gap:6px!important;padding:7px 10px!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{flex:0 0 auto!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;min-height:42px!important;padding:0 13px!important;border-radius:99px!important;transition:flex-grow .45s var(--spring,ease),padding .35s,color .2s!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg{display:block!important;width:21px!important;height:21px!important;flex:none;stroke-width:2}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{display:block!important;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .45s var(--spring,ease),opacity .25s,margin .35s}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on{flex:1 1 auto!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on>span{max-width:9em;opacity:1;margin-inline-start:8px}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){justify-content:space-between!important}
+}
+/* بروز الأيقونات بالأشرطة: ظل ناعم دائم، ووهج للمختار */
+:is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+html:not(.dark) :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 3px rgba(80,50,15,.22))}
+:is(.tabbar>button[data-tab][aria-selected=true],.view.on>:is(.subnav,.gpanes,.hpanes)>button.on)>svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--brand) 55%,transparent)) drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+/* الكمبيوتر: أيقونات القائمة الجانبية بلاطات بارزة */
+@media (min-width:1024px){
+  html body #sbar .sbi>svg{box-sizing:content-box;width:18px!important;height:18px!important;padding:7px;border-radius:11px;background:var(--s2);flex:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.25),0 4px 10px -5px rgba(0,0,0,.5);transition:transform .4s var(--spring,ease),background .2s,color .2s}
+  html:not(.dark) body #sbar .sbi>svg{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,40,10,.08),0 4px 10px -6px rgba(60,40,10,.3)}
+  html body #sbar .sbi.on>svg{background:color-mix(in srgb,var(--brand) 24%,var(--s2));color:var(--brand)}
+  html body #sbar .sbi:hover>svg{transform:translateY(-1px) scale(1.06)}
+  html body #sbar .sbi{min-height:46px!important;gap:12px!important}
+  /* تبويبات الصفحات: أيقونة بارزة، والاسم يبقى (الشاشة واسعة) */
+  html .view.on>:is(.gpanes,.subnav)>button>svg,html #v-today.on[data-hp]>#hPanes>button>svg{display:block!important;width:18px!important;height:18px!important}
+}
+@media (max-width:1023.98px){
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg,html body .view.on>:is(#gPanes,#fPanes,#hPanes)>button>svg{display:block!important;width:21px!important;height:21px!important}
+}
+@media (max-width:1023.98px){
+  :root{--dock-h:58px}
+  html body .tabbar>button[data-tab]>svg{width:29px!important;height:29px!important;padding:9px 20px!important;stroke-width:1.9!important}
+  
+}
+@media (max-width:1023.98px) and (orientation:landscape) and (max-height:560px){html body .tabbar>button[data-tab]>svg{width:26px!important;height:26px!important;padding:7px 14px!important}}
+
+/* مجسّم التمرين: جسم رجل بعضلات وحدود */
+.fig.man .ol line,.fig.man .ol circle{stroke:rgba(0,0,0,.42)!important;fill:rgba(0,0,0,.42)!important;opacity:1;filter:none!important}
+html:not(.dark) .fig.man .ol line,html:not(.dark) .fig.man .ol circle{stroke:rgba(60,40,20,.38)!important;fill:rgba(60,40,20,.38)!important}
+.fig.man .lb:not(.hot){stroke:color-mix(in srgb,var(--t2) 88%,#fff 12%)}
+html:not(.dark) .fig.man .lb:not(.hot){stroke:#6d625a}
+.fig.man circle.dl{fill:color-mix(in srgb,var(--t2) 88%,#fff 12%);stroke:none}
+html:not(.dark) .fig.man circle.dl{fill:#6d625a}
+.fig.man .far .lb:not(.hot){stroke:var(--t3);opacity:.85}
+.fig.man .hd{fill:color-mix(in srgb,var(--t2) 88%,#fff 12%)}
+html:not(.dark) .fig.man .hd{fill:#6d625a}
+/* تبويبات فتلة (نسخة من تبويبات الرئيسية): الأيقونات ظاهرة */
+@media (max-width:1023.98px){html body #v-fatla.on>.fpanes>button>svg{display:block!important;width:21px!important;height:21px!important}}
+/* الأرقام المتدحرجة ما تنكسر أبداً */
+.rnum,.rd{display:inline!important;font-size:inherit!important;line-height:inherit!important}

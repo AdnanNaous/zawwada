@@ -1,0 +1,153 @@
+/* ===== التنقّل: أيقونات بس، ثابتة، بلا قفزات =====
+   - الصفّين (الرئيسي والفرعي) أيقونات فقط: الاسم بيطلع كتلميح (aria-label/title) مش كنص بيتمدّد.
+   - كل زر بالصف نفس العرض (flex 1 1 0) فما في شي بيغيّر حجمه وقت الاختيار → ما في إعادة تخطيط.
+   - المحدد = عدسة زجاجية بمكانها + أيقونة بلون القسم. ما في مؤشر منزلق.
+   - انتقال الصفحة: تلاشي سريع للمحتوى (مش للشريط) ثم ظهور واحد هادي، بدل تتابع حركات لكل بطاقة. */
+
+/* ---------- الصفّين: أيقونات بس ---------- */
+html.dk.dk.dk body nav.tabbar>button[data-tab]>:is(span,.tlab),
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>:is(span,.tlab,small,b){display:none!important}
+html.dk.dk.dk body :is(nav.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes)>:is(.tabind,.tind){display:none!important}
+html.dk.dk.dk body nav.tabbar>button[data-tab],
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not([hidden]){
+  flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;
+  display:grid!important;place-items:center!important;padding:0!important;gap:0!important;
+  transition:background-color .18s ease,box-shadow .18s ease,color .18s ease!important;
+  animation:none!important;transform:none!important}
+/* مقاسات ثابتة على شبكة 8: الرئيسي 56، الفرعي 48 */
+html.dk.dk.dk body nav.tabbar>button[data-tab]{height:56px!important;border-radius:18px!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button{height:44px!important;border-radius:14px!important}
+html.dk.dk.dk body nav.tabbar>button[data-tab]>svg{width:28px!important;height:28px!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0!important;transform:none!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg{width:26px!important;height:26px!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0!important;transform:none!important}
+html.dk.dk.dk body nav.tabbar>button[data-tab]>svg *,
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg *{transition:none!important;animation:none!important}
+/* بلا توهّج ولا نطّة على الأيقونة المحددة: لون القسم بس */
+html.dk.dk.dk body nav.tabbar>button>svg,html.dk.dk.dk body nav.tabbar>button[aria-selected=true]>svg,
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg{filter:none!important}
+html.dk.dk.dk body nav.tabbar>button[aria-selected=true],
+html.dk.dk.dk body nav.tabbar>button.on{color:var(--key)!important}
+html.dk.dk.dk body nav.tabbar>button[aria-selected=true] *{color:var(--key)!important}
+html.dk.dk.dk body nav.tabbar>button:not([aria-selected=true]){background:transparent!important;box-shadow:none!important}
+html.dk.dk.dk body nav.tabbar>button:not([aria-selected=true])>svg{opacity:.78}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on){background:transparent!important;box-shadow:none!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.on)>svg{opacity:.78}
+/* لمسة فورية: الزر بينضغط لحظياً (مش حركة طويلة) */
+html.dk.dk.dk body :is(nav.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes)>button:active>svg{transform:scale(.9)!important;transition:transform .08s ease!important}
+/* الصف الفرعي ثابت مكانه: ما بيدخل مع حركة الصفحة */
+html body .view>:is(.subnav,.gpanes,.hpanes){animation:none!important;transition:none!important}
+
+/* ---------- انتقال الصفحات ---------- */
+/* شيل كل حركات الدخول المتتابعة (كل بطاقة لحالها + ضبابية) */
+html body .view.enter>*,html body #v-today.view.enter>*,
+html body .view.enter #hub :is(.hubt,.hubx){animation:none!important}
+/* حركة وحدة للمحتوى: شفافية + 6px — بدون transform على .view نفسها (كان بيكسر الأشياء الثابتة جوّاها) */
+@keyframes zwIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+html body main .view.enter>:not(.subnav):not(.gpanes):not(.hpanes):not(.fab){animation:zwIn .24s cubic-bezier(.2,.7,.2,1) both!important}
+/* أثناء التبديل: المحتوى بيختفي بسرعة (الشريط بيضل) */
+html.zw-nav body main .view.on>:not(.subnav):not(.gpanes):not(.hpanes):not(.fab){opacity:0!important;transition:opacity .09s linear!important;animation:none!important}
+/* مؤشر تحميل هادي: بيبين بس إذا التبديل طوّل أكتر من 160ms */
+#zwload{position:fixed;left:50%;top:42%;width:28px;height:28px;margin:-14px 0 0 -14px;z-index:60;pointer-events:none;opacity:0;
+  background:var(--key,#968ef1);-webkit-mask:var(--star8m) center/contain no-repeat;mask:var(--star8m) center/contain no-repeat}
+html.zw-nav #zwload{animation:zwl .9s linear .16s infinite,zwlo .2s ease .16s forwards}
+@keyframes zwl{to{transform:rotate(90deg)}}@keyframes zwlo{to{opacity:.7}}
+:root{--star8m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l3.2 4.3 5.3-.8-.8 5.3L24 12l-4.3 3.2.8 5.3-5.3-.8L12 24l-3.2-4.3-5.3.8.8-5.3L0 12l4.3-3.2-.8-5.3 5.3.8z'/%3E%3C/svg%3E")}
+
+/* ---------- الظهور مع التمرير: أخف ---------- */
+/* بلا ضبابية (غالية على الجوال) وأقصر */
+html.rv-armed body .rv{filter:none!important;transform:translate3d(0,10px,0)!important}
+html.rv-armed body .rv.rv-in{transform:none!important;transition:opacity .32s ease-out,transform .36s cubic-bezier(.2,.7,.2,1)!important;transition-delay:calc(var(--rvd,0) * 30ms)!important}
+@media (prefers-reduced-motion:reduce){html.zw-nav body main .view.on>*{opacity:1!important}#zwload{display:none}}
+
+/* ---------- نصوص طويلة: ما تطلع برّا مكانها ---------- */
+/* أسماء التمارين: الاسم العربي يلفّ لسطرين بالكثير، الإنجليزي سطر واحد بنقاط */
+html body main :is(.ex,.lst>li) :is(b,strong){overflow-wrap:anywhere}
+html body main .ex :is(small,.en,i):not(svg *){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+html body main input::placeholder{text-overflow:ellipsis}
+/* بعد التبديل: ظهور واحد */
+html.zw-in body main .view.on>:not(.subnav):not(.gpanes):not(.hpanes):not(.fab){animation:zwIn .24s cubic-bezier(.2,.7,.2,1) both!important}
+/* الاختيار الفوري أثناء التبديل: العدسة بتنتقل للزر المضغوط لحظياً */
+html.dk.dk.dk.zw-nav body nav.tabbar>button[data-tab]:not(.zw-pick),
+html.dk.dk.dk.zw-nav body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not(.zw-pick){background:transparent!important;box-shadow:none!important;color:inherit!important}
+html.dk.dk.dk.zw-nav body nav.tabbar>button[data-tab]:not(.zw-pick) *{color:inherit!important}
+html.dk.dk.dk.zw-nav body .zw-pick *{color:var(--key)!important}
+html.dk.dk.dk.zw-nav body .zw-pick>svg{opacity:1!important}
+/* صف التمرين: أيقونة | (الاسم / الإنجليزي · النوع · العضلة) — الاسم إله عرض الصف كامل */
+html body main .xrow{display:grid!important;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:12px;min-height:56px;padding:8px 4px!important}
+html body main .xrow .xi{width:40px!important;height:40px!important;border-radius:12px!important}
+html body main .xrow .xt{min-width:0;display:flex;flex-direction:column;gap:2px}
+html body main .xrow .xt b{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+html body main .xrow .xt small{direction:rtl!important;text-align:right!important;font-size:12px;line-height:1.4;white-space:normal!important;overflow:visible!important}
+html body main .xrow .xt small bdi{direction:ltr;unicode-bidi:isolate}
+
+/* السحب على الشريط: العدسة بس، بلا اسم بيكبر */
+html body #zScrub .zs-lab{display:none!important}
+/* عنوان بطاقة الفتلة: يلف لسطرين بدل ما ينقص */
+html body .fpost>header{align-items:flex-start!important}
+html body .fpost>header small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45}
+/* حقل بحث بأيقونة: الإطار للحاوية بس، والحقل جوّاها شفاف (كان في إطارين فوق بعض) */
+html body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){display:flex!important;align-items:center;gap:8px;min-height:44px;padding:0 12px!important;border-radius:12px!important;box-sizing:border-box}
+html.dark body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important}
+html:not(.dark) body main.wrap .view:not(#_z) :is(div,label):has(>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden])):has(>svg,>span>svg){background:#fff!important;border:1px solid rgba(0,0,0,.1)!important}
+html body main.wrap .view:not(#_z) :is(div,label):has(>svg,>span>svg)>input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]){flex:1;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;min-height:42px!important;height:42px!important;padding:0!important;border-radius:0!important;outline:0}
+/* بطاقة المصحف: الكرة بس، بلا نجمة/إطار حواليها (كانت باينة بوابة) */
+html body .mshf .mhero::before,html body .mshf .mhero::after{content:none!important;display:none!important}
+/* بطل الإنجازات: الشعلة بس — بلا نجمة ولا دوائر ولا هالة حواليها (جوال وكمبيوتر، غامق وفاتح) */
+html body #prog .pfh-v::before,html body #prog .pfh-v::after{content:none!important;display:none!important;animation:none!important}
+/* أنواع الوجبات: أربع خانات متساوية تملى البطاقة — ما بتطلع برّاها */
+html body main .seg.mtype{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important;width:100%;box-sizing:border-box}
+html body main .seg.mtype>button{min-width:0!important;padding:0 6px!important;justify-content:center!important;white-space:nowrap}
+@media (max-width:520px){html body main .seg.mtype>button>svg{display:none!important}}
+/* ---------- صفوف الأيقونات: بلا أسماء، أيقونات أوضح وأكبر ---------- */
+html body main .zw-ico{font-size:0!important;gap:0!important;display:grid!important;place-items:center!important;min-height:56px!important;padding:8px!important;text-align:center}
+html body main .zw-ico>:not(svg):not(.hi):not(i):not(input){display:none!important}
+html body main .zw-ico>svg,html body main .zw-ico>.hi>svg{width:28px!important;height:28px!important;margin:0!important}
+html body main .zw-ico>.hi{width:48px!important;height:48px!important;margin:0!important}
+html body main .zw-ico>i,html body main .zw-ico>i>.ii{font-size:28px!important;width:28px!important;height:28px!important;margin:0!important;display:grid;place-items:center}
+html body main .zw-ico>i>.ii::before{width:28px!important;height:28px!important}
+/* الصفوف نفسها: خانات متساوية */
+html body main .hubs:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+html body main .fngrid:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+html body main .ttabs:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body main .ttabs>.zw-ico{min-height:44px!important;padding:0!important}
+html body main #vaultBar:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+html body main .tpls:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+html body main .tpls>.zw-ico{min-height:56px!important}
+/* ---------- المصحف بالكمبيوتر: صفحتين متقابلتين ---------- */
+#qr.qspr .qspread{flex:0 0 auto;display:flex;justify-content:center;align-items:stretch;height:calc(100% - 30px);width:100%;gap:0;align-self:center}
+#qr.qspr .qspread>.qsheet{height:100%!important;aspect-ratio:.68;width:auto!important;max-width:calc(50% - 4px)!important;flex:0 1 auto!important;margin:0!important;align-self:stretch}
+#qr.qspr .qspread>.qsheet::before{inset:14px 0 -4px}
+/* الكعب بالنص: الصفحة اليمين زاويتها الداخلية يسار، واليسار زاويتها الداخلية يمين */
+#qr.qspr .qspread>.qsheet:not(.ev) .qpaper{border-radius:10px 3px 3px 10px!important}
+#qr.qspr .qspread>.qsheet.ev .qpaper{border-radius:3px 10px 10px 3px!important}
+#qr.qspr .qrpg.inp .qspread .qpaper{animation:none}
+#qr.qspr .qrpg.inp .qspread{animation:zwIn .26s cubic-bezier(.2,.7,.2,1) both}
+/* ---------- الكمبيوتر: الصفحة تملى عمودها، والقوائم الطويلة عمودين (مثل صفحتين) ---------- */
+@media (min-width:1024px){
+  html.rail-on body main.wrap>.view{margin-inline:0!important;width:100%!important;justify-self:stretch!important}
+  html body main #v-hisn #hList,html body main .xlist,html body main #v-notes ol.lst.nl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:32px!important;align-items:start}
+  html body main .bzl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start}
+  html body main .bzl>.bzi{margin:0!important}
+  /* التبويبات الفرعية فوق الصفحة: خط تحت المحدد بكل الأقسام (مش مربع معبّى بقسم ومخطط بقسم) */
+  html body main.wrap .view.view>.subnav.subnav>button.on,html body main.wrap .view.view>.subnav.subnav>button[aria-selected=true]{background:transparent!important;color:var(--key)!important;box-shadow:inset 0 -2px 0 var(--key)!important;border-radius:0!important}
+  html body main.wrap .view.view>.subnav.subnav>button.on *{color:var(--key)!important}
+  html body main.wrap .view.view>.subnav.subnav{background:transparent!important;border:0!important;box-shadow:none!important}
+}
+
+/* ===== الشريط السفلي بالجوال: بلا لمعات بيضاء =====
+   زجاج غامق هادي، حافة رفيعة خافتة، والمحدد مجرد لون القسم (بلا تدرّج أبيض ولا خط ضوء فوقه) */
+html.dk.dk.dk body nav.tabbar::before,html.dk.dk.dk body nav.tabbar::after{content:none!important;display:none!important}
+html.dk.dk.dk.dark body nav.tabbar{background:rgba(26,26,26,.74)!important;border:1px solid rgba(255,255,255,.07)!important;
+  box-shadow:inset 0 -18px 30px -26px var(--kglow),0 18px 40px -18px rgba(0,0,0,.7)!important}
+html.dk.dk.dk:not(.dark) body nav.tabbar{background:rgba(250,248,244,.82)!important;border:1px solid rgba(40,30,15,.08)!important;
+  box-shadow:0 16px 36px -20px rgba(40,30,15,.28)!important}
+html.dk.dk.dk body nav.tabbar>button[aria-selected=true],html.dk.dk.dk body nav.tabbar>button.on,
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on,
+html.dk.dk.dk.zw-nav body :is(nav.tabbar>button[data-tab],.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button).zw-pick{
+  background:color-mix(in srgb,var(--key) 17%,transparent)!important;box-shadow:none!important;color:var(--key)!important}
+html.dk.dk.dk:not(.dark) body nav.tabbar>button[aria-selected=true],html.dk.dk.dk:not(.dark) body nav.tabbar>button.on,
+html.dk.dk.dk:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on,
+html.dk.dk.dk.zw-nav:not(.dark) body :is(nav.tabbar>button[data-tab],.view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button).zw-pick{
+  background:color-mix(in srgb,var(--key) 13%,transparent)!important;box-shadow:none!important}
+/* الصف الفوقاني (تبويبات القسم) نفس الهدوء */
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes){box-shadow:none!important}
+html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)::before,html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)::after{background:none!important;box-shadow:none!important}

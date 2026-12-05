@@ -12,13 +12,85 @@ import os
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
-JS_ORDER = ['rest.js', 'icons.js', 'prayer.js', 'surah.js', 'hisn.js', 'workout.js', 'T.js', 'food.js', 'wiki1.js', 'wiki2.js',
-            'game.js', 'app.js', 'loc.js', 'extra.js', 'notes.js', 'os.js', 'security.js', 'ui5.js', 'home.js', 'system.js',
-            'role.js', 'nutri.js', 'notif.js', 'health.js', 'exdb.js', 'sportprog.js', 'sport.js', 'home2.js', 'faith.js', 'planner.js', 'glow.js', 'mushaf-data.js', 'mushaf.js', 'year.js', 'feedx.js', 'feed.js', 'fixes.js', 'shell2.js', 'native.js', 'browser.js', 'vault.js', 'focus.js', 'polish.js', 'setup.js', 'life.js', 'design.js', 'alive.js', 'desk.js', 'gymx.js', 'look.js', 'manage.js', 'plans.js', 'foodx.js', 'routine.js', 'quran.js', 'shade.js', 'polish6.js', 'prog2.js', 'faith2.js', 'scrub.js', 'celeb.js', 'dock.js', 'inkorb.js', 'fatla2.js', 'wrap.js','nav.js','sb2.js','flame2.js','quran2.js']
+JS = os.path.join(SRC, 'js')
+CSS = os.path.join(SRC, 'css')
+HTML = os.path.join(SRC, 'html')
+# ترتيب تحميل الكود: كل ملف ممكن يلفّ دوال الملفات اللي قبله (x=function(...){...x0...})،
+# فالترتيب مهم — ملف جديد بينضاف آخر القائمة.
+JS_ORDER = [
+    'rest.js',       # إيقاف الزخارف وقت الراحة (لازم أول ملف)
+    'icons.js',      # الأيقونات
+    'prayer.js',     # المدن وحساب أوقات الصلاة
+    'surah.js',      # أسماء السور
+    'hisn.js',       # حصن المسلم
+    'workout.js',    # التمارين الأساسية ورسوماتها
+    'T.js',          # أنواع مهام اليوم
+    'food.js',       # الأكلات العربية
+    'wiki1.js',      # الموسوعة 1
+    'wiki2.js',      # الموسوعة 2
+    'game.js',       # النقاط والمستويات
+    'app.js',        # النواة: التخزين، الحالة، الرسم، الأوراق
+    'loc.js',        # الموقع ودقة الأوقات
+    'extra.js',      # الشكل والثيمات
+    'notes.js',      # الملاحظات والبحث السريع
+    'os.js',         # الساعة والتاريخ
+    'security.js',   # القفل والتشفير
+    'ui5.js',        # الإعدادات ومستوى الحركة
+    'home.js',       # الرئيسية: الترحيب والاقتراحات
+    'system.js',     # بنية الأقسام
+    'role.js',       # التخصيص حسب نوع الحياة
+    'nutri.js',      # التغذية والماء
+    'notif.js',      # مركز الإشعارات
+    'health.js',     # صفحات الصحة
+    'exdb.js',       # قاعدة +200 تمرين
+    'sportprog.js',  # برامج البيت والجيم
+    'sport.js',      # الرياضة: الأدوات وتمرين اليوم
+    'home2.js',      # أقسام الرئيسية
+    'faith.js',      # الإيمان والفتاوى
+    'planner.js',    # خطة اليوم بالذكاء الاصطناعي
+    'mushaf-data.js',# صفحات المصحف والأجزاء
+    'mushaf.js',     # الفهرس والعلامات والختمة
+    'year.js',       # خطة السنة
+    'feedx.js',      # محتوى فتلة الإضافي
+    'feed.js',       # فتلة
+    'fixes.js',      # الأوراق والرجوع
+    'shell2.js',     # الغلاف بلا شريط علوي
+    'native.js',     # جسر التطبيقات الأصلية والتحديث
+    'browser.js',    # المتصفح المدمج
+    'vault.js',      # خزنة الملاحظات والخريطة
+    'focus.js',      # جلسة التركيز
+    'polish.js',     # الصلاحيات وإصلاحات المستخدمين
+    'setup.js',      # الإعداد الأول
+    'life.js',       # لمسات هندسية
+    'design.js',     # نظام التصميم وفحص النصوص
+    'alive.js',      # الجماليات الحيّة
+    'desk.js',       # الكمبيوتر: اللوحة الجانبية
+    'gymx.js',       # فيديوهات التمارين
+    'look.js',       # البحث والانترو
+    'manage.js',     # بلوكات اليوم
+    'plans.js',      # برامجك وأكلك
+    'foodx.js',      # أطباق العالم الإسلامي
+    'routine.js',    # الروتينات
+    'quran.js',      # قارئ المصحف
+    'shade.js',      # خلفية WebGL
+    'polish6.js',    # بطاقة الإعدادات
+    'prog2.js',      # صفحة الإنجازات
+    'faith2.js',     # قسم الختمة
+    'scrub.js',      # سحب الشريط السفلي
+    'celeb.js',      # إشعار الإنجاز
+    'dock.js',       # الشريط السفلي
+    'inkorb.js',     # كرة الحبر
+    'fatla2.js',     # شكل فتلة
+    'wrap.js',       # الأرضية وألوان الأقسام
+    'nav.js',        # التنقّل الناعم
+    'sb2.js',        # القائمة الجانبية الجديدة
+    'flame2.js',     # الشعلة
+    'quran2.js',     # التفسير والاستماع والبحث
+]
 
 
-def rd(name):
-    with open(os.path.join(SRC, name), encoding='utf-8') as f:
+def rd(name, d=JS):
+    with open(os.path.join(d, name), encoding='utf-8') as f:
         return f.read()
 
 
@@ -36,11 +108,9 @@ def icon_css():
 
 
 def build():
-    css = icon_css() + ''.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(SRC, 'ds', '*.css'))))
-    body = rd('body.html').replace('<!--GUIDE-->', rd('guide.html'))
-    js = '\n'.join(rd(f) for f in JS_ORDER if os.path.exists(os.path.join(SRC, f))).replace('</script', '<\\/script')
-    js = js.replace('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'vendor/html2canvas.min.js') \
-           .replace('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'vendor/jspdf.umd.min.js')
+    css = icon_css() + ''.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(CSS, '*.css'))))
+    body = rd('body.html', HTML).replace('<!--GUIDE-->', rd('guide.html', HTML))
+    js = '\n'.join(rd(f) for f in JS_ORDER if os.path.exists(os.path.join(JS, f))).replace('</script', '<\\/script')
     bver = hashlib.md5((css + body + js).encode()).hexdigest()[:10]
     code = '\n{\nconst ZW_BUILD=\'%s\';\n' % bver + js + '\n}\n'
     with open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8') as f:
@@ -61,13 +131,13 @@ def build():
 <meta name="theme-color" content="#1c1c1c">
 <title>زوّادة</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/word-48.png" sizes="48x48"><link rel="icon" href="icons/word-192.png" sizes="192x192">
+<link rel="icon" href="icons/word-48.png" sizes="48x48"><link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="زوّادة: صلاتك، أذكارك، تمرينك، أكلك، ودراستك بمكان واحد">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
 <style>
 %s</style>
 </head>
@@ -84,7 +154,7 @@ def build():
         "name": "زوّادة", "short_name": "زوّادة", "description": "صلاتك، أذكارك، تمرينك، أكلك، ودراستك بمكان واحد",
         "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone",
         "display_override": ["fullscreen", "standalone"], "background_color": "#1c1c1c", "theme_color": "#1c1c1c",
-        "icons": [{"src": "word-%d.png" % s, "sizes": "%dx%d" % (s, s), "type": "image/png", "purpose": "any"} for s in (48, 96, 144, 192, 512)]
+        "icons": [{"src": "icons/%s-%d.png" % ("word" if s < 192 else "icon", s), "sizes": "%dx%d" % (s, s), "type": "image/png", "purpose": "any"} for s in (48, 96, 144, 192, 512)]
         + [{"src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
         "categories": ["lifestyle", "health", "productivity"],
         "shortcuts": [{"name": n, "url": "./?go=" + g, "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
@@ -97,7 +167,7 @@ def build():
 
     ver = hashlib.md5(html.encode()).hexdigest()[:8]
     sw = r'''const V='zw-%s';
-const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable.png','icons/word-192.png','icons/word-512.png','icons/logo-word.png'];
+const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable.png','icons/logo-word.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

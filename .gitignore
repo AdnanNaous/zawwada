@@ -1,6 +1,5 @@
 node_modules/
 shots/
-src/shots/
 # مخرجات بناء التطبيقات الأصلية (بتنعمل على GitHub Actions)
 native/desktop/web/
 native/desktop/dist/
