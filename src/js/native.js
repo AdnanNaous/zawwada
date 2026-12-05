@@ -66,7 +66,7 @@ function natStatus(){try{if(VK!==todayKey())return null;const nm=nowM(),sec=new 
   const m=Math.round((at-Date.now())/60000),left=(m>=60?Math.floor(m/60)+' س ':'')+(m%60)+' د';
   const it=build().it.filter(x=>x.ty!=='sleep'),done=it.filter(x=>S.done.includes(x.id)).length;
   let prog=-1;if(typeof FOT!=='undefined'&&FOT&&FOT.end){const tot=(FOT.dur||25)*60000;prog=Math.max(0,Math.min(1,1-(FOT.end-Date.now())/tot))}
-  let hijri='';try{hijri=new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
+  let hijri='';try{hijri=zwDF('ar-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
   return{next:PN[nx],left,at,done,total:it.length,prog,hijri,dark:document.documentElement.classList.contains('dark'),list:PK.map(p=>({n:PN[p],t:fmt(P[p]),next:p===nx}))}}catch(_){return null}}
 
 if(NAT==='desktop'){const N=window.zwNative;

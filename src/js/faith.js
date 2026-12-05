@@ -17,7 +17,9 @@ document.addEventListener('input',e=>{if(e.target.id==='bzQ'){BZQ=e.target.value
 {const g0=go;go=function(v){g0(v);if(v==='hisn')faithTabs()}}
 /* ===== صوت التنبيه: نغمة هادئة تُولَّد على الجهاز (تعمل والتطبيق مفتوح) ===== */
 let ACX=null;const actx=()=>{try{if(!ACX)ACX=new (window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume();return ACX}catch(e){return null}};
-addEventListener('pointerdown',()=>{if(!ACX&&G.snd!==false)actx()},{once:true,capture:true});
+/* إنشاء سياق الصوت غالي (~50ms): بننشئه وقت الفراغ بعد التحميل (بيضل موقوف)، وأول لمسة بس بتشغّله */
+setTimeout(()=>{const f=()=>{if(!ACX&&G.snd!==false)actx()};window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):f()},2500);
+addEventListener('pointerdown',()=>{if(G.snd!==false)actx()},{once:true,capture:true});
 function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const now=c.currentTime,notes=kind==='pre'?[659.25,880]:[523.25,659.25,783.99,1046.5];
   notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;const t0=now+i*.22;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+1.6);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+1.7)})}
 {const sa=showAlert;showAlert=function(t,s){sa(t,s);try{chime(/بعد|قبل/.test(t+(s||''))?'pre':'')}catch(e){}}}

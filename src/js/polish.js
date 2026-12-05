@@ -82,8 +82,8 @@ setInterval(sbStatus,20000);setTimeout(sbStatus,500);
     HISN.push([9027,'أذكار الصباح',M],[9028,'أذكار المساء',E]);ADHKAR.morning.c=9027;ADHKAR.evening.c=9028;ADHKAR.evening.w='من بعد العصر حتى المغرب'}}
 /* ----- إتاحة: الورقة تحبس التركيز، والتنقل له aria-current ----- */
 {let trig=null;const bg=()=>[document.querySelector('main.wrap'),document.querySelector('.tabbar'),$('#sbar'),$('#sbOpen'),$('#dayPop')].filter(Boolean);
-  const os=openSheet;openSheet=function(...a){if(!SH)trig=document.activeElement;const r=os.apply(this,a);if(SH)bg().forEach(e=>e.inert=true);return r};
-  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH){bg().forEach(e=>e.inert=false);const t=trig;trig=null;if(t&&t.isConnected&&t.offsetParent)try{t.focus({preventScroll:true})}catch(_){}}return r}}
+  const os=openSheet;openSheet=function(...a){if(!SH)trig=document.activeElement;zwBusy(380);const r=os.apply(this,a);/* inert بيعيد حساب الخلفية كلها: بعد حركة الفتح، مو بأول إطار (الخلفية مغطاة باللمس أصلاً والتركيز بينتقل للورقة) */if(SH){clearTimeout(bg._t);bg._t=setTimeout(()=>{if(SH)bg().forEach(e=>{if(!e.inert)e.inert=true})},340)}return r};
+  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH){clearTimeout(bg._t);bg().forEach(e=>{if(e.inert)e.inert=false});const t=trig;trig=null;if(t&&t.isConnected&&t.offsetParent)try{t.focus({preventScroll:true})}catch(_){}}return r}}
 {const tb=document.querySelector('.tabbar');if(tb){tb.setAttribute('role','navigation');tb.setAttribute('aria-label','الأقسام');tb.querySelectorAll('button[data-tab]').forEach(b=>b.removeAttribute('role'))}
   const sb=$('#sbar'),mn=document.querySelector('main.wrap');if(sb&&mn&&sb.compareDocumentPosition(mn)&Node.DOCUMENT_POSITION_PRECEDING)mn.before(sb)}
 function navCurrent(){document.querySelectorAll('.tabbar button[data-tab]').forEach(b=>{if(b.getAttribute('aria-selected')==='true')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});

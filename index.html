@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-40tL71zSsEAYnzaazixfKp6+sc1LxkVJfsAEer/15Dg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0Dw4YcA3A4g86KF+N5yecfBGHGCGQ3nIvQLdpatXGEI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6923,7 +6923,7 @@ html body main .xlist>.xrow:focus-visible{outline-offset:-3px}
 
 <script>
 {
-const ZW_BUILD='4cc4376bf2';
+const ZW_BUILD='64e6ab9de2';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -6943,6 +6943,8 @@ setInterval(zwRestMark,2500);
 /* شغل خلفي (فحوصات بعد تغيير الصفحة): بيستنى لتخلص حركة التنقّل، ما يقطّعها */
 /* الشاشة مغطاة (ورقة مفتوحة بضبابية فوق كل شي، أو المصحف): الفن الخلفي ما إله داعي يرسم */
 function zwCovered(){try{if(SH)return true}catch(_){}const q=document.getElementById('qr');return!!(q&&q.classList.contains('on'))}
+/* منسّق التواريخ غالي الإنشاء (بيتنادى بالحلقات: الهجري لكل يوم، مواقيت الصلاة، الساعة): واحد لكل لغة+خيارات */
+const ZW_DF=new Map();function zwDF(loc,o){const k=loc+'|'+JSON.stringify(o||0);let f=ZW_DF.get(k);if(!f){f=new Intl.DateTimeFormat(loc,o);ZW_DF.set(k,f)}return f}
 let ZW_BUSY=0;function zwBusy(ms){ZW_BUSY=Math.max(ZW_BUSY,performance.now()+ms)}
 function zwCalm(fn,ms){clearTimeout(fn._c);fn._c=setTimeout(function t(){const w=ZW_BUSY-performance.now();if(w>0){fn._c=setTimeout(t,w+30);return}try{fn()}catch(_){}},ms||0)}
 /* هل العنصر ظاهر على الشاشة؟ بدل offsetParent اللي بيجبر المتصفح يعيد حساب التخطيط كل إطار.
@@ -7400,7 +7402,7 @@ const CITIES={};CITY_SRC.split('\n').forEach(l=>{const[k,ar,en,la,ln,cc,tz]=l.sp
 /* فرق التوقيت عن UTC بالساعات لمنطقة زمنية في تاريخ معيّن (يراعي التوقيت الصيفي) */
 const _tzc={};
 function tzOff(tz,d){d=d||new Date();const k=tz+'|'+d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(_tzc[k]!=null)return _tzc[k];let o;
-  try{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))).forEach(x=>p[x.type]=+x.value);
+  try{const p={};zwDF('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))).forEach(x=>p[x.type]=+x.value);
     o=(Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))/36e5}catch(e){o=-new Date(d).getTimezoneOffset()/60}
   return _tzc[k]=o}
 const devTZ=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}};
@@ -7421,7 +7423,7 @@ function method(){const m=(typeof G!=='undefined'&&G.method)||((CTRY[CC]||[])[2]
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
 function jul(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sun(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*Math.sin(rad(g))+.02*Math.sin(rad(2*g)),360),e=23.439-.00000036*D,RA=fix(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,24);return{dec:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:fix(q/15-RA+12,24)-12}}
-function hMonth(d){try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).formatToParts(d).find(p=>p.type==='month').value}catch(e){return 0}}
+function hMonth(d){try{return +zwDF('en-u-ca-islamic-umalqura',{month:'numeric'}).formatToParts(d).find(p=>p.type==='month').value}catch(e){return 0}}
 function prayers(d){
   const M=METHODS[method()],hanafi=typeof G!=='undefined'&&G.asr===2;
   const jd=jul(d.getFullYear(),d.getMonth()+1,d.getDate())-LNG/(15*24);
@@ -8072,7 +8074,7 @@ const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fromKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
 const shift=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return key(d)};
-const NUL=()=>{try{return(G.ui&&G.ui.num==='ar')?'arab':'latn'}catch(e){return'latn'}};const dname=(d,o)=>{try{return new Intl.DateTimeFormat('ar-u-nu-'+NUL(),o).format(d)}catch(e){return key(d)}};
+const NUL=()=>{try{return(G.ui&&G.ui.num==='ar')?'arab':'latn'}catch(e){return'latn'}};const dname=(d,o)=>{try{return zwDF('ar-u-nu-'+NUL(),o).format(d)}catch(e){return key(d)}};
 const hm=m=>{m=Math.round(m||0);return Math.floor(m/60)+'س'+(m%60?' '+m%60+'د':'')};
 const ksa=()=>{const n=new Date(Date.now()+TZ*3600e3);return{y:n.getUTCFullYear(),mo:n.getUTCMonth(),d:n.getUTCDate(),h:n.getUTCHours(),mi:n.getUTCMinutes(),s:n.getUTCSeconds()}};
 const isDay=k=>/^\d{4}-\d\d-\d\d$/.test(k);
@@ -8179,7 +8181,7 @@ const OPEN={bf:['food'],lunch:['food'],dinner:['food'],wake:['wake'],fajr:['afte
 const ONAME={food:'سجّل أكلك',gym:'افتح التمرين',wake:'أذكار الاستيقاظ',after:'أذكار بعد الصلاة',morning:'أذكار الصباح',evening:'أذكار المساء',sleep:'أذكار النوم',wird:'وردي'};
 function renderToday(){
   const{it,warns}=build(),nm=nowM(),tk=todayKey(),isT=VK===tk;
-  let hj='';try{hj=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-'+NUL(),{day:'numeric',month:'long'}).format(D)}catch(e){}
+  let hj='';try{hj=zwDF('ar-SA-u-ca-islamic-umalqura-nu-'+NUL(),{day:'numeric',month:'long'}).format(D)}catch(e){}
   $('#hdate').textContent=dname(D,{weekday:'long',day:'numeric',month:'long'})+(hj?' · '+hj:'');
   $('#dayTitle').textContent=isT?'اليوم':VK===shift(tk,1)?'غداً':VK===shift(tk,-1)?'أمس':dname(D,{weekday:'short',day:'numeric',month:'short'});$('#dpick').value=VK;
   const sm=summ(it);$('#ringP').textContent=sm.pct+'%';$('#ringV').style.strokeDashoffset=263.9*(1-sm.pct/100);
@@ -9017,7 +9019,7 @@ const DESK_OS=matchMedia('(min-width:1024px) and (pointer:fine)');
   const mb=document.createElement('nav');mb.className='mbar';mb.innerHTML=[['today','اليوم'],['gym','الرياضة'],['food','الأكل'],['stats','السجل'],['notes','ملاحظاتي'],['wiki','الموسوعة'],['more','المزيد']].map(x=>`<button data-mv="${x[0]}">${x[1]}</button>`).join('');b.after(mb);
   mb.addEventListener('click',e=>{const x=e.target.closest('[data-mv]');if(x)go(x.dataset.mv)});
   const mc=document.createElement('div');mc.className='mclk';mc.id='mclk';$('#cmdB').before(mc)}
-function tickClock(){const d=new Date();let h,m;try{h=new Intl.DateTimeFormat('ar-u-nu-'+NUL(),{hour:'numeric',minute:'2-digit',hour12:true}).format(d);m=new Intl.DateTimeFormat('ar-u-nu-'+NUL(),{weekday:'long',day:'numeric',month:'long'}).format(d)}catch(e){h=d.toLocaleTimeString();m=d.toDateString()}
+function tickClock(){const d=new Date();let h,m;try{h=zwDF('ar-u-nu-'+NUL(),{hour:'numeric',minute:'2-digit',hour12:true}).format(d);m=zwDF('ar-u-nu-'+NUL(),{weekday:'long',day:'numeric',month:'long'}).format(d)}catch(e){h=d.toLocaleTimeString();m=d.toDateString()}
   const c=$('#clk');if(c)c.innerHTML=`<b>${h}</b><small>${m}</small>`;const mc=$('#mclk');if(mc)mc.innerHTML=`<small>${m}</small><span>${h}</span>`}
 let _lastClk='';const _tk=tickClock;tickClock=function(){const d=new Date(),k=d.getHours()+':'+d.getMinutes();if(k===_lastClk)return;_lastClk=k;_tk()};tickClock();setInterval(tickClock,5000);
 
@@ -10216,7 +10218,9 @@ document.addEventListener('input',e=>{if(e.target.id==='bzQ'){BZQ=e.target.value
 {const g0=go;go=function(v){g0(v);if(v==='hisn')faithTabs()}}
 /* ===== صوت التنبيه: نغمة هادئة تُولَّد على الجهاز (تعمل والتطبيق مفتوح) ===== */
 let ACX=null;const actx=()=>{try{if(!ACX)ACX=new (window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume();return ACX}catch(e){return null}};
-addEventListener('pointerdown',()=>{if(!ACX&&G.snd!==false)actx()},{once:true,capture:true});
+/* إنشاء سياق الصوت غالي (~50ms): بننشئه وقت الفراغ بعد التحميل (بيضل موقوف)، وأول لمسة بس بتشغّله */
+setTimeout(()=>{const f=()=>{if(!ACX&&G.snd!==false)actx()};window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):f()},2500);
+addEventListener('pointerdown',()=>{if(G.snd!==false)actx()},{once:true,capture:true});
 function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const now=c.currentTime,notes=kind==='pre'?[659.25,880]:[523.25,659.25,783.99,1046.5];
   notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;const t0=now+i*.22;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+1.6);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+1.7)})}
 {const sa=showAlert;showAlert=function(t,s){sa(t,s);try{chime(/بعد|قبل/.test(t+(s||''))?'pre':'')}catch(e){}}}
@@ -10794,7 +10798,7 @@ function natStatus(){try{if(VK!==todayKey())return null;const nm=nowM(),sec=new 
   const m=Math.round((at-Date.now())/60000),left=(m>=60?Math.floor(m/60)+' س ':'')+(m%60)+' د';
   const it=build().it.filter(x=>x.ty!=='sleep'),done=it.filter(x=>S.done.includes(x.id)).length;
   let prog=-1;if(typeof FOT!=='undefined'&&FOT&&FOT.end){const tot=(FOT.dur||25)*60000;prog=Math.max(0,Math.min(1,1-(FOT.end-Date.now())/tot))}
-  let hijri='';try{hijri=new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
+  let hijri='';try{hijri=zwDF('ar-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
   return{next:PN[nx],left,at,done,total:it.length,prog,hijri,dark:document.documentElement.classList.contains('dark'),list:PK.map(p=>({n:PN[p],t:fmt(P[p]),next:p===nx}))}}catch(_){return null}}
 
 if(NAT==='desktop'){const N=window.zwNative;
@@ -11101,8 +11105,8 @@ setInterval(sbStatus,20000);setTimeout(sbStatus,500);
     HISN.push([9027,'أذكار الصباح',M],[9028,'أذكار المساء',E]);ADHKAR.morning.c=9027;ADHKAR.evening.c=9028;ADHKAR.evening.w='من بعد العصر حتى المغرب'}}
 /* ----- إتاحة: الورقة تحبس التركيز، والتنقل له aria-current ----- */
 {let trig=null;const bg=()=>[document.querySelector('main.wrap'),document.querySelector('.tabbar'),$('#sbar'),$('#sbOpen'),$('#dayPop')].filter(Boolean);
-  const os=openSheet;openSheet=function(...a){if(!SH)trig=document.activeElement;const r=os.apply(this,a);if(SH)bg().forEach(e=>e.inert=true);return r};
-  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH){bg().forEach(e=>e.inert=false);const t=trig;trig=null;if(t&&t.isConnected&&t.offsetParent)try{t.focus({preventScroll:true})}catch(_){}}return r}}
+  const os=openSheet;openSheet=function(...a){if(!SH)trig=document.activeElement;zwBusy(380);const r=os.apply(this,a);/* inert بيعيد حساب الخلفية كلها: بعد حركة الفتح، مو بأول إطار (الخلفية مغطاة باللمس أصلاً والتركيز بينتقل للورقة) */if(SH){clearTimeout(bg._t);bg._t=setTimeout(()=>{if(SH)bg().forEach(e=>{if(!e.inert)e.inert=true})},340)}return r};
+  const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);if(!SH){clearTimeout(bg._t);bg().forEach(e=>{if(e.inert)e.inert=false});const t=trig;trig=null;if(t&&t.isConnected&&t.offsetParent)try{t.focus({preventScroll:true})}catch(_){}}return r}}
 {const tb=document.querySelector('.tabbar');if(tb){tb.setAttribute('role','navigation');tb.setAttribute('aria-label','الأقسام');tb.querySelectorAll('button[data-tab]').forEach(b=>b.removeAttribute('role'))}
   const sb=$('#sbar'),mn=document.querySelector('main.wrap');if(sb&&mn&&sb.compareDocumentPosition(mn)&Node.DOCUMENT_POSITION_PRECEDING)mn.before(sb)}
 function navCurrent(){document.querySelectorAll('.tabbar button[data-tab]').forEach(b=>{if(b.getAttribute('aria-selected')==='true')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -11308,7 +11312,7 @@ document.querySelectorAll('#prev,#next').forEach(b=>{b.innerHTML=I('chev');b.cla
 /* ===== تنقّل سلس: كل صفحة تتذكر مكان التمرير، والرجوع يرجّعك لنفس المكان ===== */
 {const SCR={};let lastV=null;const g0=go;go=function(...a){const before=curView();SCR[before]=window.scrollY;const back=typeof NAV_POP!=='undefined'&&NAV_POP;
   const r=g0.apply(this,a);const now=curView();if(now!==before){const v=document.getElementById('v-'+now);if(v){v.classList.toggle('back',!!back)}
-    const y=back?(SCR[now]||0):0;requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
+    const y=back?(SCR[now]||0):0;/* go() رجع للأعلى أصلاً */if(y)requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
 /* ===== طبقة الحياة (تفاعل) ===== */
 {const RMQ=matchMedia('(prefers-reduced-motion: reduce)');const fxOn=()=>!RMQ.matches&&!document.documentElement.classList.contains('fx-off');
 /* وهج اللمسة */
@@ -11329,7 +11333,7 @@ addEventListener('scroll',()=>{clearTimeout(armRv._s);armRv._s=setTimeout(armRv,
 document.addEventListener('click',e=>{const c=e.target.closest('.ck,.hubt');if(c&&fxOn()){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),520)}});}
 /* ===== التمرير الأفقي بالفأرة: سحب، عجلة، وأسهم (للأجهزة بدون لمس) ===== */
 {const FINE=matchMedia('(hover:hover) and (pointer:fine)');const SET=new Set();
-function scan(){if(!FINE.matches)return;document.querySelectorAll('main .view.on *,.sheet *').forEach(e=>{if(SET.has(e))return;if(e.clientWidth<80||e.scrollWidth<=e.clientWidth+4)return;if(e.closest('.CodeMirror,textarea'))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<80)return;if(e.matches('#sbar,#sbar *,canvas'))return;enh(e)})}
+function scan(){if(!FINE.matches)return;document.querySelectorAll('main .view.on :is(div,section,ul,ol,nav),.sheet :is(div,section,ul,ol,nav)').forEach(e=>{if(SET.has(e))return;if(e.clientWidth<80||e.scrollWidth<=e.clientWidth+4)return;if(e.closest('.CodeMirror,textarea'))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<80)return;if(e.matches('#sbar,#sbar *,canvas'))return;enh(e)})}
 function enh(el){SET.add(el);el.classList.add('hsc');const par=el.parentElement;if(getComputedStyle(par).position==='static')par.style.position='relative';
   const mk=cls=>{const b=document.createElement('button');b.type='button';b.className='hsc-btn '+cls;b.setAttribute('aria-label',cls==='nx'?'التالي':'السابق');b.innerHTML=I('chev');b.tabIndex=-1;par.appendChild(b);return b};
   const pv=mk('pv'),nx=mk('nx');const rtl=getComputedStyle(el).direction==='rtl';
@@ -11422,7 +11426,7 @@ new MutationObserver(()=>{zwCalm(emptyArt,150)}).observe(document.body,{subtree:
   if('DeviceOrientationEvent' in window&&typeof DeviceOrientationEvent.requestPermission!=='function'){let b0=null,g0=null;addEventListener('deviceorientation',e=>{if(e.beta==null||!document.querySelector('#v-today.on'))return;if(b0==null){b0=e.beta;g0=e.gamma}set(-(e.gamma-g0)/25,-(e.beta-b0)/25)},{passive:true})}}
 
 /* ---------- 9) أيام خاصة: الجمعة، رمضان، العيد (بالسنّة والتقويم الرسمي) ---------- */
-function hijriDM(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric'}).formatToParts(d);return{d:+p.find(x=>x.type==='day').value,m:+p.find(x=>x.type==='month').value}}catch(_){return{d:0,m:0}}}
+function hijriDM(d){try{const p=zwDF('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric'}).formatToParts(d);return{d:+p.find(x=>x.type==='day').value,m:+p.find(x=>x.type==='month').value}}catch(_){return{d:0,m:0}}}
 function specialDay(){const now=new Date(),h=hijriDM(now),dow=now.getDay();
   if((h.m===10&&h.d<=3)||(h.m===12&&h.d>=10&&h.d<=13))return{k:'eid',t:'عيد مبارك',s:'تقبّل الله منا ومنكم',i:'sparkles'};
   if(h.m===9){let s='';try{const p=prayers(now),nm=now.getHours()*60+now.getMinutes();if(nm<p.maghrib){const m=p.maghrib-nm;s='إفطارك بعد '+(m>=60?Math.floor(m/60)+' س ':'')+(m%60)+' د'}else if(nm<p.fajr+1440&&nm>p.isha)s='السحور قبل الفجر '+fmt(p.fajr);else s='تقبّل الله صيامك'}catch(_){}return{k:'ram',t:'رمضان مبارك',s,i:'moon'}}
@@ -11467,7 +11471,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[d
   setTimeout(()=>{const now=typeof S!=='undefined'&&S.done&&(S.done.includes(p)||S.done.includes('q-'+p));if(now&&!was)khatamAt(b,true)},70)},true);
 
 /* ---------- حواف ناعمة: تلاشي الصفوف الأفقية، وضباب فوق الشريط وأعلى الشاشة ---------- */
-{const HF=new Set();function hfScan(){document.querySelectorAll('main .view.on *,.sheet *').forEach(e=>{if(HF.has(e))return;/* فحص رخيص أول (القياس) وبعدين الستايل */if(e.clientWidth<120||e.scrollWidth<=e.clientWidth+4)return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<120||e.closest('#sbar'))return;HF.add(e);e.classList.add('hfade');
+{const HF=new Set();function hfScan(){/* الحاويات بس (التمرير الأفقي دايماً div/section؛ كانت تفحص كل عنصر) */document.querySelectorAll('main .view.on :is(div,section,ul,ol,nav),.sheet :is(div,section,ul,ol,nav)').forEach(e=>{if(HF.has(e))return;/* فحص رخيص أول (القياس) وبعدين الستايل */if(e.clientWidth<120||e.scrollWidth<=e.clientWidth+4)return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<120||e.closest('#sbar'))return;HF.add(e);e.classList.add('hfade');
     const upd=()=>{if(!e.isConnected){HF.delete(e);return}const max=e.scrollWidth-e.clientWidth,s=Math.abs(e.scrollLeft),rtl=getComputedStyle(e).direction==='rtl';const atStart=s<=2,atEnd=s>=max-2;
       /* RTL: البداية يمين */e.classList.toggle(rtl?'fr':'fl',!atStart&&max>4);e.classList.toggle(rtl?'fl':'fr',!atEnd&&max>4)};
     e.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});new ResizeObserver(upd).observe(e);upd()})}
@@ -11492,10 +11496,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[d
 function dayHello(force){try{if(!G.onb)return;const k=todayKey();let seen='';try{seen=localStorage.getItem('zw:hi')||''}catch(_){}if(!force&&seen===k)return;try{localStorage.setItem('zw:hi',k)}catch(_){}
   const h=new Date().getHours(),nm=(G.name||'').trim();let line='';try{const p=prayers(new Date()),nmn=h*60+new Date().getMinutes();const order=['fajr','dhuhr','asr','maghrib','isha'],N={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
     const nx=order.find(x=>p[x]>nmn);if(nx){const m=p[nx]-nmn;line=`${N[nx]} بعد ${m>=60?Math.floor(m/60)+' س ':''}${m%60} د · ${fmt(p[nx])}`}else line='الفجر '+fmt(p.fajr)}catch(_){}
-  let hj='';try{hj=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
+  let hj='';try{hj=zwDF('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
   const sk=(streakInfo()||{}).n||0;const sd=typeof specialDay==='function'?specialDay():null;
   const el=document.createElement('div');el.id='dayhi';el.setAttribute('role','status');
-  el.innerHTML=`<div class="dhin"><div class="hi3d sm"><span class="w3">زوّادة</span></div><b class="dhg">${esc(greetWord(h)+(nm?'، '+nm:''))}</b><small class="dhd">${esc(new Intl.DateTimeFormat('ar',{weekday:'long',day:'numeric',month:'long'}).format(new Date()))}${hj?' · '+esc(hj):''}</small>
+  el.innerHTML=`<div class="dhin"><div class="hi3d sm"><span class="w3">زوّادة</span></div><b class="dhg">${esc(greetWord(h)+(nm?'، '+nm:''))}</b><small class="dhd">${esc(zwDF('ar',{weekday:'long',day:'numeric',month:'long'}).format(new Date()))}${hj?' · '+esc(hj):''}</small>
     ${sd?`<span class="dhs">${esc(sd.t)}</span>`:''}${line?`<span class="dhp">${I('mosque')}${esc(line)}</span>`:''}${sk>1?`<span class="dhk">${sk} يوم ورا بعض، كمّل</span>`:''}</div>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));const close=()=>{if(!el.isConnected)return;el.classList.remove('on');el.classList.add('off');setTimeout(()=>el.remove(),450)};
   el.addEventListener('pointerdown',close);setTimeout(close,2800)}catch(_){}}
@@ -12428,7 +12432,7 @@ function setMeCard(){const B=$('#shB'),h=B&&B.querySelector('.sgh');if(!h||h.que
 
 /* ===== بطاقة اليوم: ضوء متحرك خلفها، تميل مع إصبعك، التاريخين بأرقام عربية بخط الرقعة، ومسار الشمس بين الصلوات ===== */
 const dcAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-function dayCardHtml(){const d=new Date(),L='ar-u-nu-latn';const f=(o,cal)=>{try{return new Intl.DateTimeFormat(L+(cal?'-ca-islamic-umalqura':''),o).format(d)}catch(_){return''}};
+function dayCardHtml(){const d=new Date(),L='ar-u-nu-latn';const f=(o,cal)=>{try{return zwDF(L+(cal?'-ca-islamic-umalqura':''),o).format(d)}catch(_){return''}};
   const wd=f({weekday:'long'}),gm=f({month:'long'}),gd=f({day:'numeric'}),gy=f({year:'numeric'}),hm=f({month:'long'},1),hd=f({day:'numeric'},1),hy=f({year:'numeric'},1).replace(/[^\d]/g,'');
   return`<div class="dcard" id="dcard"><i class="dmlat" aria-hidden="true"></i><i class="dc-sheen" aria-hidden="true"></i>
     <div class="dc-in">
@@ -12477,7 +12481,7 @@ document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.cl
    '<linearGradient id="zgI" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="23"><stop offset="0" class="zgi0"/><stop offset="1" class="zgi1"/></linearGradient></defs>';document.body.prepend(d)})();
 
 /* الصفوف الأفقية القابلة للتمرير: نعلّمها حتى تاخذ مساحة للظلال وأطراف ناعمة */
-function zMarkHs(){const hit=[];for(const e of document.querySelectorAll('.view.on *,#shB *')){
+function zMarkHs(){const hit=[];for(const e of document.querySelectorAll('.view.on :is(div,section,ul,ol,nav),#shB :is(div,section,ul,ol,nav)')){
   /* فحص رخيص أول (المقاس)، وبعدين الستايل؛ والكتابة بعد الحلقة حتى ما يعيد التخطيط مع كل عنصر */
   if(e.clientWidth<40||e.clientHeight>=260||e.scrollWidth<=e.clientWidth+4||e.classList.contains('zhs'))continue;if(e.closest('#qr,.dcard,svg'))continue;const c=getComputedStyle(e);
   if((c.overflowX==='auto'||c.overflowX==='scroll')&&e.scrollHeight<=e.clientHeight+2&&!e.matches('textarea,pre,table,.tabbar,.subnav,.gpanes,.hpanes'))hit.push(e)}

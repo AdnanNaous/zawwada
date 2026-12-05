@@ -68,7 +68,7 @@ new MutationObserver(()=>{zwCalm(emptyArt,150)}).observe(document.body,{subtree:
   if('DeviceOrientationEvent' in window&&typeof DeviceOrientationEvent.requestPermission!=='function'){let b0=null,g0=null;addEventListener('deviceorientation',e=>{if(e.beta==null||!document.querySelector('#v-today.on'))return;if(b0==null){b0=e.beta;g0=e.gamma}set(-(e.gamma-g0)/25,-(e.beta-b0)/25)},{passive:true})}}
 
 /* ---------- 9) أيام خاصة: الجمعة، رمضان، العيد (بالسنّة والتقويم الرسمي) ---------- */
-function hijriDM(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric'}).formatToParts(d);return{d:+p.find(x=>x.type==='day').value,m:+p.find(x=>x.type==='month').value}}catch(_){return{d:0,m:0}}}
+function hijriDM(d){try{const p=zwDF('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric'}).formatToParts(d);return{d:+p.find(x=>x.type==='day').value,m:+p.find(x=>x.type==='month').value}}catch(_){return{d:0,m:0}}}
 function specialDay(){const now=new Date(),h=hijriDM(now),dow=now.getDay();
   if((h.m===10&&h.d<=3)||(h.m===12&&h.d>=10&&h.d<=13))return{k:'eid',t:'عيد مبارك',s:'تقبّل الله منا ومنكم',i:'sparkles'};
   if(h.m===9){let s='';try{const p=prayers(now),nm=now.getHours()*60+now.getMinutes();if(nm<p.maghrib){const m=p.maghrib-nm;s='إفطارك بعد '+(m>=60?Math.floor(m/60)+' س ':'')+(m%60)+' د'}else if(nm<p.fajr+1440&&nm>p.isha)s='السحور قبل الفجر '+fmt(p.fajr);else s='تقبّل الله صيامك'}catch(_){}return{k:'ram',t:'رمضان مبارك',s,i:'moon'}}
@@ -113,7 +113,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[d
   setTimeout(()=>{const now=typeof S!=='undefined'&&S.done&&(S.done.includes(p)||S.done.includes('q-'+p));if(now&&!was)khatamAt(b,true)},70)},true);
 
 /* ---------- حواف ناعمة: تلاشي الصفوف الأفقية، وضباب فوق الشريط وأعلى الشاشة ---------- */
-{const HF=new Set();function hfScan(){document.querySelectorAll('main .view.on *,.sheet *').forEach(e=>{if(HF.has(e))return;/* فحص رخيص أول (القياس) وبعدين الستايل */if(e.clientWidth<120||e.scrollWidth<=e.clientWidth+4)return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<120||e.closest('#sbar'))return;HF.add(e);e.classList.add('hfade');
+{const HF=new Set();function hfScan(){/* الحاويات بس (التمرير الأفقي دايماً div/section؛ كانت تفحص كل عنصر) */document.querySelectorAll('main .view.on :is(div,section,ul,ol,nav),.sheet :is(div,section,ul,ol,nav)').forEach(e=>{if(HF.has(e))return;/* فحص رخيص أول (القياس) وبعدين الستايل */if(e.clientWidth<120||e.scrollWidth<=e.clientWidth+4)return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<120||e.closest('#sbar'))return;HF.add(e);e.classList.add('hfade');
     const upd=()=>{if(!e.isConnected){HF.delete(e);return}const max=e.scrollWidth-e.clientWidth,s=Math.abs(e.scrollLeft),rtl=getComputedStyle(e).direction==='rtl';const atStart=s<=2,atEnd=s>=max-2;
       /* RTL: البداية يمين */e.classList.toggle(rtl?'fr':'fl',!atStart&&max>4);e.classList.toggle(rtl?'fl':'fr',!atEnd&&max>4)};
     e.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});new ResizeObserver(upd).observe(e);upd()})}
@@ -138,10 +138,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[d
 function dayHello(force){try{if(!G.onb)return;const k=todayKey();let seen='';try{seen=localStorage.getItem('zw:hi')||''}catch(_){}if(!force&&seen===k)return;try{localStorage.setItem('zw:hi',k)}catch(_){}
   const h=new Date().getHours(),nm=(G.name||'').trim();let line='';try{const p=prayers(new Date()),nmn=h*60+new Date().getMinutes();const order=['fajr','dhuhr','asr','maghrib','isha'],N={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
     const nx=order.find(x=>p[x]>nmn);if(nx){const m=p[nx]-nmn;line=`${N[nx]} بعد ${m>=60?Math.floor(m/60)+' س ':''}${m%60} د · ${fmt(p[nx])}`}else line='الفجر '+fmt(p.fajr)}catch(_){}
-  let hj='';try{hj=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
+  let hj='';try{hj=zwDF('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long'}).format(new Date())}catch(_){}
   const sk=(streakInfo()||{}).n||0;const sd=typeof specialDay==='function'?specialDay():null;
   const el=document.createElement('div');el.id='dayhi';el.setAttribute('role','status');
-  el.innerHTML=`<div class="dhin"><div class="hi3d sm"><span class="w3">زوّادة</span></div><b class="dhg">${esc(greetWord(h)+(nm?'، '+nm:''))}</b><small class="dhd">${esc(new Intl.DateTimeFormat('ar',{weekday:'long',day:'numeric',month:'long'}).format(new Date()))}${hj?' · '+esc(hj):''}</small>
+  el.innerHTML=`<div class="dhin"><div class="hi3d sm"><span class="w3">زوّادة</span></div><b class="dhg">${esc(greetWord(h)+(nm?'، '+nm:''))}</b><small class="dhd">${esc(zwDF('ar',{weekday:'long',day:'numeric',month:'long'}).format(new Date()))}${hj?' · '+esc(hj):''}</small>
     ${sd?`<span class="dhs">${esc(sd.t)}</span>`:''}${line?`<span class="dhp">${I('mosque')}${esc(line)}</span>`:''}${sk>1?`<span class="dhk">${sk} يوم ورا بعض، كمّل</span>`:''}</div>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));const close=()=>{if(!el.isConnected)return;el.classList.remove('on');el.classList.add('off');setTimeout(()=>el.remove(),450)};
   el.addEventListener('pointerdown',close);setTimeout(close,2800)}catch(_){}}

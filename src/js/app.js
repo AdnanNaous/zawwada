@@ -8,7 +8,7 @@ const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fromKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
 const shift=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return key(d)};
-const NUL=()=>{try{return(G.ui&&G.ui.num==='ar')?'arab':'latn'}catch(e){return'latn'}};const dname=(d,o)=>{try{return new Intl.DateTimeFormat('ar-u-nu-'+NUL(),o).format(d)}catch(e){return key(d)}};
+const NUL=()=>{try{return(G.ui&&G.ui.num==='ar')?'arab':'latn'}catch(e){return'latn'}};const dname=(d,o)=>{try{return zwDF('ar-u-nu-'+NUL(),o).format(d)}catch(e){return key(d)}};
 const hm=m=>{m=Math.round(m||0);return Math.floor(m/60)+'س'+(m%60?' '+m%60+'د':'')};
 const ksa=()=>{const n=new Date(Date.now()+TZ*3600e3);return{y:n.getUTCFullYear(),mo:n.getUTCMonth(),d:n.getUTCDate(),h:n.getUTCHours(),mi:n.getUTCMinutes(),s:n.getUTCSeconds()}};
 const isDay=k=>/^\d{4}-\d\d-\d\d$/.test(k);
@@ -115,7 +115,7 @@ const OPEN={bf:['food'],lunch:['food'],dinner:['food'],wake:['wake'],fajr:['afte
 const ONAME={food:'سجّل أكلك',gym:'افتح التمرين',wake:'أذكار الاستيقاظ',after:'أذكار بعد الصلاة',morning:'أذكار الصباح',evening:'أذكار المساء',sleep:'أذكار النوم',wird:'وردي'};
 function renderToday(){
   const{it,warns}=build(),nm=nowM(),tk=todayKey(),isT=VK===tk;
-  let hj='';try{hj=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-'+NUL(),{day:'numeric',month:'long'}).format(D)}catch(e){}
+  let hj='';try{hj=zwDF('ar-SA-u-ca-islamic-umalqura-nu-'+NUL(),{day:'numeric',month:'long'}).format(D)}catch(e){}
   $('#hdate').textContent=dname(D,{weekday:'long',day:'numeric',month:'long'})+(hj?' · '+hj:'');
   $('#dayTitle').textContent=isT?'اليوم':VK===shift(tk,1)?'غداً':VK===shift(tk,-1)?'أمس':dname(D,{weekday:'short',day:'numeric',month:'short'});$('#dpick').value=VK;
   const sm=summ(it);$('#ringP').textContent=sm.pct+'%';$('#ringV').style.strokeDashoffset=263.9*(1-sm.pct/100);

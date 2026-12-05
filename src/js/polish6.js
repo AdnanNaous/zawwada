@@ -11,7 +11,7 @@ function setMeCard(){const B=$('#shB'),h=B&&B.querySelector('.sgh');if(!h||h.que
 
 /* ===== بطاقة اليوم: ضوء متحرك خلفها، تميل مع إصبعك، التاريخين بأرقام عربية بخط الرقعة، ومسار الشمس بين الصلوات ===== */
 const dcAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-function dayCardHtml(){const d=new Date(),L='ar-u-nu-latn';const f=(o,cal)=>{try{return new Intl.DateTimeFormat(L+(cal?'-ca-islamic-umalqura':''),o).format(d)}catch(_){return''}};
+function dayCardHtml(){const d=new Date(),L='ar-u-nu-latn';const f=(o,cal)=>{try{return zwDF(L+(cal?'-ca-islamic-umalqura':''),o).format(d)}catch(_){return''}};
   const wd=f({weekday:'long'}),gm=f({month:'long'}),gd=f({day:'numeric'}),gy=f({year:'numeric'}),hm=f({month:'long'},1),hd=f({day:'numeric'},1),hy=f({year:'numeric'},1).replace(/[^\d]/g,'');
   return`<div class="dcard" id="dcard"><i class="dmlat" aria-hidden="true"></i><i class="dc-sheen" aria-hidden="true"></i>
     <div class="dc-in">
@@ -60,7 +60,7 @@ document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.cl
    '<linearGradient id="zgI" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="23"><stop offset="0" class="zgi0"/><stop offset="1" class="zgi1"/></linearGradient></defs>';document.body.prepend(d)})();
 
 /* الصفوف الأفقية القابلة للتمرير: نعلّمها حتى تاخذ مساحة للظلال وأطراف ناعمة */
-function zMarkHs(){const hit=[];for(const e of document.querySelectorAll('.view.on *,#shB *')){
+function zMarkHs(){const hit=[];for(const e of document.querySelectorAll('.view.on :is(div,section,ul,ol,nav),#shB :is(div,section,ul,ol,nav)')){
   /* فحص رخيص أول (المقاس)، وبعدين الستايل؛ والكتابة بعد الحلقة حتى ما يعيد التخطيط مع كل عنصر */
   if(e.clientWidth<40||e.clientHeight>=260||e.scrollWidth<=e.clientWidth+4||e.classList.contains('zhs'))continue;if(e.closest('#qr,.dcard,svg'))continue;const c=getComputedStyle(e);
   if((c.overflowX==='auto'||c.overflowX==='scroll')&&e.scrollHeight<=e.clientHeight+2&&!e.matches('textarea,pre,table,.tabbar,.subnav,.gpanes,.hpanes'))hit.push(e)}

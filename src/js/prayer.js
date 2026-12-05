@@ -339,7 +339,7 @@ const CITIES={};CITY_SRC.split('\n').forEach(l=>{const[k,ar,en,la,ln,cc,tz]=l.sp
 /* فرق التوقيت عن UTC بالساعات لمنطقة زمنية في تاريخ معيّن (يراعي التوقيت الصيفي) */
 const _tzc={};
 function tzOff(tz,d){d=d||new Date();const k=tz+'|'+d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(_tzc[k]!=null)return _tzc[k];let o;
-  try{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))).forEach(x=>p[x.type]=+x.value);
+  try{const p={};zwDF('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))).forEach(x=>p[x.type]=+x.value);
     o=(Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute)-Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12))/36e5}catch(e){o=-new Date(d).getTimezoneOffset()/60}
   return _tzc[k]=o}
 const devTZ=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}};
@@ -360,7 +360,7 @@ function method(){const m=(typeof G!=='undefined'&&G.method)||((CTRY[CC]||[])[2]
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
 function jul(y,m,d){if(m<=2){y--;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
 function sun(jd){const D=jd-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*Math.sin(rad(g))+.02*Math.sin(rad(2*g)),360),e=23.439-.00000036*D,RA=fix(deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15,24);return{dec:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:fix(q/15-RA+12,24)-12}}
-function hMonth(d){try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).formatToParts(d).find(p=>p.type==='month').value}catch(e){return 0}}
+function hMonth(d){try{return +zwDF('en-u-ca-islamic-umalqura',{month:'numeric'}).formatToParts(d).find(p=>p.type==='month').value}catch(e){return 0}}
 function prayers(d){
   const M=METHODS[method()],hanafi=typeof G!=='undefined'&&G.asr===2;
   const jd=jul(d.getFullYear(),d.getMonth()+1,d.getDate())-LNG/(15*24);

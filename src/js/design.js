@@ -70,7 +70,7 @@ document.querySelectorAll('#prev,#next').forEach(b=>{b.innerHTML=I('chev');b.cla
 /* ===== تنقّل سلس: كل صفحة تتذكر مكان التمرير، والرجوع يرجّعك لنفس المكان ===== */
 {const SCR={};let lastV=null;const g0=go;go=function(...a){const before=curView();SCR[before]=window.scrollY;const back=typeof NAV_POP!=='undefined'&&NAV_POP;
   const r=g0.apply(this,a);const now=curView();if(now!==before){const v=document.getElementById('v-'+now);if(v){v.classList.toggle('back',!!back)}
-    const y=back?(SCR[now]||0):0;requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
+    const y=back?(SCR[now]||0):0;/* go() رجع للأعلى أصلاً */if(y)requestAnimationFrame(()=>{try{window.scrollTo({top:y,behavior:'instant'})}catch(_){window.scrollTo(0,y)}})}return r}}
 /* ===== طبقة الحياة (تفاعل) ===== */
 {const RMQ=matchMedia('(prefers-reduced-motion: reduce)');const fxOn=()=>!RMQ.matches&&!document.documentElement.classList.contains('fx-off');
 /* وهج اللمسة */
@@ -91,7 +91,7 @@ addEventListener('scroll',()=>{clearTimeout(armRv._s);armRv._s=setTimeout(armRv,
 document.addEventListener('click',e=>{const c=e.target.closest('.ck,.hubt');if(c&&fxOn()){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),520)}});}
 /* ===== التمرير الأفقي بالفأرة: سحب، عجلة، وأسهم (للأجهزة بدون لمس) ===== */
 {const FINE=matchMedia('(hover:hover) and (pointer:fine)');const SET=new Set();
-function scan(){if(!FINE.matches)return;document.querySelectorAll('main .view.on *,.sheet *').forEach(e=>{if(SET.has(e))return;if(e.clientWidth<80||e.scrollWidth<=e.clientWidth+4)return;if(e.closest('.CodeMirror,textarea'))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<80)return;if(e.matches('#sbar,#sbar *,canvas'))return;enh(e)})}
+function scan(){if(!FINE.matches)return;document.querySelectorAll('main .view.on :is(div,section,ul,ol,nav),.sheet :is(div,section,ul,ol,nav)').forEach(e=>{if(SET.has(e))return;if(e.clientWidth<80||e.scrollWidth<=e.clientWidth+4)return;if(e.closest('.CodeMirror,textarea'))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<80)return;if(e.matches('#sbar,#sbar *,canvas'))return;enh(e)})}
 function enh(el){SET.add(el);el.classList.add('hsc');const par=el.parentElement;if(getComputedStyle(par).position==='static')par.style.position='relative';
   const mk=cls=>{const b=document.createElement('button');b.type='button';b.className='hsc-btn '+cls;b.setAttribute('aria-label',cls==='nx'?'التالي':'السابق');b.innerHTML=I('chev');b.tabIndex=-1;par.appendChild(b);return b};
   const pv=mk('pv'),nx=mk('nx');const rtl=getComputedStyle(el).direction==='rtl';

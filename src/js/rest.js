@@ -17,6 +17,8 @@ setInterval(zwRestMark,2500);
 /* شغل خلفي (فحوصات بعد تغيير الصفحة): بيستنى لتخلص حركة التنقّل، ما يقطّعها */
 /* الشاشة مغطاة (ورقة مفتوحة بضبابية فوق كل شي، أو المصحف): الفن الخلفي ما إله داعي يرسم */
 function zwCovered(){try{if(SH)return true}catch(_){}const q=document.getElementById('qr');return!!(q&&q.classList.contains('on'))}
+/* منسّق التواريخ غالي الإنشاء (بيتنادى بالحلقات: الهجري لكل يوم، مواقيت الصلاة، الساعة): واحد لكل لغة+خيارات */
+const ZW_DF=new Map();function zwDF(loc,o){const k=loc+'|'+JSON.stringify(o||0);let f=ZW_DF.get(k);if(!f){f=new Intl.DateTimeFormat(loc,o);ZW_DF.set(k,f)}return f}
 let ZW_BUSY=0;function zwBusy(ms){ZW_BUSY=Math.max(ZW_BUSY,performance.now()+ms)}
 function zwCalm(fn,ms){clearTimeout(fn._c);fn._c=setTimeout(function t(){const w=ZW_BUSY-performance.now();if(w>0){fn._c=setTimeout(t,w+30);return}try{fn()}catch(_){}},ms||0)}
 /* هل العنصر ظاهر على الشاشة؟ بدل offsetParent اللي بيجبر المتصفح يعيد حساب التخطيط كل إطار.

@@ -6,7 +6,7 @@ const DESK_OS=matchMedia('(min-width:1024px) and (pointer:fine)');
   const mb=document.createElement('nav');mb.className='mbar';mb.innerHTML=[['today','اليوم'],['gym','الرياضة'],['food','الأكل'],['stats','السجل'],['notes','ملاحظاتي'],['wiki','الموسوعة'],['more','المزيد']].map(x=>`<button data-mv="${x[0]}">${x[1]}</button>`).join('');b.after(mb);
   mb.addEventListener('click',e=>{const x=e.target.closest('[data-mv]');if(x)go(x.dataset.mv)});
   const mc=document.createElement('div');mc.className='mclk';mc.id='mclk';$('#cmdB').before(mc)}
-function tickClock(){const d=new Date();let h,m;try{h=new Intl.DateTimeFormat('ar-u-nu-'+NUL(),{hour:'numeric',minute:'2-digit',hour12:true}).format(d);m=new Intl.DateTimeFormat('ar-u-nu-'+NUL(),{weekday:'long',day:'numeric',month:'long'}).format(d)}catch(e){h=d.toLocaleTimeString();m=d.toDateString()}
+function tickClock(){const d=new Date();let h,m;try{h=zwDF('ar-u-nu-'+NUL(),{hour:'numeric',minute:'2-digit',hour12:true}).format(d);m=zwDF('ar-u-nu-'+NUL(),{weekday:'long',day:'numeric',month:'long'}).format(d)}catch(e){h=d.toLocaleTimeString();m=d.toDateString()}
   const c=$('#clk');if(c)c.innerHTML=`<b>${h}</b><small>${m}</small>`;const mc=$('#mclk');if(mc)mc.innerHTML=`<small>${m}</small><span>${h}</span>`}
 let _lastClk='';const _tk=tickClock;tickClock=function(){const d=new Date(),k=d.getHours()+':'+d.getMinutes();if(k===_lastClk)return;_lastClk=k;_tk()};tickClock();setInterval(tickClock,5000);
 
