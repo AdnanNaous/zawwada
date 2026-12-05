@@ -52,7 +52,10 @@ html.qr-on .tabbar,html.qr-on #bfade{visibility:hidden}
 #qr .qnav:disabled{opacity:.28;cursor:default;transform:none;background:none}
 #qr .qnav .ic{width:22px;height:22px}
 #qr [data-qrn="-1"] .ic{transform:scaleX(-1)}
-#qr .qrf .qlis .ic{width:21px;height:21px}
+#qr .qfxb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;height:44px;padding:0 14px;border-radius:17px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:700;white-space:nowrap;
+  color:var(--qfg);background:var(--qbtn);transition:background-color .15s}
+#qr .qfxb:hover{background:color-mix(in srgb,var(--qfg) 14%,transparent)}
+#qr .qfxb:active{transform:scale(.95)}
 #qr .qscr{position:relative;flex:1;min-width:0;height:44px;cursor:grab;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #qr .qscr.drag{cursor:grabbing}
 #qr .qscr-t{position:absolute;inset-inline:23px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:color-mix(in srgb,var(--qfg) 15%,transparent)}
@@ -203,4 +206,27 @@ html body #qr .qslide:is(:focus,:focus-visible){outline:none!important;box-shado
   #qr.qfit .qin{flex:1 1 0;min-height:0;overflow:hidden}
   #qr.qfit .qslide{overflow-y:hidden}
 }
+/* ---------- وضع التركيز: المصحف لحاله ---------- */
+#qr.qfocus :is(.qrh,.qrf,.qbub,.qau,.qrmk){display:none!important}
+#qr.qfocus .qslide{padding:calc(env(safe-area-inset-top) + 6px) 6px calc(env(safe-area-inset-bottom) + 6px)}
+#qr .qfx{all:unset;box-sizing:border-box;position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:50%;z-index:6;max-width:calc(100% - 32px);transform:translate(-50%,-8px);opacity:0;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 20px 12px;border-radius:18px;text-align:center;cursor:pointer;color:var(--qfg);
+  background:var(--qbar);border:1px solid var(--qline);box-shadow:0 14px 34px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .18s,transform .18s}
+#qr.qfocus .qfx.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#qr:not(.qfocus) .qfx{display:none}
+#qr .qfx b{font-size:15px;font-weight:800}
+#qr .qfx small{font-size:12.5px;line-height:1.5;color:var(--qmut)}
+#qr .qfx:focus-visible{outline:2px solid var(--qacc);outline-offset:2px}
+@media (min-width:1024px){#qr.qfocus .qslide{padding:14px 28px}}
+@media (prefers-reduced-motion:reduce){#qr .qfx{transition:none}}
 @media (prefers-reduced-motion:reduce){#qr,#qr .qrmk,#qr .qrs-in,#qr .qrl-in,#qr .qrs,#qr .qrl,#qr .qbub,#qr .qscr-k{animation:none!important;transition:none!important}}
+/* الشاشات الضيقة (الفولد مسكّر): أربع أدوات + الإغلاق وبيضل اسم السورة كامل */
+@media (max-width:400px){
+  #qr .qrh{gap:4px;padding-inline:6px}
+  #qr .qrh>[data-qrx]{width:42px;height:42px;border-radius:14px}
+  #qr .qtools{padding:2px;gap:0}
+  #qr .qtools .qib{width:36px;height:38px}
+  #qr .qtools .qib .ic{width:20px;height:20px}
+  #qr .qrt b{font-size:15px}
+  #qr .qrt small{font-size:11.5px}
+}

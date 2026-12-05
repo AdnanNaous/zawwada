@@ -75,9 +75,9 @@ function qauMedia(){if(!('mediaSession' in navigator))return;try{const M=navigat
   M.metadata=new MediaMetadata({title:'سورة '+MS[QAU.s-1][0]+' · الآية '+QAU.a,artist:qauRc()[1],album:'زوّادة · المصحف',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]});
   if(!qauMedia._h){qauMedia._h=1;M.setActionHandler('play',()=>{if(QAU.paused)qauToggle()});M.setActionHandler('pause',()=>{if(!QAU.paused)qauToggle()});
     M.setActionHandler('nexttrack',()=>qauSkip(1));M.setActionHandler('previoustrack',()=>qauSkip(-1));M.setActionHandler('stop',qauStop)}}catch(_){}}
-/* زر الاستماع بأسفل المصحف (جنب رقم الصفحة) */
+/* زر الاستماع مع أدوات الرأس */
 {const o0=qrOpen;qrOpen=function(...a){const r=o0.apply(this,a);const f=document.querySelector('#qr .qrf');
-  if(f&&!f.querySelector('[data-qau]')){f.insertAdjacentHTML('afterbegin',`<button type="button" class="qnav qlis" data-qau aria-label="استمع للتلاوة" title="استمع">${I('headphones')}</button>`)}return r}}
+  const tl=document.querySelector('#qr .qtools');if(tl&&!tl.querySelector('[data-qau]')){tl.insertAdjacentHTML('beforeend',`<button type="button" class="qib" data-qau aria-label="استمع للتلاوة" title="استمع">${I('headphones')}<span>استمع</span></button>`)}return r}}
 /* بعد أي رسم للصفحة: نرجع نظلل الآية اللي عم تنقرا */
 {const d0=qrDraw;qrDraw=function(...a){const r=d0.apply(this,a);try{if(QAU.on)qauMark()}catch(_){}return r}}
 /* سكّرت المصحف: بتوقف التلاوة والتفسير */

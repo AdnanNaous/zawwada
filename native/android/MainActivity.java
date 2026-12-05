@@ -1,14 +1,49 @@
 package com.zawwada.app;
 
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.webkit.WebView;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
 
 /* شاشة كاملة: بنخفي شريط الحالة وشريط التنقل، وبيرجعوا مؤقتاً بسحبة من الطرف.
    ما منلمس decorFitsSystemWindows حتى يضل الكيبورد يصغّر الصفحة طبيعي. */
 public class MainActivity extends BridgeActivity {
+    /* المصحف بوضع التركيز: أزرار الصوت بتقلب الصفحات (تحت = التالية، فوق = السابقة).
+       الصفحة بتشغّلها وبتطفّيها عبر إضافة ZwVol، وبرّا وضع التركيز أزرار الصوت بترجع للصوت عادي. */
+    static volatile boolean volTurn = false;
+
+    @CapacitorPlugin(name = "ZwVol")
+    public static class VolPlugin extends Plugin {
+        @PluginMethod
+        public void set(PluginCall call) {
+            volTurn = Boolean.TRUE.equals(call.getBoolean("on", false));
+            call.resolve();
+        }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        int k = e.getKeyCode();
+        if (volTurn && (k == KeyEvent.KEYCODE_VOLUME_DOWN || k == KeyEvent.KEYCODE_VOLUME_UP)) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
+                final String js = "window.zwVolKey&&window.zwVolKey(" + (k == KeyEvent.KEYCODE_VOLUME_DOWN ? 1 : -1) + ")";
+                try {
+                    final WebView w = getBridge().getWebView();
+                    w.post(() -> w.evaluateJavascript(js, null));
+                } catch (Exception ex) { }
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
     private void immersive() {
         WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
@@ -17,6 +52,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(VolPlugin.class);
         super.onCreate(savedInstanceState);
         /* حجم خط النظام الكبير كان يكبّر كل النصوص جوّا الصفحة ويخرب التصميم (أسماء مكسورة، حلقات مزاحة).
            التصميم محسوب على مقاسات ثابتة، فمنثبّت تكبير الويب على 100% (اللي بدو خط أكبر في «حجم الكتابة» بالإعدادات، والمصحف إله زر خاص) */

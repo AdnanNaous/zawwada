@@ -112,7 +112,7 @@ if(NAT==='android'){
     const apply=()=>{try{const c=(document.querySelector('meta[name=theme-color]')||{}).content||'#1c1c1c';SB.setBackgroundColor({color:/^#[0-9a-f]{6}$/i.test(c)?c:'#2a2927'});SB.setStyle({style:lum(c)<.5?'DARK':'LIGHT'})}catch(_){}};
     apply();const m=document.querySelector('meta[name=theme-color]');if(m)new MutationObserver(apply).observe(m,{attributes:true})}
   /* زر الرجوع: يسكّر اللي فوق، يرجع للرئيسية، وبالرئيسية يصغّر التطبيق بدل ما يسكّره */
-  const AP=CP('App');if(AP){AP.addListener('backButton',({canGoBack})=>{try{if(document.querySelector('#qr.on')){qrClose();return}if(document.querySelector('#cmdk.on,#ck.on')){cmdClose();return}if(SH){dismissSheet();return}
+  const AP=CP('App');if(AP){AP.addListener('backButton',({canGoBack})=>{try{if(document.querySelector('#qr.on')){if(qrBack())qrClose();return}if(document.querySelector('#cmdk.on,#ck.on')){cmdClose();return}if(SH){dismissSheet();return}
     if(canGoBack&&history.state&&history.state.zw&&history.length>1){history.back();return}if(curView()!=='today'){go('today');return}AP.minimizeApp()}catch(_){}});
     AP.addListener('appStateChange',({isActive})=>{if(isActive){try{load();renderToday()}catch(_){}}else{natSave(true);natSchedule()}})}}
 

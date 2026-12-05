@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JEeYETY5SAp6mRZHk4+qkh1brTqYDrahOjNoowluV10='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2FIMzJs2jMMuZQEaIF1iuztBe57g209C/XqNQROhapA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6012,7 +6012,10 @@ html.qr-on .tabbar,html.qr-on #bfade{visibility:hidden}
 #qr .qnav:disabled{opacity:.28;cursor:default;transform:none;background:none}
 #qr .qnav .ic{width:22px;height:22px}
 #qr [data-qrn="-1"] .ic{transform:scaleX(-1)}
-#qr .qrf .qlis .ic{width:21px;height:21px}
+#qr .qfxb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;height:44px;padding:0 14px;border-radius:17px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:700;white-space:nowrap;
+  color:var(--qfg);background:var(--qbtn);transition:background-color .15s}
+#qr .qfxb:hover{background:color-mix(in srgb,var(--qfg) 14%,transparent)}
+#qr .qfxb:active{transform:scale(.95)}
 #qr .qscr{position:relative;flex:1;min-width:0;height:44px;cursor:grab;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #qr .qscr.drag{cursor:grabbing}
 #qr .qscr-t{position:absolute;inset-inline:23px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:color-mix(in srgb,var(--qfg) 15%,transparent)}
@@ -6163,7 +6166,30 @@ html body #qr .qslide:is(:focus,:focus-visible){outline:none!important;box-shado
   #qr.qfit .qin{flex:1 1 0;min-height:0;overflow:hidden}
   #qr.qfit .qslide{overflow-y:hidden}
 }
+/* ---------- وضع التركيز: المصحف لحاله ---------- */
+#qr.qfocus :is(.qrh,.qrf,.qbub,.qau,.qrmk){display:none!important}
+#qr.qfocus .qslide{padding:calc(env(safe-area-inset-top) + 6px) 6px calc(env(safe-area-inset-bottom) + 6px)}
+#qr .qfx{all:unset;box-sizing:border-box;position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:50%;z-index:6;max-width:calc(100% - 32px);transform:translate(-50%,-8px);opacity:0;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 20px 12px;border-radius:18px;text-align:center;cursor:pointer;color:var(--qfg);
+  background:var(--qbar);border:1px solid var(--qline);box-shadow:0 14px 34px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .18s,transform .18s}
+#qr.qfocus .qfx.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#qr:not(.qfocus) .qfx{display:none}
+#qr .qfx b{font-size:15px;font-weight:800}
+#qr .qfx small{font-size:12.5px;line-height:1.5;color:var(--qmut)}
+#qr .qfx:focus-visible{outline:2px solid var(--qacc);outline-offset:2px}
+@media (min-width:1024px){#qr.qfocus .qslide{padding:14px 28px}}
+@media (prefers-reduced-motion:reduce){#qr .qfx{transition:none}}
 @media (prefers-reduced-motion:reduce){#qr,#qr .qrmk,#qr .qrs-in,#qr .qrl-in,#qr .qrs,#qr .qrl,#qr .qbub,#qr .qscr-k{animation:none!important;transition:none!important}}
+/* الشاشات الضيقة (الفولد مسكّر): أربع أدوات + الإغلاق وبيضل اسم السورة كامل */
+@media (max-width:400px){
+  #qr .qrh{gap:4px;padding-inline:6px}
+  #qr .qrh>[data-qrx]{width:42px;height:42px;border-radius:14px}
+  #qr .qtools{padding:2px;gap:0}
+  #qr .qtools .qib{width:36px;height:38px}
+  #qr .qtools .qib .ic{width:20px;height:20px}
+  #qr .qrt b{font-size:15px}
+  #qr .qrt small{font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -6833,7 +6859,7 @@ html body #qr .qslide:is(:focus,:focus-visible){outline:none!important;box-shado
 
 <script>
 {
-const ZW_BUILD='c85a97f76e';
+const ZW_BUILD='257647d05b';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -8146,8 +8172,8 @@ function progWeek(){if(!G.progStart)return{w:1,blk:1,ph:PHASES[0]};const n=Math.
 function slotEx(pid,i){const d=prog().find(p=>p.id===pid),s=d.ex[i],sw=G.swap&&G.swap[(G.place||'home')+pid+i],base=EXL[sw||s.id];const pw=progWeek();return Object.assign({},base,{sets:pw.w===12?Math.ceil(s.sets/2):s.sets,rep:s.rep,rest:s.rest,slot:i,pid})}
 function dayEx(pid){return prog().find(p=>p.id===pid).ex.map((_,i)=>slotEx(pid,i))}
 const e1=(k,r)=>k&&r?k*(1+r/30):0;
-function history(id){const out=[];for(const k of Object.keys(ALL).filter(isDay).sort()){const w=(k===VK?S:ALL[k]).w&&(k===VK?S:ALL[k]).w[id];if(!w)continue;const d=w.filter(s=>s&&s.d&&s.k!=null&&s.r);if(!d.length)continue;const best=d.reduce((a,s)=>e1(+s.k,+s.r)>e1(+a.k,+a.r)?s:a);out.push({k,best,e:e1(+best.k,+best.r),vol:d.reduce((a,s)=>a+s.k*s.r,0)})}return out}
-function prOf(id,before){const h=history(id).filter(x=>!before||x.k<before);return h.length?h.reduce((a,x)=>x.e>a.e?x:a):null}
+function exHist(id){const out=[];for(const k of Object.keys(ALL).filter(isDay).sort()){const w=(k===VK?S:ALL[k]).w&&(k===VK?S:ALL[k]).w[id];if(!w)continue;const d=w.filter(s=>s&&s.d&&s.k!=null&&s.r);if(!d.length)continue;const best=d.reduce((a,s)=>e1(+s.k,+s.r)>e1(+a.k,+a.r)?s:a);out.push({k,best,e:e1(+best.k,+best.r),vol:d.reduce((a,s)=>a+s.k*s.r,0)})}return out}
+function prOf(id,before){const h=exHist(id).filter(x=>!before||x.k<before);return h.length?h.reduce((a,x)=>x.e>a.e?x:a):null}
 function lastSession(id){const ks=Object.keys(ALL).filter(k=>isDay(k)&&k<VK).sort().reverse();for(const k of ks){const w=ALL[k].w&&ALL[k].w[id];if(w&&w.some(s=>s&&s.d))return{k,w}}return null}
 function suggestKg(e){const l=lastSession(e.id);if(!l)return null;const done=l.w.filter(s=>s&&s.d&&s.k!=null);if(!done.length)return null;const mk=Math.max(...done.map(s=>+s.k||0)),top=(/(\d+)-(\d+)/.exec(e.rep)||[])[2];const all=done.length>=e.sets&&top&&done.every(s=>+s.r>=+top);const inc=(e.eq||[]).includes('bb')||e.pl==='machine'?2.5:mk>=10?2:1;return{k:all?mk+inc:mk,up:!!all}}
 const JV={ua1:['https://www.youtube.com/watch?v=SzcSrpVr0GA','Athlean-X'],ua2:['https://www.youtube.com/watch?v=axoeDmW0oAY','Jeff Nippard'],ua3:['https://www.youtube.com/watch?v=Gu1t7X2yq4M','Athlean-X'],ua4:['https://www.youtube.com/watch?v=q5sNYB1Q6aM','Athlean-X'],ua5:['https://www.youtube.com/watch?v=jjnJHhzZUUM','Jeremy Ethier'],la1:['https://www.youtube.com/watch?v=gCESNsDsbqk','BuiltLean'],la2:['https://www.youtube.com/watch?v=_oyxCn2iSjU','Jeff Nippard'],la3:['https://www.youtube.com/watch?v=u_zSfK5ZFU4','BuiltLean'],la4:['https://www.youtube.com/watch?v=xDmFkJxPzeM','Jeff Nippard'],la6:['https://www.youtube.com/watch?v=ZyWEXjdAGCQ','Athlean-X'],ub2:['https://www.youtube.com/watch?v=djKXLt7kv7Q','Jeff Nippard'],ub3:['https://www.youtube.com/watch?v=_RlRDWO2jfg','Jeff Nippard'],ub4:['https://www.youtube.com/watch?v=3eOFjmSM9s8','Athlean-X'],lb1:['https://www.youtube.com/watch?v=VL5Ab0T07e4','Jeff Nippard'],lb2:['https://www.youtube.com/watch?v=hiLF_pF3EJM','Athlean-X'],lb4:['https://www.youtube.com/watch?v=tl6xvm4-Qk0','Squat University'],g1:['https://www.youtube.com/watch?v=bEv6CCg2BC8','Jeff Nippard'],g2:['https://www.youtube.com/watch?v=vcBig73ojpE','Jeff Nippard'],g3:['https://www.youtube.com/watch?v=Hdc7Mw6BIEE','Jeff Nippard'],g4:['https://www.youtube.com/watch?v=SALxEARiMkw','Athlean-X'],g7:['https://www.youtube.com/watch?v=ljO4jkwv8wQ','Jeff Nippard'],g11:['https://www.youtube.com/watch?v=7R88yqmcGrw','Athlean-X'],g12:['https://www.youtube.com/watch?v=ljgqer1ZpXg','Athlean-X'],g13:['https://www.youtube.com/watch?v=yN6Q1UI_xkE','Jeff Nippard'],g17:['https://www.youtube.com/watch?v=Pr1ieGZ5atk','Athlean-X'],h1:['https://www.youtube.com/watch?v=-WXc4E-zcao','FitnessFAQs'],h2:['https://www.youtube.com/watch?v=DG-NcMnfZ_0','FitnessFAQs'],h4:['https://www.youtube.com/watch?v=Ydpy886udzo','Buff Dudes']};
@@ -8268,7 +8294,7 @@ function drawSheet(){if(!SH)return;const B=$('#shB');
   if(SH==='perms'){drawPerms(B);refreshPerms&&!P_ST._t&&(P_ST._t=1,refreshPerms());return}
   if(SH==='game'){drawGame();return}
   if(SH.startsWith('swap:')){const[pid,i]=SH.slice(5).split(':'),cur=slotEx(pid,+i),alts=Object.values(EXL).filter(x=>x.m===cur.m&&x.id!==cur.id&&((G.place||'home')==='gym'||x.pl==='home'));$('#shT').textContent='بدّل: '+cur.ar;B.innerHTML=`<p class="note" style="margin-top:0">تمارين للعضلة نفسها (${MUS[cur.m]}). يبقى عدد المجموعات والعدّات كما هو.</p><div class="lib">${alts.map(x=>`<button class="libi" data-pick="${x.id}">${figure(x,false)}<b>${x.ar}</b><small>${PLACE[x.pl]}</small></button>`).join('')}</div><div class="chips"><button class="pill" data-pick="">استرجاع الأصلي</button></div>`;return}
-  if(SH.startsWith('ex:')){const e=Object.assign({},EXL[SH.slice(3)]);const h=history(e.id),p=h.length?h.reduce((a,x)=>x.e>a.e?x:a):null;$('#shT').textContent=e.ar;B.innerHTML=`<div class="bigfig">${figure(e,!matchMedia('(prefers-reduced-motion: reduce)').matches,true)}</div><p class="note" style="text-align:center;margin-top:4px">${e.en} · ${PLACE[e.pl]} · ${e.sets} × ${e.rep} · راحة ${e.rest>=120?e.rest/60+' دقيقة':e.rest+' ثانية'}<br>العضلة العاملة باللون الأحمر: <b>${MUS[e.m]}</b>. الإيقاع: ادفع بقوة خلال ثانية، وانزل بتحكّم خلال 2-3 ثوانٍ.</p>${ytLinks(e)}<ul class="subl">${e.tips.map(t=>`<li style="cursor:default"><span>• ${t}</span></li>`).join('')}</ul>${e.err?`<div class="warn" style="margin-top:10px"><b>أشهر خطأ:</b> ${e.err}</div>`:''}${p?`<h4 style="margin:12px 0 4px"><i class="ii ii-trophy"></i> أفضل رقم: ${p.best.k} كغ × ${p.best.r} <small style="color:var(--mut)">(${p.k})</small></h4>`+(h.length>1?chart('line',h.map(x=>Math.round(x.e)),h.map((x,i)=>i%2?'':x.k.slice(5)))+'<p class="note">الرسم: قوتك التقديرية (1RM) في كل جلسة.</p>':''):''}`;return}
+  if(SH.startsWith('ex:')){const e=Object.assign({},EXL[SH.slice(3)]);const h=exHist(e.id),p=h.length?h.reduce((a,x)=>x.e>a.e?x:a):null;$('#shT').textContent=e.ar;B.innerHTML=`<div class="bigfig">${figure(e,!matchMedia('(prefers-reduced-motion: reduce)').matches,true)}</div><p class="note" style="text-align:center;margin-top:4px">${e.en} · ${PLACE[e.pl]} · ${e.sets} × ${e.rep} · راحة ${e.rest>=120?e.rest/60+' دقيقة':e.rest+' ثانية'}<br>العضلة العاملة باللون الأحمر: <b>${MUS[e.m]}</b>. الإيقاع: ادفع بقوة خلال ثانية، وانزل بتحكّم خلال 2-3 ثوانٍ.</p>${ytLinks(e)}<ul class="subl">${e.tips.map(t=>`<li style="cursor:default"><span>• ${t}</span></li>`).join('')}</ul>${e.err?`<div class="warn" style="margin-top:10px"><b>أشهر خطأ:</b> ${e.err}</div>`:''}${p?`<h4 style="margin:12px 0 4px"><i class="ii ii-trophy"></i> أفضل رقم: ${p.best.k} كغ × ${p.best.r} <small style="color:var(--mut)">(${p.k})</small></h4>`+(h.length>1?chart('line',h.map(x=>Math.round(x.e)),h.map((x,i)=>i%2?'':x.k.slice(5)))+'<p class="note">الرسم: قوتك التقديرية (1RM) في كل جلسة.</p>':''):''}`;return}
   if(SH==='onb'){const st=ONB||0,p=G.prof,had=Object.keys(ALL).some(isDay);$('#shT').textContent=st===0?(had?'أهلاً من جديد':'أهلاً بك في زوّادة'):st===5?'ما اسمك؟':'أين تصلّي؟';
     const N=7,dots=st>=5?`<div class="ldots">${[5,6].map(i=>`<i class="${i<st?'d':''}${i===st?' c':''}"></i>`).join('')}</div>`:'';
     const tour=(svg,h,tx)=>`<div class="tour"><div class="tsc">${svg}</div><h3>${h}</h3><p class="note">${tx}</p></div>`;
@@ -10762,7 +10788,7 @@ if(NAT==='android'){
     const apply=()=>{try{const c=(document.querySelector('meta[name=theme-color]')||{}).content||'#1c1c1c';SB.setBackgroundColor({color:/^#[0-9a-f]{6}$/i.test(c)?c:'#2a2927'});SB.setStyle({style:lum(c)<.5?'DARK':'LIGHT'})}catch(_){}};
     apply();const m=document.querySelector('meta[name=theme-color]');if(m)new MutationObserver(apply).observe(m,{attributes:true})}
   /* زر الرجوع: يسكّر اللي فوق، يرجع للرئيسية، وبالرئيسية يصغّر التطبيق بدل ما يسكّره */
-  const AP=CP('App');if(AP){AP.addListener('backButton',({canGoBack})=>{try{if(document.querySelector('#qr.on')){qrClose();return}if(document.querySelector('#cmdk.on,#ck.on')){cmdClose();return}if(SH){dismissSheet();return}
+  const AP=CP('App');if(AP){AP.addListener('backButton',({canGoBack})=>{try{if(document.querySelector('#qr.on')){if(qrBack())qrClose();return}if(document.querySelector('#cmdk.on,#ck.on')){cmdClose();return}if(SH){dismissSheet();return}
     if(canGoBack&&history.state&&history.state.zw&&history.length>1){history.back();return}if(curView()!=='today'){go('today');return}AP.minimizeApp()}catch(_){}});
     AP.addListener('appStateChange',({isActive})=>{if(isActive){try{load();renderToday()}catch(_){}}else{natSave(true);natSchedule()}})}}
 
@@ -12056,7 +12082,7 @@ function qrHead(p){const V=qPage(p),s=V.length?V[0][0]:1,pi=pageInfo(p);return{t
    كل صفحة (أو صفحتين متقابلتين بالكمبيوتر) «شريحة» بشريط أفقي مع scroll-snap: الإصبع بيقلب الصفحة مباشرة،
    والأسهم والكيبورد بيمرّروا بنعومة. الصفحة الحالية وجيرانها (±2) مرسومين مسبقاً بوقت الفراغ،
    فالقلب ما بيبني ولا بيقيس شي بلحظتها (هاد كان سبب التعليق بالكمبيوتر). البعيد بيتفرّغ ليضل خفيف. */
-const QR={tk:null,sl:null,sp:null,n:0,cur:-1,tgt:-1,fill:new Set(),w:0,jt:0,bi:-1,scr:0,su:0};
+const QR={tk:null,sl:null,sp:null,n:0,cur:-1,tgt:-1,fill:new Set(),w:0,jt:0,bi:-1,scr:0,su:0,fx:false};
 function qSpread(){return innerWidth>=1024&&innerWidth>innerHeight*1.1}
 const qUnits=()=>QR.sp?302:604;
 const qUnitOf=p=>QR.sp?((p-1)>>1):p-1;
@@ -12073,8 +12099,11 @@ function qFit(s){if(!s)return;s.style.removeProperty('--qfs');if(!qFitOn())retur
   for(let k=0;k<5;k++){let r=1;for(const q of Q){const v=q.scrollHeight/Math.max(1,q.clientHeight);if(v>r)r=v}if(r<=1.004)break;f=Math.max(14,f*Math.min(.975,1/Math.sqrt(r)));s.style.setProperty('--qfs',f.toFixed(2)+'px')}}
 const qRefit=()=>{const el=$('#qr');if(el)el.classList.toggle('qfit',qFitOn());for(const u of QR.fill)qFit(QR.sl[u])};
 /* نافذة الرسم: الحالية فوراً، والجيران بوقت الفراغ، والبعيد بيتفرّغ */
-function qWin(u){qFill(u);clearTimeout(qWin._t);qWin._t=setTimeout(()=>{if(!QR.sl)return;for(const k of[u+1,u-1,u+2,u-2])if(k>=0&&k<QR.n)qFill(k);
-  for(const k of[...QR.fill])if(Math.abs(k-u)>4){const s=QR.sl[k];if(s)s.textContent='';QR.fill.delete(k)}},180)}
+const qIdle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:600}):setTimeout(f,30);
+function qWin(u){qFill(u);clearTimeout(qWin._t);const gen=qWin._g=(qWin._g||0)+1;
+  qWin._t=setTimeout(()=>{if(!QR.sl)return;for(const k of[...QR.fill])if(Math.abs(k-u)>4){const s=QR.sl[k];if(s)s.textContent='';QR.fill.delete(k)}
+    /* الجيران وحدة وحدة بوقت الفراغ: ولا إطار بيتحمّل أكتر من صفحة */
+    const Q=[u+1,u-1,u+2,u-2].filter(k=>k>=0&&k<QR.n&&!QR.fill.has(k));const step=()=>{if(gen!==qWin._g||!QR.sl||!Q.length)return;qFill(Q.shift());qIdle(step)};qIdle(step)},180)}
 /* حجم الخط: أساس من عرض سطر الصفحة (قياس واحد) × تكبير المستخدم */
 function qrMeasure(){const s=QR.sl&&QR.sl[QR.cur<0?0:QR.cur],q=s&&s.querySelector('.qin');let w=q?q.clientWidth:0;
   if(!w){const pr=document.createElement('div');pr.className='qspread'+(QR.sp?' two':'');pr.innerHTML='<div class="qsheet"><div class="qpaper"><div class="qin"></div></div></div>';(s||QR.tk).appendChild(pr);w=pr.querySelector('.qin').clientWidth;pr.remove()}
@@ -12106,14 +12135,39 @@ function qBub(u,x){const b=$('#qrBub');if(!b||u<0)return;
 const qFrac=u=>(qUnitPages(u)[0]-1)/603;
 function qScrubSet(u){const sc=$('#qrSc');if(!sc)return;const p=qUnitPages(u)[0];sc.style.setProperty('--f',qFrac(u).toFixed(4));sc.querySelector('.qrno').textContent=qAr(p);
   sc.setAttribute('aria-valuenow',p);sc.setAttribute('aria-valuetext','صفحة '+p+' · '+qrHead(p).t)}
-function qScrub(sc){const K=46;let on=0;
+/* السحب بس من الدائرة نفسها، وبعد حركة حقيقية: لمسة غلط على الشريط ما بتنقلك لمكان تاني */
+function qScrub(sc){const K=46;let on=0,mv=0,x0=0,dx=0;
   const pos=x=>{const r=sc.getBoundingClientRect(),f=Math.max(0,Math.min(1,(r.right-x-K/2)/Math.max(1,r.width-K))),u=qUnitOf(Math.round(f*603)+1);
-    QR.su=u;qScrubSet(u);qBub(u,r.right-K/2-qFrac(u)*(r.width-K))};
-  sc.addEventListener('pointerdown',e=>{if(e.button>0||!QR.tk)return;on=1;QR.scr=1;qrPick(null);try{sc.setPointerCapture(e.pointerId)}catch(_){}sc.classList.add('drag');pos(e.clientX);e.preventDefault()});
-  sc.addEventListener('pointermove',e=>{if(on)pos(e.clientX)});
-  const end=e=>{if(!on)return;on=0;QR.scr=0;sc.classList.remove('drag');
-    if(e.type==='pointercancel'||QR.su===QR.cur){qScrubSet(QR.cur);qBub(QR.cur)}else qGoUnit(QR.su,1)};
+    if(u===QR.su&&mv>1)return;mv=2;QR.su=u;qScrubSet(u);qBub(u,r.right-K/2-qFrac(u)*(r.width-K))};
+  sc.addEventListener('pointerdown',e=>{if(e.button>0||!QR.tk)return;const k=sc.querySelector('.qscr-k').getBoundingClientRect();
+    if(e.clientX<k.left-16||e.clientX>k.right+16){qBub(QR.cur);return}
+    on=1;mv=0;x0=e.clientX;dx=(k.left+k.width/2)-x0;QR.su=QR.cur;try{sc.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  sc.addEventListener('pointermove',e=>{if(!on)return;if(!mv){if(Math.abs(e.clientX-x0)<6)return;mv=1;QR.scr=1;qrPick(null);sc.classList.add('drag')}pos(e.clientX+dx)});
+  const end=e=>{if(!on)return;on=0;const was=mv;mv=0;QR.scr=0;sc.classList.remove('drag');
+    if(!was||e.type==='pointercancel'||QR.su===QR.cur){qScrubSet(QR.cur);qBub(QR.cur)}else qGoUnit(QR.su,1)};
   sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end)}
+/* عجلة الماوس والتاتش باد (الكمبيوتر): إذا الصفحة لسا بتنزل بتنزل، وإذا خلصت حركة وحدة = صفحة وحدة (القصور الذاتي ما بيقلب كذا صفحة) */
+function qWheel(pg){const W={t:0,acc:0,lock:0};
+  pg.addEventListener('wheel',e=>{if(e.ctrlKey||!QR.tk||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    const now=performance.now();if(now-W.t>260){W.acc=0;W.lock=0}W.t=now;
+    const s=QR.sl[QR.cur],dy=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?800:1);
+    if(s&&((dy>0&&s.scrollTop+s.clientHeight<s.scrollHeight-2)||(dy<0&&s.scrollTop>1))){W.lock=1;return}
+    e.preventDefault();if(W.lock)return;W.acc+=dy;if(Math.abs(W.acc)>=40){W.lock=1;qrTurn(W.acc>0?1:-1)}},{passive:false})}
+/* وضع التركيز: المصحف لحاله بالنص — بلا رأس ولا شريط ولا أسهم. بتقلب بإصبعك، أو بأزرار الصوت (تطبيق أندرويد)، أو بالعجلة والتاتش باد.
+   لمسة عالصفحة بتطلّع زر «إنهاء وضع التركيز» شوي، والرجوع كمان بيطلّعك منه */
+const qVol=on=>{try{const P=typeof CP==='function'&&CP('ZwVol');if(P&&NAT==='android')P.set({on:!!on}).catch(()=>{})}catch(_){}};
+window.zwVolKey=d=>{if(QR.fx&&QR.tk)qrTurn(d)};
+function qFocus(on){const el=$('#qr');if(!el)return;on=!!on;if(QR.fx===on)return;QR.fx=on;el.classList.toggle('qfocus',on);
+  qrPick(null);$('#qrS')&&$('#qrS').remove();$('#qrL')&&$('#qrL').remove();
+  let au=false;try{au=QAU.on}catch(_){}qVol(on&&!au);
+  try{const D=document;if(on&&NAT!=='android'&&D.documentElement.requestFullscreen&&!D.fullscreenElement)D.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});else if(!on&&D.fullscreenElement)D.exitFullscreen().catch(()=>{})}catch(_){}
+  requestAnimationFrame(()=>{if(!QR.tk||!el.classList.contains('on'))return;QR.w=0;qrMeasure();qRefit();QR.jt=performance.now();QR.tk.scrollTo({left:qLeft(QR.cur),behavior:'instant'})});
+  const h=$('#qrFx');if(on)qFocusHint(1);else if(h)h.classList.remove('on')}
+function qFocusHint(first){const el=$('#qr');let h=$('#qrFx');if(!h){h=document.createElement('button');h.type='button';h.id='qrFx';h.className='qfx';h.setAttribute('data-qfxx','');el.appendChild(h)}
+  const how=matchMedia('(pointer:fine)').matches?'اقلب بعجلة الماوس أو التاتش باد أو الأسهم':'اقلب بإصبعك'+(NAT==='android'?' أو بأزرار الصوت':'');
+  h.innerHTML='<b>إنهاء وضع التركيز</b>'+(first?'<small>'+how+'، ولمسة عالصفحة بترجّع هالزر</small>':'');
+  h.classList.add('on');clearTimeout(qFocusHint._t);qFocusHint._t=setTimeout(()=>h.classList.remove('on'),first?4200:2600)}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&QR.fx&&NAT!=='android')qFocus(false)});
 function qrDraw(dir){const el=$('#qr');if(!el)return;QSEL=null;$('#qrMk')&&$('#qrMk').remove();qrTheme();
   const pg=$('#qrPg');
   if(!QRT){QR.tk=null;pg.innerHTML='<div class="qload"><span></span><b>نجهّز المصحف…</b></div>';qrLoad().then(()=>qrDraw()).catch(()=>{pg.innerHTML='<div class="qload"><b>ما قدرنا نفتح المصحف</b><small>افتح زوّادة مرة وإنت متصل بالإنترنت، وبعدها بيشتغل بدون نت.</small><button type="button" class="pill" data-qrretry>جرّب مرة ثانية</button></div>'});return}
@@ -12126,21 +12180,27 @@ function qrOpen(p){if(p)setPage(p,true,true);let el=$('#qr');
     el.innerHTML=`<header class="qrh"><button type="button" class="qib" data-qrx aria-label="إغلاق المصحف">${I('plus')}</button><div class="qrt"><b></b><small></small></div>
       <div class="qtools"><button type="button" class="qib" data-qrset aria-label="الخط والألوان" title="الخط والألوان">${I('type')}<span>الخط والألوان</span></button><button type="button" class="qib" data-qrlist aria-label="الفهرس والعلامات" title="الفهرس والعلامات">${I('list')}<span>الفهرس</span></button><button type="button" class="qib qmk" data-qrmk aria-label="علامة على هذه الصفحة" title="علامة">${I('bookmark')}<span>علامة</span></button></div></header>
       <div class="qrpg" id="qrPg"></div>
-      <footer class="qrf"><button type="button" class="qnav" data-qrn="-1" aria-label="الصفحة السابقة">${I('chev')}</button>
+      <footer class="qrf"><button type="button" class="qfxb" data-qfx>وضع التركيز</button><button type="button" class="qnav" data-qrn="-1" aria-label="الصفحة السابقة">${I('chev')}</button>
         <div class="qscr" id="qrSc" role="slider" tabindex="0" aria-label="اسحب لتتنقّل بين الصفحات" aria-valuemin="1" aria-valuemax="604"><div class="qscr-t">${MJ.slice(1).map(x=>`<i style="--t:${((pageOf(x[0],x[1])-1)/603).toFixed(4)}"></i>`).join('')}<i class="qscr-f"></i></div><span class="qscr-k"><b class="qrno"></b></span></div>
         <button type="button" class="qnav nx" data-qrn="1" aria-label="الصفحة التالية">${I('chev')}</button></footer>
       <div class="qbub" id="qrBub" aria-hidden="true"><b></b><small></small></div>`;
-    document.body.appendChild(el);qrPinch($('#qrPg'));qScrub($('#qrSc'))}
+    document.body.appendChild(el);qrPinch($('#qrPg'));qWheel($('#qrPg'));qScrub($('#qrSc'))}
   document.documentElement.classList.add('qr-on');el.classList.add('on');
   try{if(!(history.state&&history.state.qr))history.pushState({zw:1,qr:1,v:curView()},'')}catch(_){}
   QR.tk=null;QR.bi=-1;qrDraw();setTimeout(()=>{try{const s=QR.sl&&QR.sl[QR.cur];s&&s.focus({preventScroll:true})}catch(_){}},60)}
-function qrClose(fromPop){const el=$('#qr');if(!el||!el.classList.contains('on'))return;el.classList.remove('on');document.documentElement.classList.remove('qr-on');$('#qrS')&&$('#qrS').remove();
+function qrClose(fromPop){const el=$('#qr');if(!el||!el.classList.contains('on'))return;if(QR.fx)qFocus(false);el.classList.remove('on');document.documentElement.classList.remove('qr-on');$('#qrS')&&$('#qrS').remove();
   if(!fromPop&&history.state&&history.state.qr){try{history.back()}catch(_){}}
   setTimeout(()=>{if(!el.classList.contains('on')){const pg=$('#qrPg');if(pg)pg.textContent='';QR.tk=null;QR.sl=null;QR.fill.clear()}},400);
   try{if(curView()==='mushaf')renderMushaf();renderToday()}catch(_){}}
 function qrTurn(d){if(!QR.tk)return;const u=QR.cur+d;if(u<0||u>=QR.n)return;qrPick(null);qGoUnit(u,true)}
 const qrStep=qrTurn;
-addEventListener('popstate',()=>{const el=$('#qr');if(el&&el.classList.contains('on')&&!(history.state&&history.state.qr))qrClose(true)});
+/* الرجوع (زر أندرويد أو سحبة الطرف، رجوع المتصفح، Esc) ما بيطلّعك من المصحف فجأة:
+   أول شي بيسكّر اللي فاتح (لوحة، اختيار آية، وضع التركيز)، وبعدها لازم ترجع مرة تانية خلال ثانيتين */
+function qrBack(k){if($('#qrS')){$('#qrS').remove();return 0}if($('#qrL')){$('#qrL').remove();return 0}if($('#qrT')){$('#qrT').remove();return 0}
+  if(QSEL||$('#qrMk')){qrPick(null);return 0}if(QR.fx){qFocus(false);return 0}
+  const now=Date.now();if(now-(qrBack._t||0)<2200){qrBack._t=0;return 1}qrBack._t=now;toast(k==='esc'?'اضغط Esc كمان مرة لتطلع من المصحف':'ارجع كمان مرة لتطلع من المصحف');return 0}
+addEventListener('popstate',()=>{const el=$('#qr');if(!el||!el.classList.contains('on')||(history.state&&history.state.qr))return;
+  if(qrBack()){qrClose(true);return}try{history.pushState({zw:1,qr:1,v:curView()},'')}catch(_){}});
 /* تكبير بإصبعين: بيتطبّق لما تشيل إصبعك (خطوة أو أكتر حسب قدّيش فتحت) */
 function qrPinch(pg){let d0=0,r=1;const D=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
   pg.addEventListener('touchstart',e=>{if(e.touches.length===2){d0=D(e.touches);r=1}},{passive:true});
@@ -12169,6 +12229,8 @@ function qrPick(sp){$('#qrMk')&&$('#qrMk').remove();document.querySelectorAll('#
   requestAnimationFrame(()=>{const r=sp.getBoundingClientRect(),B=b.getBoundingClientRect(),sl=sp.closest('.qslide');if(sl&&r.bottom>B.top-10)sl.scrollBy({top:r.bottom-B.top+28,behavior:'smooth'})})}
 const qTxt=({s,a})=>`${qBody(s,a)} ﴿${MS[s-1][0]}: ${a}﴾`;
 document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#qr'))return;
+  if(QR.fx){if(t.closest('[data-qfxx]'))qFocus(false);else if(t.closest('#qrPg'))qFocusHint();return}
+  if(t.closest('[data-qfx]')){qFocus(true);return}
   if(t.closest('[data-qrx]')){qrClose();return}
   const n=t.closest('[data-qrn]');if(n){qrTurn(+n.dataset.qrn);return}
   if(t.closest('[data-qrset]')){qrSet();return}
@@ -12190,7 +12252,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest('#qr'
   const sp=t.closest('.qa');if(sp&&!t.closest('#qrMk')){qrPick(sp.classList.contains('sel')?null:sp);return}
   if(!t.closest('#qrMk'))qrPick(null)});
 document.addEventListener('keydown',e=>{const el=$('#qr');if(!el||!el.classList.contains('on')||e.target.closest('input,textarea'))return;
-  if(e.key==='Escape'){if($('#qrS')){$('#qrS').remove()}else if($('#qrL')){$('#qrL').remove()}else if($('#qrT')){$('#qrT').remove()}else qrClose();e.preventDefault();e.stopPropagation()}
+  if(e.key==='Escape'){if(qrBack('esc'))qrClose();e.preventDefault();e.stopPropagation()}
   else if(e.key==='ArrowLeft'||e.key==='PageDown'){qrTurn(1);e.preventDefault()}else if(e.key==='ArrowRight'||e.key==='PageUp'){qrTurn(-1);e.preventDefault()}},true);
 /* كل مداخل المصحف تفتح القارئ هون بدل موقع خارجي */
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#v-mushaf'))return;
@@ -12944,9 +13006,9 @@ function qauMedia(){if(!('mediaSession' in navigator))return;try{const M=navigat
   M.metadata=new MediaMetadata({title:'سورة '+MS[QAU.s-1][0]+' · الآية '+QAU.a,artist:qauRc()[1],album:'زوّادة · المصحف',artwork:[{src:'icons/icon-512.png',sizes:'512x512',type:'image/png'}]});
   if(!qauMedia._h){qauMedia._h=1;M.setActionHandler('play',()=>{if(QAU.paused)qauToggle()});M.setActionHandler('pause',()=>{if(!QAU.paused)qauToggle()});
     M.setActionHandler('nexttrack',()=>qauSkip(1));M.setActionHandler('previoustrack',()=>qauSkip(-1));M.setActionHandler('stop',qauStop)}}catch(_){}}
-/* زر الاستماع بأسفل المصحف (جنب رقم الصفحة) */
+/* زر الاستماع مع أدوات الرأس */
 {const o0=qrOpen;qrOpen=function(...a){const r=o0.apply(this,a);const f=document.querySelector('#qr .qrf');
-  if(f&&!f.querySelector('[data-qau]')){f.insertAdjacentHTML('afterbegin',`<button type="button" class="qnav qlis" data-qau aria-label="استمع للتلاوة" title="استمع">${I('headphones')}</button>`)}return r}}
+  const tl=document.querySelector('#qr .qtools');if(tl&&!tl.querySelector('[data-qau]')){tl.insertAdjacentHTML('beforeend',`<button type="button" class="qib" data-qau aria-label="استمع للتلاوة" title="استمع">${I('headphones')}<span>استمع</span></button>`)}return r}}
 /* بعد أي رسم للصفحة: نرجع نظلل الآية اللي عم تنقرا */
 {const d0=qrDraw;qrDraw=function(...a){const r=d0.apply(this,a);try{if(QAU.on)qauMark()}catch(_){}return r}}
 /* سكّرت المصحف: بتوقف التلاوة والتفسير */
