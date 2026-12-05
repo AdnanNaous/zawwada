@@ -60,10 +60,13 @@ document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.cl
    '<linearGradient id="zgI" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="23"><stop offset="0" class="zgi0"/><stop offset="1" class="zgi1"/></linearGradient></defs>';document.body.prepend(d)})();
 
 /* الصفوف الأفقية القابلة للتمرير: نعلّمها حتى تاخذ مساحة للظلال وأطراف ناعمة */
-function zMarkHs(){for(const e of document.querySelectorAll('.view.on *,#shB *')){if(e.classList.contains('zhs')||e.closest('#qr,.dcard,svg'))continue;const c=getComputedStyle(e);
-  if((c.overflowX==='auto'||c.overflowX==='scroll')&&e.scrollHeight<=e.clientHeight+2&&e.scrollWidth>e.clientWidth+4&&e.clientHeight<260&&!e.matches('textarea,pre,table,.tabbar,.subnav,.gpanes,.hpanes'))e.classList.add('zhs')}}
-{const g0=go;go=function(...a){const r=g0.apply(this,a);setTimeout(zMarkHs,350);return r}}
-{const ds=drawSheet;drawSheet=function(...a){const r=ds.apply(this,a);setTimeout(zMarkHs,120);return r}}
+function zMarkHs(){const hit=[];for(const e of document.querySelectorAll('.view.on *,#shB *')){
+  /* فحص رخيص أول (المقاس)، وبعدين الستايل؛ والكتابة بعد الحلقة حتى ما يعيد التخطيط مع كل عنصر */
+  if(e.clientWidth<40||e.clientHeight>=260||e.scrollWidth<=e.clientWidth+4||e.classList.contains('zhs'))continue;if(e.closest('#qr,.dcard,svg'))continue;const c=getComputedStyle(e);
+  if((c.overflowX==='auto'||c.overflowX==='scroll')&&e.scrollHeight<=e.clientHeight+2&&!e.matches('textarea,pre,table,.tabbar,.subnav,.gpanes,.hpanes'))hit.push(e)}
+  hit.forEach(e=>e.classList.add('zhs'))}
+{const g0=go;go=function(...a){const r=g0.apply(this,a);zwCalm(zMarkHs,350);return r}}
+{const ds=drawSheet;drawSheet=function(...a){const r=ds.apply(this,a);zwCalm(zMarkHs,120);return r}}
 setTimeout(zMarkHs,1200);
 
 document.addEventListener('click',e=>{if(SH&&e.target.closest('#sheet [data-sg],#sheet .sgbk,#sheet [data-tab],#sheet .seg>button'))setTimeout(()=>{try{zshSheetFill()}catch(_){}},80)});

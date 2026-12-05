@@ -25,7 +25,7 @@ function zFlameRun(cv,P,o){o=o||{};if(!o.loop)cancelAnimationFrame(ZCR);cancelAn
     x.moveTo(cx1,by1);for(const p of L)x.lineTo(p[0],p[1]);for(let i=R.length-1;i>=0;i--)x.lineTo(R[i][0],R[i][1]);x.closePath()}
   function star(px,py,s){x.moveTo(px,py-s*2);x.quadraticCurveTo(px,py,px+s,py);x.quadraticCurveTo(px,py,px,py+s*2);x.quadraticCurveTo(px,py,px-s,py);x.quadraticCurveTo(px,py,px,py-s*2);x.closePath()}
   function frame(now){const t=Math.max(0,(now-t0)/1000),el=cv.closest('#zcele'),out=el&&el.classList.contains('out');
-    if(o.loop){if(!cv.isConnected)return;if(!cv.offsetParent){setTimeout(()=>{cv._raf=requestAnimationFrame(frame)},600);return}}else if(!el||!el.classList.contains('on')){return}
+    if(o.loop){if(!cv.isConnected)return;if(!zwVis(cv)){setTimeout(()=>{cv._raf=requestAnimationFrame(frame)},600);return}}else if(!el||!el.classList.contains('on')){return}
     let g=t<ign?Math.max(0,back(t/ign)):1;g*=1+(P>=3?.12*Math.pow(Math.max(0,Math.sin(t*Math.PI/1.6)),12):0);
     if(out){cv._o=cv._o||t;g*=Math.max(0,1-(t-cv._o)/.45)}
     x.clearRect(0,0,W,H);const h=h0*g,w=w0*Math.min(1,.6+.4*g);

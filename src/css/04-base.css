@@ -80,7 +80,6 @@ select{padding-inline-end:var(--sp6)}
 .tabbar>button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--d3) var(--spring)}
 .tabbar>button[aria-selected=true]{color:var(--t1);background:transparent}
 .tabbar>button[aria-selected=true] svg{transform:translateY(-1px)}
-.tind{position:absolute;z-index:0;bottom:6px;top:auto;width:4px;height:4px;border-radius:50%;background:var(--accent);transition:left var(--d3) var(--spring)}
 .tabbar .dockx,.tabbar .dsep,.tabbar .zlogo.rail{display:none}
 
 /* ========== النافذة المنبثقة ========== */
@@ -148,7 +147,6 @@ html.fx-off *,html.fx-off *::before,html.fx-off *::after{animation:none!importan
   .tabbar>button:hover,.tabbar .dockx:hover{background:var(--s2);color:var(--t1)}
   .tabbar>button[aria-selected=true],.tabbar .dockx.on{background:var(--s3);color:var(--t1);font-weight:600}
   .tabbar .dsep{display:block;height:1px;background:var(--hair);margin:var(--sp3) var(--sp2)}
-  .tind{display:none}
   .grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 var(--sp7);align-items:start}
   .tabbar::after{content:"";flex:1 0 140px;margin:var(--sp5) calc(-1 * var(--sp3)) calc(-1 * var(--sp4));background:var(--t3);opacity:.12;-webkit-mask:var(--orn-lat) 0 0/44px 44px repeat,linear-gradient(transparent,#000);-webkit-mask-composite:source-in;mask:var(--orn-lat) 0 0/44px 44px repeat,linear-gradient(transparent,#000);mask-composite:intersect;pointer-events:none}
 }

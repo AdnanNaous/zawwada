@@ -50,7 +50,7 @@ function startRest(sec){TL.tab='tm';TL.tm.dur=TL.tm.left=sec;TL.tm.end=Date.now(
 
 /* ========== تمرين اليوم من برنامجك ========== */
 function drawToday(){const box=$('#spToday');if(!box)return;const s=SPST(),st=spToday(),ss=SS();
-  const v=$('#v-gym');if(v)v.classList.toggle('spx',s.pid!=='zw');
+  const v=$('#v-gym');if(v)v.classList.toggle('spx',s.pid!=='zw');if(s.pid==='zw'&&renderGym._skip)try{renderGym()}catch(_){}
   if(s.pid==='zw'){box.innerHTML=`<div class="spact"><span>برنامجك: برنامج زوّادة الأساسي</span><button type="button" class="fmore" data-gp2="prog">غيّره</button></div>${freeList()}`;return}
   if(!st){box.innerHTML='';return}
   const pin=`<div class="spact"><span>${I('pushpin')} ${esc(st.p.n)} · ${LVN[st.p.lv]||''}</span><button type="button" class="fmore" data-gp2="prog">غيّره</button></div>`;
@@ -148,7 +148,7 @@ function sportMount(){const v=$('#v-gym');if(!v||$('#spTools'))return;const grid
   const pr=document.createElement('div');pr.className='glass card';pr.id='spProgs';pr.dataset.pane='prog';grid.before(pr);
   const al=document.createElement('div');al.className='glass card';al.id='spAll';al.dataset.pane='lib';grid.before(al);
   ['#gHero'].forEach(s=>{const x=$(s);if(x)x.dataset.legacy='1'});['gPlace','gEx'].forEach(i=>{const x=$('#'+i);const c=x&&x.closest('.glass.card');if(c)c.dataset.legacy='1'});
-  const lc=$('#lib');const lcc=lc&&lc.closest('.glass.card');if(lcc)lcc.dataset.pane='none';
+  const lc=$('#lib');const lcc=lc&&lc.closest('.glass.card');if(lcc){lcc.dataset.pane='none';lc.textContent=''}
   drawTools();drawToday();drawProgs();drawExAll()}
 {const g0=go;go=function(v){g0(v);if(v==='gym'||v==='health'){sportMount();drawToday()}}}
 setTimeout(()=>{try{sportMount()}catch(e){}},700);

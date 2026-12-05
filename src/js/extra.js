@@ -139,11 +139,6 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (()=>{if(RM)return;let seen=0;try{seen=sessionStorage.getItem('zwSp')}catch(e){}if(seen)return;try{sessionStorage.setItem('zwSp',1)}catch(e){}
   const s=document.createElement('div');s.id='splash';s.innerHTML=`<img src="${ICON}" alt=""><b>زوّادة</b>`;document.body.appendChild(s);
   setTimeout(()=>{s.classList.add('out');const v=document.querySelector('.view.on');if(v){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}},1250);setTimeout(()=>s.remove(),2150)})();
-/* مؤشّر الشريط السفلي */
-const tind=document.createElement('span');tind.className='tind';$('.tabbar').prepend(tind);
-function moveInd(){const b=document.querySelector('.tabbar button[aria-selected=true]'),bar=$('.tabbar');if(!b){tind.style.opacity=0;return}tind.style.opacity=1;
-  const r=b.getBoundingClientRect(),p=bar.getBoundingClientRect();tind.style.left=(r.left-p.left+r.width/2-2)+'px'}
-new MutationObserver(moveInd).observe($('.tabbar'),{subtree:true,attributes:true,attributeFilter:['aria-selected']});addEventListener('resize',moveInd);setTimeout(moveInd,50);
 /* انتقال ناعم بين الصفحات */
 {const go0=go;go=function(v){const cur0=(document.querySelector('.view.on')||{}).id;if(!RM&&matchMedia('(pointer:fine)').matches&&document.startViewTransition&&cur0!=='v-'+v){if(window.__vt){go0(v);return}try{const t=document.startViewTransition(()=>go0(v));window.__vt=t;const z=()=>{window.__vt=null};t.ready.catch(()=>{});t.finished.then(z,z)}catch(_){go0(v)}}else go0(v)}}
 /* ظهور البطاقات والقوائم الطويلة لما توصلها بالسكرول */

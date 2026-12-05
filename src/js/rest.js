@@ -14,3 +14,19 @@ function zwLow(){try{const m=navigator.deviceMemory,c=navigator.hardwareConcurre
 /* صنف zw-rest على الجذر حتى توقف حركات الـCSS الدائمة (الحبيبات، النبض) وقت الراحة */
 function zwRestMark(){const de=document.documentElement,r=zwRest();if(de.classList.contains('zw-rest')!==r)de.classList.toggle('zw-rest',r)}
 setInterval(zwRestMark,2500);
+/* شغل خلفي (فحوصات بعد تغيير الصفحة): بيستنى لتخلص حركة التنقّل، ما يقطّعها */
+/* الشاشة مغطاة (ورقة مفتوحة بضبابية فوق كل شي، أو المصحف): الفن الخلفي ما إله داعي يرسم */
+function zwCovered(){try{if(SH)return true}catch(_){}const q=document.getElementById('qr');return!!(q&&q.classList.contains('on'))}
+let ZW_BUSY=0;function zwBusy(ms){ZW_BUSY=Math.max(ZW_BUSY,performance.now()+ms)}
+function zwCalm(fn,ms){clearTimeout(fn._c);fn._c=setTimeout(function t(){const w=ZW_BUSY-performance.now();if(w>0){fn._c=setTimeout(t,w+30);return}try{fn()}catch(_){}},ms||0)}
+/* هل العنصر ظاهر على الشاشة؟ بدل offsetParent اللي بيجبر المتصفح يعيد حساب التخطيط كل إطار.
+   IntersectionObserver بيخبّر لحاله بعد الرسم، فالقراءة ببلاش. أول مرة منفترض إنه ظاهر. */
+const ZW_VIS=new WeakMap();let ZW_IO=null;
+function zwVis(el){const v=ZW_VIS.get(el);if(v!==undefined)return v;
+  try{ZW_IO=ZW_IO||new IntersectionObserver(es=>{for(const e of es)ZW_VIS.set(e.target,e.isIntersecting)});ZW_IO.observe(el)}catch(_){return!!el.offsetParent}
+  ZW_VIS.set(el,true);return true}
+/* مقاس العنصر من ResizeObserver (بدل getBoundingClientRect كل إطار) */
+const ZW_SZ=new WeakMap();let ZW_RO=null;
+function zwSize(el){let v=ZW_SZ.get(el);if(v)return v;const r=el.getBoundingClientRect();v={w:r.width,h:r.height};ZW_SZ.set(el,v);
+  try{ZW_RO=ZW_RO||new ResizeObserver(es=>{for(const e of es){const b=e.borderBoxSize&&e.borderBoxSize[0];ZW_SZ.set(e.target,b?{w:b.inlineSize,h:b.blockSize}:{w:e.contentRect.width,h:e.contentRect.height})}});ZW_RO.observe(el)}catch(_){}
+  return v}

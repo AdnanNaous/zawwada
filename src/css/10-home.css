@@ -34,7 +34,6 @@
   #v-today #hub .hubm{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--sp5)}
   #v-today #hub .hubt:nth-child(2)::before{content:none!important}
 }
-.tabbar:has([data-tab=today][aria-selected=true]) .tind{opacity:0!important}
 @media (min-width:1024px){
   #v-today .greet{margin-inline:auto;text-align:center;max-width:640px;padding-top:calc(var(--sp8) + var(--sp4))}
   #v-today .gsug{justify-content:center;flex-wrap:wrap;overflow:visible}

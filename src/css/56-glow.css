@@ -1,7 +1,6 @@
 /* ===== الشريط السفلي والتبويبات: التحديد وهج على الأيقونة والاسم بدل الحبة اللي بتلحق =====
    ما في شي يتزحلق ويقيس مكان؛ المختار يضوي بمكانه فوراً، والضغطة تتحس لحظياً */
 @media (max-width:1023.98px){
-  html body :is(.tabbar,.view.on>:is(.subnav,.gpanes,.hpanes))>.tabind{display:none!important}
   html body .tabbar>button[data-tab],html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{
     background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-tap-highlight-color:transparent;position:relative}
   html body .tabbar>button[data-tab]::after,html body .view.on>:is(.subnav,.gpanes,.hpanes)>button::after{display:none!important}
@@ -234,6 +233,7 @@ html:not(.dark) .dcw{text-shadow:0 1px 0 #fff,0 0 24px color-mix(in srgb,var(--b
 
 
 /* فراغ الأوراق: ضوء من تحت */
-.zshx{position:relative;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
+.zshx{position:relative;pointer-events:none;animation:zshxIn .6s ease both;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
+@keyframes zshxIn{from{opacity:0}}
 .zshx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.dcard,.dcsun,.dcp-ring{animation:none!important;transition:none!important}}

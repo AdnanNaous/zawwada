@@ -111,7 +111,7 @@ function zshDraw(S,ts){if(S.lost)return;const c=S.cur,g=S.tgt,k=.06;for(let i=0;
 const ZSHS=new Set();let ZSH=null,zshRaf=0,zshLast=0,zshFps=30,zshSlow=0;
 function zshLoop(ts){if(zwRest()){zshRaf=-1;zwFrame(()=>{if(zshRaf!==-1)return;zshLast=0;zshRaf=ZSHS.size?requestAnimationFrame(zshLoop):0});return}zshRaf=requestAnimationFrame(zshLoop);if(ts-zshLast<1000/zshFps-1)return;const dt=ts-(zshLast||ts);zshLast=ts;
   if(dt>60)zshSlow++;else if(zshSlow>0)zshSlow-=.25;if(zshSlow>40&&zshFps>20){zshFps=20;zshSlow=0;for(const S of ZSHS){S.o.scale*=.75;zshSize(S)}}
-  for(const S of ZSHS){if(!S.cv.isConnected){zshDrop(S);continue}if(!S.cv.offsetParent&&S!==ZSH)continue;zshDraw(S,ts)}}
+  for(const S of ZSHS){if(!S.cv.isConnected){if(!S.o.keep)zshDrop(S);continue}if(S!==ZSH&&!zwVis(S.cv))continue;if(S===ZSH&&zwCovered())continue;zshDraw(S,ts)}}
 function zshAdd(cv,o){if(zshOff())return null;try{const S=zshSurface(cv,o);if(!S)return null;ZSHS.add(S);zshSize(S);zshPalOf(S,true);if(!zshRaf)zshRaf=requestAnimationFrame(zshLoop);return S}catch(_){return null}}
 function zshDrop(S){ZSHS.delete(S);try{S.gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(_){}if(!ZSHS.size){cancelAnimationFrame(zshRaf);zshRaf=0}}
 /* خلفية الصفحة */
@@ -124,15 +124,20 @@ new MutationObserver(()=>{if(zshOff())zshKill();else{zshInit();for(const S of ZS
 setTimeout(zshInit,500);
 
 /* فراغ أسفل الأوراق القصيرة: ضوء يطلع من تحت متل الفيديو، بدل ما يضل فاضي */
+let ZSHX=null;
 function zshSheetFill(){const B=$('#shB');if(!B)return;let h=B.querySelector(':scope>.zshx');
   if(!SH||zshOff()||SH==='prayers'){if(h)h.remove();return}
   const box=B.closest('.glass')||B.parentElement;if(!box)return;if(h)h.style.height='0px';
   const br=box.getBoundingClientRect(),last=[...B.children].filter(x=>x!==h&&x.offsetHeight).pop();const bottom=last?last.getBoundingClientRect().bottom:br.top;
   const free=Math.round(br.top+box.clientHeight-bottom-8);if(free<150){if(h)h.remove();return}
-  if(!h){h=document.createElement('div');h.className='zshx';h.setAttribute('aria-hidden','true');h.innerHTML='<canvas></canvas>';B.appendChild(h);h.style.height=free+'px';
-    h._s=zshAdd(h.firstChild,{scale:.4,e:[0,1],k:9,a:1.15,m:null});if(!h._s){h.remove();return}}
+  /* لوح واحد بيتنقّل بين الأوراق (إنشاء سياق WebGL جديد مع كل ورقة كان غالي) */
+  if(!h){h=ZSHX&&ZSHX._s&&ZSHS.has(ZSHX._s)?ZSHX:null;
+    if(!h){h=document.createElement('div');h.className='zshx';h.setAttribute('aria-hidden','true');h.innerHTML='<canvas></canvas>';B.appendChild(h);h.style.height=free+'px';
+      h._s=zshAdd(h.firstChild,{scale:.4,e:[0,1],k:9,a:1.15,m:null,keep:1});if(!h._s){h.remove();return}ZSHX=h}
+    else{B.appendChild(h);try{zshPalOf(h._s,true)}catch(_){}}}
   h.style.height=free+'px';zshSize(h._s)}
-{const ds=drawSheet;drawSheet=function(...a){const r=ds.apply(this,a);requestAnimationFrame(()=>{try{zshSheetFill()}catch(_){}});setTimeout(()=>{try{zshSheetFill()}catch(_){}},420);return r}}
+/* بعد ما تخلص حركة فتح الورقة (مو بأول إطار: كان يجبر تخطيط مرتين وقت الفتح) */
+{const ds=drawSheet;drawSheet=function(...a){const r=ds.apply(this,a);zwCalm(zshSheetFill,380);return r}}
 
 /* ضغطة الشريط: إحساس فوري من أول لمسة */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button');if(!b)return;b.classList.add('zpress');

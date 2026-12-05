@@ -24,7 +24,7 @@
 .pwarn{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#c0503a 10%,transparent)}
 .pwarn svg{width:18px;height:18px;flex:none;margin-top:3px}
 /* الرياضة: بطاقة البرنامج القديمة تختفي لما تثبّت برنامج، وزر النتيجة بس بعد ما تسجّل */
-#v-gym.spx .glass:has(#gHero),#v-gym.spx #gHero{display:none!important}
+#v-gym.spx #gHero{display:none!important}
 #spFin[hidden]{display:none!important}
 .spdays{margin-top:-4px!important}
 /* أدوات الرياضة: الأزرار داخل البطاقة دائماً */

@@ -27,7 +27,7 @@
     background:color-mix(in srgb,var(--bg1,var(--bg)) 94%,transparent)!important;box-shadow:0 -8px 24px rgba(0,0,0,.16)!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   .view.on>.subnav>button,.view.on>.gpanes>button,.view.on>.hpanes>button{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:min(13px,3.3vw)!important;background:transparent!important;border:1px solid transparent!important}
   .view.on>.subnav>button.on,.view.on>.gpanes>button.on,.view.on>.hpanes>button.on{background:var(--brand-soft)!important;border-color:color-mix(in srgb,var(--brand) 30%,transparent)!important}
-  body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:0!important;border-top:0!important;box-shadow:none!important}
+  body.zw-sub.zw-sub.zw-sub .tabbar{border-radius:0!important;border-top:0!important;box-shadow:none!important}
   #edge,#restFab{bottom:calc(var(--dock-h,62px) + 72px + env(safe-area-inset-bottom))!important}
   /* زر زوّادة: بدون إطار حوله، تحته نقطة لما يكون مختار، وبمحاذاة باقي الأيقونات */
   .tabbar>button[data-tab=today] .hicon{width:42px!important;height:42px!important;border-radius:12px!important;transform:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 4px 12px rgba(0,0,0,.25)!important;opacity:.82}

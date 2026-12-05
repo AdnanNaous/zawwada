@@ -24,7 +24,6 @@ html.dk.dk.dk body nav.tabbar::before{content:""!important;display:block!importa
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent)!important;border:0!important;border-radius:0!important;opacity:1!important;pointer-events:none!important;filter:none!important;transform:none!important;animation:none!important}
 html.dk.dk.dk:not(.dark) body nav.tabbar::before{background:linear-gradient(90deg,transparent,#fff,transparent)!important}
 html.dk.dk.dk body nav.tabbar::after{display:none!important}
-html.dk body .tabbar>.tabind,html.dk body .view>:is(.subnav,.gpanes,.hpanes)>.tabind{display:none!important}
 
 /* الصف الفرعي: جوّا نفس السطح، شفاف، بلا خلفية ولا حد خاص فيه */
 html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes){position:fixed!important;top:auto!important;bottom:calc(var(--dk-b) + var(--dk-row) - 2px)!important;

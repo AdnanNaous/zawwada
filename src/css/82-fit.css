@@ -11,3 +11,7 @@ html body #v-today .glass.hero .prs small{white-space:nowrap}
 /* اقتراحات «الآن» (أذكار الصباح، كاسة ماء…): بتنلف لسطر تاني بدل ما تنقص على طرف الشاشة */
 html body #v-today #smartRow{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 html body #v-today #smartRow>.sma{flex:1 1 140px;min-width:0}
+
+/* ── القوائم الطويلة: الصفوف اللي برّا الشاشة ما بتنحسب ولا بتنرسم لحد ما توصلها (كل التمارين ~200 صف، الموسوعة) ── */
+html body main .xlist>.xrow,html body main #wlist>details.gs{content-visibility:auto;contain-intrinsic-size:auto 60px}
+html body main .xlist>.xrow:focus-visible{outline-offset:-3px}

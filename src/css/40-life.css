@@ -40,13 +40,6 @@ html:not(.dark){--card-sh:0 1px 2px rgba(60,40,10,.06),0 8px 24px -12px rgba(60,
 :is(.pill.pri,.gogo,.lgps,[data-susave]):is(:hover,.shine)::before{animation:sheen .9s var(--out)}
 @keyframes sheen{0%{transform:translateX(120%);opacity:1}100%{transform:translateX(-120%);opacity:0}}
 
-/* 6) مؤشّر منزلق للتبويبات */
-.tabind{position:absolute;z-index:0;pointer-events:none;border-radius:99px;background:var(--brand-soft);box-shadow:inset 0 1px 0 var(--edge);transition:transform .5s var(--spring),width .5s var(--spring),opacity .2s;will-change:transform}
-html.has-tabind .tabbar>button[data-tab][aria-selected=true]>svg{background:transparent!important}
-html.has-tabind .tabbar>button[data-tab]{position:relative;z-index:1}
-html.has-subind .view.on>:is(.gpanes,.subnav,.hpanes)>button.on{background:transparent!important;border-color:transparent!important}
-html.has-subind .view.on>:is(.gpanes,.subnav,.hpanes)>button{position:relative;z-index:1}
-
 /* 7) الظهور مع التمرير: تلاشٍ + ضبابية خفيفة + صعود */
 html.rv-armed .rv{opacity:0;transform:translate3d(0,18px,0) scale(.985);filter:blur(6px)}
 html.rv-armed .rv.rv-in{opacity:1;transform:none;filter:none;transition:opacity .6s var(--out),transform .7s var(--out),filter .6s var(--out);transition-delay:calc(var(--rvd,0) * 55ms)}
@@ -68,13 +61,10 @@ html:not(.fx-off) .sheet.on>.glass{animation:shPop .5s var(--spring) both}
 
 /* احترام تقليل الحركة وإعداد «بدون تأثيرات» */
 @media (prefers-reduced-motion:reduce){html *{animation-duration:.01ms!important;transition-duration:.01ms!important}html.rv-armed .rv{opacity:1;transform:none;filter:none}#tapfx{display:none}}
-html.fx-off #tapfx,html.fx-off .tabind{transition:none}
+html.fx-off #tapfx{transition:none}
 html.fx-off.rv-armed .rv,html.fx-lite.rv-armed .rv{filter:none}
-html body .tabbar>i.tabind{display:block!important;position:absolute!important}
 html:not(.dark){--glassA:90%;--glassBlur:26px}
 html.dark{--glassA:80%}
-html:not(.dark) .tabind{background:color-mix(in srgb,var(--brand) 16%,var(--bg1,#fff))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(60,40,10,.12)}
-html.dark .tabind{background:color-mix(in srgb,var(--brand) 20%,transparent)!important}
 /* ===== إصلاح: الأغلفة الشفافة ما تاخد حافة وظل (كانت تبين كإطار يقصّ البلاطات) ===== */
 html body .glass.card:has(>#hub),html body .glass.card.menu5,html body .mgw:not(.menu5 .mgw){box-shadow:none!important;overflow:visible!important}
 @media (min-width:1024px){html body #v-more .menu5 .mgw{box-shadow:inset 0 1px 0 var(--edge),var(--card-sh,0 1px 2px rgba(0,0,0,.08))!important}}

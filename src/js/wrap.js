@@ -103,8 +103,8 @@ function zwrDraw(S,ts){if(S.lost)return;const gl=S.gl;if(!S.W){const pr=gl.getPa
    /* تبديل الشكل: يخفت الهاف‌تون ثم يرجع بالشكل الجديد */
    if(S.hs==null){S.hs=h;S.ha=0}if(S.hs!==h){S.ha-=.08;if(S.ha<=0){S.hs=h;S.ha=0}}else S.ha=Math.min(1,S.ha+.05);
    gl.uniform3f(S.W.HT,S.hs.s,S.hs.a,S.hs.c);gl.uniform1f(S.W.HA,S.ha)}
-  const W=S.W;gl.uniform2f(W.R,S.cv.width,S.cv.height);gl.uniform1f(W.T,(ts-S.t0)/1000);gl.uniform1f(W.A,S.al);gl.uniform1f(W.L,dark?0:1);{const sb=document.getElementById('sbar'),r=sb&&sb.offsetWidth?sb.getBoundingClientRect():null;gl.uniform1f(W.SD,r&&r.left>innerWidth/2?1:0)}
-  gl.uniform1f(W.PX,S.cv.width/Math.max(1,S.cv.getBoundingClientRect().width));gl.uniform3fv(W.G,new Float32Array(S.g.flat()));gl.uniform3f(W.KD,kd.a,kd.b,kd.m);gl.drawArrays(gl.TRIANGLES,0,3)}
+  const W=S.W;gl.uniform2f(W.R,S.cv.width,S.cv.height);gl.uniform1f(W.T,(ts-S.t0)/1000);gl.uniform1f(W.A,S.al);gl.uniform1f(W.L,dark?0:1);{if(!S._sbT||ts-S._sbT>1000||ts<S._sbT){const sb=document.getElementById('sbar'),r=sb&&sb.offsetWidth?sb.getBoundingClientRect():null;S._sb=r&&r.left>innerWidth/2?1:0;S._sbT=ts}gl.uniform1f(W.SD,S._sb)}
+  gl.uniform1f(W.PX,S.cv.width/Math.max(1,zwSize(S.cv).w));gl.uniform3fv(W.G,new Float32Array(S.g.flat()));gl.uniform3f(W.KD,kd.a,kd.b,kd.m);gl.drawArrays(gl.TRIANGLES,0,3)}
 {const d0=zshDraw;zshDraw=function(S,ts){if(S.o&&S.o.wr)return zwrDraw(S,ts);return d0(S,ts)}}
 /* الخلفية صارت المجال الحراري بدل الهاف‌تون */
 zshInit=function(){if(ZSH||zshOff())return;const cv=document.createElement('canvas');cv.id='zsh';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
@@ -115,6 +115,9 @@ function zwrGrain(){if(document.getElementById('zgrain'))return;const g=document
 function zwrSec(){const s=document.body.dataset.sec||'today';if(document.documentElement.dataset.sec!==s)document.documentElement.dataset.sec=s}
 new MutationObserver(zwrSec).observe(document.body,{attributes:true,attributeFilter:['data-sec']});zwrSec();
 /* وهج الأطراف: يشتد لحظة تغيير القسم ثم يهدى */
-function zwrPulse(){const r=document.documentElement;r.classList.remove('zw-pulse');void r.offsetWidth;r.classList.add('zw-pulse');clearTimeout(zwrPulse._t);zwrPulse._t=setTimeout(()=>r.classList.remove('zw-pulse'),900)}
+/* نبضة الأطراف: طبقة خاصة بتتحرك بالشفافية بس (على المركّب)، بلا كلاس على الجذر ولا إعادة حساب للصفحة كلها */
+function zwrPulse(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let g=document.getElementById('zwglow');
+  if(!g){g=document.createElement('i');g.id='zwglow';g.setAttribute('aria-hidden','true');document.body.appendChild(g)}
+  try{if(zwrPulse._a)zwrPulse._a.cancel();zwrPulse._a=g.animate([{opacity:0},{opacity:1,offset:.22},{opacity:0}],{duration:1150,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(_){}}
 {const g0=go;go=function(...a){const prev=document.body.dataset.sec;const r=g0.apply(this,a);setTimeout(()=>{if(document.body.dataset.sec!==prev)zwrPulse()},30);return r}}
 setTimeout(()=>{try{zshInit()}catch(_){}zwrGrain()},250);

@@ -120,8 +120,6 @@ html:not(.dark) .ach.ok .pw::after{mix-blend-mode:soft-light;opacity:.9}
   .tabbar>button[data-tab]>svg{transition:transform .5s var(--spring,ease),color .25s,stroke .25s!important}
   .tabbar>button[data-tab] .tlab{transition:color .25s,transform .4s var(--spring,ease),font-weight .2s}
   .tabbar>button[data-tab][aria-selected=true] .tlab{transform:translateY(-1px)}
-  
-  .tabind{transition:transform .55s var(--spring,ease),width .45s var(--spring,ease),opacity .2s!important}
 }
 
 
@@ -174,7 +172,7 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
   html body .tabbar{bottom:calc(var(--isl) + env(safe-area-inset-bottom))!important;padding:6px 6px 6px!important;border-radius:28px!important;border:1px solid var(--hair)!important;
     box-shadow:inset 0 1px 0 var(--edge,transparent),0 20px 50px -12px rgba(0,0,0,.55),0 4px 14px -6px rgba(0,0,0,.3)!important}
   html:not(.dark) body .tabbar{box-shadow:inset 0 1px 0 var(--edge,transparent),0 20px 44px -14px rgba(70,45,10,.32),0 4px 12px -6px rgba(70,45,10,.18)!important}
-  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:0 0 28px 28px!important;border-top:0!important}
+  html body.zw-sub.zw-sub.zw-sub .tabbar{border-radius:0 0 28px 28px!important;border-top:0!important}
   html body .view.on>:is(.subnav,.gpanes,.hpanes){bottom:calc(var(--dock-h) + 12px + var(--isl) + env(safe-area-inset-bottom))!important;border-radius:28px 28px 0 0!important;border:1px solid var(--hair)!important;border-bottom:0!important;box-shadow:inset 0 1px 0 var(--edge,transparent),0 -10px 30px -16px rgba(0,0,0,.4)!important}
   main.wrap{padding-bottom:calc(var(--dock-h) + 60px + var(--isl) + env(safe-area-inset-bottom))!important}
 }
@@ -219,8 +217,6 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
   html:not(.dark) body .tabbar::before{background:linear-gradient(180deg,rgba(255,255,255,.7),transparent 46%)}
   html body .view.on>:is(.subnav,.gpanes,.hpanes)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 50%)}
   html:not(.dark) body .view.on>:is(.subnav,.gpanes,.hpanes)::before{background:linear-gradient(180deg,rgba(255,255,255,.65),transparent 50%)}
-  /* المؤشر بوهج */
-  .tabbar>.tabind{box-shadow:inset 0 1px 0 var(--edge,transparent),0 6px 16px -6px color-mix(in srgb,var(--brand) 55%,transparent)!important}
   /* السحب: الشريط يبرز والعنصر تحت الإصبع يكبر */
   
   
@@ -237,7 +233,7 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
   :root{--rail:76px;--railg:max(8px,env(safe-area-inset-right))}
   html body .tabbar{top:8px!important;bottom:8px!important;right:var(--railg)!important;left:auto!important;width:var(--rail)!important;height:auto!important;translate:none!important;
     display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;padding:8px 4px!important;border-radius:26px!important;border:1px solid var(--hair)!important;animation:railIn .6s var(--spring,ease) both!important}
-  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar{border-radius:26px!important;border-top:1px solid var(--hair)!important}
+  html body.zw-sub.zw-sub.zw-sub .tabbar{border-radius:26px!important;border-top:1px solid var(--hair)!important}
   html body .tabbar>button[data-tab]{min-height:0!important;height:auto!important}
   html body .tabbar>button .tlab{font-size:10.5px!important}
   html body .view.on>:is(.subnav,.gpanes,.hpanes){left:calc(50% - var(--rail) / 2)!important;right:auto!important;width:auto!important;max-width:calc(100vw - var(--rail) - 48px)!important;translate:-50% 0!important;
@@ -250,7 +246,7 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
 }
 @keyframes railIn{from{transform:translate3d(30px,0,0);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:1023.98px){
-  html body:has(.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes) .tabbar::before{display:none!important}
+  html body.zw-sub.zw-sub.zw-sub .tabbar::before{display:none!important}
   html:not(.fx-lite):not(.fx-off) body .tabbar,html:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 86%,transparent)!important}
   html.dark:not(.fx-lite):not(.fx-off) body .tabbar,html.dark:not(.fx-lite):not(.fx-off) body .view.on>:is(.subnav,.gpanes,.hpanes){background:color-mix(in srgb,var(--bg1,var(--bg)) 80%,transparent)!important}
 }

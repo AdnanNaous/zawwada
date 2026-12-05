@@ -80,19 +80,12 @@ document.addEventListener('pointerdown',e=>{if(!fxOn()||e.button>0)return;const 
   const cs=getComputedStyle(t);fx.className='';fx.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${cs.borderRadius};--x:${e.clientX-r.left}px;--y:${e.clientY-r.top}px;--d:${Math.max(r.width,r.height)*2.2}px`;void fx.offsetWidth;fx.className='go';
   if(t.matches('.pill.pri,.gogo,.lgps,[data-susave]')){t.classList.remove('shine');void t.offsetWidth;t.classList.add('shine');setTimeout(()=>t.classList.remove('shine'),900)}},{passive:true});
 addEventListener('scroll',()=>{if(fx.className)fx.className=''},{passive:true,capture:true});
-/* مؤشّر منزلق للتبويبات (الشريط السفلي + التبويبات الفرعية) */
-function slideInd(bar,btn,pad){if(!bar||!btn)return;let ind=bar.querySelector(':scope>.tabind');if(!ind){ind=document.createElement('i');ind.className='tabind';ind.setAttribute('aria-hidden','true');bar.prepend(ind);if(getComputedStyle(bar).position==='static')bar.style.position='relative'}
-  const tgt=pad==='svg'?btn.querySelector(':scope>svg')||btn:btn;const br=bar.getBoundingClientRect(),r=tgt.getBoundingClientRect();if(!r.width){ind.style.opacity='0';return}
-  const zx=br.width/(bar.offsetWidth||br.width)||1;const x=(r.left-br.left)/zx+bar.scrollLeft-bar.clientLeft,y=(r.top-br.top)/zx-bar.clientTop,w=r.width/zx,h=r.height/zx;
-  const first=!ind._s;ind._s=1;if(first)ind.style.transition='none';ind.style.width=w+'px';ind.style.height=h+'px';ind.style.top='0';ind.style.left='0';ind.style.transform=`translate3d(${x}px,${y}px,0)`;ind.style.opacity='1';if(first){void ind.offsetWidth;ind.style.transition=''}}
-window.zwSlideInd=slideInd;function syncInd(){try{if(innerWidth<1024){const tb=document.querySelector('.tabbar'),sel=tb&&tb.querySelector('button[data-tab][aria-selected=true]');if(sel){slideInd(tb,sel,'svg');document.documentElement.classList.add('has-tabind')}}
-  const sb=[...document.querySelectorAll('.view.on>:is(.gpanes,.subnav,.hpanes)')].find(x=>getComputedStyle(x).display!=='none'&&x.offsetWidth);const on=sb&&sb.querySelector(':scope>button.on');if(sb&&on&&innerWidth<1024){slideInd(sb,on,'btn');document.documentElement.classList.add('has-subind')}else document.documentElement.classList.remove('has-subind')}catch(_){}}
 /* (المؤشر المنزلق انشال: الاختيار يبان بالتوهّج فقط، وما في مراقب على كل الصفحة) */
 /* الظهور مع التمرير */
 const RVSEL='.view.on .glass.card,.view.on .hubt,.view.on .ycard,.view.on .fpost,.view.on .lgrp,.view.on .mgw,.view.on .spcard,.view.on .quests,.view.on .pnear,.view.on .xrow,.view.on .nc';
 const io=new IntersectionObserver(es=>{let k=0;for(const en of es){if(en.isIntersecting){const el=en.target;el.style.setProperty('--rvd',String(Math.min(k++,6)));el.classList.add('rv-in');io.unobserve(el)}}},{rootMargin:'0px 0px -6% 0px',threshold:.06});
 const SEEN=new WeakSet();function armRv(){if(!fxOn())return;document.documentElement.classList.add('rv-armed');document.querySelectorAll(RVSEL).forEach(el=>{if(SEEN.has(el))return;SEEN.add(el);if(el.closest('.sheet'))return;const r=el.getBoundingClientRect();if(r.top>innerHeight*.92&&r.height>0){el.classList.add('rv');io.observe(el)}})}
-const mo2=new MutationObserver(()=>{clearTimeout(armRv._t);armRv._t=setTimeout(armRv,60)});mo2.observe(document.querySelector('main')||document.body,{subtree:true,childList:true});
+const mo2=new MutationObserver(()=>{zwCalm(armRv,60)});mo2.observe(document.querySelector('main')||document.body,{subtree:true,childList:true});
 addEventListener('scroll',()=>{clearTimeout(armRv._s);armRv._s=setTimeout(armRv,120)},{passive:true});setTimeout(armRv,700);
 /* نبضة عند التعليم */
 document.addEventListener('click',e=>{const c=e.target.closest('.ck,.hubt');if(c&&fxOn()){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),520)}});}
@@ -118,5 +111,5 @@ function enh(el){SET.add(el);el.classList.add('hsc');const par=el.parentElement;
   el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
   addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;el.classList.add('hsc-drag')}if(moved){el.scrollLeft=s0-dx}});
   addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){el.classList.remove('hsc-drag');const stop=ev=>{ev.stopPropagation();ev.preventDefault()};el.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>el.removeEventListener('click',stop,{capture:true}),50)}})}
-const mo=new MutationObserver(L=>{if(!L.some(m=>{for(const n of m.addedNodes)if(n.nodeType===1)return true;return false}))return;clearTimeout(scan._t);scan._t=setTimeout(scan,250)});mo.observe(document.body,{subtree:true,childList:true});
+const mo=new MutationObserver(L=>{if(!L.some(m=>{for(const n of m.addedNodes)if(n.nodeType===1)return true;return false}))return;zwCalm(scan,250)});mo.observe(document.body,{subtree:true,childList:true});
 addEventListener('resize',()=>{clearTimeout(scan._r);scan._r=setTimeout(scan,200)});setTimeout(scan,800);}

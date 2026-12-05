@@ -11,5 +11,6 @@
   let r=0;const q=()=>{cancelAnimationFrame(r);r=requestAnimationFrame(dkSync)};
   /* نراقب بس كلاس الأقسام نفسها (مين ظاهر)، مو كل عنصر بالصفحة */
   const mo=new MutationObserver(q);document.querySelectorAll('main>.view,main .view').forEach(v=>mo.observe(v,{attributes:true,attributeFilter:['class']}));
-  {const g0=go;go=function(...a){const x=g0.apply(this,a);q();return x}}
+  /* بنفس مهمة التبديل (بلا قياس) حتى الشريط ياخد ارتفاعه الجديد مع الصفحة، مو بعدها بإطار؛ الفحص الدقيق بعدين */
+  {const g0=go;go=function(...a){const x=g0.apply(this,a);const m=mobile();if(m)root.classList.toggle('dk-sub',!!document.querySelector('.view.on>:is(.subnav,.gpanes,.hpanes)'));q();return x}}
   addEventListener('resize',q);addEventListener('orientationchange',q);dkSync();setTimeout(dkSync,300)}

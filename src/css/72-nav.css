@@ -7,7 +7,6 @@
 /* ---------- الصفّين: أيقونات بس ---------- */
 html.dk.dk.dk body nav.tabbar>button[data-tab]>:is(span,.tlab),
 html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button>:is(span,.tlab,small,b){display:none!important}
-html.dk.dk.dk body :is(nav.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes)>:is(.tabind,.tind){display:none!important}
 html.dk.dk.dk body nav.tabbar>button[data-tab],
 html.dk.dk.dk body .view.on>:is(.subnav,.gpanes,.hpanes)>button:not([hidden]){
   flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;

@@ -66,9 +66,10 @@ function zFlame2(cv,o){o=o||{};cancelAnimationFrame(cv._raf);clearTimeout(cv._to
       bl.push({u:s*wf*turb*.9,v:.04+hf*(.8+Math.random()*.1),r:wf*(.22+Math.random()*.16),vy:hf*(.45+Math.random()*.3),l:1})}
     for(let i=bl.length-1;i>=0;i--){const b=bl[i];b.v+=b.vy*dt;b.r*=1-dt*.9;b.l-=dt*1.6;b.u+=Math.sin(t*2+i)*dt*.02;if(b.l<=0)bl.splice(i,1)}}
   function frame(now){const t=(now-t0)/1000;
-    if(o.loop){if(!cv.isConnected)return;if(!cv.offsetParent){cv._to=setTimeout(()=>{cv._raf=requestAnimationFrame(frame)},700);return}}
+    if(o.loop){if(!cv.isConnected)return;if(!zwVis(cv)){cv._to=setTimeout(()=>{cv._raf=requestAnimationFrame(frame)},700);return}}
     else{const el=cv.closest('#zcele');if(!el||!el.classList.contains('on'))return}
-    if(now-last<33&&!rm){cv._raf=requestAnimationFrame(frame);return}last=now;
+    /* وقت التنقّل والتمرير منوقف الرسم (الحساب نقطة نقطة)، وبالجوال 24 إطار كفاية */
+    if(!rm&&(now-last<(innerWidth<1024?41:33)||(o.loop&&((window.ZWNAV&&performance.now()<ZWNAV.pause)||zwCovered())))){cv._raf=requestAnimationFrame(frame);return}last=now;
     /* اشتعال: بتطلع من جمرة لحجمها */
     let g=1;if(o.ignite){const k=Math.min(1,t/.9);g=1-Math.pow(1-k,3)}
     blobs(t);field(t);bx.putImageData(img,0,0);

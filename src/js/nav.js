@@ -8,7 +8,8 @@
   const ld=document.createElement('i');ld.id='zwload';ld.setAttribute('aria-hidden','true');document.body.appendChild(ld);
   window.ZWNAV={pause:0};
   function hold(ms){ZWNAV.pause=Math.max(ZWNAV.pause,performance.now()+ms)}
-  function finish(){document.querySelectorAll('.zw-pick').forEach(x=>x.classList.remove('zw-pick'));root.classList.remove('zw-nav');root.classList.remove('zw-in');void root.offsetWidth;root.classList.add('zw-in');clearTimeout(finish._t);finish._t=setTimeout(()=>root.classList.remove('zw-in'),320)}
+  function finish(){document.querySelectorAll('.zw-pick').forEach(x=>x.classList.remove('zw-pick'));/* بنفس الإطار: zw-nav (animation:none) بيروح و zw-in بيجي → الحركة بتبدأ من جديد بلا إجبار إعادة حساب */
+    root.classList.remove('zw-nav');root.classList.add('zw-in');clearTimeout(finish._t);finish._t=setTimeout(()=>root.classList.remove('zw-in'),320)}
   window.addEventListener('click',e=>{
     if(pass||!root.classList.contains('dk')||e.defaultPrevented)return;
     const b=e.target.closest('nav.tabbar>button[data-tab],.view.on>'+SUB+'>button');if(!b||b.disabled)return;
@@ -21,7 +22,7 @@
     /* (كلاس شكلي بس — ما منلمس aria-selected ولا .on لأن معالجات الأقسام بتقراهم) */
     document.querySelectorAll('.zw-pick').forEach(x=>x.classList.remove('zw-pick'));b.classList.add('zw-pick');
     try{navigator.vibrate&&navigator.vibrate(6)}catch(_){}
-    hold(600);root.classList.add('zw-nav');
+    hold(600);zwBusy(650);clearTimeout(finish._t);root.classList.remove('zw-in');root.classList.add('zw-nav');
     setTimeout(()=>{pass=true;try{b.click()}finally{pass=false}
       requestAnimationFrame(()=>requestAnimationFrame(()=>{finish();busy=0}))},100)},true);
   /* إيقاف الفن وقت التمرير */
@@ -37,5 +38,10 @@
   function icoOnly(){document.querySelectorAll(SEL).forEach(b=>{if(b.classList.contains('zw-ico'))return;
     const l=b.querySelector(':scope>span:not(.hi)>b,:scope>span:not(.hi),:scope>b');const t=((l&&l.textContent)||b.textContent).replace(/\s+/g,' ').trim();
     if(t){b.setAttribute('aria-label',t);b.title=t}b.classList.add('zw-ico')})}
-  let r=0;const q=()=>{cancelAnimationFrame(r);r=requestAnimationFrame(icoOnly)};
-  const m=document.querySelector('main');if(m)new MutationObserver(q).observe(m,{childList:true,subtree:true});icoOnly()}
+  /* علامات بدل :has (body:has(...) كان أغلى محدد بكل إعادة حساب تنسيق وقت التنقّل) */
+  function marks(){const b=document.body,s=!!document.querySelector('.view.on>:is(.subnav,.gpanes,.hpanes)');if(b.classList.contains('zw-sub')!==s)b.classList.toggle('zw-sub',s);
+    const f=document.getElementById('spFin');if(f){const n=!!document.querySelector('#spToday .pempty');if(f.classList.contains('zw-noplan')!==n)f.classList.toggle('zw-noplan',n)}}
+  {const g0=go;go=function(...a){zwBusy(420);const x=g0.apply(this,a);marks();return x}}
+  {const d0=drawToday;drawToday=function(...a){const x=d0.apply(this,a);marks();return x}}
+  let r=0;const q=()=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{icoOnly();marks()})};
+  const m=document.querySelector('main');if(m)new MutationObserver(q).observe(m,{childList:true,subtree:true});icoOnly();marks()}

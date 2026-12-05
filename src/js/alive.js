@@ -58,7 +58,7 @@ function rollScan(animate){document.querySelectorAll(ROLLSEL).forEach(el=>{if(el
 /* ---------- 7) الفراغ برسمة هندسية بدل جملة باهتة ---------- */
 const EMPTYRX=/^(لم تسجّل شيئاً بعد|لا يوجد|لا توجد|ما في |لسا ما |لم تضف|لا شيء)/;
 function emptyArt(){document.querySelectorAll('main p,main .note,main .empty,.sheet p.note,main li.empty').forEach(p=>{if(p.classList.contains('emptyg')||p.children.length>1)return;const t=p.textContent.trim();if(t.length>90||!EMPTYRX.test(t))return;p.classList.add('emptyg')})}
-new MutationObserver(()=>{clearTimeout(emptyArt._t);emptyArt._t=setTimeout(emptyArt,150)}).observe(document.body,{subtree:true,childList:true});setTimeout(emptyArt,800);
+new MutationObserver(()=>{zwCalm(emptyArt,150)}).observe(document.body,{subtree:true,childList:true});setTimeout(emptyArt,800);
 
 /* ---------- 8) عمق الخريطة: تتحرك مع الماوس أو ميلان الجوال ---------- */
 {let tx=0,ty=0,cx=0,cy=0,raf=0;const tick=()=>{raf=0;cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;const cv=document.querySelector('#v-today .glass.hero canvas.pmap');if(cv)cv.style.transform=`translate3d(${cx.toFixed(2)}px,${cy.toFixed(2)}px,0) scale(1.04)`;
@@ -117,7 +117,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prs [data-p],[d
     const upd=()=>{if(!e.isConnected){HF.delete(e);return}const max=e.scrollWidth-e.clientWidth,s=Math.abs(e.scrollLeft),rtl=getComputedStyle(e).direction==='rtl';const atStart=s<=2,atEnd=s>=max-2;
       /* RTL: البداية يمين */e.classList.toggle(rtl?'fr':'fl',!atStart&&max>4);e.classList.toggle(rtl?'fl':'fr',!atEnd&&max>4)};
     e.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});new ResizeObserver(upd).observe(e);upd()})}
-  new MutationObserver(L=>{/* تغيير نص بس (ساعة، عدّاد) ما بيستاهل فحص */if(!L.some(m=>{for(const n of m.addedNodes)if(n.nodeType===1)return true;return false}))return;clearTimeout(hfScan._t);hfScan._t=setTimeout(hfScan,250)}).observe(document.body,{subtree:true,childList:true});addEventListener('resize',()=>{clearTimeout(hfScan._r);hfScan._r=setTimeout(hfScan,150)});setTimeout(hfScan,700)}
+  new MutationObserver(L=>{/* تغيير نص بس (ساعة، عدّاد) ما بيستاهل فحص */if(!L.some(m=>{for(const n of m.addedNodes)if(n.nodeType===1)return true;return false}))return;zwCalm(hfScan,250)}).observe(document.body,{subtree:true,childList:true});addEventListener('resize',()=>{clearTimeout(hfScan._r);hfScan._r=setTimeout(hfScan,150)});setTimeout(hfScan,700)}
 {const bf=document.createElement('div');bf.id='bfade';bf.setAttribute('aria-hidden','true');const tf=document.createElement('div');tf.id='tfade';tf.setAttribute('aria-hidden','true');document.body.append(bf,tf);
   addEventListener('scroll',()=>{document.documentElement.classList.toggle('scrolled',scrollY>6)},{passive:true})}
 

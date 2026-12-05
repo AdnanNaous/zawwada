@@ -16,7 +16,6 @@
   .tabbar>button{min-height:56px;gap:0}
   .tabbar>button .tlab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .tabbar>button:not([data-tab=today]) svg{width:25px;height:25px}
-  .tind{bottom:5px}
 }
 
 /* بطاقة الذكر والتذكير: فوق الشريط السفلي بدل تغطية العنوان */
@@ -176,7 +175,6 @@ html:not(.dark) body{background:var(--bg1)}
 /* الشريط السفلي: الأيقونة المختارة تقفز قليلاً */
 @keyframes tabPop{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
 .tabbar>button[aria-selected=true]:not([data-tab=today]) svg{animation:tabPop .42s var(--rise)}
-.tind{transition:left .45s var(--rise),right .45s var(--rise),opacity .2s!important}
 /* بطاقات الكمبيوتر ترتفع قليلاً تحت الفأرة */
 @media (hover:hover) and (pointer:fine){
   .glass.card,.libi,.hubt{transition:transform .25s var(--rise),box-shadow .25s,background-color .2s}
