@@ -21,13 +21,15 @@ const QZ=[.8,.9,1,1.12,1.25,1.4,1.6];let qrBase=24;
 function qrZ(){const i=G.qz==null?2:Math.max(0,Math.min(QZ.length-1,G.qz));return QZ[i]}
 function qrFs(){return Math.round(qrBase*qrZ()*4)/4}
 function qMarked(p){return MU().marks.find(x=>x.p===p&&!x.a)}
+/* وضع التجويد (tajweed.js) بيلوّن نفس النص؛ بدونه النص كما هو */
+const qTx=t=>G.qtj&&typeof tjHtml==='function'?tjHtml(t):esc(t);
 function qrHtml(p){const V=qPage(p);let h='',cur=0;
   for(const[s,a]of V){const tx=qBody(s,a);
     if(a===1){if(cur)h+='</p>';h+=`<div class="qsh"><small>${MS[s-1][2]?'مدنية':'مكية'} · ${qAr(MS[s-1][1])} آية</small><span>سورة ${esc(MS[s-1][0])}</span></div>`;
-      if(s!==1&&s!==9){h+=`<p class="qbs">${QRB}</p>`}h+='<p class="qtx">';cur=s}
+      if(s!==1&&s!==9){h+=`<p class="qbs">${qTx(QRB)}</p>`}h+='<p class="qtx">';cur=s}
     else if(!cur){h+='<p class="qtx">';cur=s}
     const mk=MU().marks.some(x=>x.p===p&&x.s===s&&x.a===a);
-    h+=`<span class="qa${mk?' mk':''}" data-qs="${s}" data-qa="${a}">${esc(tx).replace(/ (?=[\u06D6-\u06DC])/g,'\u00A0')}<i class="qn">۝${qAr(a)}</i></span> `}
+    h+=`<span class="qa${mk?' mk':''}" data-qs="${s}" data-qa="${a}">${qTx(tx).replace(/ (?=[\u06D6-\u06DC])/g,'\u00A0')}<i class="qn">۝${qAr(a)}</i></span> `}
   return h+(cur?'</p>':'')}
 function qrHead(p){const V=qPage(p),s=V.length?V[0][0]:1,pi=pageInfo(p);return{t:'سورة '+MS[s-1][0],j:pi.j}}
 /* ===== القارئ: شريط صفحات أفقي بالتمرير الأصلي =====
@@ -255,6 +257,7 @@ function qrSetDraw(b){const zi=G.qz==null?2:G.qz,th=$('#qr').dataset.qth,bg=QBG.
     <p class="qrs-tip">وبتقدر تكبّر وتصغّر بإصبعين على الصفحة</p>
     <div class="qrs-c"><span>لون الصفحة</span><div class="qrs-sw">${QTH.map(([k,t])=>`<button type="button" data-qsth="${k}" class="${k===th?'on':''}" aria-pressed="${k===th}"><i class="pv-${k}"></i><small>${t}</small></button>`).join('')}</div></div>
     <div class="qrs-c"><span>الخلفية</span><div class="qrs-sw">${QBG.map(([k,t])=>`<button type="button" data-qsbg="${k}" class="${k===bg?'on':''}" aria-pressed="${k===bg}"><i class="bv-${k}"></i><small>${t}</small></button>`).join('')}</div></div>
+    ${typeof tjPanel==='function'?tjPanel():''}
     <p class="qrs-src">النص من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a> · الرسم العثماني، رواية حفص · خط Amiri Quran · ترقيم مصحف المدينة النبوية</p></div>`}
 /* تغيّر حجم النافذة (فتح وتسكير جوال الفولد، تدوير، كمبيوتر): منحافظ على نفس الصفحة */
 {let t=0,w0=innerWidth,h0=innerHeight;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const el=$('#qr');if(!el||!el.classList.contains('on')||!QRT)return;

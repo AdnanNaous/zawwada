@@ -6,7 +6,7 @@
 html:not(.dark) #qr .qau{background:color-mix(in srgb,#efe6d2 92%,transparent);color:#2a2217;border-color:rgba(80,60,30,.14)}
 #qr .qau button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;display:grid;place-items:center;color:inherit}
 #qr .qau button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-#qr .qau-r{flex:1;min-width:0;display:flex!important;flex-direction:column;align-items:flex-start!important;padding:4px 10px;text-align:start}
+#qr .qau .qau-r{flex:1;min-width:0;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start!important;padding:4px 10px;text-align:start}
 #qr .qau-r b{font-size:13.5px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #qr .qau-r small{font-size:12px;opacity:.7}
 #qr .qau-r:hover,#qr .qau-b:hover{background:rgba(255,240,210,.08)}

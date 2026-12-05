@@ -1,0 +1,43 @@
+/* ===== وضع التجويد: ألوان الأحكام على عرف مصاحف التجويد الملوّنة =====
+   الرمادي لما لا يُلفظ، الأخضر للغنّة (هاد عرف المحتوى نفسه مو لون واجهة)، الأزرق للقلقلة، ودرجات الأحمر للمدود.
+   كل ثيم صفحة إلو درجات بتنقرا عليه؛ الـ b ما بيغيّر الوزن ولا بيكسر وصل الحروف. */
+#qr{--tj-sil:#9b958a;--tj-gh:#169443;--tj-qq:#1c64b8;--tj-ml:#8e0d16;--tj-mw:#df2328;--tj-mj:#e2700c}
+#qr[data-qth=sepia]{--tj-sil:#8f8065;--tj-gh:#11793a;--tj-qq:#174f99;--tj-ml:#7c0a12;--tj-mw:#c81d22;--tj-mj:#c25a05}
+#qr[data-qth=night]{--tj-sil:#8a8478;--tj-gh:#4fc77d;--tj-qq:#6aaef5;--tj-ml:#e2535c;--tj-mw:#ff7a72;--tj-mj:#f5a04a}
+#qr b[class^=tj-],#sheet b[class^=tj-]{font-weight:inherit;font-family:inherit}
+#qr .tj-sil{color:var(--tj-sil)}#qr .tj-gh{color:var(--tj-gh)}#qr .tj-qq{color:var(--tj-qq)}
+#qr .tj-ml{color:var(--tj-ml)}#qr .tj-mw{color:var(--tj-mw)}#qr .tj-mj{color:var(--tj-mj)}
+/* إبراز حكم واحد من شريط الآية: الباقي بيهدى */
+#qr[data-tjf] .qa.sel b[class^=tj-]{opacity:.28;transition:opacity .2s}
+#qr[data-tjf=sil] .qa.sel .tj-sil,#qr[data-tjf=gh] .qa.sel .tj-gh,#qr[data-tjf=qq] .qa.sel .tj-qq,
+#qr[data-tjf=ml] .qa.sel .tj-ml,#qr[data-tjf=mw] .qa.sel .tj-mw,#qr[data-tjf=mj] .qa.sel .tj-mj{opacity:1;text-decoration:underline 2px;text-underline-offset:.35em}
+/* لوحة الخط والألوان */
+#qr .qtj-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#qr .qtj-row>span{font-size:14px;font-weight:600}
+#qr .qtj-sw{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:50px;height:30px;border-radius:15px;background:color-mix(in srgb,var(--qfg) 18%,transparent);position:relative;transition:background-color .2s}
+#qr .qtj-sw i{position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:var(--qfg);box-shadow:0 2px 4px rgba(0,0,0,.35);transition:inset-inline-start .22s cubic-bezier(.34,1.56,.64,1)}
+#qr .qtj-sw.on{background:var(--qacc)}
+#qr .qtj-sw.on i{inset-inline-start:23px;background:#fff}
+#qr .qtj-sw:focus-visible{outline:2px solid var(--qfg);outline-offset:2px}
+#qr .qtj-c .qrs-tip{margin-top:6px}
+#qr .qtj-key{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:4px;
+  --tj-sil:#9b958a;--tj-gh:#169443;--tj-qq:#1c64b8;--tj-ml:#8e0d16;--tj-mw:#df2328;--tj-mj:#e2700c}
+#qr .qtj-key li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;background:var(--qbtn)}
+#qr .qtj-key li>b{flex:none;min-width:84px;padding:4px 8px;border-radius:10px;background:#f6edd7;text-align:center;font:22px/1.5 'Amiri Quran','Amiri',serif;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+#qr .qtj-key li>span{min-width:0;display:flex;flex-direction:column;gap:1px}
+#qr .qtj-key strong{font-size:13px;line-height:1.5}
+#qr .qtj-key small{font-size:11.5px;line-height:1.5;color:var(--qmut)}
+/* شريط الآية */
+#qr .qtj-ay{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0 4px}
+#qr .qtj-ay button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border-radius:16px;
+  font-size:12px;font-weight:600;background:var(--qbtn);color:var(--qfg);transition:transform .12s,background-color .15s}
+#qr .qtj-ay button:active{transform:scale(.94)}
+#qr .qtj-ay button[aria-pressed=true]{background:color-mix(in srgb,var(--qfg) 18%,transparent)}
+#qr .qtj-ay .tj-dot{width:10px;height:10px;border-radius:50%;flex:none;background:currentColor;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+#qr .qtj-d{margin:0 6px 4px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--qmut)}
+#qr .qtj-d b{color:var(--qfg)}
+/* زر التكرار بشريط التلاوة */
+#qr .qau-b.rp{position:relative}
+#qr .qau-b.rp.on{color:var(--qacc)}
+#qr .qau-b.rp em{position:absolute;bottom:3px;inset-inline-end:3px;min-width:14px;height:14px;padding:0 3px;box-sizing:border-box;border-radius:7px;font:700 10px/14px system-ui,sans-serif;font-style:normal;text-align:center;background:var(--qacc);color:#1a140c}
+@media (prefers-reduced-motion:reduce){#qr .qtj-sw i{transition:none}}

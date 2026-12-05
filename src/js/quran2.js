@@ -35,7 +35,8 @@ function qtfDraw(s,a){const box=$('#qrT');if(!box||!QTF)return;const[a0,a1]=qtfG
 
 /* ---------- ٢. الاستماع ---------- */
 const QRC=[['Alafasy_128kbps','مشاري العفاسي'],['Husary_128kbps','محمود خليل الحصري'],['Minshawy_Murattal_128kbps','محمد صديق المنشاوي'],['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد'],
-  ['Maher_AlMuaiqly_64kbps','ماهر المعيقلي'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري']];
+  ['Maher_AlMuaiqly_64kbps','ماهر المعيقلي'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري'],
+  ['Husary_Muallim_128kbps','الحصري · المصحف المعلّم'],['Minshawy_Teacher_128kbps','المنشاوي · المصحف المعلّم']];
 const QAU={el:null,on:false,paused:false,s:0,a:0,bs:false};
 const q3=n=>String(n).padStart(3,'0');
 const qauRc=()=>QRC.find(x=>x[0]===G.qrc)||QRC[0];
