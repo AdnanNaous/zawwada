@@ -99,7 +99,7 @@ addEventListener('scroll',()=>{clearTimeout(armRv._s);armRv._s=setTimeout(armRv,
 document.addEventListener('click',e=>{const c=e.target.closest('.ck,.hubt');if(c&&fxOn()){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),520)}});}
 /* ===== التمرير الأفقي بالفأرة: سحب، عجلة، وأسهم (للأجهزة بدون لمس) ===== */
 {const FINE=matchMedia('(hover:hover) and (pointer:fine)');const SET=new Set();
-function scan(){if(!FINE.matches)return;document.querySelectorAll('main *,.sheet *').forEach(e=>{if(SET.has(e)||e.closest('.CodeMirror,textarea'))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<80)return;if(e.matches('#sbar,#sbar *,canvas'))return;enh(e)})}
+function scan(){if(!FINE.matches)return;document.querySelectorAll('main .view.on *,.sheet *').forEach(e=>{if(SET.has(e))return;if(e.clientWidth<80||e.scrollWidth<=e.clientWidth+4)return;if(e.closest('.CodeMirror,textarea'))return;const c=getComputedStyle(e);if(!/(auto|scroll)/.test(c.overflowX)||c.display==='none')return;if(e.scrollWidth<=e.clientWidth+4||e.clientWidth<80)return;if(e.matches('#sbar,#sbar *,canvas'))return;enh(e)})}
 function enh(el){SET.add(el);el.classList.add('hsc');const par=el.parentElement;if(getComputedStyle(par).position==='static')par.style.position='relative';
   const mk=cls=>{const b=document.createElement('button');b.type='button';b.className='hsc-btn '+cls;b.setAttribute('aria-label',cls==='nx'?'التالي':'السابق');b.innerHTML=I('chev');b.tabIndex=-1;par.appendChild(b);return b};
   const pv=mk('pv'),nx=mk('nx');const rtl=getComputedStyle(el).direction==='rtl';
@@ -119,5 +119,5 @@ function enh(el){SET.add(el);el.classList.add('hsc');const par=el.parentElement;
   el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=el.scrollLeft});
   addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=true;el.classList.add('hsc-drag')}if(moved){el.scrollLeft=s0-dx}});
   addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){el.classList.remove('hsc-drag');const stop=ev=>{ev.stopPropagation();ev.preventDefault()};el.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>el.removeEventListener('click',stop,{capture:true}),50)}})}
-const mo=new MutationObserver(()=>{clearTimeout(scan._t);scan._t=setTimeout(scan,150)});mo.observe(document.body,{subtree:true,childList:true});
+const mo=new MutationObserver(L=>{if(!L.some(m=>{for(const n of m.addedNodes)if(n.nodeType===1)return true;return false}))return;clearTimeout(scan._t);scan._t=setTimeout(scan,250)});mo.observe(document.body,{subtree:true,childList:true});
 addEventListener('resize',()=>{clearTimeout(scan._r);scan._r=setTimeout(scan,200)});setTimeout(scan,800);}

@@ -73,7 +73,7 @@ $('#shB').addEventListener('click',e=>{if(SH!=='settings')return;const s=e.targe
   const fx=e.target.closest('[data-fx]');if(fx){UI().fx=fx.dataset.fx;saveG();applyFx();drawSheet()}},true);
 
 /* ===== مستوى الحركة: كاملة / خفيفة / بدون ===== */
-function fxLevel(){const u=UI();if(!u.fx&&u.fx2==='lite'&&!u.fx8){u.fx2='full';u.fx8=1}return u.fx2||(u.fx2=matchMedia('(prefers-reduced-motion: reduce)').matches?'lite':'full')}
+function fxLevel(){const u=UI();if(!u.fx&&u.fx2==='lite'&&!u.fx8){u.fx2='full';u.fx8=1}if(!u.fx&&zwLow())return'lite';return u.fx2||(u.fx2=matchMedia('(prefers-reduced-motion: reduce)').matches?'lite':'full')}
 function applyFx(){const u=UI();if(u.fx&&['full','lite','off'].includes(u.fx))u.fx2=u.fx;const l=fxLevel(),r=document.documentElement;r.classList.toggle('fx-lite',l==='lite');r.classList.toggle('fx-off',l==='off');if(l!=='full'&&typeof SKY3!=='undefined'&&SKY3)SKY3.stop()}
 applyFx();
 function pcDir(){return UI().pcdir||'ltr'}

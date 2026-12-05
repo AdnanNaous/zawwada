@@ -85,7 +85,7 @@ function zFlame2(cv,o){o=o||{};cancelAnimationFrame(cv._raf);clearTimeout(cv._to
     for(let i=sp.length-1;i>=0;i--){const p=sp[i];p.vx+=Math.sin(t*2+p.ph)*.015;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0){sp.splice(i,1);continue}
       const c=pal[2+(i%2)],R=p.s*2.4,rg=x.createRadialGradient(p.x,p.y,0,p.x,p.y,R);rg.addColorStop(0,`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.min(1,p.l*1.3)})`);rg.addColorStop(1,`rgba(${c[0]|0},${c[1]|0},${c[2]|0},0)`);
       x.fillStyle=rg;x.beginPath();x.arc(p.x,p.y,R,0,7);x.fill()}
-    if(!rm)cv._raf=requestAnimationFrame(frame)}
+    if(!rm){if(o.loop)zwFrame(frame);else cv._raf=requestAnimationFrame(frame)}}
   cv._raf=requestAnimationFrame(frame)}
 /* بطل الإنجازات: الشعلة الجديدة + اسم المرحلة والمرحلة الجاية */
 {const h0=progHero;progHero=function(si,...a){let r=h0.call(this,si,...a);const s=zfStage(si.n);

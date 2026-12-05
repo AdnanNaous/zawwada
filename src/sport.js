@@ -21,8 +21,9 @@ function swNow(){const w=TL.sw;return w.acc+(w.run?Date.now()-w.t0:0)}
 function ivState(){const v=TL.iv;if(!v.run)return v;const cyc=(v.work+v.rest)*1000,el=Date.now()-v.t0,r=Math.floor(el/cyc)+1;if(r>v.rounds)return Object.assign({},v,{ph:'end',r:v.rounds,left:0});const inC=el%cyc,ph=inC<v.work*1000?'work':'rest';return Object.assign({},v,{ph,r,left:ph==='work'?v.work*1000-inC:cyc-inC})}
 let lastPh='',tmFired=false;
 function toolsTick(){const box=$('#spTools');if(!box||!box.isConnected)return;const d=box.querySelector('.tdig');if(!d)return;
-  if(TL.tab==='sw')d.textContent=mmss(swNow());
-  else if(TL.tab==='tm'){const left=TL.tm.run?TL.tm.end-Date.now():TL.tm.left*1000;d.textContent=mmss(Math.ceil(Math.max(0,left)/1000)*1000);
+  /* بنكتب بس إذا الرقم تغيّر (كل كتابة بتصحّي مراقبين الصفحة) */const put=t=>{if(d.textContent!==t)d.textContent=t};
+  if(TL.tab==='sw')put(mmss(swNow()));
+  else if(TL.tab==='tm'){const left=TL.tm.run?TL.tm.end-Date.now():TL.tm.left*1000;put(mmss(Math.ceil(Math.max(0,left)/1000)*1000));
     if(TL.tm.run&&left<=0&&!tmFired){tmFired=true;TL.tm.run=false;TL.tm.left=TL.tm.dur;saveTL();try{chime('');navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}toast('انتهى الوقت');drawTools()}}
   else if(TL.tab==='iv'){const s=ivState();d.textContent=s.run?mmss(Math.ceil(s.left/1000)*1000):mmss(TL.iv.work*1000);const ph=box.querySelector('.tph');if(ph)ph.textContent=s.run?(s.ph==='end'?'انتهت الجولات':(s.ph==='work'?'تمرين':'راحة')+' · الجولة '+s.r+' من '+s.rounds):'جاهز';
     box.classList.toggle('rest',s.run&&s.ph==='rest');if(s.run&&s.ph!==lastPh){if(lastPh)try{chime(s.ph==='work'?'':'pre');navigator.vibrate&&navigator.vibrate(200)}catch(e){}lastPh=s.ph}if(s.run&&s.ph==='end'){TL.iv.run=false;saveTL();lastPh='';toast('أحسنت، خلصت الجولات');drawTools()}}}

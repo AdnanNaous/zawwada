@@ -120,8 +120,8 @@ function exMatch(e,q){const h=fNorm(e.ar+' '+e.en+' '+(EXMUS[e.m]||'')+' '+(EXCA
   fab.addEventListener('click',()=>{const t=$('#spTools');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
   let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3});let obs=null;
   setInterval(()=>{const t=$('#spTools');if(t&&t!==obs){io.disconnect();io.observe(t);obs=t}
-    const m=TL&&TL.tm,run=m&&m.run&&m.end>Date.now(),onGym=curView()==='gym';fab.hidden=!(run&&onGym&&!vis);
-    if(!fab.hidden){const l=Math.max(0,m.end-Date.now());fab.innerHTML=I('timer')+'<b>'+Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0')+'</b><small>راحة</small>'}},250)}
+    const m=TL&&TL.tm,run=m&&m.run&&m.end>Date.now(),onGym=curView()==='gym',hide=!(run&&onGym&&!vis);if(fab.hidden!==hide)fab.hidden=hide;
+    if(!hide){const l=Math.max(0,m.end-Date.now()),tx=Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0');if(fab._t!==tx){fab._t=tx;fab.innerHTML=I('timer')+'<b>'+tx+'</b><small>راحة</small>'}}},250)}
 /* زر الرئيسية = أيقونة التطبيق نفسها */
 {const hb=document.querySelector('.tabbar>button[data-tab=today]');if(hb){hb.querySelectorAll('.hlogo,.hicon').forEach(x=>x.remove());hb.insertAdjacentHTML('beforeend','<span class="hbtn" aria-hidden="true"><b>زوّادة</b></span>');hb.setAttribute('aria-label','الرئيسية: زوّادة')}}
 /* ----- نافذة الصلاة: تسجيل واضح لكل صلاة ----- */

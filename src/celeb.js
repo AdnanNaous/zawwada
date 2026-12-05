@@ -43,7 +43,7 @@ function zFlameRun(cv,P,o){o=o||{};if(!o.loop)cancelAnimationFrame(ZCR);cancelAn
     for(let i=sp.length-1;i>=0;i--){const p=sp[i],px=p.x,py=p.y;p.vx+=Math.sin(t*3+p.ph)*.04;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0||p.y<-4){sp.splice(i,1);continue}
       x.globalAlpha=Math.min(1,p.l*1.6);if(P>=3){x.strokeStyle=p.c;x.lineWidth=p.s*.5;x.beginPath();x.moveTo(px-p.vx*2,py-p.vy*2);x.lineTo(p.x,p.y);x.stroke()}
       x.fillStyle=p.c;x.beginPath();star(p.x,p.y,p.s*p.l);x.fill()}x.globalAlpha=1;
-    if(!rm){const r=requestAnimationFrame(frame);cv._raf=r;if(!o.loop)ZCR=r}}
+    if(!rm){if(o.loop){zwFrame(frame);return}const r=requestAnimationFrame(frame);cv._raf=r;ZCR=r}}
   if(rm){const f=frame;f(t0+1500)}else{cv._raf=requestAnimationFrame(frame);if(!o.loop)ZCR=cv._raf}}
 celebrate=function(msg,a){let el=document.getElementById('zcele');if(!el){el=document.createElement('div');el.id='zcele';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}
   const P=zPower(msg,a),pal=ZPAL[P],[W,H]=ZSIZE[P];

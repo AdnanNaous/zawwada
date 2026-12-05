@@ -69,6 +69,9 @@ html:not(.dark) #zgrain{opacity:.28;mix-blend-mode:multiply}
 html:is(.fx-off,.fx-lite) #zgrain{animation:none}
 html.fx-off #zgrain{display:none}
 @media (prefers-reduced-motion:reduce){#zgrain{animation:none}}
+/* الحبيبات ثابتة على الجوال (ضجيج بملء الشاشة بيتعب الرسم)، وبتوقف وقت الراحة */
+@media (hover:none),(pointer:coarse){#zgrain{animation:none}}
+html.zw-rest #zgrain,html.zw-rest #v-today .glass.hero .ppulse{animation-play-state:paused!important}
 
 /* ── ٧) وهج الأطراف بلون القسم: هادي، ويشتد لحظة تغيير القسم ── */
 html::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;

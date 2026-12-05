@@ -131,7 +131,7 @@ function zshDraw(S,ts){if(S.lost)return;const c=S.cur,g=S.tgt,k=.06;for(let i=0;
   gl.uniform1f(U.K,S.o.k);gl.drawArrays(gl.TRIANGLES,0,3)}
 /* كل الأسطح بحلقة وحدة */
 const ZSHS=new Set();let ZSH=null,zshRaf=0,zshLast=0,zshFps=30,zshSlow=0;
-function zshLoop(ts){zshRaf=requestAnimationFrame(zshLoop);if(document.hidden)return;if(ts-zshLast<1000/zshFps-1)return;const dt=ts-(zshLast||ts);zshLast=ts;
+function zshLoop(ts){if(zwRest()){zshRaf=-1;zwFrame(()=>{if(zshRaf!==-1)return;zshLast=0;zshRaf=ZSHS.size?requestAnimationFrame(zshLoop):0});return}zshRaf=requestAnimationFrame(zshLoop);if(ts-zshLast<1000/zshFps-1)return;const dt=ts-(zshLast||ts);zshLast=ts;
   if(dt>60)zshSlow++;else if(zshSlow>0)zshSlow-=.25;if(zshSlow>40&&zshFps>20){zshFps=20;zshSlow=0;for(const S of ZSHS){S.o.scale*=.75;zshSize(S)}}
   for(const S of ZSHS){if(!S.cv.isConnected){zshDrop(S);continue}if(!S.cv.offsetParent&&S!==ZSH)continue;zshDraw(S,ts)}}
 function zshAdd(cv,o){if(zshOff())return null;try{const S=zshSurface(cv,o);if(!S)return null;ZSHS.add(S);zshSize(S);zshPalOf(S,true);if(!zshRaf)zshRaf=requestAnimationFrame(zshLoop);return S}catch(_){return null}}
@@ -139,7 +139,7 @@ function zshDrop(S){ZSHS.delete(S);try{S.gl.getExtension('WEBGL_lose_context')?.
 /* خلفية الصفحة */
 function zshInit(){if(ZSH||zshOff())return;const cv=document.createElement('canvas');cv.id='zsh';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
   ZSH=zshAdd(cv,{scale:Math.min(1.25,devicePixelRatio||1),water:1,ht:1,fs:ZSH_FS3});if(ZSH)document.documentElement.classList.add('zsh-on');else cv.remove()}
-function zshKill(){for(const S of [...ZSHS])zshDrop(S);if(ZSH){ZSH.cv.remove();ZSH=null}document.documentElement.classList.remove('zsh-on');document.querySelectorAll('.zshx').forEach(e=>e.remove())}
+function zshKill(){for(const S of [...ZSHS])zshDrop(S);if(ZSH){ZSH.cv.remove();ZSH=null}const de=document.documentElement;if(de.classList.contains('zsh-on'))de.classList.remove('zsh-on');document.querySelectorAll('.zshx').forEach(e=>e.remove())}
 addEventListener('resize',()=>{clearTimeout(zshInit._t);zshInit._t=setTimeout(()=>{for(const S of ZSHS)zshSize(S)},150)});
 {const g0=go;go=function(...a){const r=g0.apply(this,a);try{for(const S of ZSHS)zshPalOf(S)}catch(_){}return r}}
 new MutationObserver(()=>{if(zshOff())zshKill();else{zshInit();for(const S of ZSHS)zshPalOf(S)}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});

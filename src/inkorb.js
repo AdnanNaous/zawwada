@@ -6,7 +6,8 @@ const INKO={today:{s:'square',k:['#E6F7FF','#8FD3FF','#3B6BE0','#1E2A5A']},faith
 function inkHex(h){return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
 function inkOrb(cv,o){if(!cv||cv._ink)return;cv._ink=o;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let f=0,t0=performance.now();
   const B2=(x,y)=>((x&1)*2+(y&1)*3)%4/4,B4=(x,y)=>B2(x>>1,y>>1)*.25+B2(x,y);
-  function draw(now){if(!cv.isConnected)return;if(!cv.offsetParent){setTimeout(()=>requestAnimationFrame(draw),700);return}
+  let lst=0;function draw(now){if(!cv.isConnected)return;if(!cv.offsetParent){setTimeout(()=>requestAnimationFrame(draw),700);return}
+    if(now-lst<40&&!rm){requestAnimationFrame(draw);return}lst=now;
     const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width),H=Math.round(r.height);if(!W||!H){requestAnimationFrame(draw);return}
     if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
     const t=(now-t0)/1000,dark=document.documentElement.classList.contains('dark'),P=INKO[o.sec]||INKO.today,K=(dark&&!o.onDark?P.k.slice().reverse():P.k).map(inkHex);
@@ -22,7 +23,7 @@ function inkOrb(cv,o){if(!cv||cv._ink)return;cv._ink=o;const rm=matchMedia('(pre
       else if(s==='line'){x.fillRect(px-c/2,py-tone*c*.5,c,tone*c)}
       else if(s==='square'){const q=Math.sqrt(tone)*c*.9;x.fillRect(px-q/2,py-q/2,q,q)}
       else{x.beginPath();x.arc(px,py,Math.sqrt(tone)*c*.55,0,7);x.fill()}}
-    if(!rm)requestAnimationFrame(draw)}
+    if(!rm)zwFrame(draw)}
   requestAnimationFrame(draw)}
 
 /* الرئيسية: حلقة «من يومك» تصير كرة حبر */

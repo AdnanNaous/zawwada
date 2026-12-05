@@ -1,0 +1,35 @@
+package com.zawwada.app;
+
+import android.os.Bundle;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import com.getcapacitor.BridgeActivity;
+
+/* شاشة كاملة: بنخفي شريط الحالة وشريط التنقل، وبيرجعوا مؤقتاً بسحبة من الطرف.
+   ما منلمس decorFitsSystemWindows حتى يضل الكيبورد يصغّر الصفحة طبيعي. */
+public class MainActivity extends BridgeActivity {
+    private void immersive() {
+        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        c.hide(WindowInsetsCompat.Type.systemBars());
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        immersive();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        immersive();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) immersive();
+    }
+}
