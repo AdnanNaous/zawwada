@@ -18,7 +18,7 @@ document.querySelectorAll('.tabbar>button[data-tab]').forEach(b=>{b.dataset.tip=
   .forEach(([v,t,c,p])=>{const b=document.createElement('button');b.className='dockx';b.dataset.dv=v;b.dataset.tip=t;b.style.setProperty('--dc',c);b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${p}</svg><span>${t}</span>`;b.onclick=()=>go(v);tb.appendChild(b)})}
 const VT={today:'اليوم',gym:'الرياضة',food:'الأكل',stats:'السجل',more:'المزيد',hisn:'حصن المسلم',notes:'ملاحظاتي',guide:'الدليل',links:'روابط مهمة',wiki:'الموسوعة',fatla:'فتلة',mushaf:'المصحف'};
 function osSync(v){const m=$('main');if(m)m.dataset.title='زوّادة — '+(VT[v]||'');document.querySelectorAll('.mbar [data-mv]').forEach(b=>b.classList.toggle('on',b.dataset.mv===v));document.querySelectorAll('.dockx').forEach(b=>b.classList.toggle('on',b.dataset.dv===v))}
-{const go1=go;go=function(v){if(!DESK_OS.matches){go1(v);osSync(v);return}const prev=(document.querySelector('.view.on')||{}).id;go1(v);osSync(v);if(DESK_OS.matches&&prev!=='v-'+v){const m=$('main');m.classList.remove('winIn');void m.offsetWidth;m.classList.add('winIn');const d=document.querySelector(`.tabbar>button[data-tab="${v}"],.dockx[data-dv="${v}"]`);if(d){d.classList.remove('bounce');void d.offsetWidth;d.classList.add('bounce')}}}}
+{const go1=go;go=function(v){go1(v);osSync(v)}}
 osSync((document.querySelector('.view.on')||{id:'v-today'}).id.slice(2));
 
 

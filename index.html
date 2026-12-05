@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3yTKaK99pRzclkd2UGr3p4aVluAghEAtnbzswc0ZnZY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6kF/0NiMVdsLU2HUGHJ/jwUi0w5kQehASaPbdE+osVs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6881,7 +6881,7 @@ html body main .xlist>.xrow:focus-visible{outline-offset:-3px}
 
 <script>
 {
-const ZW_BUILD='686ba90b4d';
+const ZW_BUILD='8d25464b72';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -8989,7 +8989,7 @@ document.querySelectorAll('.tabbar>button[data-tab]').forEach(b=>{b.dataset.tip=
   .forEach(([v,t,c,p])=>{const b=document.createElement('button');b.className='dockx';b.dataset.dv=v;b.dataset.tip=t;b.style.setProperty('--dc',c);b.setAttribute('aria-label',t);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${p}</svg><span>${t}</span>`;b.onclick=()=>go(v);tb.appendChild(b)})}
 const VT={today:'اليوم',gym:'الرياضة',food:'الأكل',stats:'السجل',more:'المزيد',hisn:'حصن المسلم',notes:'ملاحظاتي',guide:'الدليل',links:'روابط مهمة',wiki:'الموسوعة',fatla:'فتلة',mushaf:'المصحف'};
 function osSync(v){const m=$('main');if(m)m.dataset.title='زوّادة — '+(VT[v]||'');document.querySelectorAll('.mbar [data-mv]').forEach(b=>b.classList.toggle('on',b.dataset.mv===v));document.querySelectorAll('.dockx').forEach(b=>b.classList.toggle('on',b.dataset.dv===v))}
-{const go1=go;go=function(v){if(!DESK_OS.matches){go1(v);osSync(v);return}const prev=(document.querySelector('.view.on')||{}).id;go1(v);osSync(v);if(DESK_OS.matches&&prev!=='v-'+v){const m=$('main');m.classList.remove('winIn');void m.offsetWidth;m.classList.add('winIn');const d=document.querySelector(`.tabbar>button[data-tab="${v}"],.dockx[data-dv="${v}"]`);if(d){d.classList.remove('bounce');void d.offsetWidth;d.classList.add('bounce')}}}}
+{const go1=go;go=function(v){go1(v);osSync(v)}}
 osSync((document.querySelector('.view.on')||{id:'v-today'}).id.slice(2));
 
 
@@ -10486,7 +10486,7 @@ function fDayTxt(){const d=ls.get('yawmi:fday',{});if(d.k!==todayKey()||!(d.n||d
 function fCard(x){const sv=fSaved().has(x.id);
   return`<article class="fpost k-${x.k}" data-fid="${x.id}"><header>${I(x.ic)}<span>${esc(x.lab)}</span>${x.t?`<small>${esc(x.t)}</small>`:''}</header>
   ${x.bas?`<p class="qbas">${BASM}</p>`:''}<p class="fb${x.k==='q'?' qr':''}">${esc(x.b)}${x.k==='q'?` <span class="qn">﴿${arN(x.end)}﴾</span>`:''}</p>
-  ${x.n?`<p class="fn">يُقال ${x.n==1?'مرة واحدة':x.n==2?'مرتين':x.n<=10?x.n+' مرات':x.n+' مرة'}</p>`:''}${x.s?`<cite>${x.k==='q'?`نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>`:esc(x.s).replace(/([A-Za-z][\w .&()'’\-]*[\w).])/g,(m0,g)=>{let x=g,tail='';while(x.endsWith(')')&&(x.match(/\(/g)||[]).length<(x.match(/\)/g)||[]).length){x=x.slice(0,-1);tail+=')'}return'<bdi>'+x+'</bdi>'+tail})}</cite>`:''}
+  ${x.n?`<p class="fn">يُقال ${x.n==1?'مرة واحدة':x.n==2?'مرتين':x.n<=10?x.n+' مرات':x.n+' مرة'}</p>`:''}${x.s?`<cite>${x.k==='q'?`نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>`:esc(x.s).replace(/(^|\s)و(?=[A-Za-z])/g,'$1و ').replace(/([A-Za-z][\w .&()'’\-]*[\w).])/g,(m0,g)=>{let x=g,tail='';while(x.endsWith(')')&&(x.match(/\(/g)||[]).length<(x.match(/\)/g)||[]).length){x=x.slice(0,-1);tail+=')'}return'<bdi>'+x+'</bdi>'+tail})}</cite>`:''}
   <footer><button type="button" class="fbtn${sv?' on':''}" data-fsave aria-label="${sv?'إزالة من المحفوظات':'احفظ'}" aria-pressed="${sv}">${I('heart')}</button><button type="button" class="fbtn" data-fshare aria-label="شارك">${I('share')}</button><button type="button" class="fbtn" data-fcopy aria-label="انسخ">${I('copy')}</button>${x.url?`<a class="fmore" href="${x.url}" target="_blank" rel="noopener">الفتوى كاملة</a>`:x.go?`<button type="button" class="fmore" data-go="${x.go}">المزيد</button>`:''}</footer></article>`}
 /* استراحة صحية كل 40 منشوراً: ضد التصفّح المؤذي */
 function fBreak(){const m=Math.max(1,Math.round((Date.now()-FEED.t0)/6e4));
