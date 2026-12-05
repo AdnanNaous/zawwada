@@ -18,6 +18,9 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        /* حجم خط النظام الكبير كان يكبّر كل النصوص جوّا الصفحة ويخرب التصميم (أسماء مكسورة، حلقات مزاحة).
+           التصميم محسوب على مقاسات ثابتة، فمنثبّت تكبير الويب على 100% (المصحف إله زر حجم خط خاص) */
+        try { getBridge().getWebView().getSettings().setTextZoom(100); } catch (Exception e) { }
         immersive();
     }
 

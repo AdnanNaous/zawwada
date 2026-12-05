@@ -1,0 +1,13 @@
+/* ===== مقاسات الجوال الضيقة (360 وأقل) — ولا نص مقصوص ===== */
+/* وصف بلاطات الرئيسية بينزل لسطرين بدل «الصباح والمـ…» */
+html body #v-today #hub .hubt small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3;overflow-wrap:normal}
+/* أوقات الصلاة: كل عمود قد محتواه على الأقل، والباقي بالتساوي — ما عاد «5:00 ص11:44 ص» يلزقوا */
+html body #v-today .glass.hero .prs{grid-template-columns:repeat(5,minmax(max-content,1fr))}
+html body #v-today .glass.hero .prs>button{padding-inline:3px}
+html body #v-today .glass.hero .prs small{white-space:nowrap}
+/* مكتبة التمارين: الاسم الإنجليزي ما بينكسر «Push- / up»، والسطر بينكسر بين العناصر بس */
+.xrow .xt small bdi,.xrow .xt small span{white-space:nowrap}
+.xrow .xt b,.xrow .xt small{hyphens:none;-webkit-hyphens:none}
+/* اقتراحات «الآن» (أذكار الصباح، كاسة ماء…): بتنلف لسطر تاني بدل ما تنقص على طرف الشاشة */
+html body #v-today #smartRow{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+html body #v-today #smartRow>.sma{flex:1 1 140px;min-width:0}

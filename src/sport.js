@@ -120,7 +120,7 @@ document.addEventListener('input',e=>{if(!BLD)return;const id=e.target.id;if(id=
 /* ========== كل التمارين ========== */
 let XC='all',XQ='';
 function exRows(){const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
-  return L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small><bdi>${esc(e.en)}</bdi> · ${EXCAT[e.cat]} · ${EXMUS[e.m]}</small></span></button>`).join('')||'<p class="note">لا نتائج.</p>'}
+  return L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small><bdi>${esc(e.en)}</bdi> · <span>${EXCAT[e.cat]}</span> · <span>${EXMUS[e.m]}</span></small></span></button>`).join('')||'<p class="note">لا نتائج.</p>'}
 /* الإطار (العنوان + البحث + الشرائح) بيترسم مرة؛ الفلترة بتبدّل القائمة بس — فما بيقفز شريط الشرائح ولا بيضيع التركيز من البحث */
 function drawExAll(){const box=$('#spAll');if(!box)return;const lst=box.querySelector(':scope>.xlist');
   if(lst){lst.innerHTML=exRows();box.querySelectorAll('[data-xc]').forEach(b=>b.classList.toggle('on',b.dataset.xc===XC));return}
