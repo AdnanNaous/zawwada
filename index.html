@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2u/PZ9AeCy6ZSOFg3q1jBlGT0098vekqkDMDDiGbZ80='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sNGDIlNhe+RgZrVtmGPcYUCkTBO6CJBYgpZrd/Gn3xI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6629,6 +6629,102 @@ html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpan
   #v-din .evmk{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}
   #v-din .evpv{position:sticky;top:24px}}
 @media (prefers-reduced-motion:reduce){#v-din .evhero,#v-din .evrow{transition:none}}
+/* ===== «يومي»: عمق ويدجت الصلاة — لون العبادة (ذهبي) للمهم بس، والنص بالحبر ===== */
+#v-yawm{--t1:var(--ink);--t2:color-mix(in srgb,var(--ink) 74%,var(--bg1));--t3:color-mix(in srgb,var(--ink) 56%,var(--bg1));
+  --ysh:0 1px 2px rgba(0,0,0,.25),0 12px 28px -14px rgba(0,0,0,.6);padding-bottom:var(--sp8)}
+html:not(.dark) #v-yawm{--ysh:0 1px 2px rgba(60,45,20,.08),0 10px 24px -12px rgba(60,45,20,.3)}
+#v-yawm h2,#v-yawm h3,#v-yawm p{margin:0}
+.ywhead{margin:4px 0 16px}
+.ywhead>div{display:grid;gap:14px}
+.ywhead small{font-size:14px;font-weight:700;color:var(--key)}
+#v-yawm .ywhead h2{font:700 34px/1.8 zwq,Amiri,serif!important;color:var(--t1)!important}
+.ywhead h2 em{font:700 18px/1 Alx,Alexandria,system-ui,sans-serif;font-style:normal;color:var(--key);margin-inline-start:6px}
+.ywhead p{font-size:15px;color:var(--t2)}
+.ywgrid{display:grid;gap:16px}
+.ywcol{display:grid;gap:16px;align-content:start}
+.ywcard{position:relative;display:grid;gap:12px;padding:18px 16px;border-radius:16px;background:var(--s1);border:1px solid var(--hair);box-shadow:var(--ysh)}
+.ywcard h3{display:flex;align-items:center;gap:8px;font-size:16px!important;color:var(--key)!important}
+.ywcard h3 .ic{width:18px;height:18px}
+/* الصلاة الجاية */
+.ywnx{display:grid;justify-items:center;gap:2px;text-align:center}
+.ywnx small{font-size:13px;color:var(--t2);font-weight:600}
+.ywnx>b{font-size:22px;color:var(--t1)}
+.ywnx strong{font:800 46px/1.1 Alx,Alexandria,system-ui,sans-serif;color:var(--key);font-variant-numeric:tabular-nums;direction:ltr;min-height:1.1em}
+.ywnx span{font-size:13px;color:var(--t2)}
+/* قوس الشمس */
+.ywarc{width:100%;max-width:420px;height:auto;margin:0 auto;display:block;overflow:visible}
+.ywarc .ywh{stroke:var(--hair);stroke-width:1.5}
+.ywarc .ywa{fill:none;stroke:color-mix(in srgb,var(--t1) 22%,transparent);stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round}
+.ywarc .ywd{fill:none;stroke:var(--key);stroke-width:2.5;stroke-linecap:round}
+.ywarc .ywp{fill:var(--bg1);stroke:color-mix(in srgb,var(--t1) 40%,transparent);stroke-width:1.5}
+.ywarc .ywp.on{fill:var(--key);stroke:var(--key)}
+.ywarc .ywsun circle{fill:var(--key)}
+.ywarc .ywsun .ywr{fill:none;stroke:var(--key);stroke-width:1.2;opacity:.45}
+.ywarc .ywmoon path{fill:var(--key)}
+/* المواقيت */
+.ywlist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ywlist li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:10px;min-height:48px;padding:2px 6px 2px 12px;border-radius:12px}
+.ywlist li.past{opacity:.62}
+.ywlist li.nx{background:color-mix(in srgb,var(--key) 14%,transparent);opacity:1}
+.ywlist li.nx .ywn{color:var(--key)}
+.ywn{font-size:16px;font-weight:700;color:var(--t1)}
+.ywt{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.ywt b{font-size:17px;color:var(--t1)}.ywt small{font-size:12px;color:var(--t2)}
+.ywck{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--t1) 30%,transparent);color:transparent;transition:transform .15s,background-color .15s}
+.ywck .ic{width:20px;height:20px}
+.ywck.on{background:var(--key);border-color:var(--key);color:var(--on-key)}
+.ywck:active{transform:scale(.9)}
+.ywck:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.ywck0{width:40px;height:40px}
+.ywext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ywext span{display:grid;gap:2px;padding:10px 8px;border-radius:12px;background:color-mix(in srgb,var(--t1) 5%,transparent);text-align:center}
+.ywext small{font-size:12px;color:var(--t2)}.ywext b{font-size:13.5px;color:var(--t1);font-variant-numeric:tabular-nums}
+.ywsrc{font-size:12px;line-height:1.7;color:var(--t3)}
+.ywpr>.pill{justify-self:center}
+/* السنة */
+.ywyr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ywyr>span{display:grid;gap:4px;min-width:0}
+.ywyr small{font-size:12.5px;color:var(--t2);font-weight:600}
+.ywyr b{font-size:16px;color:var(--t1)}
+.ywyr i{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--t1) 12%,transparent);position:relative;overflow:hidden}
+.ywyr i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--f)*100%);background:var(--key);border-radius:inherit}
+.ywyr em{font-style:normal;font-size:12px;color:var(--t3)}
+/* اليوم والعبادات */
+.ywrow,.ywrow2{all:unset;box-sizing:border-box;display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--t1) 5%,transparent)}
+button.ywrow,button.ywrow2{cursor:pointer;transition:transform .15s}
+button.ywrow:active,button.ywrow2:active{transform:scale(.98)}
+.ywrow b{font-size:15px;color:var(--t1)}.ywrow small{font-size:12.5px;line-height:1.6;color:var(--t2)}
+.ywup{background:color-mix(in srgb,var(--key) 10%,transparent)}
+.ywrow2{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px}
+.ywrow2>span{display:grid;gap:2px;font-size:15px;font-weight:600;color:var(--t1)}
+.ywrow2>span small{font-size:12px;font-weight:400;line-height:1.6;color:var(--t2)}
+.ywrow2>b{font-size:13px;color:var(--t2);white-space:nowrap}
+.ywrow2>b.ok{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--key);color:var(--on-key)}
+.ywrow2>b .ic{width:18px;height:18px}
+.ywrw{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--t1) 5%,transparent)}
+.ywrwh{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;color:var(--t1)}
+.ywrwh b{color:var(--key)}
+.ywrw>small{font-size:12px;line-height:1.6;color:var(--t2)}
+.ywchips{display:flex;flex-wrap:wrap;gap:6px}
+.ywchips button{all:unset;box-sizing:border-box;cursor:pointer;min-height:36px;padding:0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--t1);border:1px solid var(--hair);background:var(--s1);transition:transform .12s}
+.ywchips button em{font-style:normal;font-size:11.5px;color:var(--t2)}
+.ywchips button.on{background:var(--key);color:var(--on-key);border-color:transparent}
+.ywchips button.on em{color:inherit;opacity:.8}
+.ywchips button:active{transform:scale(.94)}
+/* إشارة الويدجت بالرئيسية */
+#v-today .glass.hero{cursor:pointer}
+#v-today .ywhint{display:inline-flex;align-items:center;gap:2px;margin-inline-start:8px;font-size:12px;font-weight:700;color:var(--key);white-space:nowrap}
+#v-today .ywhint .ic{width:14px;height:14px;transform:scaleX(-1)}
+#v-today .glass.hero .pxy{display:none}
+@media (max-width:374px){.ywext{grid-template-columns:minmax(0,1fr)}.ywyr{grid-template-columns:minmax(0,1fr)}.ywnx strong{font-size:40px}}
+@media (min-width:1024px){
+  .ywgrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+  .ywcol{gap:24px}
+  .ywhead{margin-bottom:24px}
+  #v-yawm .ywhead h2{font-size:40px!important}}
+@media (prefers-reduced-motion:reduce){.ywck,.ywchips button,button.ywrow,button.ywrow2{transition:none}}
+/* الويدجت أخف: المستوى والسلسلة موجودين بالإنجازات، فهون منخليها للمكان والصلاة بس */
+#v-today .glass.hero .gbar>:is(.fire,.lvl){display:none!important}
 </style>
 </head>
 <body>
@@ -6770,6 +6866,7 @@ html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpan
 <section class="view" id="v-wiki"><div class="glass card"><h3>موسوعة زوّادة <small id="wkN"></small></h3><p class="note" style="margin-top:0">معرفة علمية راسخة وأفكار علماء وكتّاب معروفين، ملخّصة بالعربية بأسلوب بسيط مع ذكر المصدر.</p><input class="in" id="wq" placeholder="ابحث: نوم، بروتين، Git، سيرة ذاتية، فائدة مركّبة..." style="width:100%"><div class="chips" id="wcats" style="margin-top:8px"></div></div><div id="wlist"></div></section>
 <section class="view" id="v-mushaf" aria-label="المصحف"></section>
 <section class="view" id="v-din" aria-label="الدين"></section>
+<section class="view" id="v-yawm" aria-label="يومي"></section>
 <section class="view" id="v-fatla" aria-label="فتلة"></section>
 <section class="view" id="v-links">
   <div class="glass card"><h3>المساحة السورية <small>syrian.zone</small></h3>
@@ -7299,7 +7396,7 @@ html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpan
 
 <script>
 {
-const ZW_BUILD='e042fa8318';
+const ZW_BUILD='443d78cdfc';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -14168,6 +14265,101 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
   if(t.closest('[data-evdl]')){evExport(false);e.stopPropagation();return}},true);
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-din .evmk'))return;const c=evCd();
   if(t.id==='evSub')c.sub=t.value;else if(t.id==='evTo')c.to=t.value;else if(t.id==='evFr')c.fr=t.value;else return;saveG();redraw()})}
+
+/* ===== «يومي»: الضغط على ويدجت الصلاة بالرئيسية بيفتح عمق اليوم كله =====
+   · التاريخ الهجري (أم القرى) والميلادي، وتقدّم السنتين باليوم.
+   · الصلاة: العدّ التنازلي الحي، قوس الشمس من الشروق للمغرب، والمواقيت الست مع الضحى ومنتصف الليل والثلث الأخير.
+   · عبادات اليوم بأدلتها: الأذكار، الورد، الرواتب، الضحى، الوتر.
+   · مناسبة اليوم من «الأحداث الدينية»، وسنن الجمعة والاثنين والخميس والأيام البيض. */
+VIEWS.push('yawm');TABOF.yawm='today';DM_SEC.yawm='faith';PGT.yawm='يومي';
+const YW_EX=[['duha','صلاة الضحى','«ويجزئ من ذلك ركعتان يركعهما من الضحى»','رواه مسلم'],
+  ['witr','الوتر','«اجعلوا آخر صلاتكم بالليل وتراً»','متفق عليه']];
+const YW_RW=[['f','قبل الفجر',2],['z1','قبل الظهر',4],['z2','بعد الظهر',2],['m','بعد المغرب',2],['i','بعد العشاء',2]];
+function ywS(){if(!S.c.yw||typeof S.c.yw!=='object')S.c.yw={};return S.c.yw}
+/* الوقت بسطر، وص/م صغيرة جنبه */
+const ywT=m=>{const f=fmt(m),i=f.lastIndexOf(' ');return`<b>${f.slice(0,i)}</b><small>${f.slice(i+1)}</small>`};
+/* تقدّم السنة الهجرية: نرجع ليوم 1 محرم (حتى 360 يوم) */
+function ywHijriYear(d){let n=0;try{for(;n<360;n++){const h=hijriDM(new Date(+d-n*864e5));if(h.m===1&&h.d===1)break}}catch(_){}return n+1}
+/* قوس الشمس: من الشروق للمغرب، والظهر بالقمة */
+function ywArc(P,nm){const W=320,H=112,x0=22,x1=W-22,base=92,top=14;
+  /* من اليمين لليسار متل اتجاه القراءة: الشروق يمين والمغرب يسار */
+  const X=m=>x1-(x1-x0)*Math.min(1,Math.max(0,(m-P.sunrise)/(P.maghrib-P.sunrise)));
+  const Y=x=>{const t=(x1-x)/(x1-x0);return base-(base-top)*4*t*(1-t)};
+  const day=nm>=P.sunrise&&nm<=P.maghrib,sx=X(nm),sy=Y(sx);
+  const pts=[['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب']].map(([k,n])=>{const x=X(P[k]);return`<circle cx="${x.toFixed(1)}" cy="${Y(x).toFixed(1)}" r="3.5" class="ywp${nm>=P[k]?' on':''}"/>`}).join('');
+  let d=`M${x0} ${base}`;for(let i=1;i<=32;i++){const x=x0+(x1-x0)*i/32;d+=` L${x.toFixed(1)} ${Y(x).toFixed(1)}`}
+  let done=`M${x1} ${base}`;if(nm>P.sunrise){const e=Math.max(sx,x0);for(let i=1;i<=32;i++){const x=x1-(x1-e)*i/32;done+=` L${x.toFixed(1)} ${Y(x).toFixed(1)}`}}
+  return`<svg class="ywarc" viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="6" x2="${W-6}" y1="${base}" y2="${base}" class="ywh"/><path d="${d}" class="ywa"/>${nm>P.sunrise?`<path d="${done}" class="ywd"/>`:''}${pts}
+    ${day?`<g class="ywsun" transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)})"><circle r="9"/><circle r="14" class="ywr"/></g>`:`<g class="ywmoon" transform="translate(${nm<P.sunrise?x1:x0} ${base-18})"><path d="M4-8a9 9 0 1 0 6 13A7.5 7.5 0 0 1 4-8z"/></g>`}</svg>`}
+function renderYawm(){const v=$('#v-yawm');if(!v)return;if(VK!==todayKey())goDay(todayKey());
+  const now=new Date(),P=prayers(now),nm=nowM(),tm=new Date(+now+864e5),Pn=prayers(tm);
+  const fajrN=Pn.fajr+1440,night=fajrN-P.maghrib,mid=P.maghrib+night/2,third=fajrN-night/3,duha0=P.sunrise+15,duha1=P.dhuhr-10;
+  /* الصلاة الجاية */
+  const L=[['fajr',P.fajr],['sunrise',P.sunrise],['dhuhr',P.dhuhr],['asr',P.asr],['maghrib',P.maghrib],['isha',P.isha]];
+  let nx=L.find(x=>x[0]!=='sunrise'&&x[1]>nm);const nxName=nx?PN[nx[0]]:'الفجر',nxAt=nx?nx[1]:fajrN;
+  /* التواريخ */
+  let hd='',hy='',gd='',wd='';try{hd=zwDF('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(now);hy=zwDF('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric'}).format(now).replace(/\D/g,'');
+    gd=zwDF('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(now);wd=zwDF('ar',{weekday:'long'}).format(now)}catch(_){gd=now.toDateString()}
+  const y0=new Date(now.getFullYear(),0,1),yN=new Date(now.getFullYear()+1,0,1),yDays=Math.round((yN-y0)/864e5),yDay=Math.floor((now-y0)/864e5)+1,hDay=ywHijriYear(now);
+  /* عبادات اليوم */
+  const st=ywS(),dkM=adhkarDone(S,'morning'),dkE=adhkarDone(S,'evening'),pg=S.c.pages||0,goal=(G.ppp||2)*5;
+  const prDone=PK.filter(p=>S.done.includes(p)).length,rw=YW_RW.filter(r=>st['r'+r[0]]).reduce((a,r)=>a+r[2],0);
+  /* مناسبة اليوم */
+  const occ=[];try{for(const e of evToday())occ.push([e.n,e.day>1||EVK(e.k).len>1?'اليوم '+e.day+' من '+EVK(e.k).len:'اليوم',e.k])}catch(_){}
+  const wk=now.getDay(),hdm=hijriDM(now);
+  if(wk===5)occ.push(['يوم الجمعة','الغسل والتبكير، سورة الكهف، والإكثار من الصلاة على النبي ﷺ','']);
+  if(wk===0||wk===3)occ.push([wk===0?'بكرة الاثنين':'بكرة الخميس','يُستحب صيامه، وتُعرض فيه الأعمال · رواه الترمذي بمعناه','']);
+  if(hdm.d>=12&&hdm.d<=15)occ.push(['الأيام البيض',hdm.d===12?'تبدأ بكرة: 13 و14 و15':'اليوم '+(hdm.d-12)+' منها','']);
+  let up=null;try{up=evCal().out.find(x=>!x.on&&x.nx)}catch(_){}
+  v.innerHTML=`<header class="ywhead"><div><small>${esc(wd)}</small><h2>${esc(hd)} <em>${hy} هـ</em></h2><p>${esc(gd)}</p></div></header>
+  <div class="ywgrid">
+   <section class="ywcard ywpr" aria-label="الصلاة">
+    <div class="ywnx"><small>${nx?'باقي على صلاة':'صلاة الفجر بكرة'}</small><b>${nxName}</b><strong id="ywCd" data-at="${nxAt}"></strong><span>الساعة ${fmt(nxAt)}</span></div>
+    ${ywArc(P,nm)}
+    <ol class="ywlist">${L.map(([k,m])=>{const isP=PK.includes(k),dn=isP&&S.done.includes(k),cur=nx&&nx[0]===k;
+      return`<li class="${cur?'nx':''}${m<=nm?' past':''}"><span class="ywn">${k==='sunrise'?'الشروق':PN[k]}</span><span class="ywt">${ywT(m)}</span>${isP?`<button type="button" class="ywck${dn?' on':''}" data-ywp="${k}" aria-pressed="${dn}" aria-label="${dn?'صلّيت':'سجّل'} ${PN[k]}">${I('check')}</button>`:'<i class="ywck0"></i>'}</li>`}).join('')}</ol>
+    <div class="ywext"><span><small>الضحى</small><b>${fmt(duha0)} – ${fmt(duha1)}</b></span><span><small>منتصف الليل</small><b>${fmt(mid)}</b></span><span><small>الثلث الأخير</small><b>${fmt(third)}</b></span></div>
+    <p class="ywsrc">${esc(typeof locName==='function'?locName():'')} · وقت الضحى بعد ارتفاع الشمس بنحو ربع ساعة إلى قبيل الزوال، ونهاية وقت العشاء المختار نصف الليل (رواه مسلم).</p>
+    <button type="button" class="pill" data-sheet="prayers">${I('settings')}<span>إعدادات المواقيت والتنبيهات</span></button>
+   </section>
+   <div class="ywcol">
+    <section class="ywcard ywdt" aria-label="السنة">
+     <div class="ywyr"><span><small>السنة الميلادية</small><b>اليوم ${yDay} من ${yDays}</b><i style="--f:${(yDay/yDays).toFixed(3)}"></i><em>باقي ${yDays-yDay} يوم على ${now.getFullYear()+1}</em></span>
+      <span><small>السنة الهجرية ${hy}</small><b>اليوم ${hDay} من 354</b><i style="--f:${Math.min(1,hDay/354).toFixed(3)}"></i><em>${hdm.m?HMN[hdm.m-1]+' · الشهر '+hdm.m+' من 12':''}</em></span></div>
+    </section>
+    ${occ.length||up?`<section class="ywcard ywoc" aria-label="مناسبة اليوم"><h3>${I('moon')} اليوم</h3>${occ.map(([t,s,k])=>`<${k?`button type="button" data-ywev="${k}"`:'div'} class="ywrow"><b>${t}</b><small>${s}</small></${k?'button':'div'}>`).join('')}
+      ${up?`<button type="button" class="ywrow ywup" data-ywev="${up.e.k}"><b>${up.e.n}</b><small>${evLeft(up.nx.i)} · ${evHij(up.nx.d)}</small></button>`:''}</section>`:''}
+    <section class="ywcard ywib" aria-label="عبادات اليوم"><h3>${I('beads')} عبادات اليوم</h3>
+     <div class="ywrow2"><span>الصلوات</span><b>${prDone}/5</b></div>
+     <button type="button" class="ywrow2" data-sheet="morning"><span>أذكار الصباح</span><b class="${dkM?'ok':''}">${dkM?I('check'):'افتح'}</b></button>
+     <button type="button" class="ywrow2" data-sheet="evening"><span>أذكار المساء</span><b class="${dkE?'ok':''}">${dkE?I('check'):'افتح'}</b></button>
+     <button type="button" class="ywrow2" data-open="wird"><span>الورد</span><b class="${pg>=goal?'ok':''}">${pg}/${goal} صفحة</b></button>
+     ${YW_EX.map(([k,t,q,s])=>`<button type="button" class="ywrow2" data-ywx="${k}" aria-pressed="${!!st[k]}"><span>${t}<small>${q} · ${s}</small></span><b class="${st[k]?'ok':''}">${st[k]?I('check'):'تمّ؟'}</b></button>`).join('')}
+     <div class="ywrw"><div class="ywrwh"><span>السنن الرواتب</span><b>${rw}/12</b></div><small>«من صلّى اثنتي عشرة ركعة في يوم وليلة بُني له بهنّ بيت في الجنة» · رواه مسلم</small>
+      <div class="ywchips">${YW_RW.map(([k,t,n])=>`<button type="button" data-ywr="${k}" class="${st['r'+k]?'on':''}" aria-pressed="${!!st['r'+k]}">${t} <em>${n}</em></button>`).join('')}</div></div>
+    </section>
+   </div>
+  </div>`;
+  ywTick()}
+/* العدّاد الحي: كل ثانية بس والصفحة ظاهرة */
+function ywTick(){clearTimeout(ywTick.t);const el=$('#ywCd');if(!el||!$('#v-yawm.on')||document.hidden)return;
+  const k=ksa(),at=+el.dataset.at,ns=((k.h<(G.dayStart||0)?1440:0)+k.h*60+k.mi)*60+k.s,left=Math.max(0,at*60-ns),h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;
+  el.textContent=(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s).padStart(2,'0');
+  if(left===0){setTimeout(renderYawm,1500);return}ywTick.t=setTimeout(ywTick,1000-Date.now()%1000+5)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#v-yawm.on'))renderYawm()});
+{const a0=afterGo;afterGo=function(v){a0(v);if(v==='yawm')renderYawm();else clearTimeout(ywTick.t)}}
+/* الرئيسية: ويدجت الصلاة بيفتح «يومي»، وإشارة صغيرة إنه بينضغط */
+document.addEventListener('click',e=>{const t=e.target;
+  const h=t.closest&&t.closest('#v-today .glass.hero');if(h&&!t.closest('button,a,input,[data-p],[data-go],[data-sheet],[data-open]')){go('yawm');return}
+  if(!t.closest||!t.closest('#v-yawm'))return;
+  const p=t.closest('[data-ywp]');if(p){toggleMain(p.dataset.ywp);renderYawm();return}
+  const x=t.closest('[data-ywx]');if(x){const st=ywS();st[x.dataset.ywx]=st[x.dataset.ywx]?0:1;save();renderYawm();return}
+  const r=t.closest('[data-ywr]');if(r){const st=ywS(),k='r'+r.dataset.ywr;st[k]=st[k]?0:1;save();renderYawm();return}
+  const ev=t.closest('[data-ywev]');if(ev){go('din');setTimeout(()=>{try{dinGo('ev',{k:ev.dataset.ywev})}catch(_){}},60);return}});
+{const rt=renderToday;renderToday=function(){rt();try{const h=document.querySelector('#v-today .glass.hero');if(h&&!h.querySelector('.ywhint')){
+  h.setAttribute('role','link');h.setAttribute('aria-label','يومي: المواقيت والتاريخ وعبادات اليوم');h.tabIndex=0;
+  const nxt=h.querySelector('.nxt');if(nxt)nxt.insertAdjacentHTML('beforeend',`<span class="ywhint">يومك بالتفصيل ${I('chev')}</span>`)}}catch(_){}}}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#v-today .glass.hero')){e.preventDefault();go('yawm')}});
 
 }
 </script>

@@ -1,0 +1,96 @@
+/* ===== «يومي»: عمق ويدجت الصلاة — لون العبادة (ذهبي) للمهم بس، والنص بالحبر ===== */
+#v-yawm{--t1:var(--ink);--t2:color-mix(in srgb,var(--ink) 74%,var(--bg1));--t3:color-mix(in srgb,var(--ink) 56%,var(--bg1));
+  --ysh:0 1px 2px rgba(0,0,0,.25),0 12px 28px -14px rgba(0,0,0,.6);padding-bottom:var(--sp8)}
+html:not(.dark) #v-yawm{--ysh:0 1px 2px rgba(60,45,20,.08),0 10px 24px -12px rgba(60,45,20,.3)}
+#v-yawm h2,#v-yawm h3,#v-yawm p{margin:0}
+.ywhead{margin:4px 0 16px}
+.ywhead>div{display:grid;gap:14px}
+.ywhead small{font-size:14px;font-weight:700;color:var(--key)}
+#v-yawm .ywhead h2{font:700 34px/1.8 zwq,Amiri,serif!important;color:var(--t1)!important}
+.ywhead h2 em{font:700 18px/1 Alx,Alexandria,system-ui,sans-serif;font-style:normal;color:var(--key);margin-inline-start:6px}
+.ywhead p{font-size:15px;color:var(--t2)}
+.ywgrid{display:grid;gap:16px}
+.ywcol{display:grid;gap:16px;align-content:start}
+.ywcard{position:relative;display:grid;gap:12px;padding:18px 16px;border-radius:16px;background:var(--s1);border:1px solid var(--hair);box-shadow:var(--ysh)}
+.ywcard h3{display:flex;align-items:center;gap:8px;font-size:16px!important;color:var(--key)!important}
+.ywcard h3 .ic{width:18px;height:18px}
+/* الصلاة الجاية */
+.ywnx{display:grid;justify-items:center;gap:2px;text-align:center}
+.ywnx small{font-size:13px;color:var(--t2);font-weight:600}
+.ywnx>b{font-size:22px;color:var(--t1)}
+.ywnx strong{font:800 46px/1.1 Alx,Alexandria,system-ui,sans-serif;color:var(--key);font-variant-numeric:tabular-nums;direction:ltr;min-height:1.1em}
+.ywnx span{font-size:13px;color:var(--t2)}
+/* قوس الشمس */
+.ywarc{width:100%;max-width:420px;height:auto;margin:0 auto;display:block;overflow:visible}
+.ywarc .ywh{stroke:var(--hair);stroke-width:1.5}
+.ywarc .ywa{fill:none;stroke:color-mix(in srgb,var(--t1) 22%,transparent);stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round}
+.ywarc .ywd{fill:none;stroke:var(--key);stroke-width:2.5;stroke-linecap:round}
+.ywarc .ywp{fill:var(--bg1);stroke:color-mix(in srgb,var(--t1) 40%,transparent);stroke-width:1.5}
+.ywarc .ywp.on{fill:var(--key);stroke:var(--key)}
+.ywarc .ywsun circle{fill:var(--key)}
+.ywarc .ywsun .ywr{fill:none;stroke:var(--key);stroke-width:1.2;opacity:.45}
+.ywarc .ywmoon path{fill:var(--key)}
+/* المواقيت */
+.ywlist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ywlist li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:10px;min-height:48px;padding:2px 6px 2px 12px;border-radius:12px}
+.ywlist li.past{opacity:.62}
+.ywlist li.nx{background:color-mix(in srgb,var(--key) 14%,transparent);opacity:1}
+.ywlist li.nx .ywn{color:var(--key)}
+.ywn{font-size:16px;font-weight:700;color:var(--t1)}
+.ywt{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.ywt b{font-size:17px;color:var(--t1)}.ywt small{font-size:12px;color:var(--t2)}
+.ywck{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--t1) 30%,transparent);color:transparent;transition:transform .15s,background-color .15s}
+.ywck .ic{width:20px;height:20px}
+.ywck.on{background:var(--key);border-color:var(--key);color:var(--on-key)}
+.ywck:active{transform:scale(.9)}
+.ywck:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.ywck0{width:40px;height:40px}
+.ywext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ywext span{display:grid;gap:2px;padding:10px 8px;border-radius:12px;background:color-mix(in srgb,var(--t1) 5%,transparent);text-align:center}
+.ywext small{font-size:12px;color:var(--t2)}.ywext b{font-size:13.5px;color:var(--t1);font-variant-numeric:tabular-nums}
+.ywsrc{font-size:12px;line-height:1.7;color:var(--t3)}
+.ywpr>.pill{justify-self:center}
+/* السنة */
+.ywyr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ywyr>span{display:grid;gap:4px;min-width:0}
+.ywyr small{font-size:12.5px;color:var(--t2);font-weight:600}
+.ywyr b{font-size:16px;color:var(--t1)}
+.ywyr i{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--t1) 12%,transparent);position:relative;overflow:hidden}
+.ywyr i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--f)*100%);background:var(--key);border-radius:inherit}
+.ywyr em{font-style:normal;font-size:12px;color:var(--t3)}
+/* اليوم والعبادات */
+.ywrow,.ywrow2{all:unset;box-sizing:border-box;display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--t1) 5%,transparent)}
+button.ywrow,button.ywrow2{cursor:pointer;transition:transform .15s}
+button.ywrow:active,button.ywrow2:active{transform:scale(.98)}
+.ywrow b{font-size:15px;color:var(--t1)}.ywrow small{font-size:12.5px;line-height:1.6;color:var(--t2)}
+.ywup{background:color-mix(in srgb,var(--key) 10%,transparent)}
+.ywrow2{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px}
+.ywrow2>span{display:grid;gap:2px;font-size:15px;font-weight:600;color:var(--t1)}
+.ywrow2>span small{font-size:12px;font-weight:400;line-height:1.6;color:var(--t2)}
+.ywrow2>b{font-size:13px;color:var(--t2);white-space:nowrap}
+.ywrow2>b.ok{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--key);color:var(--on-key)}
+.ywrow2>b .ic{width:18px;height:18px}
+.ywrw{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--t1) 5%,transparent)}
+.ywrwh{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;color:var(--t1)}
+.ywrwh b{color:var(--key)}
+.ywrw>small{font-size:12px;line-height:1.6;color:var(--t2)}
+.ywchips{display:flex;flex-wrap:wrap;gap:6px}
+.ywchips button{all:unset;box-sizing:border-box;cursor:pointer;min-height:36px;padding:0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--t1);border:1px solid var(--hair);background:var(--s1);transition:transform .12s}
+.ywchips button em{font-style:normal;font-size:11.5px;color:var(--t2)}
+.ywchips button.on{background:var(--key);color:var(--on-key);border-color:transparent}
+.ywchips button.on em{color:inherit;opacity:.8}
+.ywchips button:active{transform:scale(.94)}
+/* إشارة الويدجت بالرئيسية */
+#v-today .glass.hero{cursor:pointer}
+#v-today .ywhint{display:inline-flex;align-items:center;gap:2px;margin-inline-start:8px;font-size:12px;font-weight:700;color:var(--key);white-space:nowrap}
+#v-today .ywhint .ic{width:14px;height:14px;transform:scaleX(-1)}
+#v-today .glass.hero .pxy{display:none}
+@media (max-width:374px){.ywext{grid-template-columns:minmax(0,1fr)}.ywyr{grid-template-columns:minmax(0,1fr)}.ywnx strong{font-size:40px}}
+@media (min-width:1024px){
+  .ywgrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+  .ywcol{gap:24px}
+  .ywhead{margin-bottom:24px}
+  #v-yawm .ywhead h2{font-size:40px!important}}
+@media (prefers-reduced-motion:reduce){.ywck,.ywchips button,button.ywrow,button.ywrow2{transition:none}}
+/* الويدجت أخف: المستوى والسلسلة موجودين بالإنجازات، فهون منخليها للمكان والصلاة بس */
+#v-today .glass.hero .gbar>:is(.fire,.lvl){display:none!important}
