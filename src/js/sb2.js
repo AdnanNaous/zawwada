@@ -17,8 +17,8 @@ function sbPins(){const u=SBC();return u.sbi.filter(x=>x[1]&&!SB_FIXED.has(x[0])
 function sbSetPins(keys){const u=SBC();const rest=u.sbi.filter(x=>!keys.includes(x[0])).map(x=>[x[0],SB_FIXED.has(x[0])?1:0]);
   u.sbi=[...SB_MAIN.map(k=>[k,1]),...keys.map(k=>[k,1]),...rest.filter(x=>!SB_MAIN.includes(x[0]))];saveG()}
 function sbCur(){const cur=((document.querySelector('.view.on')||{}).id||'v-today').slice(2);return{cur,tab:TABOF[cur]||cur}}
-/* معلومة صغيرة مفيدة جنب بعض العناصر */
-function sbMeta(k){try{if(k==='mushaf')return 'ص '+MU().p}catch(_){}return ''}
+/* (رقم صفحة المصحف جنب اسمه انشال: شكله مزحوم بالقائمة) */
+function sbMeta(k){return ''}
 const sbRow=(k,cls)=>{const[n,ic]=SBALL[k],m=sbMeta(k);return`<div class="zsb-row ${cls||''}" data-k="${k}"${cls==='pin'?' draggable="true"':''}><button type="button" class="zsb-i" data-sbk="${k}" title="${n}">${I(ic)}<span>${n}</span>${m?`<small>${m}</small>`:''}</button>${cls==='pin'?`<button type="button" class="zsb-x" data-sbunpin="${k}" aria-label="شيل ${n} من المثبّت" title="شيل من المثبّت">${I('pushpin')}</button>`:''}</div>`};
 function sbSig(){const u=SBC();return u.sbm+'|'+sbPins().join(',')+'|'+Object.keys(SBALL).join(',')}
 renderSb=function(){let a=$('#sbar');

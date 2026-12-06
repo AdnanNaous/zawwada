@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KSP2eCjdJ2CSguMF8+sxaBXiy4Uu+Hk7TetMTEsmtFc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SJ4PigD3ji3nbP07WLx/T2gWZpdUMbfFbdaKbj2pHa0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7690,7 +7690,7 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 
 <script>
 {
-const ZW_BUILD='4920374a5d';
+const ZW_BUILD='f6d95632b1';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -13671,8 +13671,8 @@ function sbPins(){const u=SBC();return u.sbi.filter(x=>x[1]&&!SB_FIXED.has(x[0])
 function sbSetPins(keys){const u=SBC();const rest=u.sbi.filter(x=>!keys.includes(x[0])).map(x=>[x[0],SB_FIXED.has(x[0])?1:0]);
   u.sbi=[...SB_MAIN.map(k=>[k,1]),...keys.map(k=>[k,1]),...rest.filter(x=>!SB_MAIN.includes(x[0]))];saveG()}
 function sbCur(){const cur=((document.querySelector('.view.on')||{}).id||'v-today').slice(2);return{cur,tab:TABOF[cur]||cur}}
-/* معلومة صغيرة مفيدة جنب بعض العناصر */
-function sbMeta(k){try{if(k==='mushaf')return 'ص '+MU().p}catch(_){}return ''}
+/* (رقم صفحة المصحف جنب اسمه انشال: شكله مزحوم بالقائمة) */
+function sbMeta(k){return ''}
 const sbRow=(k,cls)=>{const[n,ic]=SBALL[k],m=sbMeta(k);return`<div class="zsb-row ${cls||''}" data-k="${k}"${cls==='pin'?' draggable="true"':''}><button type="button" class="zsb-i" data-sbk="${k}" title="${n}">${I(ic)}<span>${n}</span>${m?`<small>${m}</small>`:''}</button>${cls==='pin'?`<button type="button" class="zsb-x" data-sbunpin="${k}" aria-label="شيل ${n} من المثبّت" title="شيل من المثبّت">${I('pushpin')}</button>`:''}</div>`};
 function sbSig(){const u=SBC();return u.sbm+'|'+sbPins().join(',')+'|'+Object.keys(SBALL).join(',')}
 renderSb=function(){let a=$('#sbar');
