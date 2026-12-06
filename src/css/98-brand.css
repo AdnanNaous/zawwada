@@ -26,3 +26,17 @@ html body .ycard::after{content:none!important;display:none!important}
 html body .hi3d::before{content:none!important}
 html body .hi3d .w3{display:inline-block;width:3.2em;height:1.6em;overflow:hidden;white-space:nowrap;color:transparent!important;-webkit-text-fill-color:transparent!important;
   text-shadow:none!important;filter:none!important;background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
+/* ===== ضد الـ overflow =====
+   القاعدة: ولا نص مقصوص بنقاط (…) ولا عنصر طالع من حاويته. الوصف بيلتف لسطر تاني بدل ما ينقص،
+   والأزرار اللي فيها جملة بتلتف جوّا حالها بدل ما تطلع برا. */
+html body .mt small,html body #shB .sgmt small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+html body .mstep{grid-template-columns:48px minmax(0,1fr) minmax(0,auto)}
+html body .mstep>.pill.pri{white-space:normal;line-height:1.25;padding-block:6px;max-width:9em;text-wrap:balance}
+html body #nAll{white-space:normal;max-width:100%;height:auto;min-height:40px;padding-block:8px;line-height:1.4;text-wrap:balance}
+/* أوقات الصلاة على الجوالات الضيقة جداً (320): الشريط بياخد من حشوة البطاقة وبيصغر الخط شوي بدل ما يطلع العشاء على الحافة */
+@media (max-width:345px){
+  html body #v-today .glass.hero .prs{margin-inline:-12px}
+  html body #v-today .glass.hero .prs>button{padding-inline:1px}
+  html body #v-today .glass.hero .prs b{font-size:12px}
+  html body #v-today .glass.hero .prs small{font-size:11px;letter-spacing:-.01em}
+}

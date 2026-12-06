@@ -92,7 +92,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npx cap add android
-          npx @capacitor/assets generate --android --iconBackgroundColor '#25100a' --iconBackgroundColorDark '#25100a' --splashBackgroundColor '#1c1c1c' --splashBackgroundColorDark '#1c1c1c'
+          npx @capacitor/assets generate --android --iconBackgroundColor '#1d0f0a' --iconBackgroundColorDark '#1d0f0a' --splashBackgroundColor '#1c1c1c' --splashBackgroundColorDark '#1c1c1c'
           # شاشة كاملة (بلا شريط حالة ولا شريط تنقل)
           MA=android/app/src/main/java/com/zawwada/app/MainActivity.java
           test -f $MA || { find android/app/src/main/java -name MainActivity.java; echo "MainActivity not found"; exit 1; }
