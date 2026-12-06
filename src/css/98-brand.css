@@ -118,3 +118,8 @@ html body #v-fatla .fhero2{order:1}html body #v-fatla .fneed{order:2}html body #
   html body #v-fatla .fside{display:block!important}
   html body #v-fatla .fcol{gap:24px}html body #v-fatla .fcolB{margin-top:24px}}
 /* بحث «إذا احتجت» أقصر حتى ما ينقص بالخط الكبير */
+/* أدوات الرئيسية (6): بالجوال 3 × 2 خانات متساوية بدل شريط بيمرق جانبياً وبيقص آخر اسم بالخط الكبير */
+@media (max-width:1023.98px){
+  html body #v-today #hub .hubs{grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-columns:auto!important;gap:6px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+  html body #v-today #hub .hubs>.hubx{min-width:0;padding:8px 2px}
+  html body #v-today #hub .hubs>.hubx :is(b,span){overflow-wrap:anywhere;text-align:center}}

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qkIuiNWXpakbRnM8rO5SH+KFbpjQGaT6NIeosEnvY2I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AgM3YGdZTK2oLUmXERb0ADXN9ILw0eV/GKhjb3azh90='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5715,21 +5715,6 @@ html body #prog .pfh-v::before,html body #prog .pfh-v::after{content:none!import
 html body main .seg.mtype{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important;width:100%;box-sizing:border-box}
 html body main .seg.mtype>button{min-width:0!important;padding:0 6px!important;justify-content:center!important;white-space:nowrap}
 @media (max-width:520px){html body main .seg.mtype>button>svg{display:none!important}}
-/* ---------- صفوف الأيقونات: بلا أسماء، أيقونات أوضح وأكبر ---------- */
-html body main .zw-ico{font-size:0!important;gap:0!important;display:grid!important;place-items:center!important;min-height:56px!important;padding:8px!important;text-align:center}
-html body main .zw-ico>:not(svg):not(.hi):not(i):not(input){display:none!important}
-html body main .zw-ico>svg,html body main .zw-ico>.hi>svg{width:28px!important;height:28px!important;margin:0!important}
-html body main .zw-ico>.hi{width:48px!important;height:48px!important;margin:0!important}
-html body main .zw-ico>i,html body main .zw-ico>i>.ii{font-size:28px!important;width:28px!important;height:28px!important;margin:0!important;display:grid;place-items:center}
-html body main .zw-ico>i>.ii::before{width:28px!important;height:28px!important}
-/* الصفوف نفسها: خانات متساوية */
-html body main .hubs:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
-html body main .fngrid:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
-html body main .ttabs:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
-html body main .ttabs>.zw-ico{min-height:44px!important;padding:0!important}
-html body main #vaultBar:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
-html body main .tpls:has(>.zw-ico){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
-html body main .tpls>.zw-ico{min-height:56px!important}
 /* ---------- الكمبيوتر: الصفحة تملى عمودها، والقوائم الطويلة عمودين (مثل صفحتين) ---------- */
 @media (min-width:1024px){
   html.rail-on body main.wrap>.view{margin-inline:0!important;width:100%!important;justify-self:stretch!important}
@@ -6918,6 +6903,11 @@ html body #v-fatla .fhero2{order:1}html body #v-fatla .fneed{order:2}html body #
   html body #v-fatla .fside{display:block!important}
   html body #v-fatla .fcol{gap:24px}html body #v-fatla .fcolB{margin-top:24px}}
 /* بحث «إذا احتجت» أقصر حتى ما ينقص بالخط الكبير */
+/* أدوات الرئيسية (6): بالجوال 3 × 2 خانات متساوية بدل شريط بيمرق جانبياً وبيقص آخر اسم بالخط الكبير */
+@media (max-width:1023.98px){
+  html body #v-today #hub .hubs{grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-columns:auto!important;gap:6px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+  html body #v-today #hub .hubs>.hubx{min-width:0;padding:8px 2px}
+  html body #v-today #hub .hubs>.hubx :is(b,span){overflow-wrap:anywhere;text-align:center}}
 </style>
 </head>
 <body>
@@ -7589,7 +7579,7 @@ html body #v-fatla .fhero2{order:1}html body #v-fatla .fneed{order:2}html body #
 
 <script>
 {
-const ZW_BUILD='aeb1484966';
+const ZW_BUILD='4296568382';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -13474,18 +13464,15 @@ setTimeout(zwrGrain,250);
   /* حماية: ما يضل المحتوى مخفي لو صار خطأ */
   setInterval(()=>{if(root.classList.contains('zw-nav')&&!busy)root.classList.remove('zw-nav')},1500)}
 /* الفن الخلفي: ما يرسم وقت الإيقاف، وعلى الجوال 24 إطار كفاية لحركة بطيئة */
-/* صفوف الأيقونات: أيقونة بس (الاسم بيضل للقارئ الصوتي وكتلميح بالكمبيوتر) */
-{const SEL='.hubs>.hubx,.ttabs>button,#vaultBar>button,#vaultBar>label,.tpls>button';
-  function icoOnly(){document.querySelectorAll(SEL).forEach(b=>{if(b.classList.contains('zw-ico'))return;
-    const l=b.querySelector(':scope>span:not(.hi)>b,:scope>span:not(.hi),:scope>b');const t=((l&&l.textContent)||b.textContent).replace(/\s+/g,' ').trim();
-    if(t){b.setAttribute('aria-label',t);b.title=t}b.classList.add('zw-ico')})}
+/* ملاحظة: كان في هون «صفوف أيقونات بس» — انشالت لأن الأيقونة لحالها ما بتنفهم (الخطوات/الدفتر/القوالب…). كل زر بيضل مع اسمه. */
+{
   /* علامات بدل :has (body:has(...) كان أغلى محدد بكل إعادة حساب تنسيق وقت التنقّل) */
   function marks(){const b=document.body,s=!!document.querySelector('.view.on>:is(.subnav,.gpanes,.hpanes)');if(b.classList.contains('zw-sub')!==s)b.classList.toggle('zw-sub',s);
     const f=document.getElementById('spFin');if(f){const n=!!document.querySelector('#spToday .pempty');if(f.classList.contains('zw-noplan')!==n)f.classList.toggle('zw-noplan',n)}}
   {const g0=go;go=function(...a){zwBusy(420);const x=g0.apply(this,a);marks();return x}}
   {const d0=drawToday;drawToday=function(...a){const x=d0.apply(this,a);marks();return x}}
-  let r=0;const q=()=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{icoOnly();marks()})};
-  const m=document.querySelector('main');if(m)new MutationObserver(q).observe(m,{childList:true,subtree:true});icoOnly();marks()}
+  let r=0;const q=()=>{cancelAnimationFrame(r);r=requestAnimationFrame(marks)};
+  const m=document.querySelector('main');if(m)new MutationObserver(q).observe(m,{childList:true,subtree:true});marks()}
 
 /* ===== القائمة الجانبية للكمبيوتر — نسخة جديدة كاملة =====
    كل شي مهم بمكان واحد وبلا تمرير:
