@@ -87,7 +87,7 @@ function woodTick(n){if(!G.fxSnd)return;try{const c=actx();if(!c)return;const t=
 document.addEventListener('click',e=>{if(!e.target.closest('[data-fxsnd]'))return;G.fxSnd=!G.fxSnd;saveG();drawSheet();if(G.fxSnd)woodTick(2)});
 
 /* ---------- 11) القائمة الجانبية (كمبيوتر): مؤشّر منزلق بعمق ---------- */
-function sbInd(){const sb=document.querySelector('#sbar');if(!sb||innerWidth<1024)return;const on=sb.querySelector('.sbi.on');let i=sb.querySelector(':scope>.sbind');
+function sbInd(){const sb=document.querySelector('#sbar');if(!sb||!ZW_DESK.matches)return;const on=sb.querySelector('.sbi.on');let i=sb.querySelector(':scope>.sbind');
   if(!i){i=document.createElement('i');i.className='sbind';i.setAttribute('aria-hidden','true');sb.appendChild(i)}
   if(!on){i.style.opacity='0';return}const top=on.offsetTop,first=!i._s;i._s=1;if(first)i.style.transition='none';
   i.style.transform=`translate3d(0,${top}px,0)`;i.style.height=on.offsetHeight+'px';i.style.width=on.offsetWidth+'px';i.style.left=on.offsetLeft+'px';i.style.opacity='1';if(first){void i.offsetWidth;i.style.transition=''}}
@@ -97,7 +97,7 @@ addEventListener('resize',()=>{const i=document.querySelector('#sbar>.sbind');if
 /* ---------- إشعار الذكر: مكانه محسوب فوق الأشرطة وبنص المحتوى، والسحب الجانبي يسكّره ---------- */
 function edgePlace(){const el=document.querySelector('#edge');if(!el)return;const H=innerHeight;let top=H;
   document.querySelectorAll('.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes,#restFab').forEach(b=>{const s=getComputedStyle(b);if(s.position!=='fixed'||s.display==='none')return;const r=b.getBoundingClientRect();if(r.height&&r.top>H*.5)top=Math.min(top,r.top)});
-  const m=document.querySelector('main.wrap')||document.body,mr=m.getBoundingClientRect();const cx=innerWidth>=1024?(mr.left+mr.right)/2:innerWidth/2;
+  const m=document.querySelector('main.wrap')||document.body,mr=m.getBoundingClientRect();const cx=ZW_DESK.matches?(mr.left+mr.right)/2:innerWidth/2;
   el.style.setProperty('--edgeb',Math.max(16,H-top+12)+'px');el.style.setProperty('--edgex',Math.round(cx)+'px')}
 new MutationObserver(ms=>{if(ms.some(m=>m.target.id==='edge'||[...m.addedNodes].some(n=>n.id==='edge')))edgePlace()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('resize',edgePlace);setTimeout(edgePlace,600);

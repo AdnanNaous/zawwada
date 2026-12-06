@@ -48,7 +48,7 @@ function sbMark(){const a=$('#sbar');if(!a)return;const{cur,tab}=sbCur();const r
     (b.closest('.zsb-row,.zsb-t')||b).classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   a.querySelectorAll('.zsb-row small').forEach(s=>{const k=s.closest('[data-k]').dataset.k,m=sbMeta(k);if(s.textContent!==m)s.textContent=m})}
 /* بلا تمرير: إذا ما ساع، صفوف أقصر، وبعدين بلا عناوين، وبعدين شبكة أصغر */
-function sbFitH(){const a=$('#sbar');if(!a||innerWidth<1024)return;const z=a.querySelector('.zsb');if(!z)return;
+function sbFitH(){const a=$('#sbar');if(!a||!ZW_DESK.matches)return;const z=a.querySelector('.zsb');if(!z)return;
   a.classList.remove('zt1','zt2','zt3');const nv=z.querySelector('.zsb-nav');const over=()=>nv.scrollHeight>nv.clientHeight+1||z.scrollHeight>z.clientHeight+1;
   for(const c of ['zt1','zt2','zt3','zt4']){if(!over())break;a.classList.add(c)}}
 addEventListener('resize',()=>{clearTimeout(sbFitH._t);sbFitH._t=setTimeout(sbFitH,120)});

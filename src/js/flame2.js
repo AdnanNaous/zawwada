@@ -69,7 +69,7 @@ function zFlame2(cv,o){o=o||{};cancelAnimationFrame(cv._raf);clearTimeout(cv._to
     if(o.loop){if(!cv.isConnected)return;if(!zwVis(cv)){cv._to=setTimeout(()=>{cv._raf=requestAnimationFrame(frame)},700);return}}
     else{const el=cv.closest('#zcele');if(!el||!el.classList.contains('on'))return}
     /* وقت التنقّل والتمرير منوقف الرسم (الحساب نقطة نقطة)، وبالجوال 24 إطار كفاية */
-    if(!rm&&(now-last<(innerWidth<1024?41:33)||(o.loop&&((window.ZWNAV&&performance.now()<ZWNAV.pause)||zwCovered())))){cv._raf=requestAnimationFrame(frame);return}last=now;
+    if(!rm&&(now-last<(!ZW_DESK.matches?41:33)||(o.loop&&((window.ZWNAV&&performance.now()<ZWNAV.pause)||zwCovered())))){cv._raf=requestAnimationFrame(frame);return}last=now;
     /* اشتعال: بتطلع من جمرة لحجمها */
     let g=1;if(o.ignite){const k=Math.min(1,t/.9);g=1-Math.pow(1-k,3)}
     blobs(t);field(t);bx.putImageData(img,0,0);
@@ -93,6 +93,6 @@ function zFlame2(cv,o){o=o||{};cancelAnimationFrame(cv._raf);clearTimeout(cv._to
   r=r.replace('class="pfhc"',`class="pfhc" data-n="${si.n}"`);
   const line=s.i===0?'':`<i class="pfh-st"><b>${s.name}</b>${s.next?` · «${s.next}» بعد ${s.left} ${s.left===1?'يوم':s.left<=10?'أيام':'يوم'}`:' · أعلى مرحلة'}</i><i class="pfh-sb" aria-hidden="true"><i style="width:${Math.round(s.f*100)}%"></i></i>`;
   return r.replace(/(متتالياً<\/span>)/,'$1'+line)}}
-progFlame=function(){const c=document.querySelector('#prog .pfhc');if(!c)return;const pc=innerWidth>=1024;zFlame2(c,{n:+c.dataset.n||0,loop:1,size:pc?[220,270]:[170,210]})};
+progFlame=function(){const c=document.querySelector('#prog .pfhc');if(!c)return;const pc=ZW_DESK.matches;zFlame2(c,{n:+c.dataset.n||0,loop:1,size:pc?[220,270]:[170,210]})};
 /* احتفال الإنجاز: نفس الشعلة الناعمة، بتشتعل من جمرة */
 zFlameRun=function(cv,P,o){o=o||{};const sz=o.size||(typeof ZSIZE!=='undefined'&&ZSIZE[P])||[120,150];zFlame2(cv,{L:[0,2.5,4.5,6.5,9.2][P]||3,size:sz,loop:o.loop,ignite:!o.loop})};

@@ -39,7 +39,7 @@ function qrHead(p){const V=qPage(p),s=V.length?V[0][0]:1,pi=pageInfo(p);return{t
 /* أيقونة وضع التركيز: إطار هادي حوالين مصحف مفتوح */
 if(typeof LI!=='undefined'&&!LI.qfocus)LI.qfocus='<path d="M4 8.5V5.5A1.5 1.5 0 0 1 5.5 4h3M15.5 4h3A1.5 1.5 0 0 1 20 5.5v3M20 15.5v3a1.5 1.5 0 0 1-1.5 1.5h-3M8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3"/><path d="M12 9.6c-1.15-.85-2.5-1.15-3.9-1v6.3c1.4-.15 2.75.15 3.9 1 1.15-.85 2.5-1.15 3.9-1V8.6c-1.4-.15-2.75.15-3.9 1zM12 9.6v6.3"/>';
 const QR={tk:null,sl:null,sp:null,n:0,cur:-1,tgt:-1,fill:new Set(),w:0,jt:0,bi:-1,scr:0,su:0,fx:false};
-function qSpread(){return innerWidth>=1024&&innerWidth>innerHeight*1.1}
+function qSpread(){return ZW_DESK.matches&&innerWidth>innerHeight*1.1}
 const qUnits=()=>QR.sp?302:604;
 const qUnitOf=p=>QR.sp?((p-1)>>1):p-1;
 const qUnitPages=u=>QR.sp?[2*u+1,Math.min(604,2*u+2)]:[u+1];

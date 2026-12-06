@@ -25,8 +25,10 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   if(!hero.closest('.view.on')){drawMap._d=1;return}drawMap._d=0;let cv=hero.querySelector('canvas.pmap');
   if(!cv){cv=document.createElement('canvas');cv.className='pmap';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const tag=document.createElement('div');tag.className='ploc';hero.prepend(tag)}
-  const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
-  loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),zf=Math.max(1,(hero.getBoundingClientRect().width||W)/W),dpr=Math.min(3,(devicePixelRatio||1)*zf);
+  const tag=hero.querySelector('.ploc');if(tag&&!cv._sig)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
+  loadGeo().then(G0=>requestAnimationFrame(()=>{if(!G0||!hero.isConnected)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),zf=Math.max(1,(hero.getBoundingClientRect().width||W)/W),dpr=Math.min(3,(devicePixelRatio||1)*zf);
+    /* نفس المقاس والمكان والثيم؟ الرسمة الموجودة صحيحة، بلا إعادة رسم بكل رجعة للرئيسية */
+    const prsE0=hero.querySelector('.prs'),sig=[W,H,dpr,LAT,LNG,document.documentElement.className.includes('dark'),getComputedStyle(document.body).getPropertyValue('--sec'),prsE0&&prsE0.offsetTop].join('|');if(cv._sig===sig)return;cv._sig=sig;
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
     const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=getComputedStyle(document.body).getPropertyValue('--sec').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),mine=myCountry();
@@ -57,7 +59,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
     const[cx,cy]=P(lng,lat);x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4,0,7);x.fill();x.strokeStyle=dark?'#1d1c1a':'#fff';x.lineWidth=1.5;x.stroke();
     hero.style.setProperty('--px',cx+'px');hero.style.setProperty('--py',cy+'px');
     let pin=hero.querySelector('.ppulse');if(!pin){pin=document.createElement('i');pin.className='ppulse';pin.setAttribute('aria-hidden','true');hero.appendChild(pin)}
-    if(tag){const cn=(CTRY[mine]||[])[0]||'';tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>${cn&&!locName().includes(cn)?`<small>${esc(cn)}</small>`:''}<small class="pxy">${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'} ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}</small>`}})}
+    if(tag){const cn=(CTRY[mine]||[])[0]||'';tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>${cn&&!locName().includes(cn)?`<small>${esc(cn)}</small>`:''}<small class="pxy">${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'} ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}</small>`}}))}
 addEventListener('resize',()=>{clearTimeout(drawMap._t);drawMap._t=setTimeout(drawMap,150)});
 {const rt=renderToday;renderToday=function(){rt();try{markHome();drawMap()}catch(e){}}}
 {const g0=go;go=function(...a){const x=g0.apply(this,a);if(drawMap._d&&a[0]==='today')zwCalm(drawMap,420);return x}}

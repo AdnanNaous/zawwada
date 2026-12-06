@@ -122,7 +122,10 @@ let XC='all',XQ='';
 function exRows(){const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
   return L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small><bdi>${esc(e.en)}</bdi> · <span>${EXCAT[e.cat]}</span> · <span>${EXMUS[e.m]}</span></small></span></button>`).join('')||'<p class="note">لا نتائج.</p>'}
 /* الإطار (العنوان + البحث + الشرائح) بيترسم مرة؛ الفلترة بتبدّل القائمة بس — فما بيقفز شريط الشرائح ولا بيضيع التركيز من البحث */
-function drawExAll(){const box=$('#spAll');if(!box)return;const lst=box.querySelector(':scope>.xlist');
+function drawExAll(){const box=$('#spAll');if(!box)return;
+  /* قائمة 200+ تمرين (أكثر من 2000 عنصر) ما منرسمها إلا لما تقرب تبيّن — كانت تنرسم مع فتح التطبيق وهي مخفية */
+  if(!box._seen&&'IntersectionObserver' in window){if(!box._io){box._io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){box._seen=1;box._io.disconnect();drawExAll()}},{rootMargin:'900px 0px'});box._io.observe(box)}return}
+  const lst=box.querySelector(':scope>.xlist');
   if(lst){lst.innerHTML=exRows();box.querySelectorAll('[data-xc]').forEach(b=>b.classList.toggle('on',b.dataset.xc===XC));return}
   box.innerHTML=`<div class="sph"><h3>كل التمارين <small>${Object.keys(EXDB).length} تمرين</small></h3></div>
   <input class="in" id="xQ" type="search" placeholder="ابحث عن تمرين أو عضلة" value="${esc(XQ)}" style="width:100%">

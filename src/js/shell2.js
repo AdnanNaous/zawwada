@@ -28,7 +28,7 @@ const SBDEF=[['today',1],['health',1],['life',1],['stats',1],['fatla',1],['musha
 function SBC(){const u=UI();let c=u.sbi;if(!Array.isArray(c))c=SBDEF.map(x=>x.slice());for(const[k]of SBDEF)if(!c.some(x=>x[0]===k))c.push([k,0]);c=c.filter(x=>SBALL[x[0]]);u.sbi=c;if(!['full','mini','hidden'].includes(u.sbm))u.sbm='full';return u}
 /* تصغير القائمة: الصفحة بتنقل بتحويل واحد على المركّب (FLIP) بدل ما يتحرّك هامشها ويعيد تخطيط الصفحة كل إطار */
 function applySbMode(){const u=SBC(),r=document.documentElement,was=r.classList.contains('sb-mini')?'mini':r.classList.contains('sb-hidden')?'hidden':'full';
-  const m=document.querySelector('main.wrap'),anim=applySbMode._ok&&m&&innerWidth>=1024&&was!==u.sbm&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const m=document.querySelector('main.wrap'),anim=applySbMode._ok&&m&&ZW_DESK.matches&&was!==u.sbm&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const x0=anim?m.getBoundingClientRect().left:0;
   r.classList.toggle('sb-mini',u.sbm==='mini');r.classList.toggle('sb-hidden',u.sbm==='hidden');applySbMode._ok=1;
   if(anim){const dx=x0-m.getBoundingClientRect().left;if(Math.abs(dx)>1)try{if(applySbMode._a)applySbMode._a.cancel();applySbMode._a=m.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(_){}}}

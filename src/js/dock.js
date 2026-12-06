@@ -3,7 +3,7 @@
    ما في خلفية مزيّفة تنحسب بالجافاسكربت، وما في مراقب على كل الصفحة:
    بس نحدد إذا القسم الحالي إله صف فرعي، وقت تتغير الصفحة. */
 {const root=document.documentElement;
-  const mobile=()=>innerWidth<1024&&!matchMedia('(orientation:landscape) and (max-height:560px)').matches;
+  const mobile=()=>!ZW_DESK.matches&&!ZW_LAND.matches;
   const hasSub=()=>[...document.querySelectorAll('.view.on>:is(.subnav,.gpanes,.hpanes)')].some(x=>x.offsetHeight>0&&getComputedStyle(x).display!=='none');
   function dkSync(){const m=mobile();root.classList.toggle('dk',m);root.classList.toggle('dk-sub',m&&hasSub())}
   /* ضباب متدرّج فوق الشريط: طبقات كل وحدة أقوى من اللي فوقها، فالمحتوى يغيب بنعومة بدل ما ينقص بخط */

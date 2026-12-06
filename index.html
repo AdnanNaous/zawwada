@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AgM3YGdZTK2oLUmXERb0ADXN9ILw0eV/GKhjb3azh90='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hcigRSI3qyPvYzJfGrf5uPRIUqEA/OAXYGtjxM/8fes='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6908,6 +6908,13 @@ html body #v-fatla .fhero2{order:1}html body #v-fatla .fneed{order:2}html body #
   html body #v-today #hub .hubs{grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-columns:auto!important;gap:6px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
   html body #v-today #hub .hubs>.hubx{min-width:0;padding:8px 2px}
   html body #v-today #hub .hubs>.hubx :is(b,span){overflow-wrap:anywhere;text-align:center}}
+/* نبضة نقطة الصلاة: كانت تحرّك box-shadow → إعادة رسم البطاقة كلها 60 مرة بالثانية وهي واقفة (نص استهلاك المعالج بالخمول).
+   هلق حلقة بتكبر وتختفي بـ transform/opacity بس، والمركّب بيرسمها لحاله بلا إعادة رسم */
+html body #v-today .glass.hero .ppulse{animation:none!important;box-shadow:none!important}
+html body #v-today .glass.hero .ppulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--brand) 55%,transparent);will-change:transform,opacity;animation:zwPp 2.4s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes zwPp{0%{transform:scale(1);opacity:1}100%{transform:scale(5.4);opacity:0}}
+html.zw-rest body #v-today .glass.hero .ppulse::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){html body #v-today .glass.hero .ppulse::after{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -7579,10 +7586,12 @@ html body #v-fatla .fhero2{order:1}html body #v-fatla .fneed{order:2}html body #
 
 <script>
 {
-const ZW_BUILD='4296568382';
+const ZW_BUILD='14a2d020ce';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
+/* «كمبيوتر ولا جوال» من استعلام محفوظ: innerWidth و matchMedia جديد بكل مرة كانوا يجبروا إعادة حساب التنسيق نص التنقّل */
+const ZW_DESK=matchMedia('(min-width:1024px)'),ZW_LAND=matchMedia('(orientation:landscape) and (max-height:560px)');
 let ZW_ACT=performance.now();const ZW_WAIT=new Set();
 function zwRest(){return document.hidden||performance.now()-ZW_ACT>10000}
 /* بدل requestAnimationFrame للحلقات الزخرفية: بالراحة بتستنى أول حركة */
@@ -10729,7 +10738,10 @@ let XC='all',XQ='';
 function exRows(){const q=norm(XQ);const L=Object.values(EXDB).filter(e=>(XC==='all'||e.cat===XC||e.m===XC)&&(!q||exMatch(e,q)));
   return L.map(e=>`<button type="button" class="xrow" data-sheet="spx:${e.id}"><span class="xi">${I({bw:'user',cardio:'activity',db:'dumbbell',bb:'dumbbell',kb:'dumbbell',band:'activity',gym:'dumbbell',st:'leaf'}[e.cat])}</span><span class="xt"><b>${esc(e.ar)}</b><small><bdi>${esc(e.en)}</bdi> · <span>${EXCAT[e.cat]}</span> · <span>${EXMUS[e.m]}</span></small></span></button>`).join('')||'<p class="note">لا نتائج.</p>'}
 /* الإطار (العنوان + البحث + الشرائح) بيترسم مرة؛ الفلترة بتبدّل القائمة بس — فما بيقفز شريط الشرائح ولا بيضيع التركيز من البحث */
-function drawExAll(){const box=$('#spAll');if(!box)return;const lst=box.querySelector(':scope>.xlist');
+function drawExAll(){const box=$('#spAll');if(!box)return;
+  /* قائمة 200+ تمرين (أكثر من 2000 عنصر) ما منرسمها إلا لما تقرب تبيّن — كانت تنرسم مع فتح التطبيق وهي مخفية */
+  if(!box._seen&&'IntersectionObserver' in window){if(!box._io){box._io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){box._seen=1;box._io.disconnect();drawExAll()}},{rootMargin:'900px 0px'});box._io.observe(box)}return}
+  const lst=box.querySelector(':scope>.xlist');
   if(lst){lst.innerHTML=exRows();box.querySelectorAll('[data-xc]').forEach(b=>b.classList.toggle('on',b.dataset.xc===XC));return}
   box.innerHTML=`<div class="sph"><h3>كل التمارين <small>${Object.keys(EXDB).length} تمرين</small></h3></div>
   <input class="in" id="xQ" type="search" placeholder="ابحث عن تمرين أو عضلة" value="${esc(XQ)}" style="width:100%">
@@ -10820,8 +10832,10 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
   if(!hero.closest('.view.on')){drawMap._d=1;return}drawMap._d=0;let cv=hero.querySelector('canvas.pmap');
   if(!cv){cv=document.createElement('canvas');cv.className='pmap';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const tag=document.createElement('div');tag.className='ploc';hero.prepend(tag)}
-  const tag=hero.querySelector('.ploc');if(tag)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
-  loadGeo().then(G0=>{if(!G0)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),zf=Math.max(1,(hero.getBoundingClientRect().width||W)/W),dpr=Math.min(3,(devicePixelRatio||1)*zf);
+  const tag=hero.querySelector('.ploc');if(tag&&!cv._sig)tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>`;
+  loadGeo().then(G0=>requestAnimationFrame(()=>{if(!G0||!hero.isConnected)return;const W=Math.max(1,hero.offsetWidth),H=Math.max(1,hero.offsetHeight),zf=Math.max(1,(hero.getBoundingClientRect().width||W)/W),dpr=Math.min(3,(devicePixelRatio||1)*zf);
+    /* نفس المقاس والمكان والثيم؟ الرسمة الموجودة صحيحة، بلا إعادة رسم بكل رجعة للرئيسية */
+    const prsE0=hero.querySelector('.prs'),sig=[W,H,dpr,LAT,LNG,document.documentElement.className.includes('dark'),getComputedStyle(document.body).getPropertyValue('--sec'),prsE0&&prsE0.offsetTop].join('|');if(cv._sig===sig)return;cv._sig=sig;
     cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
     const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--t1').trim()||'#eee',acc=getComputedStyle(document.body).getPropertyValue('--sec').trim()||'#d4a45c',dark=document.documentElement.classList.contains('dark');
     const lat=LAT,lng=LNG,kx=Math.cos(lat*Math.PI/180),mine=myCountry();
@@ -10852,7 +10866,7 @@ function drawMap(){const hero=document.querySelector('#v-today .glass.hero');if(
     const[cx,cy]=P(lng,lat);x.globalAlpha=1;x.fillStyle=acc;x.beginPath();x.arc(cx,cy,4,0,7);x.fill();x.strokeStyle=dark?'#1d1c1a':'#fff';x.lineWidth=1.5;x.stroke();
     hero.style.setProperty('--px',cx+'px');hero.style.setProperty('--py',cy+'px');
     let pin=hero.querySelector('.ppulse');if(!pin){pin=document.createElement('i');pin.className='ppulse';pin.setAttribute('aria-hidden','true');hero.appendChild(pin)}
-    if(tag){const cn=(CTRY[mine]||[])[0]||'';tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>${cn&&!locName().includes(cn)?`<small>${esc(cn)}</small>`:''}<small class="pxy">${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'} ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}</small>`}})}
+    if(tag){const cn=(CTRY[mine]||[])[0]||'';tag.innerHTML=`${I('pin')}<span>${esc(locName())}</span>${cn&&!locName().includes(cn)?`<small>${esc(cn)}</small>`:''}<small class="pxy">${Math.abs(lat).toFixed(2)}°${lat>=0?'N':'S'} ${Math.abs(lng).toFixed(2)}°${lng>=0?'E':'W'}</small>`}}))}
 addEventListener('resize',()=>{clearTimeout(drawMap._t);drawMap._t=setTimeout(drawMap,150)});
 {const rt=renderToday;renderToday=function(){rt();try{markHome();drawMap()}catch(e){}}}
 {const g0=go;go=function(...a){const x=g0.apply(this,a);if(drawMap._d&&a[0]==='today')zwCalm(drawMap,420);return x}}
@@ -11363,7 +11377,7 @@ const SBDEF=[['today',1],['health',1],['life',1],['stats',1],['fatla',1],['musha
 function SBC(){const u=UI();let c=u.sbi;if(!Array.isArray(c))c=SBDEF.map(x=>x.slice());for(const[k]of SBDEF)if(!c.some(x=>x[0]===k))c.push([k,0]);c=c.filter(x=>SBALL[x[0]]);u.sbi=c;if(!['full','mini','hidden'].includes(u.sbm))u.sbm='full';return u}
 /* تصغير القائمة: الصفحة بتنقل بتحويل واحد على المركّب (FLIP) بدل ما يتحرّك هامشها ويعيد تخطيط الصفحة كل إطار */
 function applySbMode(){const u=SBC(),r=document.documentElement,was=r.classList.contains('sb-mini')?'mini':r.classList.contains('sb-hidden')?'hidden':'full';
-  const m=document.querySelector('main.wrap'),anim=applySbMode._ok&&m&&innerWidth>=1024&&was!==u.sbm&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const m=document.querySelector('main.wrap'),anim=applySbMode._ok&&m&&ZW_DESK.matches&&was!==u.sbm&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   const x0=anim?m.getBoundingClientRect().left:0;
   r.classList.toggle('sb-mini',u.sbm==='mini');r.classList.toggle('sb-hidden',u.sbm==='hidden');applySbMode._ok=1;
   if(anim){const dx=x0-m.getBoundingClientRect().left;if(Math.abs(dx)>1)try{if(applySbMode._a)applySbMode._a.cancel();applySbMode._a=m.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(_){}}}
@@ -11931,7 +11945,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof
 /* مكان الحلقة بالجوال: بنفس سطر شارات المستوى */
 function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.offsetParent===h?g.offsetTop:(g.getBoundingClientRect().top-h.getBoundingClientRect().top);if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
 /* اليوم مخفي؟ لا تجبر تخطيط صفحة مخفية؛ علّم إنها بدها قياس وقيسها أول ما ترجع */
-{const rt=renderToday;renderToday=function(){rt();const v=document.getElementById('v-today');if(v&&!v.classList.contains('on')){ringSpot._d=1;return}try{ringSpot()}catch(_){}}}
+{const rt=renderToday;renderToday=function(){rt();const v=document.getElementById('v-today');if(v&&!v.classList.contains('on')){ringSpot._d=1;return}cancelAnimationFrame(ringSpot._r);ringSpot._r=requestAnimationFrame(()=>{try{ringSpot()}catch(_){}})}}
 {const g0=go;go=function(...a){const x=g0.apply(this,a);if(ringSpot._d&&a[0]==='today'){ringSpot._d=0;requestAnimationFrame(()=>{try{ringSpot()}catch(_){}})}return x}}
 addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
 /* الكمبيوتر: عنوان واضح لكل صفحة فوق شريط تبويباتها */
@@ -12105,7 +12119,7 @@ function woodTick(n){if(!G.fxSnd)return;try{const c=actx();if(!c)return;const t=
 document.addEventListener('click',e=>{if(!e.target.closest('[data-fxsnd]'))return;G.fxSnd=!G.fxSnd;saveG();drawSheet();if(G.fxSnd)woodTick(2)});
 
 /* ---------- 11) القائمة الجانبية (كمبيوتر): مؤشّر منزلق بعمق ---------- */
-function sbInd(){const sb=document.querySelector('#sbar');if(!sb||innerWidth<1024)return;const on=sb.querySelector('.sbi.on');let i=sb.querySelector(':scope>.sbind');
+function sbInd(){const sb=document.querySelector('#sbar');if(!sb||!ZW_DESK.matches)return;const on=sb.querySelector('.sbi.on');let i=sb.querySelector(':scope>.sbind');
   if(!i){i=document.createElement('i');i.className='sbind';i.setAttribute('aria-hidden','true');sb.appendChild(i)}
   if(!on){i.style.opacity='0';return}const top=on.offsetTop,first=!i._s;i._s=1;if(first)i.style.transition='none';
   i.style.transform=`translate3d(0,${top}px,0)`;i.style.height=on.offsetHeight+'px';i.style.width=on.offsetWidth+'px';i.style.left=on.offsetLeft+'px';i.style.opacity='1';if(first){void i.offsetWidth;i.style.transition=''}}
@@ -12115,7 +12129,7 @@ addEventListener('resize',()=>{const i=document.querySelector('#sbar>.sbind');if
 /* ---------- إشعار الذكر: مكانه محسوب فوق الأشرطة وبنص المحتوى، والسحب الجانبي يسكّره ---------- */
 function edgePlace(){const el=document.querySelector('#edge');if(!el)return;const H=innerHeight;let top=H;
   document.querySelectorAll('.tabbar,.view.on>.subnav,.view.on>.gpanes,.view.on>.hpanes,#restFab').forEach(b=>{const s=getComputedStyle(b);if(s.position!=='fixed'||s.display==='none')return;const r=b.getBoundingClientRect();if(r.height&&r.top>H*.5)top=Math.min(top,r.top)});
-  const m=document.querySelector('main.wrap')||document.body,mr=m.getBoundingClientRect();const cx=innerWidth>=1024?(mr.left+mr.right)/2:innerWidth/2;
+  const m=document.querySelector('main.wrap')||document.body,mr=m.getBoundingClientRect();const cx=ZW_DESK.matches?(mr.left+mr.right)/2:innerWidth/2;
   el.style.setProperty('--edgeb',Math.max(16,H-top+12)+'px');el.style.setProperty('--edgex',Math.round(cx)+'px')}
 new MutationObserver(ms=>{if(ms.some(m=>m.target.id==='edge'||[...m.addedNodes].some(n=>n.id==='edge')))edgePlace()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('resize',edgePlace);setTimeout(edgePlace,600);
@@ -12481,8 +12495,8 @@ function smartActs(){const out=[];try{if(VK!==todayKey())return out;const n=nowM
   const ft=(typeof foodTot==='function'&&foodTot())||{k:0};if(n>=13*60&&n<16*60&&!(ft.k>0))out.push({ic:'utensils',t:'سجّل الغدا',s:'بلمسة من المحفوظ',f:()=>go('food')});
   }catch(_){}return out.slice(0,4)}
 function smartRow(){const v=$('#v-today');if(!v)return;let r=$('#smartRow');const A=smartActs();if(!A.length){if(r)r.remove();return}
-  if(!r){r=document.createElement('div');r.id='smartRow';r.className='smartrow'}const h=v.querySelector('.glass.hero');if(h){if(innerWidth>=1024){if(r.nextElementSibling!==h)h.before(r)}else if(h.nextElementSibling!==r)h.after(r)}else if(!r.isConnected)v.prepend(r);
-  r._a=A;r.innerHTML=A.map((a,i)=>`<button type="button" class="sma" data-sma="${i}"><span class="smi">${I(a.ic)}</span><span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span></button>`).join('')}
+  if(!r){r=document.createElement('div');r.id='smartRow';r.className='smartrow'}const h=v.querySelector('.glass.hero');if(h){if(ZW_DESK.matches){if(r.nextElementSibling!==h)h.before(r)}else if(h.nextElementSibling!==r)h.after(r)}else if(!r.isConnected)v.prepend(r);
+  r._a=A;const html=A.map((a,i)=>`<button type="button" class="sma" data-sma="${i}"><span class="smi">${I(a.ic)}</span><span><b>${esc(a.t)}</b><small>${esc(a.s)}</small></span></button>`).join('');if(r._h!==html){r._h=html;r.innerHTML=html}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sma]');if(!b)return;const r=$('#smartRow'),a=r&&r._a&&r._a[+b.dataset.sma];if(!a)return;b.classList.add('done');setTimeout(()=>{try{a.f()}catch(_){}smartRow()},180)});
 {const rt=renderToday;renderToday=function(){rt();try{smartRow()}catch(_){}}}
 setInterval(()=>{try{smartRow()}catch(_){}},60000);setTimeout(()=>{try{smartRow()}catch(_){}},700);
@@ -12807,7 +12821,7 @@ function qrHead(p){const V=qPage(p),s=V.length?V[0][0]:1,pi=pageInfo(p);return{t
 /* أيقونة وضع التركيز: إطار هادي حوالين مصحف مفتوح */
 if(typeof LI!=='undefined'&&!LI.qfocus)LI.qfocus='<path d="M4 8.5V5.5A1.5 1.5 0 0 1 5.5 4h3M15.5 4h3A1.5 1.5 0 0 1 20 5.5v3M20 15.5v3a1.5 1.5 0 0 1-1.5 1.5h-3M8.5 20h-3A1.5 1.5 0 0 1 4 18.5v-3"/><path d="M12 9.6c-1.15-.85-2.5-1.15-3.9-1v6.3c1.4-.15 2.75.15 3.9 1 1.15-.85 2.5-1.15 3.9-1V8.6c-1.4-.15-2.75.15-3.9 1zM12 9.6v6.3"/>';
 const QR={tk:null,sl:null,sp:null,n:0,cur:-1,tgt:-1,fill:new Set(),w:0,jt:0,bi:-1,scr:0,su:0,fx:false};
-function qSpread(){return innerWidth>=1024&&innerWidth>innerHeight*1.1}
+function qSpread(){return ZW_DESK.matches&&innerWidth>innerHeight*1.1}
 const qUnits=()=>QR.sp?302:604;
 const qUnitOf=p=>QR.sp?((p-1)>>1):p-1;
 const qUnitPages=u=>QR.sp?[2*u+1,Math.min(604,2*u+2)]:[u+1];
@@ -13137,7 +13151,7 @@ function progHero(si,xi,Q){const t=tierOf(si.n),D=pDays(30),litN=D.filter(d=>d.l
     <a class="psr" href="#pqs"><span>مهام اليوم</span><b>${qd} من ${Q.length}</b><small>${qd===Q.length?'كاملة':'كمّلها لتضيء يومك'}</small></a>
   </div>`}
 function progFlame(){const c=document.querySelector('#prog .pfhc');if(!c||typeof zFlameRun!=='function')return;const P=+c.dataset.p||1,off=c.closest('.pfh.off');
-  zFlameRun(c,P,{loop:1,size:innerWidth>=1024?[190,240]:[150,190],pal:off?['#2c2b29','#4a4845','#6d6a66','#a19d97']:null})}
+  zFlameRun(c,P,{loop:1,size:ZW_DESK.matches?[190,240]:[150,190],pal:off?['#2c2b29','#4a4845','#6d6a66','#a19d97']:null})}
 function progRanks(xi){const i=Math.min(LVL.length-1,Math.floor((xi.lv-1)/3));
   return`<div class="prk"><div class="prk-t"><span>رتبتك</span><b>${esc(LVL[i])}</b>${i<LVL.length-1?`<small>التالية «${esc(LVL[i+1])}» من المستوى ${pAr((i+1)*3+1)}</small>`:'<small>أعلى رتبة</small>'}</div>
     <div class="prk-r" style="--f:${(i/(LVL.length-1)*100).toFixed(1)}%">${LVL.map((n,k)=>`<i class="${k<i?'pass':k===i?'on':''}" title="${esc(n)}"></i>`).join('')}</div></div>`}
@@ -13332,7 +13346,7 @@ document.addEventListener('click',e=>{const z=e.target.closest&&e.target.closest
    ما في خلفية مزيّفة تنحسب بالجافاسكربت، وما في مراقب على كل الصفحة:
    بس نحدد إذا القسم الحالي إله صف فرعي، وقت تتغير الصفحة. */
 {const root=document.documentElement;
-  const mobile=()=>innerWidth<1024&&!matchMedia('(orientation:landscape) and (max-height:560px)').matches;
+  const mobile=()=>!ZW_DESK.matches&&!ZW_LAND.matches;
   const hasSub=()=>[...document.querySelectorAll('.view.on>:is(.subnav,.gpanes,.hpanes)')].some(x=>x.offsetHeight>0&&getComputedStyle(x).display!=='none');
   function dkSync(){const m=mobile();root.classList.toggle('dk',m);root.classList.toggle('dk-sub',m&&hasSub())}
   /* ضباب متدرّج فوق الشريط: طبقات كل وحدة أقوى من اللي فوقها، فالمحتوى يغيب بنعومة بدل ما ينقص بخط */
@@ -13524,7 +13538,7 @@ function sbMark(){const a=$('#sbar');if(!a)return;const{cur,tab}=sbCur();const r
     (b.closest('.zsb-row,.zsb-t')||b).classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   a.querySelectorAll('.zsb-row small').forEach(s=>{const k=s.closest('[data-k]').dataset.k,m=sbMeta(k);if(s.textContent!==m)s.textContent=m})}
 /* بلا تمرير: إذا ما ساع، صفوف أقصر، وبعدين بلا عناوين، وبعدين شبكة أصغر */
-function sbFitH(){const a=$('#sbar');if(!a||innerWidth<1024)return;const z=a.querySelector('.zsb');if(!z)return;
+function sbFitH(){const a=$('#sbar');if(!a||!ZW_DESK.matches)return;const z=a.querySelector('.zsb');if(!z)return;
   a.classList.remove('zt1','zt2','zt3');const nv=z.querySelector('.zsb-nav');const over=()=>nv.scrollHeight>nv.clientHeight+1||z.scrollHeight>z.clientHeight+1;
   for(const c of ['zt1','zt2','zt3','zt4']){if(!over())break;a.classList.add(c)}}
 addEventListener('resize',()=>{clearTimeout(sbFitH._t);sbFitH._t=setTimeout(sbFitH,120)});
@@ -13627,7 +13641,7 @@ function zFlame2(cv,o){o=o||{};cancelAnimationFrame(cv._raf);clearTimeout(cv._to
     if(o.loop){if(!cv.isConnected)return;if(!zwVis(cv)){cv._to=setTimeout(()=>{cv._raf=requestAnimationFrame(frame)},700);return}}
     else{const el=cv.closest('#zcele');if(!el||!el.classList.contains('on'))return}
     /* وقت التنقّل والتمرير منوقف الرسم (الحساب نقطة نقطة)، وبالجوال 24 إطار كفاية */
-    if(!rm&&(now-last<(innerWidth<1024?41:33)||(o.loop&&((window.ZWNAV&&performance.now()<ZWNAV.pause)||zwCovered())))){cv._raf=requestAnimationFrame(frame);return}last=now;
+    if(!rm&&(now-last<(!ZW_DESK.matches?41:33)||(o.loop&&((window.ZWNAV&&performance.now()<ZWNAV.pause)||zwCovered())))){cv._raf=requestAnimationFrame(frame);return}last=now;
     /* اشتعال: بتطلع من جمرة لحجمها */
     let g=1;if(o.ignite){const k=Math.min(1,t/.9);g=1-Math.pow(1-k,3)}
     blobs(t);field(t);bx.putImageData(img,0,0);
@@ -13651,7 +13665,7 @@ function zFlame2(cv,o){o=o||{};cancelAnimationFrame(cv._raf);clearTimeout(cv._to
   r=r.replace('class="pfhc"',`class="pfhc" data-n="${si.n}"`);
   const line=s.i===0?'':`<i class="pfh-st"><b>${s.name}</b>${s.next?` · «${s.next}» بعد ${s.left} ${s.left===1?'يوم':s.left<=10?'أيام':'يوم'}`:' · أعلى مرحلة'}</i><i class="pfh-sb" aria-hidden="true"><i style="width:${Math.round(s.f*100)}%"></i></i>`;
   return r.replace(/(متتالياً<\/span>)/,'$1'+line)}}
-progFlame=function(){const c=document.querySelector('#prog .pfhc');if(!c)return;const pc=innerWidth>=1024;zFlame2(c,{n:+c.dataset.n||0,loop:1,size:pc?[220,270]:[170,210]})};
+progFlame=function(){const c=document.querySelector('#prog .pfhc');if(!c)return;const pc=ZW_DESK.matches;zFlame2(c,{n:+c.dataset.n||0,loop:1,size:pc?[220,270]:[170,210]})};
 /* احتفال الإنجاز: نفس الشعلة الناعمة، بتشتعل من جمرة */
 zFlameRun=function(cv,P,o){o=o||{};const sz=o.size||(typeof ZSIZE!=='undefined'&&ZSIZE[P])||[120,150];zFlame2(cv,{L:[0,2.5,4.5,6.5,9.2][P]||3,size:sz,loop:o.loop,ignite:!o.loop})};
 

@@ -123,3 +123,10 @@ html body #v-fatla .fhero2{order:1}html body #v-fatla .fneed{order:2}html body #
   html body #v-today #hub .hubs{grid-auto-flow:row!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-columns:auto!important;gap:6px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
   html body #v-today #hub .hubs>.hubx{min-width:0;padding:8px 2px}
   html body #v-today #hub .hubs>.hubx :is(b,span){overflow-wrap:anywhere;text-align:center}}
+/* نبضة نقطة الصلاة: كانت تحرّك box-shadow → إعادة رسم البطاقة كلها 60 مرة بالثانية وهي واقفة (نص استهلاك المعالج بالخمول).
+   هلق حلقة بتكبر وتختفي بـ transform/opacity بس، والمركّب بيرسمها لحاله بلا إعادة رسم */
+html body #v-today .glass.hero .ppulse{animation:none!important;box-shadow:none!important}
+html body #v-today .glass.hero .ppulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--brand) 55%,transparent);will-change:transform,opacity;animation:zwPp 2.4s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes zwPp{0%{transform:scale(1);opacity:1}100%{transform:scale(5.4);opacity:0}}
+html.zw-rest body #v-today .glass.hero .ppulse::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){html body #v-today .glass.hero .ppulse::after{animation:none;opacity:0}}

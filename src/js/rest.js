@@ -1,6 +1,8 @@
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
+/* «كمبيوتر ولا جوال» من استعلام محفوظ: innerWidth و matchMedia جديد بكل مرة كانوا يجبروا إعادة حساب التنسيق نص التنقّل */
+const ZW_DESK=matchMedia('(min-width:1024px)'),ZW_LAND=matchMedia('(orientation:landscape) and (max-height:560px)');
 let ZW_ACT=performance.now();const ZW_WAIT=new Set();
 function zwRest(){return document.hidden||performance.now()-ZW_ACT>10000}
 /* بدل requestAnimationFrame للحلقات الزخرفية: بالراحة بتستنى أول حركة */

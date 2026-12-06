@@ -24,7 +24,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#deskInst')&&!(typeof
 /* مكان الحلقة بالجوال: بنفس سطر شارات المستوى */
 function ringSpot(){const h=document.querySelector('#v-today .glass.hero'),g=h&&h.querySelector('.gbar');if(!g)return;const t=g.offsetParent===h?g.offsetTop:(g.getBoundingClientRect().top-h.getBoundingClientRect().top);if(t>0)h.style.setProperty('--ringtop',Math.round(t-4)+'px')}
 /* اليوم مخفي؟ لا تجبر تخطيط صفحة مخفية؛ علّم إنها بدها قياس وقيسها أول ما ترجع */
-{const rt=renderToday;renderToday=function(){rt();const v=document.getElementById('v-today');if(v&&!v.classList.contains('on')){ringSpot._d=1;return}try{ringSpot()}catch(_){}}}
+{const rt=renderToday;renderToday=function(){rt();const v=document.getElementById('v-today');if(v&&!v.classList.contains('on')){ringSpot._d=1;return}cancelAnimationFrame(ringSpot._r);ringSpot._r=requestAnimationFrame(()=>{try{ringSpot()}catch(_){}})}}
 {const g0=go;go=function(...a){const x=g0.apply(this,a);if(ringSpot._d&&a[0]==='today'){ringSpot._d=0;requestAnimationFrame(()=>{try{ringSpot()}catch(_){}})}return x}}
 addEventListener('resize',()=>{try{ringSpot()}catch(_){}});setTimeout(()=>{try{ringSpot()}catch(_){}},700);
 /* الكمبيوتر: عنوان واضح لكل صفحة فوق شريط تبويباتها */

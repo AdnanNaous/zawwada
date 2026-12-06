@@ -22,7 +22,7 @@ function progHero(si,xi,Q){const t=tierOf(si.n),D=pDays(30),litN=D.filter(d=>d.l
     <a class="psr" href="#pqs"><span>مهام اليوم</span><b>${qd} من ${Q.length}</b><small>${qd===Q.length?'كاملة':'كمّلها لتضيء يومك'}</small></a>
   </div>`}
 function progFlame(){const c=document.querySelector('#prog .pfhc');if(!c||typeof zFlameRun!=='function')return;const P=+c.dataset.p||1,off=c.closest('.pfh.off');
-  zFlameRun(c,P,{loop:1,size:innerWidth>=1024?[190,240]:[150,190],pal:off?['#2c2b29','#4a4845','#6d6a66','#a19d97']:null})}
+  zFlameRun(c,P,{loop:1,size:ZW_DESK.matches?[190,240]:[150,190],pal:off?['#2c2b29','#4a4845','#6d6a66','#a19d97']:null})}
 function progRanks(xi){const i=Math.min(LVL.length-1,Math.floor((xi.lv-1)/3));
   return`<div class="prk"><div class="prk-t"><span>رتبتك</span><b>${esc(LVL[i])}</b>${i<LVL.length-1?`<small>التالية «${esc(LVL[i+1])}» من المستوى ${pAr((i+1)*3+1)}</small>`:'<small>أعلى رتبة</small>'}</div>
     <div class="prk-r" style="--f:${(i/(LVL.length-1)*100).toFixed(1)}%">${LVL.map((n,k)=>`<i class="${k<i?'pass':k===i?'on':''}" title="${esc(n)}"></i>`).join('')}</div></div>`}
