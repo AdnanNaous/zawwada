@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-332qXCkrH3UYRwUFrtBnsNw8AnhwaQN3FgmpmTm+ONs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7a7wdRi/Ekf+ZA+2ilhjidNs5TGrOGaG7Xzl2AmNkVw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7451,7 +7451,7 @@ html:not(.dark) #zwal:is(.k-pre,.k-adhkar,.k-wird,.k-rem,.k-test,.k-renew){--ak:
 
 <script>
 {
-const ZW_BUILD='9f91a66ba7';
+const ZW_BUILD='f7197dd446';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -11342,7 +11342,7 @@ if(NAT==='desktop'){const N=window.zwNative;
   {const sn=sysNotify;sysNotify=function(body){try{N.notify('زوّادة',String(body||''),/حان وقت/.test(String(body||'')));return}catch(_){}return sn(body)}}
   if(N.status){const push=()=>{const s=natStatus();if(s)N.status(s)};setInterval(push,20000);setTimeout(push,1500);{const r=renderToday;renderToday=function(...a){const x=r.apply(this,a);clearTimeout(push._t);push._t=setTimeout(push,300);return x}}}
   /* أوامر من النظام: الاختصارات، قائمة المهام، الروابط */
-  if(N.onCmd)N.onCmd(c=>{if(!c||!c.go)return;const v=c.go;if(v==='search'){try{cmdOpen()}catch(_){}return}
+  if(N.onCmd)N.onCmd(c=>{if(c&&c.save){natSave(true);return}if(!c||!c.go)return;const v=c.go;if(v==='search'){try{cmdOpen()}catch(_){}return}
     if(v==='mushaf'){go('mushaf');return}if(['focus','prayers','water','settings','apps'].includes(v)){openSheet(v);return}if(SBALL[v]){SBALL[v][2]();return}go(v)});
   /* البحث يلاقي ميزات الكمبيوتر */
   {const c0=cmdIndex;cmdIndex=function(){const R=c0();try{if(N.miniToggle)R.push({k:'إجراء',t:'نافذة الصلاة فوق الشاشة',s:'Ctrl+Shift+P',i:I('mosque'),f:()=>N.miniToggle()});
@@ -14509,7 +14509,7 @@ document.addEventListener('keydown',e=>{if(AL.e&&e.key==='Escape'){alStop();AL.e
 
 /* ---------- المزامنة مع التطبيقات الأصلية ---------- */
 let alSyncT=0;
-async function alSync(){if(!alNative())return;const list=alList(7,NAT==='android');
+async function alSync(){if(!alNative())return;const list=alList(7,NAT==='android').map(e=>Object.assign(e,{tm:alClock(e.at)}));
   try{if(NAT==='desktop'){const days=[];for(let i=0;i<7;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);const P2=prayers(d);
         days.push({k:alDk(d),list:PK.map(p=>({n:PN[p],t:fmt(P2[p]),at:alAt(d,P2[p])}))})}
       let hijri='';try{hijri=zwDF('ar-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(new Date())}catch(_){}

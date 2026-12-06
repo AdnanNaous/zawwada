@@ -91,7 +91,7 @@ document.addEventListener('keydown',e=>{if(AL.e&&e.key==='Escape'){alStop();AL.e
 
 /* ---------- المزامنة مع التطبيقات الأصلية ---------- */
 let alSyncT=0;
-async function alSync(){if(!alNative())return;const list=alList(7,NAT==='android');
+async function alSync(){if(!alNative())return;const list=alList(7,NAT==='android').map(e=>Object.assign(e,{tm:alClock(e.at)}));
   try{if(NAT==='desktop'){const days=[];for(let i=0;i<7;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);const P2=prayers(d);
         days.push({k:alDk(d),list:PK.map(p=>({n:PN[p],t:fmt(P2[p]),at:alAt(d,P2[p])}))})}
       let hijri='';try{hijri=zwDF('ar-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(new Date())}catch(_){}

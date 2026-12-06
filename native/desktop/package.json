@@ -23,6 +23,8 @@
       "preload.js",
       "mini.html",
       "mini.js",
+      "alert.html",
+      "alert.js",
       "icon.png",
       "build.json",
       "web/**/*"

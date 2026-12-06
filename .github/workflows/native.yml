@@ -36,7 +36,7 @@ jobs:
         run: |
           mkdir -p native/desktop/web
           cp index.html manifest.webmanifest sw.js native/desktop/web/
-          cp -r data vendor icons native/desktop/web/
+          cp -r data vendor icons sounds native/desktop/web/
           cp icons/icon-512.png native/desktop/icon.png
           echo "{\"run\":${{ github.run_number }},\"sha\":\"${GITHUB_SHA::7}\"}" > native/desktop/build.json
       - name: Build
@@ -75,7 +75,7 @@ jobs:
         run: |
           mkdir -p native/android/www native/android/assets
           cp index.html manifest.webmanifest native/android/www/
-          cp -r data vendor icons native/android/www/
+          cp -r data vendor icons sounds native/android/www/
           sed -i '/http-equiv="Content-Security-Policy"/d' native/android/www/index.html
           # رقم الإصدار للتطبيق حتى يعرف إذا في أحدث منه
           sed -i "s/__ZW_RUN__/${{ github.run_number }}/" native/android/www/index.html
@@ -97,9 +97,33 @@ jobs:
           MA=android/app/src/main/java/com/zawwada/app/MainActivity.java
           test -f $MA || { find android/app/src/main/java -name MainActivity.java; echo "MainActivity not found"; exit 1; }
           cp MainActivity.java $MA
+          # منبّهات الأذان والتذكيرات (خدمة صوت أصلية) + أصواتها + أيقونة الإشعار
+          cp ZwAlarm.java "$(dirname $MA)/ZwAlarm.java"
+          mkdir -p android/app/src/main/res/raw android/app/src/main/res/drawable
+          cp ../../sounds/*.mp3 android/app/src/main/res/raw/
+          cp res/drawable/ic_stat_zw.xml android/app/src/main/res/drawable/
+          test -f android/app/src/main/res/raw/adhan.mp3 || { echo "sounds not copied"; exit 1; }
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />#' $M
           grep -q USE_EXACT_ALARM $M || { echo "manifest permissions not injected"; exit 1; }
+          python3 - "$M" <<'PY'
+          import sys
+          p = sys.argv[1]; s = open(p).read()
+          perms = ('    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n'
+                   '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />\n')
+          comps = ('        <receiver android:name=".ZwAlarm$Receiver" android:exported="false" />\n'
+                   '        <receiver android:name=".ZwAlarm$Boot" android:exported="true"><intent-filter>'
+                   '<action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" />'
+                   '<action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" />'
+                   '<action android:name="android.intent.action.QUICKBOOT_POWERON" /><action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />'
+                   '</intent-filter></receiver>\n'
+                   '        <service android:name=".ZwAlarm$Svc" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n')
+          assert '</application>' in s and '<uses-permission android:name="android.permission.INTERNET" />' in s
+          s = s.replace('<uses-permission android:name="android.permission.INTERNET" />', '<uses-permission android:name="android.permission.INTERNET" />\n' + perms, 1)
+          s = s.replace('</application>', comps + '    </application>', 1)
+          open(p, 'w').write(s)
+          PY
+          grep -qF 'ZwAlarm$Svc' $M || { echo "alarm service not injected"; exit 1; }
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
           grep -q "versionCode ${{ github.run_number }}" android/app/build.gradle || { echo "versionCode not set"; exit 1; }
           # نسخة release (أسرع، أصغر، بلا وضع تصحيح) موقّعة بنفس المفتاح: التحديث بينزل فوق القديم والبيانات بتضل

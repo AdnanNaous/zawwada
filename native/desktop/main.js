@@ -3,7 +3,9 @@
 // حفظ دائم بملف + نسخة يومية لآخر 30 يوم، تصدير واستيراد لأي مجلد، أيقونة جنب الساعة فيها أوقات الصلاة،
 // اختصارات على مستوى النظام، نافذة صلاة مصغّرة فوق كل النوافذ، منع السكون وقت التركيز،
 // روابط zawwada:// ، قائمة مهام بأيقونة شريط المهام، وتذكّر حجم ومكان النافذة.
-const { app, BrowserWindow, Tray, Menu, nativeImage, protocol, net, ipcMain, shell, Notification, session, globalShortcut, powerSaveBlocker, dialog, screen } = require('electron');
+// التنبيهات (الأذان، الإقامة، التكبير، التذكيرات) بتشتغل من هون بالخلفية بصوتها ونافذة صغيرة،
+// والنافذة الكبيرة بتنحذف بعد 10 دقايق مخفية حتى يضل البرنامج خفيف (أيقونة الساعة والتنبيهات بس).
+const { app, BrowserWindow, Tray, Menu, nativeImage, protocol, net, ipcMain, shell, Notification, session, globalShortcut, powerSaveBlocker, dialog, screen, powerMonitor } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
@@ -26,7 +28,7 @@ app.setAppUserModelId('com.zawwada.app');
 if (!app.requestSingleInstanceLock()) { app.exit(0); }
 try { app.setAsDefaultProtocolClient('zawwada'); } catch (_) {}
 
-let win = null, mini = null, tray = null, quitting = false, awakeId = -1, lastStatus = null, upd = null;
+let win = null, mini = null, tray = null, quitting = false, awakeId = -1, lastStatus = null, upd = null, pop = null, popEv = null, relT = 0, refreshing = false, lastRefresh = 0;
 
 /* ---------- حالة النافذة ---------- */
 function readState() { try { return JSON.parse(fs.readFileSync(STATE_FILE(), 'utf8')) || {}; } catch (_) { return {}; } }
@@ -50,7 +52,7 @@ function routeArgs(argv) {
 }
 
 /* ---------- النافذة الرئيسية ---------- */
-function createWindow() {
+function createWindow(hidden) {
   const st = readState(), b = onScreen(st.bounds) ? st.bounds : null;
   win = new BrowserWindow({
     width: b ? b.width : 1280, height: b ? b.height : 840, x: b ? b.x : undefined, y: b ? b.y : undefined, minWidth: 380, minHeight: 600,
@@ -58,7 +60,10 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, backgroundThrottling: false, webviewTag: true }
   });
   if (st.max) win.maximize();
-  win.once('ready-to-show', () => { if (!process.argv.includes('--hidden')) win.show(); });
+  win.once('ready-to-show', () => { if (!hidden && win && !win.isVisible()) win.show(); });
+  win.on('hide', () => scheduleRelease());
+  win.on('show', () => clearTimeout(relT));
+  win.on('closed', () => { win = null; });
   win.loadURL('zw://app/index.html');
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:|^mailto:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('zw://')) { e.preventDefault(); if (/^https?:/.test(url)) shell.openExternal(url); } });
@@ -79,7 +84,7 @@ function createWindow() {
   win.on('close', e => { keep(); if (!quitting) { e.preventDefault(); win.hide(); } });
 }
 
-function show() { if (!win) createWindow(); if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
+function show() { if (!win) createWindow(false); if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
 function toggleMain() { if (win && win.isVisible() && win.isFocused()) win.hide(); else show(); }
 
 /* قائمة النسخ واللصق بالكليك اليمين */
@@ -88,8 +93,8 @@ function editMenu(p, wc) {
   if (p.isEditable) T.push({ label: 'قص', role: 'cut', enabled: p.editFlags.canCut }, { label: 'نسخ', role: 'copy', enabled: p.editFlags.canCopy }, { label: 'لصق', role: 'paste', enabled: p.editFlags.canPaste }, { type: 'separator' }, { label: 'تحديد الكل', role: 'selectAll' });
   else if (p.selectionText && p.selectionText.trim()) T.push({ label: 'نسخ', role: 'copy' });
   if (p.linkURL && /^https?:/.test(p.linkURL)) { if (T.length) T.push({ type: 'separator' }); T.push({ label: 'افتح بالمتصفح الخارجي', click: () => shell.openExternal(p.linkURL) }); }
-  if (wc !== win.webContents && wc.canGoBack && wc.canGoBack()) { if (T.length) T.push({ type: 'separator' }); T.push({ label: 'رجوع', click: () => wc.goBack() }, { label: 'تحديث', click: () => wc.reload() }); }
-  if (T.length) Menu.buildFromTemplate(T).popup({ window: win });
+  if (win && wc !== win.webContents && wc.canGoBack && wc.canGoBack()) { if (T.length) T.push({ type: 'separator' }); T.push({ label: 'رجوع', click: () => wc.goBack() }, { label: 'تحديث', click: () => wc.reload() }); }
+  if (T.length) Menu.buildFromTemplate(T).popup(win ? { window: win } : {});
 }
 
 /* ---------- نافذة الصلاة المصغّرة: فوق كل النوافذ ---------- */
@@ -112,6 +117,106 @@ function toggleMini(force) {
   mini.on('closed', () => { mini = null; if (!quitting) writeState({ miniOn: false }); refreshTray(); });
   writeState({ miniOn: true });
   refreshTray();
+}
+
+
+/* ---------- التنبيهات بالخلفية: الجدول بيجي من الصفحة، والتوقيت والصوت والنافذة من هون ---------- */
+const AL_FILE = () => path.join(app.getPath('userData'), 'alarms.json');
+const SND_DIR = () => path.join(app.getPath('userData'), 'sounds');
+const CUSTOM = ['adhan', 'fajr', 'takbir'];
+const AL_KINDS = ['adhan', 'pre', 'iqama', 'takbir', 'adhkar', 'wird', 'rem', 'renew', 'test'];
+const LONG = ['adhan', 'iqama', 'takbir'];
+const VOL_KEYS = ['VolumeUp', 'VolumeDown', 'VolumeMute', 'MediaPlayPause', 'MediaStop'];
+let AL = { list: [], days: [], hijri: '', dark: true, fired: [] }, volOn = false;
+function alLoad() { try { AL = Object.assign(AL, JSON.parse(fs.readFileSync(AL_FILE(), 'utf8')) || {}); } catch (_) {} }
+function alSave() { try { fs.writeFileSync(AL_FILE(), JSON.stringify(AL)); } catch (_) {} }
+function alHorizon() { return AL.list.length ? AL.list[AL.list.length - 1].at : 0; }
+function sndPath(s) {
+  if (!s) return '';
+  let k = s;
+  if (s.startsWith('c:')) {
+    const c = s.slice(2);
+    if (CUSTOM.includes(c)) { try { const f = fs.readdirSync(SND_DIR()).find(x => x.startsWith(c + '.')); if (f) return path.join(SND_DIR(), f); } catch (_) {} }
+    k = c === 'takbir' ? 'eid' : 'adhan';
+  }
+  const f = path.join(WEB, 'sounds', k.replace(/[^a-z]/g, '') + '.mp3');
+  return fs.existsSync(f) ? f : '';
+}
+/* أزرار الصوت والتشغيل بالكيبورد بتوقف الصوت وقت التنبيه بس، وبعدها بترجع لشغلها */
+function volKeys(on) {
+  if (on === volOn) return; volOn = on;
+  for (const k of VOL_KEYS) {
+    try { if (on) globalShortcut.register(k, () => { if (pop && !pop.isDestroyed()) pop.webContents.send('zw:alstop'); }); else globalShortcut.unregister(k); } catch (_) {}
+  }
+}
+function alPopup(e) {
+  const src = sndPath(e.s);
+  popEv = { k: e.k, t: e.t, b: e.b, time: e.tm || '', max: e.max || 0, src: src ? pathToFileURL(src).toString() : '', dark: AL.dark };
+  if (pop && !pop.isDestroyed()) { pop.webContents.send('zw:aldata', popEv); pop.showInactive(); return src; }
+  const wa = screen.getPrimaryDisplay().workArea, W = 400, H = 196;
+  pop = new BrowserWindow({
+    x: wa.x + wa.width - W - 12, y: wa.y + wa.height - H - 12, width: W, height: H, frame: false, transparent: true, resizable: false, maximizable: false, minimizable: false,
+    fullscreenable: false, skipTaskbar: true, alwaysOnTop: true, show: false, title: 'زوّادة', icon: ICON,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false, autoplayPolicy: 'no-user-gesture-required', backgroundThrottling: false }
+  });
+  pop.setAlwaysOnTop(true, 'screen-saver');
+  try { pop.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true }); } catch (_) {}
+  pop.loadFile(path.join(__dirname, 'alert.html'));
+  pop.webContents.on('will-navigate', ev => ev.preventDefault());
+  pop.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  pop.webContents.once('did-finish-load', () => { if (pop && !pop.isDestroyed()) { pop.webContents.send('zw:aldata', popEv); pop.showInactive(); } });
+  pop.on('closed', () => { pop = null; volKeys(false); });
+  return src;
+}
+function alFire(e) {
+  if (e.k === 'renew') return;
+  const src = alPopup(e);
+  if (Notification.isSupported()) {
+    const n = new Notification({ title: String(e.t || 'زوّادة'), body: String(e.b || ''), icon: ICON, silent: !!src, urgency: LONG.includes(e.k) ? 'critical' : 'normal' });
+    n.on('click', show); n.show();
+  }
+}
+function alCheck() {
+  const now = Date.now(); let ch = false;
+  for (const e of AL.list) {
+    if (now >= e.at && now < e.at + 180e3 && !AL.fired.includes(e.id)) { AL.fired.push(e.id); ch = true; alFire(e); }
+  }
+  if (ch) { AL.fired = AL.fired.slice(-300); alSave(); }
+  // الجدول قرّب يخلص والنافذة مسكّرة: منفتحها مخفية لحظة لتحسب الأيام الجاية، وبعدين منحذفها
+  if (!win && alHorizon() - now < 3 * 864e5 && now - lastRefresh > 6 * 3600e3) refreshSchedule();
+  if (!win) { const s = alStatus(); if (s) { const ch2 = !lastStatus || s.next !== lastStatus.next || s.left !== lastStatus.left; lastStatus = s; if (ch2) refreshTray(); if (mini && !mini.isDestroyed()) mini.webContents.send('zw:minidata', s); } }
+}
+/* حالة الصلاة من الجدول المحفوظ (لما النافذة الكبيرة مش موجودة) */
+function alStatus() {
+  const now = Date.now();
+  for (const d of AL.days || []) {
+    const nx = (d.list || []).find(p => p.at > now);
+    if (!nx) continue;
+    const m = Math.max(0, Math.round((nx.at - now) / 60000)), left = (m >= 60 ? Math.floor(m / 60) + ' س ' : '') + (m % 60) + ' د';
+    return { next: nx.n, left, at: nx.at, done: lastStatus ? lastStatus.done : 0, total: lastStatus ? lastStatus.total : 0, prog: -1, hijri: AL.hijri, dark: AL.dark, list: d.list.map(p => ({ n: p.n, t: p.t, next: p === nx })) };
+  }
+  return null;
+}
+function refreshSchedule() { if (win) return; lastRefresh = Date.now(); refreshing = true; createWindow(true); }
+/* النافذة الكبيرة مخفية 10 دقايق ← منحفظ ومنحذفها (إلا إذا في جلسة تركيز أو شاشة صاحية) */
+function scheduleRelease(ms) { clearTimeout(relT); relT = setTimeout(releaseWin, ms || +process.env.ZW_RELEASE_MS || 10 * 60e3); }
+function releaseWin() {
+  if (!win || win.isDestroyed() || win.isVisible()) return;
+  if (awakeId >= 0 || (lastStatus && lastStatus.prog >= 0)) { scheduleRelease(); return; }
+  send({ save: 1 });
+  setTimeout(() => { if (win && !win.isDestroyed() && !win.isVisible()) { win.destroy(); win = null; refreshing = false; } }, 2500);
+}
+/* التشغيل مع الجهاز: مخفي بالخلفية */
+function linuxAutoFile() { return path.join(app.getPath('home'), '.config', 'autostart', 'zawwada.desktop'); }
+function autostart(on) {
+  if (process.platform === 'linux') {
+    const f = linuxAutoFile();
+    if (on === true && process.env.APPIMAGE) { try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, '[Desktop Entry]\nType=Application\nName=Zawwada\nExec="' + process.env.APPIMAGE + '" --hidden\nX-GNOME-Autostart-enabled=true\n'); } catch (_) {} }
+    if (on === false) { try { fs.unlinkSync(f); } catch (_) {} }
+    return fs.existsSync(f);
+  }
+  if (typeof on === 'boolean') app.setLoginItemSettings({ openAtLogin: on, openAsHidden: true, args: ['--hidden'] });
+  return app.getLoginItemSettings({ args: ['--hidden'] }).openAtLogin;
 }
 
 /* ---------- أيقونة الساعة: الصلاة الجاية وأوقات اليوم ---------- */
@@ -264,11 +369,32 @@ app.whenReady().then(() => {
     try { const st = fs.statSync(r.filePaths[0]); if (st.size > 50e6) return null; return fs.readFileSync(r.filePaths[0], 'utf8'); } catch (_) { return null; }
   });
   ipcMain.handle('zw:dir', async (e) => { if (!fromApp(e)) return null; fs.mkdirSync(DATA_DIR(), { recursive: true }); shell.openPath(DATA_DIR()); return DATA_DIR(); });
-  ipcMain.handle('zw:auto', async (_e, on) => {
-    if (!fromApp(_e) || process.platform === 'linux') return false;
-    if (typeof on === 'boolean') app.setLoginItemSettings({ openAtLogin: on, args: ['--hidden'] });
-    return app.getLoginItemSettings().openAtLogin;
+  ipcMain.handle('zw:auto', async (_e, on) => { if (!fromApp(_e)) return false; return autostart(typeof on === 'boolean' ? on : undefined); });
+  // الجدول من الصفحة: نتحقق من كل حقل قبل ما نعتمده
+  ipcMain.handle('zw:alarms', async (e, d) => {
+    if (!fromApp(e) || !d || !Array.isArray(d.list)) return false;
+    AL.list = d.list.slice(0, 600).filter(x => x && isFinite(+x.at) && AL_KINDS.includes(x.k)).map(x => ({
+      id: String(x.id).slice(0, 40), at: +x.at, k: x.k, s: /^(c:)?[a-z]{0,10}$/.test(String(x.s || '')) ? String(x.s || '') : '',
+      t: String(x.t || '').slice(0, 120), b: String(x.b || '').slice(0, 300), tm: String(x.tm || '').slice(0, 12), max: Math.max(0, Math.min(600, +x.max || 0)) })).sort((a, b) => a.at - b.at);
+    AL.days = Array.isArray(d.days) ? d.days.slice(0, 10).map(x => ({ k: String(x && x.k || '').slice(0, 10), list: Array.isArray(x && x.list) ? x.list.slice(0, 6).map(p => ({ n: String(p.n || '').slice(0, 20), t: String(p.t || '').slice(0, 10), at: +p.at || 0 })) : [] })) : [];
+    AL.hijri = String(d.hijri || '').slice(0, 40); AL.dark = !!d.dark;
+    alSave();
+    if (refreshing && win && !win.isVisible()) { refreshing = false; scheduleRelease(20e3); }
+    return true;
   });
+  ipcMain.handle('zw:sound', async (e, name, buf, ext) => {
+    if (!fromApp(e) || !CUSTOM.includes(name)) return false;
+    fs.mkdirSync(SND_DIR(), { recursive: true });
+    for (const f of fs.readdirSync(SND_DIR())) if (f.startsWith(name + '.')) { try { fs.unlinkSync(path.join(SND_DIR(), f)); } catch (_) {} }
+    if (!buf) return true;
+    const b = Buffer.from(buf); if (b.length > 15e6) return false;
+    const x = /^(mp3|m4a|aac|ogg|oga|opus|wav|webm|flac)$/.test(String(ext)) ? ext : 'mp3';
+    fs.writeFileSync(path.join(SND_DIR(), name + '.' + x), b); return true;
+  });
+  ipcMain.handle('zw:altest', async (e, ev) => { if (!fromApp(e)) return false; alFire({ id: 'test', at: Date.now(), k: 'test', s: 'rem', t: String(ev && ev.t || 'تجربة من زوّادة').slice(0, 120), b: String(ev && ev.b || '').slice(0, 300) }); return true; });
+  const fromPop = e => { try { return pop && !pop.isDestroyed() && e.sender === pop.webContents; } catch (_) { return false; } };
+  ipcMain.on('zw:alplay', (e, on) => { if (fromPop(e)) volKeys(!!on); });
+  ipcMain.on('zw:aldone', e => { if (fromPop(e) && pop) pop.close(); });
   ipcMain.handle('zw:notify', async (_e, title, body, urgent) => {
     if (!fromApp(_e)) return false;
     if (!Notification.isSupported()) return false;
@@ -300,12 +426,20 @@ app.whenReady().then(() => {
   ipcMain.handle('zw:download', async (e) => { if (!fromApp(e)) return false; openDownload(); return true; });
   ipcMain.handle('zw:mini', async (e) => { if (!fromApp(e)) return false; toggleMini(); return !!mini; });
   ipcMain.on('zw:miniclose', e => { if (fromMini(e) && mini) mini.close(); });
-  ipcMain.on('zw:show', (e, v) => { if (!fromMini(e) && !fromApp(e)) return; show(); if (v && GO_OK.includes(v)) send({ go: v }); });
+  ipcMain.on('zw:show', (e, v) => { if (!fromMini(e) && !fromApp(e) && !fromPop(e)) return; show(); if (v && GO_OK.includes(v)) send({ go: v }); });
   let keyState = {};
   ipcMain.handle('zw:keys', async (e) => fromApp(e) ? KEYS.map(([k, d]) => ({ k: k.replace('Control', 'Ctrl').replace('Command', '⌘'), d, ok: keyState[k] !== false })) : []);
 
-  createWindow();
+  alLoad();
+  // أول تشغيل: زوّادة بتشتغل مع الجهاز بالخلفية (بتنطفى من الإشعارات والتنبيهات)
+  if (!readState().autoInit && app.isPackaged) { writeState({ autoInit: 1 }); try { autostart(true); } catch (_) {} }
+  const hiddenStart = process.argv.includes('--hidden') || (process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin);
+  // مع الجهاز: إذا الجدول مكفّي أيام، ما منفتح النافذة الكبيرة أبداً (أيقونة وتنبيهات بس)
+  if (!hiddenStart) createWindow(false);
+  else if (alHorizon() - Date.now() < 3 * 864e5) refreshSchedule();
   createTray();
+  setInterval(alCheck, 5000); setTimeout(alCheck, 1500);
+  try { powerMonitor.on('resume', () => setTimeout(alCheck, 1500)); powerMonitor.on('unlock-screen', () => setTimeout(alCheck, 800)); } catch (_) {}
   jumpLists();
   keyState = shortcuts();
   if (readState().miniOn) setTimeout(() => toggleMini(true), 1500);

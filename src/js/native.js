@@ -74,7 +74,7 @@ if(NAT==='desktop'){const N=window.zwNative;
   {const sn=sysNotify;sysNotify=function(body){try{N.notify('زوّادة',String(body||''),/حان وقت/.test(String(body||'')));return}catch(_){}return sn(body)}}
   if(N.status){const push=()=>{const s=natStatus();if(s)N.status(s)};setInterval(push,20000);setTimeout(push,1500);{const r=renderToday;renderToday=function(...a){const x=r.apply(this,a);clearTimeout(push._t);push._t=setTimeout(push,300);return x}}}
   /* أوامر من النظام: الاختصارات، قائمة المهام، الروابط */
-  if(N.onCmd)N.onCmd(c=>{if(!c||!c.go)return;const v=c.go;if(v==='search'){try{cmdOpen()}catch(_){}return}
+  if(N.onCmd)N.onCmd(c=>{if(c&&c.save){natSave(true);return}if(!c||!c.go)return;const v=c.go;if(v==='search'){try{cmdOpen()}catch(_){}return}
     if(v==='mushaf'){go('mushaf');return}if(['focus','prayers','water','settings','apps'].includes(v)){openSheet(v);return}if(SBALL[v]){SBALL[v][2]();return}go(v)});
   /* البحث يلاقي ميزات الكمبيوتر */
   {const c0=cmdIndex;cmdIndex=function(){const R=c0();try{if(N.miniToggle)R.push({k:'إجراء',t:'نافذة الصلاة فوق الشاشة',s:'Ctrl+Shift+P',i:I('mosque'),f:()=>N.miniToggle()});
