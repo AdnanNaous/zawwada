@@ -94,7 +94,7 @@ function tjRefill(){if(typeof QR==='undefined'||!QR.sl)return;for(const u of[...
   const b=document.querySelector('#qrMk');if(!sp||!b||!G.qtj)return r;
   const C=tjSplit(qBody(+sp.dataset.qs,+sp.dataset.qa)),K=tjClassify(C),n={};for(const k of K)if(k)n[k]=(n[k]||0)+1;
   const have=TJ_RULES.filter(([k])=>n[k]);if(!have.length)return r;
-  (b.querySelector(':scope>b')||b).insertAdjacentHTML(b.querySelector(':scope>b')?'afterend':'afterbegin',`<div class="qtj-ay" role="group" aria-label="أحكام الآية">${have.map(([k,nm])=>`<button type="button" data-tjk="${k}" aria-pressed="false"><i class="tj-dot tj-${k}"></i>${k==='gh'?'غنّة':nm}</button>`).join('')}</div><p class="qtj-d" hidden></p>`);
+  (b.querySelector(':scope>.qrmk-h')||b).insertAdjacentHTML(b.querySelector(':scope>.qrmk-h')?'afterend':'afterbegin',`<div class="qtj-ay" role="group" aria-label="أحكام الآية">${have.map(([k,nm])=>`<button type="button" data-tjk="${k}" aria-pressed="false"><i class="tj-dot tj-${k}"></i>${k==='gh'?'غنّة':nm}</button>`).join('')}</div><p class="qtj-d" hidden></p>`);
   return r}}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#qr'))return;
   if(t.closest('[data-qtj]')){G.qtj=!G.qtj;saveG();tjRefill();const b=document.querySelector('#qrS');if(b)qrSetDraw(b);toast(G.qtj?'وضع التجويد شغّال':'رجعنا للنص بلا ألوان');e.stopPropagation();return}

@@ -26,7 +26,9 @@ function zwCalm(fn,ms){clearTimeout(fn._c);fn._c=setTimeout(function t(){const w
 /* هل العنصر ظاهر على الشاشة؟ بدل offsetParent اللي بيجبر المتصفح يعيد حساب التخطيط كل إطار.
    IntersectionObserver بيخبّر لحاله بعد الرسم، فالقراءة ببلاش. أول مرة منفترض إنه ظاهر. */
 const ZW_VIS=new WeakMap();let ZW_IO=null;
-function zwVis(el){const v=ZW_VIS.get(el);if(v!==undefined)return v;
+/* المصحف مفتوح فوق كل شي: الرسوم المتحركة اللي وراه ما حدا شايفها، فبتوقف (كانت ترسم 25 مرة بالثانية تحت الورقة) */
+const ZW_QRON=()=>document.documentElement.classList.contains('qr-on');
+function zwVis(el){if(ZW_QRON()&&!el.closest('#qr'))return false;const v=ZW_VIS.get(el);if(v!==undefined)return v;
   try{ZW_IO=ZW_IO||new IntersectionObserver(es=>{for(const e of es)ZW_VIS.set(e.target,e.isIntersecting)});ZW_IO.observe(el)}catch(_){return!!el.offsetParent}
   ZW_VIS.set(el,true);return true}
 /* مقاس العنصر من ResizeObserver (بدل getBoundingClientRect كل إطار) */

@@ -1,16 +1,15 @@
 /* ===== المصحف: التفسير، الاستماع، البحث ===== */
 /* زر الاستماع جنب رقم الصفحة */
 /* شريط التلاوة */
-#qr .qau{position:absolute;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom) + 72px);margin:0 auto;max-width:440px;z-index:3;display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;
-  background:color-mix(in srgb,#221b14 88%,transparent);color:#efe4cc;border:1px solid rgba(255,240,210,.1);box-shadow:0 10px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:qfade .2s}
-html:not(.dark) #qr .qau{background:color-mix(in srgb,#efe6d2 92%,transparent);color:#2a2217;border-color:rgba(80,60,30,.14)}
+#qr .qau{position:absolute;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom) + 146px);margin:0 auto;max-width:460px;z-index:3;display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;
+  background:var(--qpanel);color:var(--qfg);border:1px solid var(--qline);box-shadow:0 10px 30px rgba(0,0,0,.22);animation:qfade .2s}
+#qr.qsel .qau{display:none}
 #qr .qau button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;display:grid;place-items:center;color:inherit}
 #qr .qau button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 #qr .qau .qau-r{flex:1;min-width:0;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start!important;padding:4px 10px;text-align:start}
 #qr .qau-r b{font-size:13.5px;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #qr .qau-r small{font-size:12px;opacity:.7}
-#qr .qau-r:hover,#qr .qau-b:hover{background:rgba(255,240,210,.08)}
-html:not(.dark) #qr .qau-r:hover,html:not(.dark) #qr .qau-b:hover{background:rgba(80,60,30,.07)}
+#qr .qau-r:hover,#qr .qau-b:hover{background:var(--qbtn)}
 #qr .qau-b{width:40px;height:40px;flex:none}
 #qr .qau-b .ic{width:20px;height:20px}
 #qr .qau-b.nx .ic{transform:scaleX(-1)}
@@ -46,5 +45,5 @@ html:not(.dark) #qr .qau-r:hover,html:not(.dark) #qr .qau-b:hover{background:rgb
 /* وقت التلاوة: بالجوال منترك مكان تحت الصفحة للشريط، وبالكمبيوتر الشريط بيقعد بنص الشريط السفلي مكان رقم الصفحة */
 #qsI::-webkit-search-cancel-button{display:none}
 @media (min-width:1024px){
-  #qr .qau{max-width:460px}
+  #qr .qau{bottom:84px}
 }
