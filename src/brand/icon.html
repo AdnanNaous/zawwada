@@ -11,15 +11,22 @@ html,body{margin:0;width:1024px;height:1024px;overflow:hidden;background:transpa
 const P=new URLSearchParams(location.search),S=+(P.get('sc')||1),FS=+(P.get('s')||470)*S,Y=+(P.get('y')||540),D=Math.round(+(P.get('d')||14)*S);
 if(P.get('fg')||P.get('word'))document.getElementById('bg').remove();
 const wd=document.getElementById('wd');
+/* pal: الألوان. warm = أيقونة التطبيق (أصفر ← أحمر ← بني). ivory/ink = الاسم جوّا التطبيق، محايد على قد الثيم:
+   ivory عاجي لؤلؤي للوضع الغامق، ink فحمي غرافيتي للوضع الفاتح — بنفس العمق بس أهدى */
+const PALS={
+  warm:{face:'#fff4c8 27%,#fbd35c 37%,#f29a38 47%,#d9502b 57%,#a83a1c 65%,#6f2a12 73%',base:'#7a2e14',e0:[120,46,20],e1:[60,22,10],hl:'rgba(255,248,220,.55)',sh:'0,0,0',sa:.45,sb:.5},
+  ivory:{face:'#ffffff 27%,#f6f2ea 40%,#e6dfd2 52%,#cdc4b5 63%,#aaa092 73%',base:'#6f685e',e0:[118,111,101],e1:[58,54,49],hl:'rgba(255,255,255,.6)',sh:'0,0,0',sa:.4,sb:.45},
+  ink:{face:'#6a645e 27%,#4d4843 40%,#36322f 52%,#262321 63%,#191716 73%',base:'#141211',e0:[150,142,132],e1:[96,90,83],hl:'rgba(255,255,255,.28)',sh:'60,45,30',sa:.22,sb:.18}};
+const K=PALS[P.get('pal')||'warm'];
 if(!P.get('bg')){
   wd.style.top=(512+(Y-512)*S)+'px';wd.style.transform='translateY(-50%)';
   /* العمق: نسخة غامقة بطبقات text-shadow متتالية لتحت، وفوقها ظل ناعم */
-  const ext=[];for(let i=1;i<=D;i++){const t=i/D;ext.push(`0 ${i}px 0 rgb(${Math.round(120-60*t)},${Math.round(46-24*t)},${Math.round(20-10*t)})`)}
-  ext.push(`0 ${D+4}px ${8*S}px rgba(0,0,0,.45)`,`0 ${D+18*S}px ${34*S}px rgba(0,0,0,.5)`);
-  wd.innerHTML=`<span id="base" style="position:absolute;font-size:${FS}px;color:#7a2e14;text-shadow:${ext.join(',')}">زوّادة</span>`+
-   `<span id="face" style="position:relative;font-size:${FS}px;background:linear-gradient(180deg,#fff4c8 27%,#fbd35c 37%,#f29a38 47%,#d9502b 57%,#a83a1c 65%,#6f2a12 73%);-webkit-background-clip:text;background-clip:text;color:transparent">زوّادة</span>`+
+  const ext=[];for(let i=1;i<=D;i++){const t=i/D;ext.push(`0 ${i}px 0 rgb(${K.e0.map((a,j)=>Math.round(a+(K.e1[j]-a)*t)).join(',')})`)}
+  ext.push(`0 ${D+4}px ${8*S}px rgba(${K.sh},${K.sa})`,`0 ${D+18*S}px ${34*S}px rgba(${K.sh},${K.sb})`);
+  wd.innerHTML=`<span id="base" style="position:absolute;font-size:${FS}px;color:${K.base};text-shadow:${ext.join(',')}">زوّادة</span>`+
+   `<span id="face" style="position:relative;font-size:${FS}px;background:linear-gradient(180deg,${K.face});-webkit-background-clip:text;background-clip:text;color:transparent">زوّادة</span>`+
    /* لمعة رفيعة على الحافة العليا للوجه */
-   `<span style="position:absolute;font-size:${FS}px;color:transparent;-webkit-text-stroke:${1.6*S}px rgba(255,248,220,.55);clip-path:inset(0 0 62% 0)">زوّادة</span>`;
+   `<span style="position:absolute;font-size:${FS}px;color:transparent;-webkit-text-stroke:${1.6*S}px ${K.hl};clip-path:inset(0 0 62% 0)">زوّادة</span>`;
 }
 document.fonts.ready.then(()=>document.body.dataset.ok=1);
 </script></body></html>

@@ -1,22 +1,23 @@
-/* ===== شعار زوّادة الموحّد =====
-   نفس الشعار بكل مكان (الشريط الجانبي، شاشة البداية، القفل، التعريف): الاسم بخط الرقعة بتركيب ديواني صاعد
-   وتدرّج أصفر ← أحمر ← بني (icons/logo-word.png)، وبالشريط الجانبي جنبه أيقونة القبّة نفسها اللي على الجوال والكمبيوتر.
+/* ===== شعار زوّادة جوّا التطبيق =====
+   الاسم بالرقعة المستقيمة بلون محايد على قد الثيم: عاجي لؤلؤي بالغامق (icons/logo-word-dark.png)
+   وفحمي غرافيتي بالفاتح (icons/logo-word-light.png)، بنفس العمق بس أهدى. الأيقونة الملوّنة (أصفر ← أحمر ← بني)
+   للمشغّل بس (الجوال، الكمبيوتر، تبويب المتصفح)، مو جوّا الواجهة الرمادية.
    النص الحقيقي بيضل موجود للقارئ الصوتي (aria-label) بس مخفي بصرياً. */
-html body .zlogo{background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+:root{--zword:url(icons/logo-word-light.png)}
+html.dark{--zword:url(icons/logo-word-dark.png)}
+html body .zlogo{background:var(--zword) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
   -webkit-text-fill-color:initial!important;color:transparent!important;display:inline-block!important;position:relative;width:3.2em;height:1.6em;padding:0!important;
   text-shadow:none!important;filter:none;animation:none}
 html body .zlogo>b{position:absolute!important;inset:0;opacity:0!important;pointer-events:none;animation:none!important}
 html body .zlogo>i.zcar,html body .zlogo>i.zfrost{display:none!important}
 html body .zlogo::before,html body .zlogo::after{content:none}
 #splash .zlogo{animation:emerge 1.1s var(--ease) both}
-/* الشريط الجانبي: أيقونة القبّة + الاسم */
+/* الشريط الجانبي: الاسم المحايد لحاله، بلا مربع الأيقونة الملوّن */
 @media (min-width:1024px){
-  html body #sbar .zlogo.sbl{background-image:url(icons/logo-word.png)!important;background-repeat:no-repeat!important;font-size:28px!important;width:calc(3.2em + 1.9em)!important;height:1.6em!important;background-position:left center!important;background-size:3.2em 1.6em!important}
-  html body #sbar .zlogo.sbl::before{content:""!important;display:block!important;position:absolute;right:0;top:50%;width:1.6em;height:1.6em;transform:translateY(-50%);border-radius:.4em;
-    background:url(icons/icon-192.png) center/cover;box-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 12px -6px rgba(0,0,0,.5)}
-  html:not(.dark) body #sbar .zlogo.sbl::before{box-shadow:0 1px 2px rgba(60,30,10,.2),0 6px 12px -6px rgba(60,30,10,.35)}
-  /* الشريط المصغّر: الأيقونة بس */
-  html.sb-mini body #sbar .zlogo.sbl{font-size:24px!important;width:1.6em!important;background:none!important}
+  html body #sbar .zlogo.sbl{background-image:var(--zword)!important;background-repeat:no-repeat!important;font-size:28px!important;width:3.2em!important;height:1.6em!important;background-position:center!important;background-size:contain!important}
+  html body #sbar .zlogo.sbl::before{content:none!important}
+  /* الشريط المصغّر: نفس الاسم أصغر على قد العرض */
+  html.sb-mini body #sbar .zlogo.sbl{font-size:16px!important;width:3.2em!important}
 }
 /* بطاقة السنة: بلا نجمة كبيرة بالخلفية */
 html body .ycard::after{content:none!important;display:none!important}
@@ -25,7 +26,7 @@ html body .ycard::after{content:none!important;display:none!important}
 /* شعار شاشة الترحيب وترويسة اليوم: نفس الشعار الموحّد، بلا وهج وراه */
 html body .hi3d::before{content:none!important}
 html body .hi3d .w3{display:inline-block;width:3.2em;height:1.6em;overflow:hidden;white-space:nowrap;color:transparent!important;-webkit-text-fill-color:transparent!important;
-  text-shadow:none!important;filter:none!important;background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
+  text-shadow:none!important;filter:none!important;background:var(--zword) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
 /* ===== ضد الـ overflow =====
    القاعدة: ولا نص مقصوص بنقاط (…) ولا عنصر طالع من حاويته. الوصف بيلتف لسطر تاني بدل ما ينقص،
    والأزرار اللي فيها جملة بتلتف جوّا حالها بدل ما تطلع برا. */
@@ -33,20 +34,87 @@ html body .mt small,html body #shB .sgmt small{white-space:normal!important;over
 html body .mstep{grid-template-columns:48px minmax(0,1fr) minmax(0,auto)}
 html body .mstep>.pill.pri{white-space:normal;line-height:1.25;padding-block:6px;max-width:9em;text-wrap:balance}
 html body #nAll{white-space:normal;max-width:100%;height:auto;min-height:40px;padding-block:8px;line-height:1.4;text-wrap:balance}
-/* أوقات الصلاة على الجوالات الضيقة جداً (320): الشريط بياخد من حشوة البطاقة وبيصغر الخط شوي بدل ما يطلع العشاء على الحافة */
+/* شريط أوقات الصلاة بالرئيسية: الوقت بلا ص/م (اسم الصلاة بيوضّحه)، ومسافة ثابتة بين الأعمدة فما بيلزقوا ببعض */
+html body #v-today .glass.hero .prs{column-gap:4px}
+html body #v-today .glass.hero .prs small{white-space:nowrap}
 @media (max-width:345px){
-  html body #v-today .glass.hero .prs{margin-inline:-12px}
-  html body #v-today .glass.hero .prs>button{padding-inline:1px}
-  html body #v-today .glass.hero .prs b{font-size:12px}
-  html body #v-today .glass.hero .prs small{font-size:11px;letter-spacing:-.01em}
+  html body #v-today .glass.hero .prs{margin-inline:-10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  html body #v-today .glass.hero .prs>button{padding-inline:0}
+  html body #v-today .glass.hero .prs b{font-size:11.5px}
 }
-/* خطط الأكل الجاهزة: «من الصفر» خانة سادسة بنفس الشبكة، فالصفوف متساوية (2+2+2 بالجوال و 3+3 بالكمبيوتر) */
-html body .mpcard .mptpl{grid-auto-rows:1fr}
-html body .mpcard .mptpl .mpown{border-style:dashed}
-@media (max-width:345px){html body #v-today .glass.hero .prs{grid-template-columns:repeat(5,minmax(min-content,1fr))}
-  html body #v-today .glass.hero .prs small{white-space:normal;line-height:1.25}html body #v-today .glass.hero .prs b{font-size:10.5px}}
 /* مواقيت «الدين» على 320 بخط كبير: الخانات متساوية طالما في محل، وإذا ما في بتنزل لسطر تاني بدل ما تركب على بعض */
 @media (max-width:345px){
   html body .dpt{display:flex;flex-wrap:wrap;gap:4px}
   html body .dpt span{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 0 0;min-width:min-content;padding-inline:0}
 }
+/* ===== مجموعات الاختيار: خانات متساوية بدل حبوب بتلتف عشوائي =====
+   كل خانة بنفس العرض، والنص بيلتف جوّاها إذا طال. العناوين الطويلة عمودين، والقصيرة (أيام، أرقام) على قد عددها،
+   والخانة الأخيرة إذا ضلت لحالها بتاخد الصف كله. */
+html body :is(#wcats,.bquick,.smr,.jchips,#rdays,#jdays,.credit .chips,#shB>.chips,.view .glass.card>.chips:not(.spshare):not(.sppbtn)){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;justify-content:stretch!important;flex-wrap:initial}
+html body :is(#wcats,.bquick,.smr,.jchips,#rdays,#jdays,.credit .chips,#shB>.chips,.view .glass.card>.chips:not(.spshare):not(.sppbtn))>:is(button,a,label,.pill){
+  width:100%;min-width:0;max-width:none;margin:0!important;white-space:normal;text-wrap:balance;line-height:1.3;height:auto;min-height:44px;padding:6px 8px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:6px;flex:none}
+html body :is(#wcats,.bquick,.smr,.jchips,.credit .chips,#shB>.chips,.view .glass.card>.chips:not(.spshare):not(.sppbtn))>:last-child:nth-child(odd){grid-column:1/-1}
+/* 3 أو 6 أو 9 عناصر: ثلاث أعمدة */
+html body :is(.bquick,.smr,.credit .chips,#shB>.chips,.jchips):is(:has(>:nth-child(3):last-child),:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child)){grid-template-columns:repeat(3,minmax(0,1fr))}
+html body :is(.bquick,.smr,.credit .chips,#shB>.chips,.jchips):is(:has(>:nth-child(3):last-child),:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child))>:last-child{grid-column:auto}
+/* أيام الأسبوع: 4 + 3 (الأخير بياخد خانتين) — مريحة للقراءة على أي عرض وأي حجم خط */
+html body :is(#rdays,#jdays){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+html body :is(#rdays,#jdays)>:last-child{grid-column:span 2!important}
+html body :is(#rdays,#jdays)>button{padding-inline:0!important;font-size:13px;min-height:40px;border-radius:12px!important;width:100%!important}
+/* اختيارات قصيرة (عدد الأيام، مدة الجلسة): على قد عددها بصف واحد */
+html body .smr:has(>:nth-child(4):last-child):not(:has([data-sm^="goal:"])){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body .smr:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body .smr>:last-child{grid-column:auto!important}
+html body .smr>button{padding-inline:4px!important}
+/* جمل «إذا… فسأ…» بالدفتر: عمود واحد، كل جملة بسطر واضح */
+html body #shB .chips.jplans{grid-template-columns:minmax(0,1fr)!important}
+html body #shB .chips.jplans>button{justify-content:flex-start;text-align:start;text-wrap:pretty}
+/* إدخال وجبة يدوياً: الاسم بسطر كامل، وتحته السعرات والبروتين، وبعدها الكربوهيدرات والدهون — كل خانة نصها كامل */
+html body #v-food .addf:not([style]){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #v-food .addf:not([style])>#fn{grid-column:1/-1}
+/* شبكات بعمودين: البطاقة الأخيرة إذا ضلت لحالها بتاخد الصف كله (خدمات الدين، الروتينات) */
+@media (max-width:1023px){html body .dgrid>.dtile:last-child:nth-child(odd){grid-column:1/-1}}
+html body #shB .mptpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:1fr}
+html body #shB .mptpl>.psc{width:auto;margin:0}
+html body #shB .mptpl>:last-child:nth-child(odd){grid-column:1/-1}
+/* خطط الختمة (7): الأخيرة بتاخد خانتين فالصف التاني مليان */
+html body .kplans>:last-child:nth-child(4n+3){grid-column:span 2}
+/* مراتب السلسلة (12 مرتبة): 6 + 6 بدل 7 + 5 */
+html body .tiersrow{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+/* بطاقة صانع زوّادة: العنوان بالنص، فبلا نقطة القسم المعلّقة على الطرف */
+html body .credit h3::before{content:none!important}
+/* «صنع بحب ♡ عدنان»: مسافة حول القلب */
+html body .madeby{gap:.35em;align-items:center;flex-wrap:wrap}
+/* المتصفّح قبل ما تفتح صفحة: البداية بنص المساحة، مو فوق وتحتها فراغ */
+html body .bstage:has(>.bhome:only-child){display:flex;align-items:center;justify-content:center}
+html body .credit .chips{margin-bottom:12px!important}
+/* تصنيفات فتلة (14): شبكة كاملة بدل شريط بينقص على الطرف — 4 أعمدة (عمودها ضيّق حتى بالكمبيوتر) */
+html body .fcats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;flex-wrap:initial}
+html body .fcats>button{box-sizing:border-box;border-radius:12px!important;width:100%;min-width:0;margin:0!important;white-space:normal;text-wrap:balance;line-height:1.2;min-height:38px;height:auto;padding:4px 4px;justify-content:center;text-align:center;font-size:13px}
+html body .fcats>button>svg,html body .fcats>button>.ii{display:none}
+html body .fcats>:nth-last-child(2):nth-child(4n+1),html body .fcats>:last-child:nth-child(4n+2){grid-column:span 2}
+/* أيام مصمّم البرنامج: عدد الأعمدة حسب عدد الأيام، بلا خانات فاضية */
+html body .fcats.bldd:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .fcats.bldd:is(:has(>:nth-child(3):last-child),:has(>:nth-child(5):last-child),:has(>:nth-child(6):last-child)){grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .fcats.bldd>*{grid-column:auto!important}
+/* «إذا احتجت»: أيقونة + اسم (الأيقونة لحالها ما بتفرّق بين «مال وشغل» و«الأهل») — 5 × 2 خانات متساوية */
+html body #v-fatla .fngrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:6px!important}
+html body #v-fatla .fngrid>button{min-width:0;justify-content:flex-start;padding:10px 2px 8px;gap:6px}
+html body #v-fatla .fngrid>button>span{font-size:12px;line-height:1.25;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+/* صفوف التصنيفات كلها بنفس الارتفاع حتى لو اسم التف */
+html body .fcats{grid-auto-rows:1fr}
+/* فتلة: عمودا اللوحة الجانبية. بالجوال بيختفوا (contents) وبيرجع الترتيب الأصلي */
+html body #v-fatla .fside{display:flex;flex-direction:column}
+html body #v-fatla .fcol{display:contents}
+html body #v-fatla .fhero2{order:1}html body #v-fatla .fneed{order:2}html body #v-fatla .fcats{order:3}html body #v-fatla #fatlaQ{order:4}
+@media (min-width:1024px){
+  html body #v-fatla .fside{display:grid!important;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}
+  html body #v-fatla .fcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+  html body #v-fatla .fcol>*{margin:0!important;min-width:0;max-width:100%}
+  html body #v-fatla .fcolA{grid-column:1;grid-row:1}html body #v-fatla .fcolB{grid-column:2;grid-row:1}}
+@media (min-width:1720px){
+  html body #v-fatla .fside{display:block!important}
+  html body #v-fatla .fcol{gap:24px}html body #v-fatla .fcolB{margin-top:24px}}
+/* بحث «إذا احتجت» أقصر حتى ما ينقص بالخط الكبير */

@@ -17,7 +17,10 @@ function fatlaHero(){const v=$('#v-fatla'),fa=v&&v.querySelector('.fatla');if(!f
 /* ترتيب الكمبيوتر: لوحة جانبية + عمود قراءة (نفس العناصر، بس بنحطها بمكانها) */
 function fatlaLayout(){const fa=document.querySelector('#v-fatla .fatla');if(!fa)return;let side=fa.querySelector(':scope>.fside'),main=fa.querySelector(':scope>.fmain');
   if(!side){side=document.createElement('aside');side.className='fside';main=document.createElement('div');main.className='fmain';fa.append(side,main)}
-  side.append(...['.fhero2','.fneed','.fcats','#fatlaQ'].map(q=>fa.querySelector(q)).filter(Boolean));
+  /* عمودين مستقلين (كل عمود بارتفاعه) بدل صفوف مشتركة كانت تترك فراغ تحت «إذا احتجت» */
+  const col=k=>{let c=side.querySelector(':scope>.fcol'+k);if(!c){c=document.createElement('div');c.className='fcol fcol'+k;side.append(c)}return c};
+  col('A').append(...['.fhero2','#fatlaQ'].map(q=>fa.querySelector(q)).filter(Boolean));
+  col('B').append(...['.fneed','.fcats'].map(q=>fa.querySelector(q)).filter(Boolean));
   main.append(...['#fatlaL','#fatlaS'].map(q=>fa.querySelector(q)).filter(Boolean));
   const hd=fa.querySelector(':scope>.fhd');if(hd)fa.prepend(hd)}
 {const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fatlaHero();fatlaLayout()}catch(_){}return r}}

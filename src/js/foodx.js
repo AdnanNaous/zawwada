@@ -99,7 +99,7 @@ function fNeedResults(){const P=feedPools();const all=[];for(const k in P)for(co
 function fNeedBox(){const v=$('#v-fatla'),fc=v&&v.querySelector('.fcats');if(!fc)return;let box=v.querySelector('.fneed');if(!box){box=document.createElement('section');box.className='fneed';fc.before(box)}
   const R=(NEEDSEL||FQS.trim())?fNeedResults():null;R&&R.forEach(x=>FCACHE[x.id]=x);
   box.innerHTML=`<div class="fnh">${I('aid')}<b>إذا احتجت</b><small>اختار شو بدك، أو ابحث</small></div>
-   <div class="fnq"><span>${I('search')}</span><input id="fnQ" type="search" placeholder="ابحث بفتلة: نوم، قلق، بروتين…" value="${esc(FQS)}" autocomplete="off"></div>
+   <div class="fnq"><span>${I('search')}</span><input id="fnQ" type="search" placeholder="ابحث: نوم، قلق، بروتين…" value="${esc(FQS)}" autocomplete="off"></div>
    <div class="fngrid">${NEEDS.map(([k,t,ic])=>`<button type="button" data-need="${k}" class="${NEEDSEL===k?'on':''}">${I(ic)}<span>${t}</span></button>`).join('')}</div>
    ${R?`<div class="fnres"><div class="fnrh"><b>${R.length?R.length+' منشور يفيدك':'ما لقينا شي، جرّب كلمة تانية'}</b><button type="button" class="fmore" data-needx>${I('undo')}<span>رجوع للفتلة</span></button></div>${R.map(fCard).join('')}</div>`:''}`;
   v.classList.toggle('needon',!!R)}

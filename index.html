@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/zLeknfvyZ84OvtuLVwm0OerDuNKbBvZgQh97sj3N5Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qkIuiNWXpakbRnM8rO5SH+KFbpjQGaT6NIeosEnvY2I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6798,25 +6798,26 @@ html:not(.dark) #zwal:is(.k-pre,.k-adhkar,.k-wird,.k-rem,.k-test,.k-renew){--ak:
 #shB .note:last-child{margin-top:16px}
 /* الصف واختياراته وحدة وحدة: بلا خط بينهم */
 .ntit:has(+.alsub){border-bottom:0;padding-bottom:4px}
-/* ===== شعار زوّادة الموحّد =====
-   نفس الشعار بكل مكان (الشريط الجانبي، شاشة البداية، القفل، التعريف): الاسم بخط الرقعة بتركيب ديواني صاعد
-   وتدرّج أصفر ← أحمر ← بني (icons/logo-word.png)، وبالشريط الجانبي جنبه أيقونة القبّة نفسها اللي على الجوال والكمبيوتر.
+/* ===== شعار زوّادة جوّا التطبيق =====
+   الاسم بالرقعة المستقيمة بلون محايد على قد الثيم: عاجي لؤلؤي بالغامق (icons/logo-word-dark.png)
+   وفحمي غرافيتي بالفاتح (icons/logo-word-light.png)، بنفس العمق بس أهدى. الأيقونة الملوّنة (أصفر ← أحمر ← بني)
+   للمشغّل بس (الجوال، الكمبيوتر، تبويب المتصفح)، مو جوّا الواجهة الرمادية.
    النص الحقيقي بيضل موجود للقارئ الصوتي (aria-label) بس مخفي بصرياً. */
-html body .zlogo{background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+:root{--zword:url(icons/logo-word-light.png)}
+html.dark{--zword:url(icons/logo-word-dark.png)}
+html body .zlogo{background:var(--zword) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
   -webkit-text-fill-color:initial!important;color:transparent!important;display:inline-block!important;position:relative;width:3.2em;height:1.6em;padding:0!important;
   text-shadow:none!important;filter:none;animation:none}
 html body .zlogo>b{position:absolute!important;inset:0;opacity:0!important;pointer-events:none;animation:none!important}
 html body .zlogo>i.zcar,html body .zlogo>i.zfrost{display:none!important}
 html body .zlogo::before,html body .zlogo::after{content:none}
 #splash .zlogo{animation:emerge 1.1s var(--ease) both}
-/* الشريط الجانبي: أيقونة القبّة + الاسم */
+/* الشريط الجانبي: الاسم المحايد لحاله، بلا مربع الأيقونة الملوّن */
 @media (min-width:1024px){
-  html body #sbar .zlogo.sbl{background-image:url(icons/logo-word.png)!important;background-repeat:no-repeat!important;font-size:28px!important;width:calc(3.2em + 1.9em)!important;height:1.6em!important;background-position:left center!important;background-size:3.2em 1.6em!important}
-  html body #sbar .zlogo.sbl::before{content:""!important;display:block!important;position:absolute;right:0;top:50%;width:1.6em;height:1.6em;transform:translateY(-50%);border-radius:.4em;
-    background:url(icons/icon-192.png) center/cover;box-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 12px -6px rgba(0,0,0,.5)}
-  html:not(.dark) body #sbar .zlogo.sbl::before{box-shadow:0 1px 2px rgba(60,30,10,.2),0 6px 12px -6px rgba(60,30,10,.35)}
-  /* الشريط المصغّر: الأيقونة بس */
-  html.sb-mini body #sbar .zlogo.sbl{font-size:24px!important;width:1.6em!important;background:none!important}
+  html body #sbar .zlogo.sbl{background-image:var(--zword)!important;background-repeat:no-repeat!important;font-size:28px!important;width:3.2em!important;height:1.6em!important;background-position:center!important;background-size:contain!important}
+  html body #sbar .zlogo.sbl::before{content:none!important}
+  /* الشريط المصغّر: نفس الاسم أصغر على قد العرض */
+  html.sb-mini body #sbar .zlogo.sbl{font-size:16px!important;width:3.2em!important}
 }
 /* بطاقة السنة: بلا نجمة كبيرة بالخلفية */
 html body .ycard::after{content:none!important;display:none!important}
@@ -6825,7 +6826,7 @@ html body .ycard::after{content:none!important;display:none!important}
 /* شعار شاشة الترحيب وترويسة اليوم: نفس الشعار الموحّد، بلا وهج وراه */
 html body .hi3d::before{content:none!important}
 html body .hi3d .w3{display:inline-block;width:3.2em;height:1.6em;overflow:hidden;white-space:nowrap;color:transparent!important;-webkit-text-fill-color:transparent!important;
-  text-shadow:none!important;filter:none!important;background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
+  text-shadow:none!important;filter:none!important;background:var(--zword) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
 /* ===== ضد الـ overflow =====
    القاعدة: ولا نص مقصوص بنقاط (…) ولا عنصر طالع من حاويته. الوصف بيلتف لسطر تاني بدل ما ينقص،
    والأزرار اللي فيها جملة بتلتف جوّا حالها بدل ما تطلع برا. */
@@ -6833,23 +6834,90 @@ html body .mt small,html body #shB .sgmt small{white-space:normal!important;over
 html body .mstep{grid-template-columns:48px minmax(0,1fr) minmax(0,auto)}
 html body .mstep>.pill.pri{white-space:normal;line-height:1.25;padding-block:6px;max-width:9em;text-wrap:balance}
 html body #nAll{white-space:normal;max-width:100%;height:auto;min-height:40px;padding-block:8px;line-height:1.4;text-wrap:balance}
-/* أوقات الصلاة على الجوالات الضيقة جداً (320): الشريط بياخد من حشوة البطاقة وبيصغر الخط شوي بدل ما يطلع العشاء على الحافة */
+/* شريط أوقات الصلاة بالرئيسية: الوقت بلا ص/م (اسم الصلاة بيوضّحه)، ومسافة ثابتة بين الأعمدة فما بيلزقوا ببعض */
+html body #v-today .glass.hero .prs{column-gap:4px}
+html body #v-today .glass.hero .prs small{white-space:nowrap}
 @media (max-width:345px){
-  html body #v-today .glass.hero .prs{margin-inline:-12px}
-  html body #v-today .glass.hero .prs>button{padding-inline:1px}
-  html body #v-today .glass.hero .prs b{font-size:12px}
-  html body #v-today .glass.hero .prs small{font-size:11px;letter-spacing:-.01em}
+  html body #v-today .glass.hero .prs{margin-inline:-10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+  html body #v-today .glass.hero .prs>button{padding-inline:0}
+  html body #v-today .glass.hero .prs b{font-size:11.5px}
 }
-/* خطط الأكل الجاهزة: «من الصفر» خانة سادسة بنفس الشبكة، فالصفوف متساوية (2+2+2 بالجوال و 3+3 بالكمبيوتر) */
-html body .mpcard .mptpl{grid-auto-rows:1fr}
-html body .mpcard .mptpl .mpown{border-style:dashed}
-@media (max-width:345px){html body #v-today .glass.hero .prs{grid-template-columns:repeat(5,minmax(min-content,1fr))}
-  html body #v-today .glass.hero .prs small{white-space:normal;line-height:1.25}html body #v-today .glass.hero .prs b{font-size:10.5px}}
 /* مواقيت «الدين» على 320 بخط كبير: الخانات متساوية طالما في محل، وإذا ما في بتنزل لسطر تاني بدل ما تركب على بعض */
 @media (max-width:345px){
   html body .dpt{display:flex;flex-wrap:wrap;gap:4px}
   html body .dpt span{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 0 0;min-width:min-content;padding-inline:0}
 }
+/* ===== مجموعات الاختيار: خانات متساوية بدل حبوب بتلتف عشوائي =====
+   كل خانة بنفس العرض، والنص بيلتف جوّاها إذا طال. العناوين الطويلة عمودين، والقصيرة (أيام، أرقام) على قد عددها،
+   والخانة الأخيرة إذا ضلت لحالها بتاخد الصف كله. */
+html body :is(#wcats,.bquick,.smr,.jchips,#rdays,#jdays,.credit .chips,#shB>.chips,.view .glass.card>.chips:not(.spshare):not(.sppbtn)){
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;justify-content:stretch!important;flex-wrap:initial}
+html body :is(#wcats,.bquick,.smr,.jchips,#rdays,#jdays,.credit .chips,#shB>.chips,.view .glass.card>.chips:not(.spshare):not(.sppbtn))>:is(button,a,label,.pill){
+  width:100%;min-width:0;max-width:none;margin:0!important;white-space:normal;text-wrap:balance;line-height:1.3;height:auto;min-height:44px;padding:6px 8px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:6px;flex:none}
+html body :is(#wcats,.bquick,.smr,.jchips,.credit .chips,#shB>.chips,.view .glass.card>.chips:not(.spshare):not(.sppbtn))>:last-child:nth-child(odd){grid-column:1/-1}
+/* 3 أو 6 أو 9 عناصر: ثلاث أعمدة */
+html body :is(.bquick,.smr,.credit .chips,#shB>.chips,.jchips):is(:has(>:nth-child(3):last-child),:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child)){grid-template-columns:repeat(3,minmax(0,1fr))}
+html body :is(.bquick,.smr,.credit .chips,#shB>.chips,.jchips):is(:has(>:nth-child(3):last-child),:has(>:nth-child(6):last-child),:has(>:nth-child(9):last-child))>:last-child{grid-column:auto}
+/* أيام الأسبوع: 4 + 3 (الأخير بياخد خانتين) — مريحة للقراءة على أي عرض وأي حجم خط */
+html body :is(#rdays,#jdays){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+html body :is(#rdays,#jdays)>:last-child{grid-column:span 2!important}
+html body :is(#rdays,#jdays)>button{padding-inline:0!important;font-size:13px;min-height:40px;border-radius:12px!important;width:100%!important}
+/* اختيارات قصيرة (عدد الأيام، مدة الجلسة): على قد عددها بصف واحد */
+html body .smr:has(>:nth-child(4):last-child):not(:has([data-sm^="goal:"])){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body .smr:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body .smr>:last-child{grid-column:auto!important}
+html body .smr>button{padding-inline:4px!important}
+/* جمل «إذا… فسأ…» بالدفتر: عمود واحد، كل جملة بسطر واضح */
+html body #shB .chips.jplans{grid-template-columns:minmax(0,1fr)!important}
+html body #shB .chips.jplans>button{justify-content:flex-start;text-align:start;text-wrap:pretty}
+/* إدخال وجبة يدوياً: الاسم بسطر كامل، وتحته السعرات والبروتين، وبعدها الكربوهيدرات والدهون — كل خانة نصها كامل */
+html body #v-food .addf:not([style]){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #v-food .addf:not([style])>#fn{grid-column:1/-1}
+/* شبكات بعمودين: البطاقة الأخيرة إذا ضلت لحالها بتاخد الصف كله (خدمات الدين، الروتينات) */
+@media (max-width:1023px){html body .dgrid>.dtile:last-child:nth-child(odd){grid-column:1/-1}}
+html body #shB .mptpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:1fr}
+html body #shB .mptpl>.psc{width:auto;margin:0}
+html body #shB .mptpl>:last-child:nth-child(odd){grid-column:1/-1}
+/* خطط الختمة (7): الأخيرة بتاخد خانتين فالصف التاني مليان */
+html body .kplans>:last-child:nth-child(4n+3){grid-column:span 2}
+/* مراتب السلسلة (12 مرتبة): 6 + 6 بدل 7 + 5 */
+html body .tiersrow{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+/* بطاقة صانع زوّادة: العنوان بالنص، فبلا نقطة القسم المعلّقة على الطرف */
+html body .credit h3::before{content:none!important}
+/* «صنع بحب ♡ عدنان»: مسافة حول القلب */
+html body .madeby{gap:.35em;align-items:center;flex-wrap:wrap}
+/* المتصفّح قبل ما تفتح صفحة: البداية بنص المساحة، مو فوق وتحتها فراغ */
+html body .bstage:has(>.bhome:only-child){display:flex;align-items:center;justify-content:center}
+html body .credit .chips{margin-bottom:12px!important}
+/* تصنيفات فتلة (14): شبكة كاملة بدل شريط بينقص على الطرف — 4 أعمدة (عمودها ضيّق حتى بالكمبيوتر) */
+html body .fcats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;flex-wrap:initial}
+html body .fcats>button{box-sizing:border-box;border-radius:12px!important;width:100%;min-width:0;margin:0!important;white-space:normal;text-wrap:balance;line-height:1.2;min-height:38px;height:auto;padding:4px 4px;justify-content:center;text-align:center;font-size:13px}
+html body .fcats>button>svg,html body .fcats>button>.ii{display:none}
+html body .fcats>:nth-last-child(2):nth-child(4n+1),html body .fcats>:last-child:nth-child(4n+2){grid-column:span 2}
+/* أيام مصمّم البرنامج: عدد الأعمدة حسب عدد الأيام، بلا خانات فاضية */
+html body .fcats.bldd:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .fcats.bldd:is(:has(>:nth-child(3):last-child),:has(>:nth-child(5):last-child),:has(>:nth-child(6):last-child)){grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .fcats.bldd>*{grid-column:auto!important}
+/* «إذا احتجت»: أيقونة + اسم (الأيقونة لحالها ما بتفرّق بين «مال وشغل» و«الأهل») — 5 × 2 خانات متساوية */
+html body #v-fatla .fngrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:6px!important}
+html body #v-fatla .fngrid>button{min-width:0;justify-content:flex-start;padding:10px 2px 8px;gap:6px}
+html body #v-fatla .fngrid>button>span{font-size:12px;line-height:1.25;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+/* صفوف التصنيفات كلها بنفس الارتفاع حتى لو اسم التف */
+html body .fcats{grid-auto-rows:1fr}
+/* فتلة: عمودا اللوحة الجانبية. بالجوال بيختفوا (contents) وبيرجع الترتيب الأصلي */
+html body #v-fatla .fside{display:flex;flex-direction:column}
+html body #v-fatla .fcol{display:contents}
+html body #v-fatla .fhero2{order:1}html body #v-fatla .fneed{order:2}html body #v-fatla .fcats{order:3}html body #v-fatla #fatlaQ{order:4}
+@media (min-width:1024px){
+  html body #v-fatla .fside{display:grid!important;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}
+  html body #v-fatla .fcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+  html body #v-fatla .fcol>*{margin:0!important;min-width:0;max-width:100%}
+  html body #v-fatla .fcolA{grid-column:1;grid-row:1}html body #v-fatla .fcolB{grid-column:2;grid-row:1}}
+@media (min-width:1720px){
+  html body #v-fatla .fside{display:block!important}
+  html body #v-fatla .fcol{gap:24px}html body #v-fatla .fcolB{margin-top:24px}}
+/* بحث «إذا احتجت» أقصر حتى ما ينقص بالخط الكبير */
 </style>
 </head>
 <body>
@@ -6924,7 +6992,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
       <input class="in" id="fSearch" type="search" placeholder="ابحث عن أكلة" autocomplete="off" style="width:100%;margin-bottom:8px">
       <div class="foods" id="fList"></div>
       <h3 style="font-size:15px;margin:14px 0 8px">أو أدخلها يدوياً</h3>
-      <div class="addf"><input id="fn" placeholder="اسم الوجبة"><input id="fk" type="number" inputmode="numeric" placeholder="سعرات"><input id="fp" type="number" inputmode="decimal" placeholder="بروتين غ"></div><div class="addf" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px"><input id="fc" type="number" inputmode="decimal" placeholder="كربوهيدرات غ (اختياري)"><input id="ff" type="number" inputmode="decimal" placeholder="دهون غ (اختياري)"></div>
+      <div class="addf"><input id="fn" placeholder="اسم الوجبة"><input id="fk" type="number" inputmode="numeric" placeholder="سعرات"><input id="fp" type="number" inputmode="decimal" placeholder="بروتين غ"></div><div class="addf" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px"><input id="fc" type="number" inputmode="decimal" placeholder="كربوهيدرات غ"><input id="ff" type="number" inputmode="decimal" placeholder="دهون غ"></div>
       <div class="chips"><button class="pill pri" id="fAdd">أضف</button><button class="pill" id="fAI">قدّر السعرات</button><label class="pill" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fSave"> احفظها في وجباتي</label></div>
       <p class="note">إذا لم تعرف السعرات، اكتب اسم الوجبة وكميتها (مثلاً: صحن كبسة دجاج متوسط) ثم اضغط «قدّر السعرات».</p>
     </div>
@@ -6988,7 +7056,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
 </section>
 
 
-<section class="view" id="v-wiki"><div class="glass card"><h3>موسوعة زوّادة <small id="wkN"></small></h3><p class="note" style="margin-top:0">معرفة علمية راسخة وأفكار علماء وكتّاب معروفين، ملخّصة بالعربية بأسلوب بسيط مع ذكر المصدر.</p><input class="in" id="wq" placeholder="ابحث: نوم، بروتين، Git، سيرة ذاتية، فائدة مركّبة..." style="width:100%"><div class="chips" id="wcats" style="margin-top:8px"></div></div><div id="wlist"></div></section>
+<section class="view" id="v-wiki"><div class="glass card"><h3>موسوعة زوّادة <small id="wkN"></small></h3><p class="note" style="margin-top:0">معرفة علمية راسخة وأفكار علماء وكتّاب معروفين، ملخّصة بالعربية بأسلوب بسيط مع ذكر المصدر.</p><input class="in" id="wq" placeholder="ابحث: نوم، بروتين، Git…" style="width:100%"><div class="chips" id="wcats" style="margin-top:8px"></div></div><div id="wlist"></div></section>
 <section class="view" id="v-mushaf" aria-label="المصحف"></section>
 <section class="view" id="v-din" aria-label="الدين"></section>
 <section class="view" id="v-yawm" aria-label="يومي"></section>
@@ -7079,11 +7147,11 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
   <div class="chips" style="justify-content:center;margin-top:10px"><a class="pill pri" href="https://linktr.ee/VC351" target="_blank" rel="noopener">كل روابطي · Linktree</a><a class="pill" href="https://github.com/AdnanNaous" target="_blank" rel="noopener">GitHub</a><a class="pill" href="https://adnannaous.vercel.app/" target="_blank" rel="noopener">موقعي</a></div>
   <p class="note" style="text-align:center">إذا أفادتك زوّادة، فلا تنسني من دعائك وشاركها مع أصدقائك</p></div>
 </section>
-<section class="view" id="v-guide"><div class="glass card"><h3>ابحث في الدليل <small id="gqN"></small></h3><input class="in" id="gq" placeholder="نوم، بروتين، مقابلة عمل، خشوع، إنجليزي..." style="width:100%"></div>
+<section class="view" id="v-guide"><div class="glass card"><h3>ابحث في الدليل <small id="gqN"></small></h3><input class="in" id="gq" placeholder="ابحث: نوم، بروتين، خشوع…" style="width:100%"></div>
   <div class="glass card"><h3>الدليل الكامل ليومك</h3><p class="note" style="margin:0">في كل قسم تجد القاعدة، وسببها، وطريقة تطبيقها بدقة.</p></div>
   
 
-  <details class="gs" open><summary>١. النوم: النقطة الأهم</summary><div>
+  <details class="gs" open><summary>1. النوم: النقطة الأهم</summary><div>
     <p>اضطراب نومك هو السبب الأكبر في اختلال بقية يومك. وحين ينتظم النوم، تصبح الصلاة والدراسة والأكل أسهل بكثير.</p>
     <h4>القاعدة الذهبية: ثبّت وقت الاستيقاظ، لا وقت النوم</h4>
     <ul><li>استيقظ قبل الفجر بـ20 دقيقة كل يوم، حتى لو نمت متأخراً، وحتى في الإجازة ويوم الجمعة.</li>
@@ -7102,7 +7170,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <li>لا تفتح الجوال قبل صلاة الفجر وأذكار الصباح. فالساعة الأولى من يومك هي أصفى ساعة لذهنك.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>٢. الصلاة والسنن والأذكار والقرآن</summary><div>
+  <details class="gs"><summary>2. الصلاة والسنن والأذكار والقرآن</summary><div>
     <h4>السنن الرواتب: 12 ركعة في اليوم</h4>
     <ul><li>ركعتان قبل الفجر، وهما الأهم.</li><li>4 قبل الظهر (بتسليمتين) و2 بعده.</li><li>2 بعد المغرب.</li><li>2 بعد العشاء.</li></ul>
     <p>في حديث أم حبيبة رضي الله عنها عند مسلم: من صلى 12 ركعة في اليوم والليلة بُني له بيت في الجنة.</p>
@@ -7126,7 +7194,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <ul><li>كتاب «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني.</li><li>موقع الشيخ ابن باز: binbaz.org.sa</li><li>موقع الشيخ ابن عثيمين: binothaimeen.net</li><li>الدرر السنية: dorar.net</li></ul>
   </div></details>
 
-  <details class="gs"><summary>٣. الألعاب الإلكترونية: كيف تتحكم بها</summary><div>
+  <details class="gs"><summary>3. الألعاب الإلكترونية: كيف تتحكم بها</summary><div>
     <p>بصراحة: الألعاب الإلكترونية هي المنافس الأول لنومك وصلاتك ودراستك. والمشكلة ليست في اللعب نفسه، بل في أنه بلا حدود. وهدفنا هنا أن نجعله مكافأة، لا عادة تلتهم يومك.</p>
     <h4>القواعد</h4>
     <ul><li><b>مكافأة بعد الواجبات:</b> لا لعب قبل أن تُنهي صلوات اليوم التي مضت ودراسة اليوم.</li>
@@ -7140,7 +7208,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <li>إذا لاحظت أنك لا تستطيع التوقف أبداً رغم كل هذه القواعد، فتحدّث مع شخص تثق به. هذا ليس عيباً، بل هو ذكاء.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>٤. الدراسة الذاتية مع الذكاء الاصطناعي</summary><div>
+  <details class="gs"><summary>4. الدراسة الذاتية مع الذكاء الاصطناعي</summary><div>
     <p>دراستك عن بُعد وذاتية، وهذا يمنحك حرية، لكنه يحتاج إلى نظام. فالذكاء الاصطناعي قد يعلّمك، وقد يوهمك بأنك فهمت وأنت لم تفهم.</p>
     <h4>طريقة الجلسة (50 دقيقة دراسة و10 دقائق راحة)</h4>
     <ul><li>قبل أن تبدأ، اكتب على ورقة: ما الذي أريد أن أفهمه بالضبط في هذه الجلسة؟</li>
@@ -7160,7 +7228,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <li>بعد الاختبارات (من 31 ديسمبر إلى منتصف يناير) يتحوّل الدفتر تلقائياً إلى وضع الإجازة، ويمكنك تغييره في أي وقت.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>٥. العمل والمستقبل</summary><div>
+  <details class="gs"><summary>5. العمل والمستقبل</summary><div>
     <p>إذا كنت تبحث عن عمل، فليس شرطاً أن يكون في مجالك في البداية. الأهم أن تعمل على هدفك قليلاً كل يوم، بدلاً من أن يبقى همّاً يشغل بالك.</p>
     <h4>خطة يومية صغيرة (30 دقيقة في أيام الدراسة، وأكثر في الإجازة)</h4>
     <ul><li>جهّز سيرة ذاتية (CV) من صفحة واحدة بالعربية والإنجليزية: دراستك، ومستواك في الإنجليزية، ومهاراتك في الحاسوب والذكاء الاصطناعي، والمشاريع التي أنجزتها.</li>
@@ -7173,7 +7241,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <li>مشروع صغير مكتمل أفضل من 10 مشاريع ناقصة.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>٦. الأكل حين يكون طعامك بيد أهلك</summary><div>
+  <details class="gs"><summary>6. الأكل حين يكون طعامك بيد أهلك</summary><div>
     <p>لا تستطيع التحكم فيما يُطبخ، لكنك تستطيع التحكم في طريقة أكلك. وهذا وحده يُحدث فرقاً كبيراً.</p>
     <h4>قواعد الطبق</h4>
     <ul><li>اشرب كوب ماء قبل الأكل بربع ساعة.</li>
@@ -7190,7 +7258,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <p>إذا كان أحد في البيت مهتماً بالرياضة أو التغذية، فحدّثه عن خطتك، فالغالب أنه سيفرح ويساعدك.</p>
   </div></details>
 
-  <details class="gs"><summary>٧. الأوزان في البيت (دمبل وبار)</summary><div>
+  <details class="gs"><summary>7. الأوزان في البيت (دمبل وبار)</summary><div>
     <p>البرنامج الكامل مع الرسومات وتسجيل الأوزان موجود في تبويب «الرياضة». وهنا الأساس العلمي:</p>
     <ul><li><b>كل عضلة مرتين في الأسبوع:</b> لذلك البرنامج 4 أيام: علوي أ، سفلي أ، علوي ب، سفلي ب (السبت، الإثنين، الأربعاء، الخميس).</li>
     <li><b>نحو 10 مجموعات أو أكثر لكل عضلة في الأسبوع</b>، وهو الحد الذي تربطه الأبحاث بنمو عضلي أوضح.</li>
@@ -7209,7 +7277,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <ul><li>مشي من 25 إلى 30 دقيقة، وتمدد خفيف.</li>
     <li>تظهر النتيجة في الشكل بعد 8 إلى 12 أسبوعاً إذا التزمت بالتمرين والنوم والأكل والبروتين معاً.</li></ul>
   </div></details>
-  <details class="gs"><summary>٨. لماذا تختلف زوّادة عن التطبيقات الأخرى</summary><div>
+  <details class="gs"><summary>8. لماذا تختلف زوّادة عن التطبيقات الأخرى</summary><div>
     <p>تعتمد معظم تطبيقات العادات على التذكير والتعليم فقط، والأبحاث تقول إن هذا وحده لا يكفي، فيترك الناس التطبيق ويعودون إلى عاداتهم القديمة. أما زوّادة فمبنية على أسس أقوى:</p>
     <ul><li><b>إشارات حقيقية من يومك:</b> كل شيء مربوط بحدث يقع أصلاً، وهو الصلاة. فعبارة «بعد الفجر دراسة» أقوى بكثير من «الساعة 6 دراسة».</li>
     <li><b>خطة «إذا... فسوف...»:</b> هي أقوى تقنية مثبتة لتحويل النية إلى فعل، لذلك خُصّصت لها خانة في دفتر اليوم.</li>
@@ -7218,7 +7286,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <li><b>ترى تقدّمك:</b> الإحصائيات الأسبوعية تُريك أين تسير جيداً وأين توجد مشكلة متكررة، وهذا بحد ذاته يرفع الحماس.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>٩. التواصل مع الأهل</summary><div>
+  <details class="gs"><summary>9. التواصل مع الأهل</summary><div>
     <h4>المبدأ</h4>
     <p>برّ الوالدين من أعظم العبادات، وهو أيضاً أذكى استثمار في حياتك. الاحترام ليس ضعفاً، والهدوء يجعل كلامك مسموعاً.</p>
     <h4>مع أبيك</h4>
@@ -7240,7 +7308,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <li>إذا احتدّ النقاش، فقل: «دعني أفكر وأعود إليك»، ثم عد لاحقاً.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>١٠. التواصل مع الناس</summary><div>
+  <details class="gs"><summary>10. التواصل مع الناس</summary><div>
     <h4>الأساسيات</h4>
     <ul><li>ابدأ بالسلام والابتسامة. فالسلام سنّة، وهو يكسر الحاجز.</li>
     <li>احفظ الأسماء، ونادِ الشخص باسمه.</li>
@@ -7257,14 +7325,14 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <div class="say">«والله أحب ذلك، لكني مرتبط اليوم بالدراسة. لنجعلها مرة أخرى إن شاء الله.»</div>
   </div></details>
 
-  <details class="gs"><summary>١١. ختام اليوم</summary><div>
+  <details class="gs"><summary>11. ختام اليوم</summary><div>
     <ul><li>قبل النوم بـ45 دقيقة، افتح «دفتر اليوم» وأجب عن 3 أسئلة: ما الذي نجحت فيه اليوم؟ وما الذي لم ينجح؟ وما أهم شيء للغد؟</li>
     <li>جهّز أغراض الغد: الملابس، والحقيبة، وأول مهمة دراسية مكتوبة على ورقة.</li>
     <li>سامح نفسك على أي تقصير، وجدّد النية.</li>
     <li>القاعدة التي تحميك: <b>لا تفوّت يومين متتاليين.</b> اليوم السيئ أمر عادي، أما يومان فيصبحان عادة.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>١٢. جداول علمية</summary><div>
+  <details class="gs"><summary>12. جداول علمية</summary><div>
     <h4>النوم</h4>
     <table class="tbl"><tr><th>البند</th><th>الرقم</th><th>ماذا يعني لك</th></tr>
     <tr><td>نوم البالغين (18-25 سنة)</td><td>من 7 إلى 9 ساعات</td><td>النوم في 10:00 والاستيقاظ في 4:50 يمنحك نحو 7 ساعات، وتُضاف إليها قيلولة 20 دقيقة.</td></tr>
@@ -7298,7 +7366,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <tr><td>أقوى تقنية لتحويل النية إلى فعل</td><td>خطة «إذا... فسوف...»</td></tr></table>
     <p class="note">المراجع: ACSM 2026 لتمارين المقاومة، وMorton وزملاؤه 2018 (BJSM) للبروتين، وSchoenfeld وAragon 2018 لتوزيع البروتين، وLally وزملاؤه 2010 للعادات، وتوصيات National Sleep Foundation للنوم.</p>
   </div></details>
-  <details class="gs"><summary>١٣. الدراسة الذكية (بأقل وقت وأعمق فهم)</summary><div>
+  <details class="gs"><summary>13. الدراسة الذكية (بأقل وقت وأعمق فهم)</summary><div>
     <p>أقوى طريقتين للتعلم أثبتتهما الأبحاث هما: <b>الاسترجاع النشط</b> (أن تختبر نفسك بدلاً من إعادة القراءة)، و<b>التكرار المتباعد</b> (أن تراجع على فترات تطول تدريجياً).</p>
     <h4>جدول المراجعة المتباعدة</h4>
     <table class="tbl"><tr><th>المراجعة</th><th>متى</th><th>كيف</th></tr>
@@ -7320,7 +7388,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <ul><li>إعادة القراءة والتلوين: تشعر معها أنك فهمت، لكن المعلومة لا تثبت.</li><li>الدراسة والجوال بجانبك: حتى لو كان مقلوباً، فإنه يستنزف تركيزك.</li><li>الساعات الطويلة بلا راحة: 4 جلسات مركّزة أفضل من 8 ساعات ضائعة.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>١٤. الإنجليزية: 20 دقيقة في اليوم</summary><div>
+  <details class="gs"><summary>14. الإنجليزية: 20 دقيقة في اليوم</summary><div>
     <table class="tbl"><tr><th>الدقائق</th><th>ماذا تفعل</th></tr>
     <tr><td>5</td><td>استمع إلى مقطع قصير (بودكاست أو يوتيوب) عن شيء تحبه: البرمجة، الألعاب، الأنمي.</td></tr>
     <tr><td>5</td><td>Shadowing: ردّد خلف المتحدث جملةً جملة بالنطق والسرعة نفسيهما.</td></tr>
@@ -7329,7 +7397,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <ul><li>غيّر لغة جوالك وألعابك إلى الإنجليزية، فتتعلم دون أن تشعر.</li><li>تعلّم المصطلحات التقنية بالإنجليزية، لأنها لغة العمل في مجالك.</li><li>في المقابلات في السعودية، الإنجليزية ميزة قوية حتى في الوظائف البسيطة.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>١٥. البرمجة والـ Portfolio خلال 12 أسبوعاً</summary><div>
+  <details class="gs"><summary>15. البرمجة والـ Portfolio خلال 12 أسبوعاً</summary><div>
     <table class="tbl"><tr><th>الأسابيع</th><th>الهدف</th><th>المشروع</th></tr>
     <tr><td>1-2</td><td>أساسيات Python: المتغيرات، والشروط، والحلقات، والدوال</td><td>آلة حاسبة، ولعبة تخمين رقم</td></tr>
     <tr><td>3-4</td><td>القوائم والقواميس والملفات</td><td>برنامج يتتبع مصاريفك ويحفظها في ملف</td></tr>
@@ -7340,7 +7408,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <ul><li>مشروع واحد مكتمل ومرتب أفضل من 10 مشاريع ناقصة.</li><li>لكل مشروع ملف README يوضّح: ماذا يفعل، مع صورة، وطريقة تشغيله.</li><li>اكتب الكود بيدك، واستخدم الذكاء الاصطناعي للشرح والمراجعة.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>١٦. العمل خطوة بخطوة</summary><div>
+  <details class="gs"><summary>16. العمل خطوة بخطوة</summary><div>
     <h4>السيرة الذاتية (صفحة واحدة)</h4>
     <ul><li><b>في الأعلى:</b> اسمك، ورقمك، وبريدك الإلكتروني، ومدينتك، ورابط LinkedIn.</li><li><b>ملخص في سطرين:</b> «(تخصصك)، (أقوى مهارة لديك)، سريع التعلم، أبحث عن فرصة في (المجال).»</li><li><b>التعليم:</b> جامعتك أو آخر شهادة، وأي دراسة أخرى، لأنها تُظهر قدرتك على التعلم.</li><li><b>المهارات:</b> الإنجليزية، وأدوات الذكاء الاصطناعي، وOffice، وأساسيات البرمجة.</li><li><b>الخبرات والمشاريع:</b> الهاكاثون، والورش التي حضرتها، ومشاريعك.</li></ul>
     <h4>أين تقدّم</h4>
@@ -7357,11 +7425,11 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <p class="note">قبل أن توافق على أي عرض، تحقّق من الشروط النظامية للكفالة ونقل الخدمات من مصدر رسمي مثل منصة قوى.</p>
   </div></details>
 
-  <details class="gs"><summary>١٧. المال حين يكون قليلاً</summary><div>
+  <details class="gs"><summary>17. المال حين يكون قليلاً</summary><div>
     <ul><li><b>سجّل كل ريال لمدة شهر.</b> مجرد التسجيل يقلّل المصروف، لأنك تصبح منتبهاً.</li><li><b>قاعدة الـ24 ساعة:</b> أي شيء غير ضروري تريد شراءه، انتظر يوماً كاملاً. فأغلب الرغبات تزول.</li><li><b>أكبر تسرّب:</b> الطلبات من التطبيقات والمشروبات والألعاب (الشحن والسكنات). ضع حداً شهرياً واضحاً.</li><li><b>بمجرد أن يأتيك دخل:</b> قبل أن تنفق، ادّخر 10%، حتى لو كان المبلغ صغيراً.</li><li><b>ردّ الجميل:</b> حين تعمل، ساعد في البيت ولو بشيء بسيط. سيقدّر أبوك ذلك كثيراً.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>١٨. التركيز وكيف تحمي ذهنك من الجوال والألعاب</summary><div>
+  <details class="gs"><summary>18. التركيز وكيف تحمي ذهنك من الجوال والألعاب</summary><div>
     <p>التطبيقات والألعاب مصممة لتجعلك تعود إليها، لذا فالحل ليس في قوة الإرادة وحدها، بل في أن تغيّر البيئة من حولك.</p>
     <h4>إعدادات في الجوال (أندرويد)</h4>
     <ul><li>«الرفاهية الرقمية» (Digital Wellbeing): ضع حداً يومياً لتطبيقات التواصل الاجتماعي والألعاب.</li><li>«وضع التركيز» (Focus mode): يوقف التطبيقات المشتتة وقت الدراسة بضغطة واحدة.</li><li>«وقت النوم» (Bedtime mode): تصبح الشاشة رمادية في الليل، وهذا يخفف الرغبة في التصفح.</li><li>انقل التطبيقات المشتتة من الشاشة الرئيسية إلى صفحة أخرى أو إلى مجلد.</li></ul>
@@ -7369,14 +7437,14 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <ul><li>الصعب أولاً: الدراسة قبل أي متعة، لأن المتعة السريعة تجعلك تشعر أن الدراسة أصعب.</li><li>الملل ليس عدواً: حين تملّ، لا تفتح الجوال فوراً. اصبر دقيقتين، فالدماغ يرتاح.</li><li>قاعدة «إذا... فسوف...»: «إذا شعرت برغبة في فتح يوتيوب وقت الدراسة، فسوف أشرب ماءً وأكمل 10 دقائق.»</li></ul>
   </div></details>
 
-  <details class="gs"><summary>١٩. الخشوع في الصلاة والتدبر</summary><div>
+  <details class="gs"><summary>19. الخشوع في الصلاة والتدبر</summary><div>
     <ul><li><b>التبكير:</b> اذهب إلى الصلاة قبل الإقامة، وصلِّ السنة. فالدقائق التي تسبق الصلاة تهيّئ قلبك.</li><li><b>الجوال:</b> ضعه على الصامت، أو اتركه في غرفة أخرى.</li><li><b>افهم ما تقوله:</b> اقرأ تفسير الفاتحة والسور القصيرة التي تكثر من قراءتها، من تفسير السعدي أو التفسير الميسر.</li><li><b>نوّع السور:</b> احفظ سورة قصيرة جديدة كل أسبوعين، حتى لا تصبح الصلاة عادة بلا تفكّر.</li><li><b>الطمأنينة:</b> أعطِ كل ركن حقه، ولا تستعجل في الركوع والسجود.</li><li><b>الدعاء في السجود:</b> ادعُ بلسانك وبحاجاتك الحقيقية: العمل، والأهل، والهداية.</li></ul>
     <h4>التدبر في الورد اليومي</h4>
     <ul><li>بعد الصفحتين، اختر آية واحدة لفتت انتباهك.</li><li>اقرأ تفسيرها من السعدي أو الميسر (وكلاهما متاح في موقع المصحف الإلكتروني لجامعة الملك سعود).</li><li>اكتب في «ملاحظاتي» في زوّادة: ماذا فهمت، وماذا ستطبّق.</li></ul>
     <p class="note">المراجع: موقع الشيخ ابن باز، وموقع الشيخ ابن عثيمين، والدرر السنية، وتفسير السعدي.</p>
   </div></details>
 
-  <details class="gs"><summary>٢٠. الأكل الشامي والسعودي بطريقة أذكى</summary><div>
+  <details class="gs"><summary>20. الأكل الشامي والسعودي بطريقة أذكى</summary><div>
     <table class="tbl"><tr><th>الأكلة</th><th>بدلاً من هذا</th><th>افعل هذا</th></tr>
     <tr><td>كبسة / مندي</td><td>طبق أرز كبير وقطعة دجاج صغيرة</td><td>نصف كمية الأرز، وقطعتا دجاج، وسلطة</td></tr>
     <tr><td>فول</td><td>مع زيت كثير و3 أرغفة</td><td>ملعقة زيت، ورغيف واحد، وبيضتان بجانبه</td></tr>
@@ -7390,7 +7458,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <ul><li>بيضتان مسلوقتان: نحو 12 غ بروتين.</li><li>علبة تونة بالماء: نحو 28 غ.</li><li>كوب لبن مع تمرتين: نحو 8 غ.</li><li>حمص مسلوق، أو فول مع ليمون.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>٢١. تقنية تمارين الأوزان والإصابات</summary><div>
+  <details class="gs"><summary>21. تقنية تمارين الأوزان والإصابات</summary><div>
     <h4>مجموعات الإحماء قبل التمرين الأساسي</h4>
     <table class="tbl"><tr><th>المجموعة</th><th>الوزن</th><th>التكرارات</th></tr>
     <tr><td>1</td><td>نصف وزن التمرين تقريباً</td><td>8</td></tr>
@@ -7403,7 +7471,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <ul><li>أن تزيد الوزن قبل أن تصبح الحركة نظيفة.</li><li>أن تقوّس ظهرك في الديدلفت والتجديف.</li><li>أن تهزّ جسمك في تمارين البايسبس والرفرفة.</li><li>أن تنزل بسرعة: فالنزول البطيء جزء من التمرين.</li><li>أن تتمرن 7 أيام بلا راحة: فالعضلات تنمو وقت الراحة، لا وقت التمرين.</li></ul>
   </div></details>
 
-  <details class="gs"><summary>٢٢. أسئلة عن زوّادة</summary><div>
+  <details class="gs"><summary>22. أسئلة عن زوّادة</summary><div>
     <table class="tbl"><tr><th>السؤال</th><th>الجواب</th></tr>
     <tr><td>كيف تعمل سلسلة الأيام (الستريك)؟</td><td>يشتعل اليوم إذا أتممت الصلوات الخمس (في وقتها أو قضاءً) و40% من يومك. ولا تنطفئ الشعلة إلا إذا فاتك أسبوع كامل، وإذا ملأت يوماً فائتاً يُحتسب من جديد.</td></tr>
     <tr><td>نسيت أن أسجّل يوماً، فماذا أفعل؟</td><td>اضغط على التاريخ في الأعلى واختر اليوم، أو افتحه من «كل الأيام» في السجل، وسجّل فيه بشكل عادي.</td></tr>
@@ -7412,31 +7480,31 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <tr><td>هل أوقات الصلاة دقيقة؟</td><td>هي محسوبة وفق تقويم أم القرى للمدينة التي اخترتها، وتتحدّث تلقائياً كل يوم. وخارج السعودية قد تختلف بدقائق عن تقويم بلدك.</td></tr>
     <tr><td>هل يمكنني تحليل بياناتي بذكاء اصطناعي آخر؟</td><td>نعم، من السجل اضغط «انسخ لأي ذكاء اصطناعي» والصقه حيث تشاء.</td></tr></table>
   </div></details>
-  <details class="gs"><summary>٢٣. إدارة الوقت والطاقة</summary><div>
+  <details class="gs"><summary>23. إدارة الوقت والطاقة</summary><div>
     <h4>مصفوفة الأولويات</h4>
     <table class="tbl"><tr><th></th><th>عاجل</th><th>غير عاجل</th></tr>
     <tr><td><b>مهم</b></td><td>أنجزه الآن: امتحان غداً، صلاة فائتة</td><td>جدوِله وضعه في وقت ثابت: الأوزان، البرمجة، الإنجليزية. هنا تُبنى حياتك.</td></tr>
     <tr><td><b>غير مهم</b></td><td>أنهِه بسرعة أو اعتذر عنه</td><td>قلّله أو احذفه: التصفح المستمر، والفيديوهات العشوائية</td></tr></table>
     <ul><li><b>الطاقة أهم من الوقت:</b> ضع أصعب مهمة في أقوى ساعات طاقتك، وغالباً ما تكون بعد الفجر والفطور.</li><li><b>قاعدة الدقيقتين:</b> أي شيء يستغرق أقل من دقيقتين، أنجزه فوراً.</li><li><b>اجمع المهام الصغيرة:</b> الرسائل والبريد الإلكتروني في وقت واحد من اليوم، لا كل قليل.</li><li><b>المراجعة الأسبوعية:</b> كل خميس ليلاً، 15 دقيقة: ما الذي نجح؟ وما الذي لم ينجح؟ وما أهم 3 مهام للأسبوع القادم؟</li></ul>
   </div></details>
-  <details class="gs"><summary>٢٤. الضغط النفسي والمزاج</summary><div>
+  <details class="gs"><summary>24. الضغط النفسي والمزاج</summary><div>
     <ul><li><b>تنفّس 4-7-8:</b> شهيق 4 ثوانٍ، وحبس 7، وزفير 8. كرّرها 4 مرات وستهدأ.</li><li><b>الحركة:</b> المشي 20 دقيقة من أقوى ما يحسّن المزاج، وهذا مثبت في الأبحاث.</li><li><b>اكتب ما يدور في رأسك:</b> فرّغ همومك على ورقة أو في «ملاحظاتي». فحين تُكتب، تصغر.</li><li><b>الذكر والصلاة:</b> «ألا بذكر الله تطمئن القلوب». ودعاء الهم والحزن موجود في حصن المسلم داخل زوّادة.</li><li><b>النوم:</b> أي نقص في النوم يضاعف القلق والعصبية.</li><li><b>تحدّث مع أحد:</b> صديق، أو أحد من أهلك تثق به.</li></ul>
     <p class="note">إذا شعرت بأن الضيق أو الحزن مستمر لأسابيع، وأثّر في نومك وأكلك ودراستك، فمراجعة مختص نفسي خطوة قوية وليست عيباً. وفي السعودية خدمات استشارة نفسية عن بُعد، وخطوط دعم.</p>
   </div></details>
-  <details class="gs"><summary>٢٥. المظهر والنظافة بميزانية محدودة</summary><div>
+  <details class="gs"><summary>25. المظهر والنظافة بميزانية محدودة</summary><div>
     <ul><li><b>الأساسيات أهم من الماركات:</b> شعر مرتب، ولحية مهذبة، وأظافر قصيرة، ورائحة طيبة.</li><li><b>روتين الوجه:</b> غسول لطيف صباحاً ومساءً، ومرطب، وواقي شمس في النهار (فشمس جدة قوية).</li><li><b>الملابس:</b> قطع بسيطة بألوان سادة (أبيض، كحلي، بيج، رمادي) تتناسق معاً. والمقاس الصحيح يصنع فرقاً أكبر من السعر.</li><li><b>للمقابلات:</b> قميص أو ثوب مكويّ، وحذاء نظيف.</li><li><b>السنة:</b> السواك، والطيب، وتقليم الأظافر، وقص الشارب.</li></ul>
   </div></details>
-  <details class="gs"><summary>٢٦. أخلاقيات العمل في السعودية</summary><div>
+  <details class="gs"><summary>26. أخلاقيات العمل في السعودية</summary><div>
     <ul><li><b>الوقت:</b> الالتزام بالمواعيد هو أول ما يبني ثقة مديرك بك.</li><li><b>الاحترام:</b> سلّم على الجميع، وابدأ بالأكبر، واستخدم «أستاذ» أو «أبو فلان» بحسب الأجواء.</li><li><b>المجموعات والواتساب:</b> رسائل العمل مختصرة ومهذبة، وفي أوقات الدوام.</li><li><b>لا تتحدث عن الراتب</b> ولا تنتقد الشركة أمام الزملاء.</li><li><b>اطلب التقييم:</b> بعد أول شهر قل لمديرك: «أحب أن أعرف ما الذي يجب أن أحسّنه.» فهذه الجملة تصنع فرقاً كبيراً.</li><li><b>وثّق عملك:</b> اكتب إنجازاتك أولاً بأول، لأنها تفيدك في التقييم والترقية والسيرة الذاتية.</li></ul>
   </div></details>
-  <details class="gs"><summary>٢٧. الصيام والمواسم</summary><div>
+  <details class="gs"><summary>27. الصيام والمواسم</summary><div>
     <ul><li><b>صيام الإثنين والخميس:</b> سنة، ويمكنك متابعته في دفتر زوّادة.</li><li><b>الأيام البيض:</b> 13 و14 و15 من كل شهر هجري.</li><li><b>عاشوراء ويوم عرفة:</b> من أعظم أيام الصيام في السنة.</li><li><b>التحضير لرمضان:</b> عوّد نفسك قبله بشهر على قيام ركعتين، وزيادة الورد، وتقليل الألعاب الإلكترونية.</li><li><b>تمارين الأوزان في رمضان:</b> بعد التراويح، أو قبل الإفطار بساعة بتمرين خفيف، واشرب ماءً كثيراً بين الإفطار والسحور.</li></ul>
     <p class="note">للأحكام: موقع الشيخ ابن باز، وموقع الشيخ ابن عثيمين، والدرر السنية.</p>
   </div></details>
-  <details class="gs"><summary>٢٨. الأمان الرقمي والاحتيال</summary><div>
+  <details class="gs"><summary>28. الأمان الرقمي والاحتيال</summary><div>
     <ul><li><b>رمز التحقق (OTP):</b> لا تعطِه لأحد أبداً، حتى لو قال إنه من البنك أو أبشر أو أي جهة.</li><li><b>روابط الشحنات والمخالفات:</b> لا تفتحها من رسائل SMS، بل ادخل إلى التطبيق الرسمي نفسه.</li><li><b>عروض العمل الوهمية:</b> أي عمل يطلب منك أن تدفع أولاً، أو «اربح من البيت بسهولة»، فهو غالباً احتيال.</li><li><b>كلمات المرور:</b> مختلفة لكل موقع، وفعّل التحقق بخطوتين في البريد الإلكتروني ووسائل التواصل الاجتماعي.</li><li><b>حساباتك في الألعاب:</b> لا تشترِ حسابات أو عملات من أشخاص لا تعرفهم.</li></ul>
   </div></details>
-  <details class="gs"><summary>٢٩. أهدافك السنوية</summary><div>
+  <details class="gs"><summary>29. أهدافك السنوية</summary><div>
     <table class="tbl"><tr><th>المجال</th><th>هدف 12 شهراً (مثال)</th><th>المؤشر في زوّادة</th></tr>
     <tr><td>الدين</td><td>الصلوات الخمس في وقتها، وختمة كل شهرين</td><td>سلسلة الأيام، وصفحات القرآن</td></tr>
     <tr><td>الجسم</td><td>خصر أنحف بـ8-10 سم، وأرقام أقوى في التمارين الأساسية</td><td>الوزن، والخصر، وأفضل الأرقام</td></tr>
@@ -7445,11 +7513,11 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
     <tr><td>المهارة</td><td>3 مشاريع Python على GitHub</td><td>ساعات المهارة</td></tr></table>
     <ul><li>قسّم كل هدف إلى أهداف لكل 3 أشهر، وراجعها في بداية كل شهر من تبويب السجل.</li><li>الهدف الواضح بالأرقام أفضل من «أريد أن أصبح أفضل».</li></ul>
   </div></details>
-  <details class="gs"><summary>٣٠. حين تنتكس ثم تعود</summary><div>
+  <details class="gs"><summary>30. حين تنتكس ثم تعود</summary><div>
     <ul><li>كل الناس ينتكسون. والفرق بين من ينجح ومن يفشل هو سرعة العودة.</li><li>لا تنتظر «بداية الأسبوع» أو «أول الشهر». عد من الصلاة القادمة.</li><li>عد بنسخة صغيرة: الصلوات الخمس فقط، ونوم في وقته. وبعد يومين أضف الباقي.</li><li>الشعلة في زوّادة لا تنطفئ إلا إذا فاتك أسبوع كامل، أي أن هناك دائماً فرصة لتعود وتكمل.</li><li>«وأتبع السيئة الحسنة تمحها».</li></ul>
   </div></details>
 
-<details class="gs"><summary>٣١. إذا كنت موظفاً: يومك حول الدوام</summary><div>
+<details class="gs"><summary>31. إذا كنت موظفاً: يومك حول الدوام</summary><div>
 <p>وقت الموظف مقسوم مسبقاً. والمهارة أن تحمي الساعتين الخاصتين بك قبل الدوام وبعده، لأنهما ما يميزك عن غيرك.</p>
 <h4>قبل الدوام</h4>
 <ul><li>صلِّ الفجر، واقرأ أذكار الصباح وورداً من صفحتين. فهي أهدأ ساعة في اليوم.</li>
@@ -7468,7 +7536,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
 <ul><li>من زر الحقيبة في الأعلى، أدخل ساعات دوامك وأيامه ووقت الطريق، وستبني زوّادة يومك حولها.</li></ul>
 </div></details>
 
-<details class="gs"><summary>٣٢. إذا كنت طالباً جامعياً: فصل دراسي بلا ضغط الليلة الأخيرة</summary><div>
+<details class="gs"><summary>32. إذا كنت طالباً جامعياً: فصل دراسي بلا ضغط الليلة الأخيرة</summary><div>
 <p>أغلب ضغط الجامعة يأتي من التأجيل، لا من صعوبة المواد. والقاعدة: القليل كل يوم أفضل من الكثير في ليلة واحدة.</p>
 <h4>الأسبوع الأول من الفصل</h4>
 <ul><li>نزّل خطة كل مادة (Syllabus)، وأدخل مواعيد الاختبارات والتسليمات في منبّهات زوّادة.</li>
@@ -7484,7 +7552,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
 <ul><li>اختر «يوم محاضرات» في الإعدادات وأدخل وقت المحاضرة، وستوزّع زوّادة الدراسة حوله.</li></ul>
 </div></details>
 
-<details class="gs"><summary>٣٣. للشباب: كيف تبني نفسك من الصفر</summary><div>
+<details class="gs"><summary>33. للشباب: كيف تبني نفسك من الصفر</summary><div>
 <p>لا أحد يبدأ جاهزاً. والفرق بين شاب وآخر بعد 5 سنوات هو العادات الصغيرة التي ثبّتها.</p>
 <h4>5 أمور ثبّتها هذه السنة</h4>
 <ul><li><b>الصلاة في وقتها:</b> هي العمود، وعليها يترتّب يومك كله.</li>
@@ -7521,7 +7589,7 @@ html body .mpcard .mptpl .mpown{border-style:dashed}
 
 <script>
 {
-const ZW_BUILD='3893af1143';
+const ZW_BUILD='aeb1484966';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -8784,7 +8852,7 @@ function renderToday(){
   $('#dayTitle').textContent=isT?'اليوم':VK===shift(tk,1)?'غداً':VK===shift(tk,-1)?'أمس':dname(D,{weekday:'short',day:'numeric',month:'short'});$('#dpick').value=VK;
   const sm=summ(it);$('#ringP').textContent=sm.pct+'%';$('#ringV').style.strokeDashoffset=263.9*(1-sm.pct/100);
   let nx=null;for(const p of PK)if(P[p]>nm){nx=p;break}
-  $('#prs').innerHTML=PK.map(p=>`<button data-p="${p}" class="${S.done.includes(p)||S.done.includes('q-'+p)?'on':''}${isT&&p===nx?' nx':''}"><b>${PN[p]}</b><small>${fmt(P[p])}</small></button>`).join('');
+  $('#prs').innerHTML=PK.map(p=>`<button data-p="${p}" class="${S.done.includes(p)||S.done.includes('q-'+p)?'on':''}${isT&&p===nx?' nx':''}"><b>${PN[p]}</b><small>${fmt(P[p]).replace(/ [صم]$/,'')}</small></button>`).join('');
   if(!isT){$('#nxN').textContent=VK>tk?'يوم قادم':'يوم سابق، يمكنك التسجيل فيه';$('#nxL').textContent=VK>tk?'الفجر '+fmt(P.fajr).replace(' ص',''):'';$('#nxA').textContent=''}
   else if(nx){const l=P[nx]-nm;$('#nxN').textContent=PN[nx]+' بعد';$('#nxL').textContent=(l>=60?Math.floor(l/60)+' س ':'')+(l%60)+' د';$('#nxA').textContent=fmt(P[nx])}
   else if(!S.done.includes('isha')&&!S.done.includes('q-isha')&&nm-P.isha<150){$('#nxN').textContent='العشاء';$('#nxL').textContent='الآن';$('#nxA').textContent='دخل وقتها '+fmt(P.isha)}
@@ -8987,7 +9055,7 @@ function drawSheet(){if(!SH)return;const B=$('#shB');
   if(SH==='alarms'){$('#shT').textContent='المنبّهات والتنبيهات';const R=reminders();
     B.innerHTML=`<div class="row"><label for="preP">تنبيه قبل كل صلاة</label><select id="preP">${[0,5,10,15,20].map(v=>`<option value="${v}"${(G.preP||0)===v?' selected':''}>${v?v+' دقيقة':'متوقف'}</option>`).join('')}</select></div>
     <h4 style="margin:12px 0 6px">منبّهاتي</h4>${R.map(r=>`<div class="wd"><div><b>${esc(r.n)} · ${fmt(r.t)}</b><span class="s">${(r.days||[]).length===7?'كل يوم':(r.days||[]).map(d=>DAYN[d]).join('، ')}${r.note?' · '+esc(r.note):''}</span></div><span style="display:flex;gap:6px"><button class="pill sm${r.on?' pri':''}" data-rtog="${r.id}">${r.on?'مفعّل':'متوقف'}</button><button class="pill sm" data-rdel="${r.id}">حذف</button></span></div>`).join('')||'<p class="note">لا توجد منبّهات بعد.</p>'}
-    <h4 style="margin:14px 0 6px">منبّه جديد</h4><input class="in" id="rn" placeholder="ما المنبّه؟ مثلاً: شرب الماء، قيام الليل، الدواء، المذاكرة" style="width:100%"><div class="row"><label for="rt">الساعة</label><input type="time" id="rt" value="09:00"></div><div class="chips" id="rdays">${DAYN.map((d,i)=>`<button class="pill sm pri" data-rd="${i}">${d}</button>`).join('')}</div><input class="in" id="rnote" placeholder="ملاحظة (اختياري)" style="width:100%;margin-top:8px"><div class="chips"><button class="pill pri" id="radd">أضف المنبّه</button></div>
+    <h4 style="margin:14px 0 6px">منبّه جديد</h4><input class="in" id="rn" placeholder="اسم المنبّه، مثلاً: الدواء" style="width:100%"><div class="row"><label for="rt">الساعة</label><input type="time" id="rt" value="09:00"></div><div class="chips" id="rdays">${DAYN.map((d,i)=>`<button class="pill sm pri" data-rd="${i}">${d}</button>`).join('')}</div><input class="in" id="rnote" placeholder="ملاحظة (اختياري)" style="width:100%;margin-top:8px"><div class="chips"><button class="pill pri" id="radd">أضف المنبّه</button></div>
     <div class="chips" style="margin-top:4px">${[['<i class="ii ii-droplet"></i> الماء كل ساعتين','water'],['<i class="ii ii-moon"></i> قيام الليل','qiyam'],['<i class="ii ii-quran"></i> مراجعة دراسة','study'],['<i class="ii ii-phoneoff"></i> الجوال خارج الغرفة','phone']].map(x=>`<button class="pill sm" data-rpre="${x[1]}">${x[0]}</button>`).join('')}</div>
     ${STANDALONE&&'Notification' in window?`<div class="row"><label>إشعارات النظام</label><button class="pill sm${Notification.permission==='granted'?' pri':''}" id="notifOn">${Notification.permission==='granted'?'مفعّلة ✓':'تفعيل'}</button></div>`:''}
     <p class="note">يعمل المنبّه (اهتزاز وتنبيه على الشاشة) عندما تكون زوّادة مفتوحة. على الكمبيوتر، يرسل تطبيق زوّادة إشعاراً حتى لو كان مصغّراً. أما على الجوال، فلا يصل الإشعار إذا كانت زوّادة مغلقة، لذا أضف المنبّهات المهمة جداً (مثل الاستيقاظ) إلى منبّه الجوال أيضاً.</p>`;return}
@@ -9005,7 +9073,7 @@ function drawSheet(){if(!SH)return;const B=$('#shB');
     B.innerHTML=`<div class="glassw"><svg viewBox="0 0 120 160" class="cup"><defs><clipPath id="cupc"><path d="M22 16h76l-9 132a8 8 0 0 1-8 7H39a8 8 0 0 1-8-7z"/></clipPath></defs><path d="M22 16h76l-9 132a8 8 0 0 1-8 7H39a8 8 0 0 1-8-7z" fill="#eef5fa" stroke="#9cc3df" stroke-width="3"/><g clip-path="url(#cupc)"><g class="wave" style="transform:translateY(${(1-pc)*140}px)"><path d="M0 18 Q15 10 30 18 T60 18 T90 18 T120 18 T150 18 T180 18 V200 H0z" fill="#6fb2e0"/><path d="M0 22 Q15 14 30 22 T60 22 T90 22 T120 22 T150 22 T180 22 V200 H0z" fill="#4a90c2" opacity=".55"/></g></g></svg><div><b style="font-size:34px">${(ml/1000).toFixed(2)}</b><span> من ${(T1.water/1000).toFixed(1)} لتر</span><p class="note">الهدف محسوب حسب وزنك (35 مل لكل كيلو تقريباً). زِد عليه في الأيام الحارة وأيام الحديد.</p></div></div>
     <div class="wbtn">${[150,250,500,750].map(v=>`<button class="pill" data-wml="${v}">+${v} مل</button>`).join('')}<button class="pill" data-wml="-250">−250</button></div>`;return}
   if(SH==='steps'){const g=stepGoal(VK),s=S.c.steps||0,ks=lastDays(7);$('#shT').textContent='الخطوات';
-    B.innerHTML=bigRing(s/g,'#5c7a3d',`<b style="font-size:28px">${s.toLocaleString('en')}</b><small>من ${g.toLocaleString('en')}</small>`)+`<div class="row"><label for="stepIn2">خطواتي اليوم</label><input id="stepIn2" type="number" inputmode="numeric" value="${S.c.steps??''}" style="width:130px" placeholder="من تطبيق الصحة"></div><div class="wbtn">${[1000,2000,5000].map(v=>`<button class="pill sm" data-stp="${v}">+${v.toLocaleString('en')}</button>`).join('')}</div><h4 style="margin:12px 0 4px">آخر 7 أيام</h4>`+chart('bar',ks.map(k=>{const x=sumOf(k);return x?x.steps:null}),ks.map(k=>dname(fromKey(k),{weekday:'narrow'})),{target:g})+`<p class="note">يبدأ الهدف من 5,000 ويزيد 1,000 كل أسبوع حتى 10,000. انسخ الرقم من تطبيق الصحة في جوالك (Google Fit أو Apple Health) في نهاية اليوم.</p>`;return}
+    B.innerHTML=bigRing(s/g,'#5c7a3d',`<b style="font-size:28px">${s.toLocaleString('en')}</b><small>من ${g.toLocaleString('en')}</small>`)+`<div class="row"><label for="stepIn2">خطواتي اليوم</label><input id="stepIn2" type="number" inputmode="numeric" value="${S.c.steps??''}" style="width:130px" placeholder="عدد الخطوات"></div><div class="wbtn">${[1000,2000,5000].map(v=>`<button class="pill sm" data-stp="${v}">+${v.toLocaleString('en')}</button>`).join('')}</div><h4 style="margin:12px 0 4px">آخر 7 أيام</h4>`+chart('bar',ks.map(k=>{const x=sumOf(k);return x?x.steps:null}),ks.map(k=>dname(fromKey(k),{weekday:'narrow'})),{target:g})+`<p class="note">يبدأ الهدف من 5,000 ويزيد 1,000 كل أسبوع حتى 10,000. انسخ الرقم من تطبيق الصحة في جوالك (Google Fit أو Apple Health) في نهاية اليوم.</p>`;return}
   if(SH==='scan'){$('#shT').textContent='صحنك';B.innerHTML=SCAN?`${SCAN.img?`<img src="${SCAN.img}" class="scimg" alt="">`:''}${SCAN.items?SCAN.items.map((x,i)=>`<div class="wd"><div><b>${esc(x.name)}</b><span class="s">${esc(x.amount||'')} · ${Math.round(x.kcal)} سعرة · ب ${Math.round(x.protein)} · ك ${Math.round(x.carbs||0)} · د ${Math.round(x.fat||0)}</span></div><button class="pill sm" data-scdel="${i}">إزالة</button></div>`).join('')+`<p class="note">تقدير تقريبي من الصورة. أزل غير الصحيح، أو عدّل الرقم لاحقاً من «ما أكلته اليوم».</p><div class="chips"><button class="pill pri" id="scAdd">أضف الكل (${Math.round(SCAN.items.reduce((a,x)=>a+(+x.kcal||0),0))} سعرة)</button></div>`:`<p class="aiout">${esc(SCAN.msg||'جارٍ تحليل الصورة...')}</p>`}`:'';return}
   if(SH==='news'){$('#shT').textContent='الجديد في زوّادة';B.innerHTML=NEWS.map(n=>`<div class="wd"><div><b>${n[0]}</b><span class="s">${n[1]}</span></div></div>`).join('')+'<div class="chips"><button class="pill pri" id="newsOk">حسناً، لنبدأ</button></div>';return}
   if(SH.startsWith('item:')){const id=SH.slice(5),x=build().it.find(i=>i.id===id);if(!x){closeSheet();return}$('#shT').textContent=itemTitle(x);const sb=S.sub[id]||[];
@@ -9014,7 +9082,7 @@ function drawSheet(){if(!SH)return;const B=$('#shB');
     B.innerHTML=`<p class="note" style="margin-top:0">لكل صلاة ${G.ppp===1?'صفحة':G.ppp+' صفحات'} من مصحف المدينة. عند الضغط على «قرأتها» يتقدّم الورد تلقائياً.</p>`+PK.map((p,i)=>{const[a,b]=seg(i),pi=pageInfo(a),dn=S.wird.done.includes(i);return`<div class="wd"><div><b>بعد ${PN[p]}: ص ${a}${b!==a?'-'+b:''}</b><span class="s">${esc(pi.s)} · الجزء ${pi.j}</span></div><button class="pill${dn?' pri':''}" data-wi="${i}">${dn?'قرأتها ✓':'قرأتها'}</button></div>`}).join('')+`<div class="chips"><a class="pill pri" style="display:inline-flex;align-items:center;text-decoration:none" href="https://quran.ksu.edu.sa/index.php?l=ar" target="_blank" rel="noopener">افتح المصحف (جامعة الملك سعود)</a></div><p class="note">في الموقع اختر «الصفحة» واكتب الرقم. صور الصفحات من مجمع الملك فهد، ويتضمن تفسير السعدي والميسّر.</p><div class="row"><label for="wp">يبدأ الورد التالي من صفحة</label><input type="number" id="wp" min="1" max="604" value="${G.wp}" style="width:90px"></div><div class="row"><label for="ppp">صفحات بعد كل صلاة</label><select id="ppp">${[[1,'1 (5 يومياً)'],[2,'2 (نصف جزء)'],[4,'4 (جزء)']].map(o=>`<option value="${o[0]}"${G.ppp===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>`;return}
   if(SH==='journal'){$('#shT').textContent='دفتر اليوم';
     B.innerHTML=`<label class="note" style="display:block;margin:0 0 6px">كيف كان يومك؟</label><div class="seg" id="rate">${['سيئ','ضعيف','عادي','جيد','ممتاز'].map((r,i)=>`<button data-r="${i+1}" class="${S.j.rate===i+1?'on':''}">${r}</button>`).join('')}</div>
-    <label class="note" for="j-plan" style="display:block;margin:12px 0 6px">خطتي: «إذا حدث... فسأفعل...»</label><textarea id="j-plan" data-j="plan">${esc(S.j.plan||'')}</textarea><div class="chips">${PRESETS.map((p,i)=>`<button class="pill sm" data-pi="${i}">${esc(p)}</button>`).join('')}</div>
+    <label class="note" for="j-plan" style="display:block;margin:12px 0 6px">خطتي: «إذا حدث... فسأفعل...»</label><textarea id="j-plan" data-j="plan">${esc(S.j.plan||'')}</textarea><div class="chips jplans">${PRESETS.map((p,i)=>`<button class="pill sm" data-pi="${i}">${esc(p)}</button>`).join('')}</div>
     ${[['win','ما الذي نجحت فيه اليوم؟'],['miss','ما الذي لم ينجح، ولماذا؟'],['next','أهم شيء للغد'],['note','ملاحظات حرّة']].map(f=>`<label class="note" for="j-${f[0]}" style="display:block;margin:12px 0 6px">${f[1]}</label><textarea id="j-${f[0]}" data-j="${f[0]}">${esc(S.j[f[0]]||'')}</textarea>`).join('')}`;return}
   if(SH==='settings'){$('#shT').textContent='الإعدادات';
     B.innerHTML=`<div class="row"><label>نوع اليوم</label><div class="seg" id="mode" style="min-width:220px">${Object.keys(MODE).map(m=>`<button data-m="${m}" class="${S.mode===m?'on':''}">${MODE[m].n}</button>`).join('')}</div></div>
@@ -9736,9 +9804,10 @@ $('#shB').addEventListener('click',async e=>{if(SH!=='perms')return;const id=(e.
 document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(a)a.rel='noopener noreferrer'},true);
 
 /* ---------- زوّادة 6: تنظيم، تخصيص، أداء ---------- */
-const WORD='icons/logo-word.png';
+/* الاسم جوّا التطبيق محايد على قد الثيم (عاجي بالغامق، فحمي بالفاتح) — الأيقونة الملوّنة للمشغّل بس */
+const WORD=()=>document.documentElement.classList.contains('dark')?'icons/logo-word-dark.png':'icons/logo-word-light.png';
 /* الشعار: الكلمة نفسها */
-{const bi=document.querySelector('.brand i');if(bi){bi.style.background='url('+WORD+') center/contain no-repeat';bi.classList.add('wordi')}const sp=document.querySelector('#splash img');if(sp){sp.src=WORD;sp.classList.add('wordi')}const tb=document.querySelector('.tabbar');if(tb)tb.style.setProperty('--zi','url('+WORD+')')}
+{const bi=document.querySelector('.brand i');if(bi){bi.style.background='var(--zword) center/contain no-repeat';bi.classList.add('wordi')}const sp=document.querySelector('#splash img');if(sp){sp.src=WORD();sp.classList.add('wordi')}const tb=document.querySelector('.tabbar');if(tb)tb.style.setProperty('--zi','var(--zword)')}
 /* أيقونات خطية موحّدة */
 const LI={settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',brush:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
@@ -11084,6 +11153,7 @@ const FEED={pools:null,Q:null,qLoad:null,n:0,seed:0,ptr:{},saved:null,cat:'all',
 const FEED_SRC_Q='نص القرآن: مشروع تنزيل (tanzil.net) · Creative Commons Attribution 3.0';
 const FCATS=[['all','الكل','sparkles'],['quran','القرآن','quran'],['dhikr','أذكار','beads'],['health','صحة ونوم','activity'],['food','تغذية','utensils'],['fit','تمرين','dumbbell'],['mind','عقل وتعلّم','brain'],['life','حياة وعمل','compass'],['mot','تحفيز','flame'],['faith','فتاوى','book'],['med','طب','aid'],['tech','تقنية','code'],['eng','هندسة','zap'],['saved','المحفوظة','heart']];
 const WTOP={sleep:'health',mind:'health',aid:'health',food:'food',fit:'fit',brain:'mind',habit:'mind',tech:'mind',sci:'mind',money:'life',work:'life'};
+/* أرقام الآيات جوّا الزخرفة ﴿١﴾ بالهندية مثل المصحف؛ أما بالعناوين والنصوص فلاتينية مثل باقي التطبيق */
 const arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function fSaved(){if(!FEED.saved)FEED.saved=new Set(ls.get('yawmi:fsave',[]));return FEED.saved}
 function fSave(){ls.set('yawmi:fsave',[...fSaved()].slice(-800))}
@@ -11107,7 +11177,7 @@ function loadQ(){if(FEED.Q)return Promise.resolve(FEED.Q);if(FEED.qLoad)return F
 const qPos=()=>(+ls.get('yawmi:fq',0)||0);
 function nextQ(){const Q=FEED.Q;if(!Q)return null;let i=qPos()%Q.length;const s=Q[i][0],a0=Q[i][1];let b=Q[i][2],a1=a0,j=i+1;
   while(j<Q.length&&Q[j][0]===s&&b.length<140&&j-i<4){b+=' ﴿'+arN(Q[j-1][1])+'﴾ '+Q[j][2];a1=Q[j][1];j++}
-  ls.set('yawmi:fq',j%Q.length);fDay('q',j-i);return{bas:Q[i][3],id:'q'+i,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[s-1]+' · '+(a1>a0?'الآيات '+arN(a0)+'–'+arN(a1):'الآية '+arN(a0)),b,end:a1,s:FEED_SRC_Q}}
+  ls.set('yawmi:fq',j%Q.length);fDay('q',j-i);return{bas:Q[i][3],id:'q'+i,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[s-1]+' · '+(a1>a0?'الآيات '+a0+'–'+a1:'الآية '+a0),b,end:a1,s:FEED_SRC_Q}}
 const FW={quran:3,dhikr:2,health:2,mind:2,fit:1.5,life:1.5,food:1,mot:1,faith:1.5,med:1.5,tech:1.5,eng:1};
 const FUSER=(()=>{let v=+ls.get('yawmi:fuser',0);if(!v){v=1+Math.floor(Math.random()*2e9);ls.set('yawmi:fuser',v)}return v})();
 const FPTR=ls.get('yawmi:fptr',{})||{};let FN=+ls.get('yawmi:fn',0)||0;const fSaveP=()=>{ls.set('yawmi:fptr',FPTR);ls.set('yawmi:fn',FN)};
@@ -11135,8 +11205,8 @@ function feedMore(n){const L=$('#fatlaL');if(!L||FEED.cat==='saved')return;let h
   for(let i=0;i<n;i++){const x=feedNext();if(!x)break;FCACHE[x.id]=x;h+=fCard(x);FEED.shown++;if(x.k!=='q')fDay('n',1);if(FEED.shown%40===0&&Date.now()-FEED.t0>15*6e4)h+=fBreak()}fSaveP();
   L.insertAdjacentHTML('beforeend',h);const c=$('#fatlaC');if(c)c.textContent=fDayTxt()}
 function findPost(id){const P=feedPools();for(const k in P){const x=P[k].find(p=>p.id===id);if(x)return x}
-  if(id[0]==='q'&&FEED.Q){const i=+id.slice(1),q=FEED.Q[i];if(q)return{bas:q[3],id,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[q[0]-1]+' · الآية '+arN(q[1]),b:q[2],end:q[1],s:FEED_SRC_Q}}return null}
-function qWhere(){const Q=FEED.Q;if(!Q)return'';const i=qPos()%Q.length;return'تتابع من سورة '+SURAH[Q[i][0]-1]+'، الآية '+arN(Q[i][1])}
+  if(id[0]==='q'&&FEED.Q){const i=+id.slice(1),q=FEED.Q[i];if(q)return{bas:q[3],id,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[q[0]-1]+' · الآية '+q[1],b:q[2],end:q[1],s:FEED_SRC_Q}}return null}
+function qWhere(){const Q=FEED.Q;if(!Q)return'';const i=qPos()%Q.length;return'تتابع من سورة '+SURAH[Q[i][0]-1]+'، الآية '+Q[i][1]}
 function renderFatla(){const v=$('#v-fatla');if(!v)return;FEED.t0=FEED.t0||Date.now();
   v.innerHTML=`<div class="fatla"><div class="fhd"><div><h2>فتلة</h2><p>تصفّح مفيد لا ينتهي: القرآن بالترتيب، وأذكار، وعلم موثّق للصحة والحياة. أكثر من ${feedCount().toLocaleString('ar-u-nu-'+NUL())} منشور.</p></div><span class="fcnt" id="fatlaC">${fDayTxt()}</span></div>
   <div class="fcats" role="tablist">${FCATS.map(([k,n,i])=>`<button type="button" role="tab" data-fcat="${k}" class="${FEED.cat===k?'on':''}" aria-selected="${FEED.cat===k}">${I(i)}<span>${n}</span></button>`).join('')}</div>
@@ -12620,7 +12690,7 @@ function fNeedResults(){const P=feedPools();const all=[];for(const k in P)for(co
 function fNeedBox(){const v=$('#v-fatla'),fc=v&&v.querySelector('.fcats');if(!fc)return;let box=v.querySelector('.fneed');if(!box){box=document.createElement('section');box.className='fneed';fc.before(box)}
   const R=(NEEDSEL||FQS.trim())?fNeedResults():null;R&&R.forEach(x=>FCACHE[x.id]=x);
   box.innerHTML=`<div class="fnh">${I('aid')}<b>إذا احتجت</b><small>اختار شو بدك، أو ابحث</small></div>
-   <div class="fnq"><span>${I('search')}</span><input id="fnQ" type="search" placeholder="ابحث بفتلة: نوم، قلق، بروتين…" value="${esc(FQS)}" autocomplete="off"></div>
+   <div class="fnq"><span>${I('search')}</span><input id="fnQ" type="search" placeholder="ابحث: نوم، قلق، بروتين…" value="${esc(FQS)}" autocomplete="off"></div>
    <div class="fngrid">${NEEDS.map(([k,t,ic])=>`<button type="button" data-need="${k}" class="${NEEDSEL===k?'on':''}">${I(ic)}<span>${t}</span></button>`).join('')}</div>
    ${R?`<div class="fnres"><div class="fnrh"><b>${R.length?R.length+' منشور يفيدك':'ما لقينا شي، جرّب كلمة تانية'}</b><button type="button" class="fmore" data-needx>${I('undo')}<span>رجوع للفتلة</span></button></div>${R.map(fCard).join('')}</div>`:''}`;
   v.classList.toggle('needon',!!R)}
@@ -13126,7 +13196,7 @@ function kRing(f,sz){const r=44,c=2*Math.PI*r;return`<svg viewBox="0 0 100 100" 
   <circle cx="50" cy="50" r="${r}" class="kr0"/><circle cx="50" cy="50" r="${r}" class="kr1" style="stroke-dasharray:${(c*f).toFixed(1)} ${c.toFixed(1)}"/></svg>`}
 function drawKhatma(B){$('#shT').textContent='ختمتي';const o=kInfo(),m=MU(),h=(m.k.hist||[]).slice().reverse();
   const st=o.plan?(o.diff>=3?`<em class="kok">متقدّم ${o.diff} صفحة</em>`:o.diff<=-3?`<em class="kbad">متأخر ${-o.diff} صفحة</em>`:'<em class="kok">على الخطة</em>'):'';
-  B.innerHTML=`<div class="khero"><div class="kring-w">${kRing(o.pct,148)}<div class="kring-c"><b>${Math.round(o.pct*100)}%</b><small>${o.done} من ٦٠٤</small></div></div>
+  B.innerHTML=`<div class="khero"><div class="kring-w">${kRing(o.pct,148)}<div class="kring-c"><b>${Math.round(o.pct*100)}%</b><small>${o.done} من 604</small></div></div>
     <div class="kmeta"><small>الختمة رقم ${o.n+1}</small><b>${o.rem} صفحة باقية</b>${o.plan?`<span>ورد اليوم <strong>${o.target}</strong> صفحة · قرأت ${o.today}</span><span>تنتهي بإذن الله ${esc(dname(o.end,{weekday:'long',day:'numeric',month:'long'}))}</span>${st}`:'<span>اختر خطة تحت، ونحسب لك ورد كل يوم</span>'}</div></div>
    <button type="button" class="pill pri big kgo" data-kread>${I('quran')} تابع من صفحة ${m.p}</button>
    <h4 class="nth">خطة الختمة</h4>
@@ -13164,10 +13234,10 @@ function drawRam(B){$('#shT').textContent='رمضان';const r=ramInfo(),G0=ramG
     <div class="rprog"><i style="width:${Math.round(dn/all.length*100)}%"></i></div><em>${dn} من ${all.length}</em></div>
    ${r.on?`<div class="rdays">${days}</div>`:''}
    ${G0.map(g=>`<h4 class="nth">${g[0]}</h4><div class="rlist">${g[2].map(x=>{const ok=ramDone(x[0]);return`<button type="button" class="rck${ok?' on':''}" data-ram="${x[0]}" aria-pressed="${ok}"><span class="rbox">${ok?I('check'):''}</span><span><b>${esc(x[1])}</b>${x[2]&&x[2]!=='#q'?`<small>${esc(x[2])}</small>`:x[2]==='#q'?`<small>${(S.c&&S.c.pages)||0} من ${Math.max(1,(G.ppp||2)*5)} صفحات</small>`:''}</span></button>`}).join('')}</div>`).join('')}
-   <button type="button" class="pill kset" data-kplan30>ختمة رمضان: ٢٠ صفحة باليوم = ختمة بثلاثين يوم</button>`}
+   <button type="button" class="pill kset" data-kplan30>ختمة رمضان: 20 صفحة باليوم = ختمة بثلاثين يوم</button>`}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#sheet'))return;
   const b=t.closest('[data-ram]');if(b){const id=b.dataset.ram;if(id==='quran'){closeSheet();setTimeout(()=>qrOpen(),120);return}S.ram=S.ram||[];const i=S.ram.indexOf(id);if(i>=0)S.ram.splice(i,1);else{S.ram.push(id);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}save();drawSheet();return}
-  if(t.closest('[data-kplan30]')){const m=MU();m.k.plan=30;m.k.pstart=Date.now();m.k.p0=m.k.done||0;G.ppp=4;saveG();toast('خطة ختمة ٣٠ يوم، وردك ٢٠ صفحة');SH='khatma';drawSheet();return}});
+  if(t.closest('[data-kplan30]')){const m=MU();m.k.plan=30;m.k.pstart=Date.now();m.k.p0=m.k.done||0;G.ppp=4;saveG();toast('خطة ختمة 30 يوم، وردك 20 صفحة');SH='khatma';drawSheet();return}});
 {const ds=drawSheet;drawSheet=function(...a){if(SH==='khatma'){drawKhatma($('#shB'));return}if(SH==='ramadan'){drawRam($('#shB'));return}return ds.apply(this,a)}}
 if(!ICONS.check)ICONS.check='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 
@@ -13343,7 +13413,10 @@ function fatlaHero(){const v=$('#v-fatla'),fa=v&&v.querySelector('.fatla');if(!f
 /* ترتيب الكمبيوتر: لوحة جانبية + عمود قراءة (نفس العناصر، بس بنحطها بمكانها) */
 function fatlaLayout(){const fa=document.querySelector('#v-fatla .fatla');if(!fa)return;let side=fa.querySelector(':scope>.fside'),main=fa.querySelector(':scope>.fmain');
   if(!side){side=document.createElement('aside');side.className='fside';main=document.createElement('div');main.className='fmain';fa.append(side,main)}
-  side.append(...['.fhero2','.fneed','.fcats','#fatlaQ'].map(q=>fa.querySelector(q)).filter(Boolean));
+  /* عمودين مستقلين (كل عمود بارتفاعه) بدل صفوف مشتركة كانت تترك فراغ تحت «إذا احتجت» */
+  const col=k=>{let c=side.querySelector(':scope>.fcol'+k);if(!c){c=document.createElement('div');c.className='fcol fcol'+k;side.append(c)}return c};
+  col('A').append(...['.fhero2','#fatlaQ'].map(q=>fa.querySelector(q)).filter(Boolean));
+  col('B').append(...['.fneed','.fcats'].map(q=>fa.querySelector(q)).filter(Boolean));
   main.append(...['#fatlaL','#fatlaS'].map(q=>fa.querySelector(q)).filter(Boolean));
   const hd=fa.querySelector(':scope>.fhd');if(hd)fa.prepend(hd)}
 {const rf=renderFatla;renderFatla=function(...a){const r=rf.apply(this,a);try{fatlaHero();fatlaLayout()}catch(_){}return r}}
@@ -13402,7 +13475,7 @@ setTimeout(zwrGrain,250);
   setInterval(()=>{if(root.classList.contains('zw-nav')&&!busy)root.classList.remove('zw-nav')},1500)}
 /* الفن الخلفي: ما يرسم وقت الإيقاف، وعلى الجوال 24 إطار كفاية لحركة بطيئة */
 /* صفوف الأيقونات: أيقونة بس (الاسم بيضل للقارئ الصوتي وكتلميح بالكمبيوتر) */
-{const SEL='.hubs>.hubx,.fngrid>button,.ttabs>button,#vaultBar>button,#vaultBar>label,.tpls>button';
+{const SEL='.hubs>.hubx,.ttabs>button,#vaultBar>button,#vaultBar>label,.tpls>button';
   function icoOnly(){document.querySelectorAll(SEL).forEach(b=>{if(b.classList.contains('zw-ico'))return;
     const l=b.querySelector(':scope>span:not(.hi)>b,:scope>span:not(.hi),:scope>b');const t=((l&&l.textContent)||b.textContent).replace(/\s+/g,' ').trim();
     if(t){b.setAttribute('aria-label',t);b.title=t}b.classList.add('zw-ico')})}

@@ -1,7 +1,8 @@
 /* ---------- زوّادة 6: تنظيم، تخصيص، أداء ---------- */
-const WORD='icons/logo-word.png';
+/* الاسم جوّا التطبيق محايد على قد الثيم (عاجي بالغامق، فحمي بالفاتح) — الأيقونة الملوّنة للمشغّل بس */
+const WORD=()=>document.documentElement.classList.contains('dark')?'icons/logo-word-dark.png':'icons/logo-word-light.png';
 /* الشعار: الكلمة نفسها */
-{const bi=document.querySelector('.brand i');if(bi){bi.style.background='url('+WORD+') center/contain no-repeat';bi.classList.add('wordi')}const sp=document.querySelector('#splash img');if(sp){sp.src=WORD;sp.classList.add('wordi')}const tb=document.querySelector('.tabbar');if(tb)tb.style.setProperty('--zi','url('+WORD+')')}
+{const bi=document.querySelector('.brand i');if(bi){bi.style.background='var(--zword) center/contain no-repeat';bi.classList.add('wordi')}const sp=document.querySelector('#splash img');if(sp){sp.src=WORD();sp.classList.add('wordi')}const tb=document.querySelector('.tabbar');if(tb)tb.style.setProperty('--zi','var(--zword)')}
 /* أيقونات خطية موحّدة */
 const LI={settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',brush:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',

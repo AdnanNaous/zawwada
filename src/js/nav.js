@@ -32,7 +32,7 @@
   setInterval(()=>{if(root.classList.contains('zw-nav')&&!busy)root.classList.remove('zw-nav')},1500)}
 /* الفن الخلفي: ما يرسم وقت الإيقاف، وعلى الجوال 24 إطار كفاية لحركة بطيئة */
 /* صفوف الأيقونات: أيقونة بس (الاسم بيضل للقارئ الصوتي وكتلميح بالكمبيوتر) */
-{const SEL='.hubs>.hubx,.fngrid>button,.ttabs>button,#vaultBar>button,#vaultBar>label,.tpls>button';
+{const SEL='.hubs>.hubx,.ttabs>button,#vaultBar>button,#vaultBar>label,.tpls>button';
   function icoOnly(){document.querySelectorAll(SEL).forEach(b=>{if(b.classList.contains('zw-ico'))return;
     const l=b.querySelector(':scope>span:not(.hi)>b,:scope>span:not(.hi),:scope>b');const t=((l&&l.textContent)||b.textContent).replace(/\s+/g,' ').trim();
     if(t){b.setAttribute('aria-label',t);b.title=t}b.classList.add('zw-ico')})}

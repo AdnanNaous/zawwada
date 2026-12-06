@@ -6,6 +6,7 @@ const FEED={pools:null,Q:null,qLoad:null,n:0,seed:0,ptr:{},saved:null,cat:'all',
 const FEED_SRC_Q='نص القرآن: مشروع تنزيل (tanzil.net) · Creative Commons Attribution 3.0';
 const FCATS=[['all','الكل','sparkles'],['quran','القرآن','quran'],['dhikr','أذكار','beads'],['health','صحة ونوم','activity'],['food','تغذية','utensils'],['fit','تمرين','dumbbell'],['mind','عقل وتعلّم','brain'],['life','حياة وعمل','compass'],['mot','تحفيز','flame'],['faith','فتاوى','book'],['med','طب','aid'],['tech','تقنية','code'],['eng','هندسة','zap'],['saved','المحفوظة','heart']];
 const WTOP={sleep:'health',mind:'health',aid:'health',food:'food',fit:'fit',brain:'mind',habit:'mind',tech:'mind',sci:'mind',money:'life',work:'life'};
+/* أرقام الآيات جوّا الزخرفة ﴿١﴾ بالهندية مثل المصحف؛ أما بالعناوين والنصوص فلاتينية مثل باقي التطبيق */
 const arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function fSaved(){if(!FEED.saved)FEED.saved=new Set(ls.get('yawmi:fsave',[]));return FEED.saved}
 function fSave(){ls.set('yawmi:fsave',[...fSaved()].slice(-800))}
@@ -29,7 +30,7 @@ function loadQ(){if(FEED.Q)return Promise.resolve(FEED.Q);if(FEED.qLoad)return F
 const qPos=()=>(+ls.get('yawmi:fq',0)||0);
 function nextQ(){const Q=FEED.Q;if(!Q)return null;let i=qPos()%Q.length;const s=Q[i][0],a0=Q[i][1];let b=Q[i][2],a1=a0,j=i+1;
   while(j<Q.length&&Q[j][0]===s&&b.length<140&&j-i<4){b+=' ﴿'+arN(Q[j-1][1])+'﴾ '+Q[j][2];a1=Q[j][1];j++}
-  ls.set('yawmi:fq',j%Q.length);fDay('q',j-i);return{bas:Q[i][3],id:'q'+i,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[s-1]+' · '+(a1>a0?'الآيات '+arN(a0)+'–'+arN(a1):'الآية '+arN(a0)),b,end:a1,s:FEED_SRC_Q}}
+  ls.set('yawmi:fq',j%Q.length);fDay('q',j-i);return{bas:Q[i][3],id:'q'+i,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[s-1]+' · '+(a1>a0?'الآيات '+a0+'–'+a1:'الآية '+a0),b,end:a1,s:FEED_SRC_Q}}
 const FW={quran:3,dhikr:2,health:2,mind:2,fit:1.5,life:1.5,food:1,mot:1,faith:1.5,med:1.5,tech:1.5,eng:1};
 const FUSER=(()=>{let v=+ls.get('yawmi:fuser',0);if(!v){v=1+Math.floor(Math.random()*2e9);ls.set('yawmi:fuser',v)}return v})();
 const FPTR=ls.get('yawmi:fptr',{})||{};let FN=+ls.get('yawmi:fn',0)||0;const fSaveP=()=>{ls.set('yawmi:fptr',FPTR);ls.set('yawmi:fn',FN)};
@@ -57,8 +58,8 @@ function feedMore(n){const L=$('#fatlaL');if(!L||FEED.cat==='saved')return;let h
   for(let i=0;i<n;i++){const x=feedNext();if(!x)break;FCACHE[x.id]=x;h+=fCard(x);FEED.shown++;if(x.k!=='q')fDay('n',1);if(FEED.shown%40===0&&Date.now()-FEED.t0>15*6e4)h+=fBreak()}fSaveP();
   L.insertAdjacentHTML('beforeend',h);const c=$('#fatlaC');if(c)c.textContent=fDayTxt()}
 function findPost(id){const P=feedPools();for(const k in P){const x=P[k].find(p=>p.id===id);if(x)return x}
-  if(id[0]==='q'&&FEED.Q){const i=+id.slice(1),q=FEED.Q[i];if(q)return{bas:q[3],id,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[q[0]-1]+' · الآية '+arN(q[1]),b:q[2],end:q[1],s:FEED_SRC_Q}}return null}
-function qWhere(){const Q=FEED.Q;if(!Q)return'';const i=qPos()%Q.length;return'تتابع من سورة '+SURAH[Q[i][0]-1]+'، الآية '+arN(Q[i][1])}
+  if(id[0]==='q'&&FEED.Q){const i=+id.slice(1),q=FEED.Q[i];if(q)return{bas:q[3],id,k:'q',lab:'القرآن الكريم',ic:'quran',t:'سورة '+SURAH[q[0]-1]+' · الآية '+q[1],b:q[2],end:q[1],s:FEED_SRC_Q}}return null}
+function qWhere(){const Q=FEED.Q;if(!Q)return'';const i=qPos()%Q.length;return'تتابع من سورة '+SURAH[Q[i][0]-1]+'، الآية '+Q[i][1]}
 function renderFatla(){const v=$('#v-fatla');if(!v)return;FEED.t0=FEED.t0||Date.now();
   v.innerHTML=`<div class="fatla"><div class="fhd"><div><h2>فتلة</h2><p>تصفّح مفيد لا ينتهي: القرآن بالترتيب، وأذكار، وعلم موثّق للصحة والحياة. أكثر من ${feedCount().toLocaleString('ar-u-nu-'+NUL())} منشور.</p></div><span class="fcnt" id="fatlaC">${fDayTxt()}</span></div>
   <div class="fcats" role="tablist">${FCATS.map(([k,n,i])=>`<button type="button" role="tab" data-fcat="${k}" class="${FEED.cat===k?'on':''}" aria-selected="${FEED.cat===k}">${I(i)}<span>${n}</span></button>`).join('')}</div>

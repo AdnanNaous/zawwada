@@ -10,7 +10,7 @@ function kRing(f,sz){const r=44,c=2*Math.PI*r;return`<svg viewBox="0 0 100 100" 
   <circle cx="50" cy="50" r="${r}" class="kr0"/><circle cx="50" cy="50" r="${r}" class="kr1" style="stroke-dasharray:${(c*f).toFixed(1)} ${c.toFixed(1)}"/></svg>`}
 function drawKhatma(B){$('#shT').textContent='ختمتي';const o=kInfo(),m=MU(),h=(m.k.hist||[]).slice().reverse();
   const st=o.plan?(o.diff>=3?`<em class="kok">متقدّم ${o.diff} صفحة</em>`:o.diff<=-3?`<em class="kbad">متأخر ${-o.diff} صفحة</em>`:'<em class="kok">على الخطة</em>'):'';
-  B.innerHTML=`<div class="khero"><div class="kring-w">${kRing(o.pct,148)}<div class="kring-c"><b>${Math.round(o.pct*100)}%</b><small>${o.done} من ٦٠٤</small></div></div>
+  B.innerHTML=`<div class="khero"><div class="kring-w">${kRing(o.pct,148)}<div class="kring-c"><b>${Math.round(o.pct*100)}%</b><small>${o.done} من 604</small></div></div>
     <div class="kmeta"><small>الختمة رقم ${o.n+1}</small><b>${o.rem} صفحة باقية</b>${o.plan?`<span>ورد اليوم <strong>${o.target}</strong> صفحة · قرأت ${o.today}</span><span>تنتهي بإذن الله ${esc(dname(o.end,{weekday:'long',day:'numeric',month:'long'}))}</span>${st}`:'<span>اختر خطة تحت، ونحسب لك ورد كل يوم</span>'}</div></div>
    <button type="button" class="pill pri big kgo" data-kread>${I('quran')} تابع من صفحة ${m.p}</button>
    <h4 class="nth">خطة الختمة</h4>
@@ -48,10 +48,10 @@ function drawRam(B){$('#shT').textContent='رمضان';const r=ramInfo(),G0=ramG
     <div class="rprog"><i style="width:${Math.round(dn/all.length*100)}%"></i></div><em>${dn} من ${all.length}</em></div>
    ${r.on?`<div class="rdays">${days}</div>`:''}
    ${G0.map(g=>`<h4 class="nth">${g[0]}</h4><div class="rlist">${g[2].map(x=>{const ok=ramDone(x[0]);return`<button type="button" class="rck${ok?' on':''}" data-ram="${x[0]}" aria-pressed="${ok}"><span class="rbox">${ok?I('check'):''}</span><span><b>${esc(x[1])}</b>${x[2]&&x[2]!=='#q'?`<small>${esc(x[2])}</small>`:x[2]==='#q'?`<small>${(S.c&&S.c.pages)||0} من ${Math.max(1,(G.ppp||2)*5)} صفحات</small>`:''}</span></button>`}).join('')}</div>`).join('')}
-   <button type="button" class="pill kset" data-kplan30>ختمة رمضان: ٢٠ صفحة باليوم = ختمة بثلاثين يوم</button>`}
+   <button type="button" class="pill kset" data-kplan30>ختمة رمضان: 20 صفحة باليوم = ختمة بثلاثين يوم</button>`}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest('#sheet'))return;
   const b=t.closest('[data-ram]');if(b){const id=b.dataset.ram;if(id==='quran'){closeSheet();setTimeout(()=>qrOpen(),120);return}S.ram=S.ram||[];const i=S.ram.indexOf(id);if(i>=0)S.ram.splice(i,1);else{S.ram.push(id);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}save();drawSheet();return}
-  if(t.closest('[data-kplan30]')){const m=MU();m.k.plan=30;m.k.pstart=Date.now();m.k.p0=m.k.done||0;G.ppp=4;saveG();toast('خطة ختمة ٣٠ يوم، وردك ٢٠ صفحة');SH='khatma';drawSheet();return}});
+  if(t.closest('[data-kplan30]')){const m=MU();m.k.plan=30;m.k.pstart=Date.now();m.k.p0=m.k.done||0;G.ppp=4;saveG();toast('خطة ختمة 30 يوم، وردك 20 صفحة');SH='khatma';drawSheet();return}});
 {const ds=drawSheet;drawSheet=function(...a){if(SH==='khatma'){drawKhatma($('#shB'));return}if(SH==='ramadan'){drawRam($('#shB'));return}return ds.apply(this,a)}}
 if(!ICONS.check)ICONS.check='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
 
