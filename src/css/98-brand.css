@@ -130,3 +130,24 @@ html body #v-today .glass.hero .ppulse::after{content:"";position:absolute;inset
 @keyframes zwPp{0%{transform:scale(1);opacity:1}100%{transform:scale(5.4);opacity:0}}
 html.zw-rest body #v-today .glass.hero .ppulse::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){html body #v-today .glass.hero .ppulse::after{animation:none;opacity:0}}
+/* «المزيد»: أماكن التطبيق خانات متساوية (أيقونة فوق اسم) — مفصولة بصرياً عن قائمة الإعدادات تحت.
+   شبكة 12: أربعة بالصف (3) · ثلاثة بالصف (4) · واللي بيضل بآخر صف بيتقاسم الصف بالتساوي */
+html body #v-more .mtiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+html body #v-more .mtile{grid-column:span 4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:84px;padding:12px 4px;margin:0;border-radius:16px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font:inherit;cursor:pointer;text-align:center}
+html body #v-more .mtile>.li{width:24px;height:24px;flex:none;color:var(--key,var(--t2))}
+html body #v-more .mtile>b{font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;text-wrap:balance}
+html body #v-more .mtile:active{transform:scale(.96)}
+@media (hover:hover){html body #v-more .mtile:hover{background:var(--s2)}}
+html body #v-more .mtiles:has(>:nth-child(4):last-child)>.mtile{grid-column:span 3}
+html body #v-more .mtiles>.mtile:nth-child(3n+1):nth-last-child(2),html body #v-more .mtiles>.mtile:nth-child(3n+2):last-child{grid-column:span 6}
+html body #v-more .mtiles:has(>:nth-child(4):last-child)>.mtile:nth-child(n){grid-column:span 3}
+html body #v-more .mgw.mgt{margin-bottom:20px}
+html body #v-more .mgw.mgt .mgb{display:none}
+/* خانات المزيد بالجوال: الأربعة 2 × 2 (بالخط الكبير الأسماء ما بتنقسم بنص الكلمة)، والكلمات بتلتف كاملة بس */
+html body #v-more .mtile>b{overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:599.98px){html body #v-more .mtiles:has(>:nth-child(4):last-child)>.mtile:nth-child(n){grid-column:span 6}}
+/* بالكمبيوتر: اللي موجود بالشريط الجانبي بيختفي من المزيد — المجموعة الفاضية بتختفي كلها، والخانات بتترتّب حسب الموجود بلا فراغات */
+html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
+@media (min-width:1024px){
+  html body #v-more .mtiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+  html body #v-more .mtiles>.mtile:nth-child(n){grid-column:auto}}

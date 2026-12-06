@@ -32,7 +32,7 @@ function dedupe(){const pc=DESKN.matches,root=document.documentElement;root.clas
   const inSb=new Set([...document.querySelectorAll('#sbar .sbi[data-sbk]')].map(b=>b.dataset.sbk));
   document.querySelectorAll('#v-more [data-go],#v-more [data-sheet]').forEach(b=>{const k=b.dataset.go||b.dataset.sheet;b.classList.toggle('dupnav',pc&&inSb.has(k))});
   /* الجوال: فتلة موجودة بتبويب الرئيسية، فما نكررها بالمزيد */
-  document.querySelectorAll('#v-more .mfatla,#v-more [data-go=fatla]').forEach(b=>b.classList.toggle('dupnav',!pc||inSb.has('fatla')));
+  document.querySelectorAll('#v-more .mfatla,#v-more [data-go=fatla]').forEach(b=>b.classList.toggle('dupnav',pc&&inSb.has('fatla')));
   /* الكمبيوتر: البحث بأعلى القائمة الجانبية فقط */
   const s=document.querySelector('#sbar .sbi[data-sbk=search]');if(s){s.classList.add('sbsearch');const top=document.querySelector('#sbar .sbday,#sbar .sbtop');const after=document.querySelector('#sbar .sbday')||top;if(after&&s.previousElementSibling!==after)after.after(s);if(!s.querySelector('kbd'))s.insertAdjacentHTML('beforeend','<kbd>Ctrl K</kbd>')}}
 {const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{dedupe()}catch(_){}return r}}

@@ -6,7 +6,7 @@ function setHomePane(p){UI().hp=p;try{saveG()}catch(e){}const v=$('#v-today');if
   document.querySelectorAll('#hPanes [data-hpn]').forEach(b=>{const on=b.dataset.hpn===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(p==='ov')setTimeout(drawMap,30)}
 function markHome(){const v=$('#v-today');if(!v)return;const mk=(el,p)=>{if(el&&!el.dataset.hpane)el.dataset.hpane=p};
-  mk($('#greet'),'all');mk(v.querySelector('.glass.hero'),'ov');mk(($('#hub')||{}).closest?$('#hub').closest('.glass.card'):null,'ov');mk($('#ycardH'),'ov');
+  mk($('#greet'),'all');mk(v.querySelector('.glass.hero'),'ov');mk(($('#hub')||{}).closest?$('#hub').closest('.glass.card'):null,'ov');mk($('#ycardH'),'plan');
   const nw=$('#nowAct');mk(nw&&nw.closest('.glass.card'),'ov');mk($('#trk'),'plan');const tl=$('#tl');mk(tl&&tl.closest('.glass.card'),'plan');
   mk($('#aiDay'),'ai');const j=v.querySelector('[data-sheet="journal"]');mk(j&&j.closest('.glass.card'),'plan');mk($('#hLinks'),'none');mk($('#feed'),'ov');
   [...v.querySelectorAll(':scope>.orn-band')].forEach(x=>mk(x,'none'));

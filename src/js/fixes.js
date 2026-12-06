@@ -56,9 +56,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SH&&!document.querySelector(
 /* السحب الجانبي صار بطبقة alive.js */
 
 /* «فتلة» أول شيء في «المزيد» (المساحة السورية وجَرد صارت داخل «روابط مهمة» فقط) */
-{const mv=$('#v-more');if(mv&&!mv.querySelector('.mfatla')){
-  const f=document.createElement('button');f.type='button';f.className='mfatla';f.dataset.go='fatla';
-  f.innerHTML=`<span class="mfi">${I('sparkles')}</span><span><b>فتلة</b><small>تصفّح مفيد لا ينتهي: قرآن بالترتيب، وذكر، وعلم للصحة والحياة</small></span>${I('chev','mfc')}`;mv.prepend(f)}}
+/* (صارت خانة ضمن «تصفّح وتعلّم» بالمزيد) */
 /* البدء: زر «تخطّى» يصبح «التالي» عند كتابة الاسم */
 document.addEventListener('input',e=>{if(e.target.id==='oName'){const b=$('#oNext');if(b)b.textContent=e.target.value.trim()?'التالي':'تخطّى'}});
 

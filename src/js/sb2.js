@@ -73,7 +73,7 @@ document.addEventListener('contextmenu',e=>{const b=e.target.closest('#sbar .zsb
 dedupe=function(){const pc=DESKN.matches;document.documentElement.classList.toggle('nav-pc',pc);
   const inSb=new Set([...document.querySelectorAll('#sbar [data-sbk]')].map(b=>b.dataset.sbk));
   document.querySelectorAll('#v-more [data-go],#v-more [data-sheet]').forEach(b=>{const k=b.dataset.go||b.dataset.sheet;b.classList.toggle('dupnav',pc&&inSb.has(k))});
-  document.querySelectorAll('#v-more .mfatla,#v-more [data-go=fatla]').forEach(b=>b.classList.toggle('dupnav',!pc||inSb.has('fatla')))};
+  document.querySelectorAll('#v-more .mfatla,#v-more [data-go=fatla]').forEach(b=>b.classList.toggle('dupnav',pc&&inSb.has('fatla')))};
 /* التنقل: بس نحدّث المحدد (ما نعيد بناء القائمة كل مرة) */
 {const g0=go;go=function(...a){const r=g0.apply(this,a);try{sbMark()}catch(_){}return r}}
 /* أول تشغيل: المثبّت الافتراضي إذا ما في شي مثبت */

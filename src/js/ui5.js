@@ -15,11 +15,19 @@ const svgI=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||I
 /* ===== قائمة «المزيد» مرتّبة بمجموعات ===== */
 Object.assign(LI,{bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.5 20a1.7 1.7 0 0 0 3 0"/>',pin:'<path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',badge:'<rect x="4" y="6" width="14" height="14" rx="4"/><circle cx="18" cy="6" r="3"/>',vib:'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',finger:'<path d="M12 11v4M8.5 8.5a5 5 0 0 1 7 0M6 12a6 6 0 0 1 .5-2.5M18 12c0 3-1 5-2.5 7M9 19c1-2 1.5-4 1.5-6.5a1.5 1.5 0 0 1 3 0"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>'});
 {const M=document.querySelector('#v-more .menu');if(M){const btn=s=>M.querySelector(s);
-  const G5=[['معرفتك',[['[data-go=wiki]','book'],['[data-go=guide]','compass'],['[data-go=links]','link']]],['التطبيق',[['[data-sheet=apps]','download'],['[data-sheet=notif]','bell'],['[data-sheet=settings]','settings'],['[data-sheet=move]','swap'],['[data-sheet=perms]','shield'],['[data-sheet=install]','phone'],['#deskInst','phone'],['[data-sheet=fb]','mail'],['[data-sheet=news]','spark']]]];
+  /* «المزيد» بثلاث طبقات واضحة: أماكن (خانات بأيقونة واسم) ← أدوات ← تصفّح، وبعدها الإعدادات كقائمة منفصلة */
+  const G5T=[['الأساسيات',[['[data-go=din]','mosque','الدين'],['[data-go=mushaf]','quran','المصحف'],['[data-go=hisn]','beads','حصن المسلم'],['[data-sheet=khatma]','medal','ختمتي']]],
+    ['أدواتك',[['[data-hub=steps]','h:steps','الخطوات'],['[data-hub=study]','h:study','الدراسة'],['[data-hub=journal]','h:journal','الدفتر'],['[data-hub=alarms]','h:alarms','المنبّهات'],['[data-hub=work]','h:work','عملي'],['[data-hub=notes]','h:notes','ملاحظاتي']]],
+    ['تصفّح وتعلّم',[['[data-go=fatla]','sparkles','فتلة'],['[data-go=wiki]','book','الموسوعة'],['[data-go=guide]','compass','الدليل'],['[data-go=browse]','globe','المتصفح'],['[data-go=links]','link','روابط مهمة']]]];
+  const tileIc=k=>k.startsWith('h:')?`<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${(typeof HUBI!=='undefined'&&HUBI[k.slice(2)])||''}</svg>`:svgI(k);
+  const tiles=document.createDocumentFragment();
+  for(const[t,items]of G5T){const w=document.createElement('div');w.className='mgw mgt';const h=document.createElement('div');h.className='mgh';h.textContent=t;w.appendChild(h);const box=document.createElement('div');box.className='mtiles';
+    for(const[s,ic,name]of items){const b=btn(s);if(!b)continue;b.className='mtile';b.innerHTML=`${tileIc(ic)}<b>${name}</b>`;box.appendChild(b)}w.appendChild(box);tiles.appendChild(w)}
+  const G5=[['الإعدادات والتطبيق',[['[data-sheet=apps]','download'],['[data-sheet=notif]','bell'],['[data-sheet=settings]','settings'],['[data-sheet=move]','swap'],['[data-sheet=perms]','shield'],['[data-sheet=install]','phone'],['#deskInst','phone'],['[data-sheet=fb]','mail'],['[data-sheet=news]','spark']]]];
   const SUB={'[data-sheet=settings]':'الحساب، الشكل، الحفظ والنسخ','[data-sheet=install]':'يعمل دون إنترنت وبملء الشاشة','#deskInst':'في نافذة مستقلة على الكمبيوتر','[data-sheet=news]':'آخر التحديثات والإضافات'};
   const fix=(b,ic,s)=>{const sp=b.querySelector('span');if(sp){if(sp.firstChild&&sp.firstChild.nodeType===3)sp.firstChild.data=sp.firstChild.data.replace(/^[\u{1F300}-\u{1FAFF}☀-➿️\s]+/u,'').trim();sp.className='mt';let sm=sp.querySelector('small');if(sm)sm.textContent=sm.textContent.replace(/^\s*·\s*/,'');else if(s&&SUB[s])sp.insertAdjacentHTML('beforeend',`<small>${SUB[s]}</small>`)}
     b.insertAdjacentHTML('afterbegin',svgI(ic));const ch=b.lastElementChild;if(ch&&ch.textContent.trim()==='‹')ch.outerHTML=svgI('chev')};
-  const frag=document.createDocumentFragment();
+  const frag=document.createDocumentFragment();frag.appendChild(tiles);
   for(const[t,items]of G5){const w=document.createElement('div');w.className='mgw';const h=document.createElement('div');h.className='mgh';h.textContent=t;w.appendChild(h);const box=document.createElement('div');box.className='mgb';
     for(const[s,ic]of items){const b=btn(s);if(!b)continue;fix(b,ic,s);box.appendChild(b)}w.appendChild(box);frag.appendChild(w)}
   [...M.children].forEach(c=>{if(c.tagName==='BUTTON'){fix(c,'spark');frag.lastChild.querySelector('.mgb').appendChild(c)}});M.appendChild(frag);M.classList.add('menu5')}}
@@ -85,7 +93,10 @@ applyPcDir();
 const HUBK=['prs','adh','wird','gym','food','water','steps','study','journal','alarms','work','notes'];
 const HUBN={prs:'الصلاة',adh:'الأذكار',wird:'الورد',gym:'التمرين',food:'الأكل',water:'الماء',steps:'الخطوات',study:'الدراسة',journal:'الدفتر',alarms:'المنبّهات',work:'عملي',notes:'ملاحظاتي'};
 const SECN=[['ask','شريط البحث'],['now','الخطوة التالية'],['tl','جدول اليوم'],['side','الدفتر والمساعد']];
-function hubCfg(){const u=UI();const c=u.home||{};c.order=(c.order||HUBK).filter(k=>HUBK.includes(k));HUBK.forEach(k=>{if(!c.order.includes(k))c.order.push(k)});c.main=c.main||6;c.hide=c.hide||[];c.sec=c.sec||{};u.home=c;return c}
+function hubCfg(){const u=UI();const c=u.home||{};c.order=(c.order||HUBK).filter(k=>HUBK.includes(k));HUBK.forEach(k=>{if(!c.order.includes(k))c.order.push(k)});c.main=c.main||6;c.hide=c.hide||[];c.sec=c.sec||{};
+  /* تبسيط الرئيسية: الأدوات الجانبية صارت بـ«المزيد» — منخبّيها مرة وحدة، واللي بدو ياها بيرجّعها من التخصيص */
+  if(!c.v2){c.v2=1;['steps','study','journal','alarms','work','notes'].forEach(k=>{if(!c.hide.includes(k)&&c.order.indexOf(k)>=c.main)c.hide.push(k)})}
+  u.home=c;return c}
 function applyHome(){const c=hubCfg(),hm=$('#hub .hubm'),hs=$('#hub .hubs');if(!hm||!hs)return;const all={};document.querySelectorAll('#hub [data-hub]').forEach(b=>all[b.dataset.hub]=b);
   const vis=c.order.filter(k=>!c.hide.includes(k)&&all[k]);vis.forEach((k,i)=>{const b=all[k];const isMain=i<c.main;
     if(isMain&&!b.classList.contains('hubt')||!isMain&&!b.classList.contains('hubx')){const nb=document.createElement('button');nb.dataset.hub=k;nb.style.cssText=b.style.cssText;const ic=b.querySelector('.hi>svg:not(.hr)'),t=b.querySelector('b'),s=b.querySelector('small');

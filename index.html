@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-joWQbMzYmkI6e1SxsFlxxXKK49ZbTAI0iUkLAce39DI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w03mvQuc0XGlkSjBfhSMKQtiUyaaMzbPAV6W0IQ6Io0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6915,6 +6915,27 @@ html body #v-today .glass.hero .ppulse::after{content:"";position:absolute;inset
 @keyframes zwPp{0%{transform:scale(1);opacity:1}100%{transform:scale(5.4);opacity:0}}
 html.zw-rest body #v-today .glass.hero .ppulse::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){html body #v-today .glass.hero .ppulse::after{animation:none;opacity:0}}
+/* «المزيد»: أماكن التطبيق خانات متساوية (أيقونة فوق اسم) — مفصولة بصرياً عن قائمة الإعدادات تحت.
+   شبكة 12: أربعة بالصف (3) · ثلاثة بالصف (4) · واللي بيضل بآخر صف بيتقاسم الصف بالتساوي */
+html body #v-more .mtiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+html body #v-more .mtile{grid-column:span 4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:84px;padding:12px 4px;margin:0;border-radius:16px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);font:inherit;cursor:pointer;text-align:center}
+html body #v-more .mtile>.li{width:24px;height:24px;flex:none;color:var(--key,var(--t2))}
+html body #v-more .mtile>b{font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;text-wrap:balance}
+html body #v-more .mtile:active{transform:scale(.96)}
+@media (hover:hover){html body #v-more .mtile:hover{background:var(--s2)}}
+html body #v-more .mtiles:has(>:nth-child(4):last-child)>.mtile{grid-column:span 3}
+html body #v-more .mtiles>.mtile:nth-child(3n+1):nth-last-child(2),html body #v-more .mtiles>.mtile:nth-child(3n+2):last-child{grid-column:span 6}
+html body #v-more .mtiles:has(>:nth-child(4):last-child)>.mtile:nth-child(n){grid-column:span 3}
+html body #v-more .mgw.mgt{margin-bottom:20px}
+html body #v-more .mgw.mgt .mgb{display:none}
+/* خانات المزيد بالجوال: الأربعة 2 × 2 (بالخط الكبير الأسماء ما بتنقسم بنص الكلمة)، والكلمات بتلتف كاملة بس */
+html body #v-more .mtile>b{overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:599.98px){html body #v-more .mtiles:has(>:nth-child(4):last-child)>.mtile:nth-child(n){grid-column:span 6}}
+/* بالكمبيوتر: اللي موجود بالشريط الجانبي بيختفي من المزيد — المجموعة الفاضية بتختفي كلها، والخانات بتترتّب حسب الموجود بلا فراغات */
+html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
+@media (min-width:1024px){
+  html body #v-more .mtiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+  html body #v-more .mtiles>.mtile:nth-child(n){grid-column:auto}}
 </style>
 </head>
 <body>
@@ -7020,6 +7041,18 @@ html.zw-rest body #v-today .glass.hero .ppulse::after{animation-play-state:pause
 <!-- MORE -->
 <section class="view" id="v-more">
   <div class="glass card menu">
+    <button data-go="din"><span>الدين <small>· كل الخدمات</small></span><span>‹</span></button>
+    <button data-go="mushaf"><span>المصحف</span><span>‹</span></button>
+    <button data-go="hisn"><span>حصن المسلم</span><span>‹</span></button>
+    <button data-sheet="khatma"><span>ختمتي</span><span>‹</span></button>
+    <button data-hub="steps"><span>الخطوات</span><span>‹</span></button>
+    <button data-hub="study"><span>الدراسة</span><span>‹</span></button>
+    <button data-hub="journal"><span>الدفتر</span><span>‹</span></button>
+    <button data-hub="alarms"><span>المنبّهات</span><span>‹</span></button>
+    <button data-hub="work"><span>عملي</span><span>‹</span></button>
+    <button data-hub="notes"><span>ملاحظاتي</span><span>‹</span></button>
+    <button data-go="fatla"><span>فتلة</span><span>‹</span></button>
+    <button data-go="browse"><span>المتصفح</span><span>‹</span></button>
     <button data-go="wiki"><span>الموسوعة <small>· علوم ومعارف من مصادر عالمية بالعربية</small></span><span>‹</span></button>
     <button data-go="guide"><span>الدليل <small>· كيف تعيش يومك، وجداول علمية</small></span><span>‹</span></button>
     <button data-sheet="apps"><span>حمّل تطبيق زوّادة <small>· أندرويد، ويندوز، ماك، لينكس، آيفون</small></span><span>‹</span></button>
@@ -7586,7 +7619,7 @@ html.zw-rest body #v-today .glass.hero .ppulse::after{animation-play-state:pause
 
 <script>
 {
-const ZW_BUILD='d43b607f01';
+const ZW_BUILD='0a75bd9b9a';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -9819,11 +9852,19 @@ const svgI=k=>`<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${LI[k]||I
 /* ===== قائمة «المزيد» مرتّبة بمجموعات ===== */
 Object.assign(LI,{bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.5 20a1.7 1.7 0 0 0 3 0"/>',pin:'<path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',badge:'<rect x="4" y="6" width="14" height="14" rx="4"/><circle cx="18" cy="6" r="3"/>',vib:'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',finger:'<path d="M12 11v4M8.5 8.5a5 5 0 0 1 7 0M6 12a6 6 0 0 1 .5-2.5M18 12c0 3-1 5-2.5 7M9 19c1-2 1.5-4 1.5-6.5a1.5 1.5 0 0 1 3 0"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/>'});
 {const M=document.querySelector('#v-more .menu');if(M){const btn=s=>M.querySelector(s);
-  const G5=[['معرفتك',[['[data-go=wiki]','book'],['[data-go=guide]','compass'],['[data-go=links]','link']]],['التطبيق',[['[data-sheet=apps]','download'],['[data-sheet=notif]','bell'],['[data-sheet=settings]','settings'],['[data-sheet=move]','swap'],['[data-sheet=perms]','shield'],['[data-sheet=install]','phone'],['#deskInst','phone'],['[data-sheet=fb]','mail'],['[data-sheet=news]','spark']]]];
+  /* «المزيد» بثلاث طبقات واضحة: أماكن (خانات بأيقونة واسم) ← أدوات ← تصفّح، وبعدها الإعدادات كقائمة منفصلة */
+  const G5T=[['الأساسيات',[['[data-go=din]','mosque','الدين'],['[data-go=mushaf]','quran','المصحف'],['[data-go=hisn]','beads','حصن المسلم'],['[data-sheet=khatma]','medal','ختمتي']]],
+    ['أدواتك',[['[data-hub=steps]','h:steps','الخطوات'],['[data-hub=study]','h:study','الدراسة'],['[data-hub=journal]','h:journal','الدفتر'],['[data-hub=alarms]','h:alarms','المنبّهات'],['[data-hub=work]','h:work','عملي'],['[data-hub=notes]','h:notes','ملاحظاتي']]],
+    ['تصفّح وتعلّم',[['[data-go=fatla]','sparkles','فتلة'],['[data-go=wiki]','book','الموسوعة'],['[data-go=guide]','compass','الدليل'],['[data-go=browse]','globe','المتصفح'],['[data-go=links]','link','روابط مهمة']]]];
+  const tileIc=k=>k.startsWith('h:')?`<svg class="li" viewBox="0 0 24 24" aria-hidden="true">${(typeof HUBI!=='undefined'&&HUBI[k.slice(2)])||''}</svg>`:svgI(k);
+  const tiles=document.createDocumentFragment();
+  for(const[t,items]of G5T){const w=document.createElement('div');w.className='mgw mgt';const h=document.createElement('div');h.className='mgh';h.textContent=t;w.appendChild(h);const box=document.createElement('div');box.className='mtiles';
+    for(const[s,ic,name]of items){const b=btn(s);if(!b)continue;b.className='mtile';b.innerHTML=`${tileIc(ic)}<b>${name}</b>`;box.appendChild(b)}w.appendChild(box);tiles.appendChild(w)}
+  const G5=[['الإعدادات والتطبيق',[['[data-sheet=apps]','download'],['[data-sheet=notif]','bell'],['[data-sheet=settings]','settings'],['[data-sheet=move]','swap'],['[data-sheet=perms]','shield'],['[data-sheet=install]','phone'],['#deskInst','phone'],['[data-sheet=fb]','mail'],['[data-sheet=news]','spark']]]];
   const SUB={'[data-sheet=settings]':'الحساب، الشكل، الحفظ والنسخ','[data-sheet=install]':'يعمل دون إنترنت وبملء الشاشة','#deskInst':'في نافذة مستقلة على الكمبيوتر','[data-sheet=news]':'آخر التحديثات والإضافات'};
   const fix=(b,ic,s)=>{const sp=b.querySelector('span');if(sp){if(sp.firstChild&&sp.firstChild.nodeType===3)sp.firstChild.data=sp.firstChild.data.replace(/^[\u{1F300}-\u{1FAFF}☀-➿️\s]+/u,'').trim();sp.className='mt';let sm=sp.querySelector('small');if(sm)sm.textContent=sm.textContent.replace(/^\s*·\s*/,'');else if(s&&SUB[s])sp.insertAdjacentHTML('beforeend',`<small>${SUB[s]}</small>`)}
     b.insertAdjacentHTML('afterbegin',svgI(ic));const ch=b.lastElementChild;if(ch&&ch.textContent.trim()==='‹')ch.outerHTML=svgI('chev')};
-  const frag=document.createDocumentFragment();
+  const frag=document.createDocumentFragment();frag.appendChild(tiles);
   for(const[t,items]of G5){const w=document.createElement('div');w.className='mgw';const h=document.createElement('div');h.className='mgh';h.textContent=t;w.appendChild(h);const box=document.createElement('div');box.className='mgb';
     for(const[s,ic]of items){const b=btn(s);if(!b)continue;fix(b,ic,s);box.appendChild(b)}w.appendChild(box);frag.appendChild(w)}
   [...M.children].forEach(c=>{if(c.tagName==='BUTTON'){fix(c,'spark');frag.lastChild.querySelector('.mgb').appendChild(c)}});M.appendChild(frag);M.classList.add('menu5')}}
@@ -9889,7 +9930,10 @@ applyPcDir();
 const HUBK=['prs','adh','wird','gym','food','water','steps','study','journal','alarms','work','notes'];
 const HUBN={prs:'الصلاة',adh:'الأذكار',wird:'الورد',gym:'التمرين',food:'الأكل',water:'الماء',steps:'الخطوات',study:'الدراسة',journal:'الدفتر',alarms:'المنبّهات',work:'عملي',notes:'ملاحظاتي'};
 const SECN=[['ask','شريط البحث'],['now','الخطوة التالية'],['tl','جدول اليوم'],['side','الدفتر والمساعد']];
-function hubCfg(){const u=UI();const c=u.home||{};c.order=(c.order||HUBK).filter(k=>HUBK.includes(k));HUBK.forEach(k=>{if(!c.order.includes(k))c.order.push(k)});c.main=c.main||6;c.hide=c.hide||[];c.sec=c.sec||{};u.home=c;return c}
+function hubCfg(){const u=UI();const c=u.home||{};c.order=(c.order||HUBK).filter(k=>HUBK.includes(k));HUBK.forEach(k=>{if(!c.order.includes(k))c.order.push(k)});c.main=c.main||6;c.hide=c.hide||[];c.sec=c.sec||{};
+  /* تبسيط الرئيسية: الأدوات الجانبية صارت بـ«المزيد» — منخبّيها مرة وحدة، واللي بدو ياها بيرجّعها من التخصيص */
+  if(!c.v2){c.v2=1;['steps','study','journal','alarms','work','notes'].forEach(k=>{if(!c.hide.includes(k)&&c.order.indexOf(k)>=c.main)c.hide.push(k)})}
+  u.home=c;return c}
 function applyHome(){const c=hubCfg(),hm=$('#hub .hubm'),hs=$('#hub .hubs');if(!hm||!hs)return;const all={};document.querySelectorAll('#hub [data-hub]').forEach(b=>all[b.dataset.hub]=b);
   const vis=c.order.filter(k=>!c.hide.includes(k)&&all[k]);vis.forEach((k,i)=>{const b=all[k];const isMain=i<c.main;
     if(isMain&&!b.classList.contains('hubt')||!isMain&&!b.classList.contains('hubx')){const nb=document.createElement('button');nb.dataset.hub=k;nb.style.cssText=b.style.cssText;const ic=b.querySelector('.hi>svg:not(.hr)'),t=b.querySelector('b'),s=b.querySelector('small');
@@ -10813,7 +10857,7 @@ function setHomePane(p){UI().hp=p;try{saveG()}catch(e){}const v=$('#v-today');if
   document.querySelectorAll('#hPanes [data-hpn]').forEach(b=>{const on=b.dataset.hpn===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(p==='ov')setTimeout(drawMap,30)}
 function markHome(){const v=$('#v-today');if(!v)return;const mk=(el,p)=>{if(el&&!el.dataset.hpane)el.dataset.hpane=p};
-  mk($('#greet'),'all');mk(v.querySelector('.glass.hero'),'ov');mk(($('#hub')||{}).closest?$('#hub').closest('.glass.card'):null,'ov');mk($('#ycardH'),'ov');
+  mk($('#greet'),'all');mk(v.querySelector('.glass.hero'),'ov');mk(($('#hub')||{}).closest?$('#hub').closest('.glass.card'):null,'ov');mk($('#ycardH'),'plan');
   const nw=$('#nowAct');mk(nw&&nw.closest('.glass.card'),'ov');mk($('#trk'),'plan');const tl=$('#tl');mk(tl&&tl.closest('.glass.card'),'plan');
   mk($('#aiDay'),'ai');const j=v.querySelector('[data-sheet="journal"]');mk(j&&j.closest('.glass.card'),'plan');mk($('#hLinks'),'none');mk($('#feed'),'ov');
   [...v.querySelectorAll(':scope>.orn-band')].forEach(x=>mk(x,'none'));
@@ -11240,7 +11284,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('[data-fcopy]')){try{await navigator.clipboard.writeText(txt);toast('تم النسخ')}catch(_){toast('تعذّر النسخ')}}});
 /* ربط الصفحة بالتنقّل */
 {const g0=go;go=function(v){g0(v);if(v==='fatla'&&!$('#fatlaL'))renderFatla()}}
-setTimeout(()=>{try{renderTeaser()}catch(e){}},600);
+/* لمحة فتلة بآخر الرئيسية انشالت لتبسيط «نظرة» — فتلة إلها تبويب بالرئيسية ومكان بالمزيد */
 
 /* ===== الغلاف: إغلاق الأوراق بالسحب أو زر الرجوع، وتنقّل يحترم زر رجوع الجوال ===== */
 const SHEET=$('#sheet'),SHG=SHEET&&SHEET.querySelector('.glass');
@@ -11300,9 +11344,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SH&&!document.querySelector(
 /* السحب الجانبي صار بطبقة alive.js */
 
 /* «فتلة» أول شيء في «المزيد» (المساحة السورية وجَرد صارت داخل «روابط مهمة» فقط) */
-{const mv=$('#v-more');if(mv&&!mv.querySelector('.mfatla')){
-  const f=document.createElement('button');f.type='button';f.className='mfatla';f.dataset.go='fatla';
-  f.innerHTML=`<span class="mfi">${I('sparkles')}</span><span><b>فتلة</b><small>تصفّح مفيد لا ينتهي: قرآن بالترتيب، وذكر، وعلم للصحة والحياة</small></span>${I('chev','mfc')}`;mv.prepend(f)}}
+/* (صارت خانة ضمن «تصفّح وتعلّم» بالمزيد) */
 /* البدء: زر «تخطّى» يصبح «التالي» عند كتابة الاسم */
 document.addEventListener('input',e=>{if(e.target.id==='oName'){const b=$('#oNext');if(b)b.textContent=e.target.value.trim()?'التالي':'تخطّى'}});
 
@@ -12388,7 +12430,7 @@ function dedupe(){const pc=DESKN.matches,root=document.documentElement;root.clas
   const inSb=new Set([...document.querySelectorAll('#sbar .sbi[data-sbk]')].map(b=>b.dataset.sbk));
   document.querySelectorAll('#v-more [data-go],#v-more [data-sheet]').forEach(b=>{const k=b.dataset.go||b.dataset.sheet;b.classList.toggle('dupnav',pc&&inSb.has(k))});
   /* الجوال: فتلة موجودة بتبويب الرئيسية، فما نكررها بالمزيد */
-  document.querySelectorAll('#v-more .mfatla,#v-more [data-go=fatla]').forEach(b=>b.classList.toggle('dupnav',!pc||inSb.has('fatla')));
+  document.querySelectorAll('#v-more .mfatla,#v-more [data-go=fatla]').forEach(b=>b.classList.toggle('dupnav',pc&&inSb.has('fatla')));
   /* الكمبيوتر: البحث بأعلى القائمة الجانبية فقط */
   const s=document.querySelector('#sbar .sbi[data-sbk=search]');if(s){s.classList.add('sbsearch');const top=document.querySelector('#sbar .sbday,#sbar .sbtop');const after=document.querySelector('#sbar .sbday')||top;if(after&&s.previousElementSibling!==after)after.after(s);if(!s.querySelector('kbd'))s.insertAdjacentHTML('beforeend','<kbd>Ctrl K</kbd>')}}
 {const rs=renderSb;renderSb=function(...a){const r=rs.apply(this,a);try{dedupe()}catch(_){}return r}}
@@ -13576,7 +13618,7 @@ document.addEventListener('contextmenu',e=>{const b=e.target.closest('#sbar .zsb
 dedupe=function(){const pc=DESKN.matches;document.documentElement.classList.toggle('nav-pc',pc);
   const inSb=new Set([...document.querySelectorAll('#sbar [data-sbk]')].map(b=>b.dataset.sbk));
   document.querySelectorAll('#v-more [data-go],#v-more [data-sheet]').forEach(b=>{const k=b.dataset.go||b.dataset.sheet;b.classList.toggle('dupnav',pc&&inSb.has(k))});
-  document.querySelectorAll('#v-more .mfatla,#v-more [data-go=fatla]').forEach(b=>b.classList.toggle('dupnav',!pc||inSb.has('fatla')))};
+  document.querySelectorAll('#v-more .mfatla,#v-more [data-go=fatla]').forEach(b=>b.classList.toggle('dupnav',pc&&inSb.has('fatla')))};
 /* التنقل: بس نحدّث المحدد (ما نعيد بناء القائمة كل مرة) */
 {const g0=go;go=function(...a){const r=g0.apply(this,a);try{sbMark()}catch(_){}return r}}
 /* أول تشغيل: المثبّت الافتراضي إذا ما في شي مثبت */

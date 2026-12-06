@@ -89,4 +89,4 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('[data-fcopy]')){try{await navigator.clipboard.writeText(txt);toast('تم النسخ')}catch(_){toast('تعذّر النسخ')}}});
 /* ربط الصفحة بالتنقّل */
 {const g0=go;go=function(v){g0(v);if(v==='fatla'&&!$('#fatlaL'))renderFatla()}}
-setTimeout(()=>{try{renderTeaser()}catch(e){}},600);
+/* لمحة فتلة بآخر الرئيسية انشالت لتبسيط «نظرة» — فتلة إلها تبويب بالرئيسية ومكان بالمزيد */
