@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TeviSexjBz8k1QaADxnN3i4Q7xoXDZY6FNoYuv/UkI4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/zLeknfvyZ84OvtuLVwm0OerDuNKbBvZgQh97sj3N5Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6840,6 +6840,16 @@ html body #nAll{white-space:normal;max-width:100%;height:auto;min-height:40px;pa
   html body #v-today .glass.hero .prs b{font-size:12px}
   html body #v-today .glass.hero .prs small{font-size:11px;letter-spacing:-.01em}
 }
+/* خطط الأكل الجاهزة: «من الصفر» خانة سادسة بنفس الشبكة، فالصفوف متساوية (2+2+2 بالجوال و 3+3 بالكمبيوتر) */
+html body .mpcard .mptpl{grid-auto-rows:1fr}
+html body .mpcard .mptpl .mpown{border-style:dashed}
+@media (max-width:345px){html body #v-today .glass.hero .prs{grid-template-columns:repeat(5,minmax(min-content,1fr))}
+  html body #v-today .glass.hero .prs small{white-space:normal;line-height:1.25}html body #v-today .glass.hero .prs b{font-size:10.5px}}
+/* مواقيت «الدين» على 320 بخط كبير: الخانات متساوية طالما في محل، وإذا ما في بتنزل لسطر تاني بدل ما تركب على بعض */
+@media (max-width:345px){
+  html body .dpt{display:flex;flex-wrap:wrap;gap:4px}
+  html body .dpt span{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 0 0;min-width:min-content;padding-inline:0}
+}
 </style>
 </head>
 <body>
@@ -7511,7 +7521,7 @@ html body #nAll{white-space:normal;max-width:100%;height:auto;min-height:40px;pa
 
 <script>
 {
-const ZW_BUILD='d8231aaddd';
+const ZW_BUILD='3893af1143';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -12466,8 +12476,7 @@ const mpRe=()=>{renderFood();renderToday()};
 function mpCard(){const s=$('#fSearch');const host=s&&s.closest('.glass.card');const col=host&&host.parentElement;if(!col)return;let c=$('#mpCard');
   if(!c){c=document.createElement('div');c.id='mpCard';c.className='glass card mpcard';col.prepend(c)}const p=MPL();
   if(!p){c.innerHTML=`<div class="pempty"><span class="pei">${I('utensils')}</span><b>ما عندك خطة أكل</b><small>اختار خطة جاهزة وعدّلها، أو ركّب خطتك وجبة وجبة. وبعدها بتسجّل كل وجبة بلمسة</small></div>
-    <div class="mptpl">${MPT.map(t=>`<button type="button" class="psc" data-mpt="${t[0]}"><span class="psi">${I(t[2])}</span><b>${t[1]}</b><small>${t[3]}</small></button>`).join('')}</div>
-    <button type="button" class="pill big mpnew" data-mpnew>${I('plus')}<span>ركّب خطتك من الصفر</span></button>`;return}
+    <div class="mptpl">${MPT.map(t=>`<button type="button" class="psc" data-mpt="${t[0]}"><span class="psi">${I(t[2])}</span><b>${t[1]}</b><small>${t[3]}</small></button>`).join('')}<button type="button" class="psc mpown" data-mpnew><span class="psi">${I('plus')}</span><b>من الصفر</b><small>ركّب خطتك وجبة وجبة</small></button></div>`;return}
   const tk=p.meals.reduce((s,m)=>s+mealK(m),0);
   c.innerHTML=`<div class="mph"><span class="pei sm">${I('utensils')}</span><div><b>${esc(p.n||'خطتي')}</b><small>${p.meals.length} وجبات · ${tk} سعرة باليوم</small></div><button type="button" class="fmore" data-sheet="mplan">${I('pencil')}<span>عدّل</span></button></div>
     <div class="mpl">${p.meals.map((m,i)=>`<div class="mpm${mpLogged(i)?' ok':''}"><div class="mpt"><b>${esc(m.n)}</b><small>${fmt(m.t)} · ${mealK(m)} سعرة · ${mealP(m)} غ بروتين</small><span class="mpi">${(m.items||[]).map(f=>esc(f.n)).join('، ')||'فاضية'}</span></div>
@@ -13001,10 +13010,12 @@ function dcArc(){const el=$('#dcArc');if(!el)return;const K=[['fajr','الفجر
     ${night?'':`<g class="dcsun"><circle cx="${(W-sx).toFixed(1)}" cy="${sy.toFixed(1)}" r="16" fill="url(#dcs)"/><circle cx="${(W-sx).toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="#ffffff"/></g>`}
     <line x1="10" x2="${W-10}" y1="${cy+.5}" y2="${cy+.5}" class="dca-hz"/></svg>
     <div class="dca-l">${(()=>{const Ls=K.map(([k,n])=>{const[x,y]=pt(P[k]);return{k,n,x:x/W*100,y,lo:y>88}});
-      /* اللي قريبين من الأفق بصف واحد تحت الخط، ونبعّدهم عن بعض لجوّا القوس إذا تزاحموا */
-      const lo=Ls.filter(L=>L.lo).sort((a,b)=>a.x-b.x),G=19;
+      /* اللي قريبين من الأفق بصف واحد تحت الخط، ونبعّدهم عن بعض لجوّا القوس إذا تزاحموا — المسافة على قد عرض التسمية الحقيقي (بتكبر مع الخط) */
+      const fs=parseFloat(getComputedStyle(el).fontSize)||11,cw=el.clientWidth||W,lo=Ls.filter(L=>L.lo).sort((a,b)=>a.x-b.x),G=Math.max(19,(fs*4.6+6)/cw*100);
       lo.filter(L=>L.x<50).forEach((L,i,A)=>{L.x=Math.max(L.x,7);if(i)L.x=Math.max(L.x,A[i-1].x+G)});
       const lr=lo.filter(L=>L.x>=50).reverse();lr.forEach((L,i,A)=>{L.x=Math.min(L.x,93);if(i)L.x=Math.min(L.x,A[i-1].x-G)});
+      /* إذا ما ضل محل بالصف (شاشة ضيقة + خط كبير): الشروق بيطلع فوق نقطته */
+      const ll=lo.filter(L=>L.x<50),sr=lo.find(L=>L.k==='sunrise');if(sr&&ll.length&&lr.length&&lr[lr.length-1].x-ll[ll.length-1].x<G){sr.lo=false;sr.y-=4}
       return Ls.map(L=>`<span class="${L.k===nx?'on':''}${L.k==='sunrise'?' sr':''}${L.lo?'':' up'}" style="right:${L.x.toFixed(2)}%;top:${((L.lo?cy+6:L.y-9)/(H+8)*100).toFixed(1)}%"><small>${L.n}</small><b>${fmt(P[L.k]).replace(/ [صم]$/,'')}</b></span>`).join('')})()}</div>`}
 function dcTick(){const c=$('#dcL');if(!c)return;const K=['fajr','dhuhr','asr','maghrib','isha'],nm=nowM();let nx=K.find(k=>P[k]>nm),s;
   if(!nx){c.innerHTML='<span>انتهت صلوات اليوم</span>';return}s=Math.max(0,(P[nx]-nm)*60-new Date().getSeconds());

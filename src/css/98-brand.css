@@ -40,3 +40,13 @@ html body #nAll{white-space:normal;max-width:100%;height:auto;min-height:40px;pa
   html body #v-today .glass.hero .prs b{font-size:12px}
   html body #v-today .glass.hero .prs small{font-size:11px;letter-spacing:-.01em}
 }
+/* خطط الأكل الجاهزة: «من الصفر» خانة سادسة بنفس الشبكة، فالصفوف متساوية (2+2+2 بالجوال و 3+3 بالكمبيوتر) */
+html body .mpcard .mptpl{grid-auto-rows:1fr}
+html body .mpcard .mptpl .mpown{border-style:dashed}
+@media (max-width:345px){html body #v-today .glass.hero .prs{grid-template-columns:repeat(5,minmax(min-content,1fr))}
+  html body #v-today .glass.hero .prs small{white-space:normal;line-height:1.25}html body #v-today .glass.hero .prs b{font-size:10.5px}}
+/* مواقيت «الدين» على 320 بخط كبير: الخانات متساوية طالما في محل، وإذا ما في بتنزل لسطر تاني بدل ما تركب على بعض */
+@media (max-width:345px){
+  html body .dpt{display:flex;flex-wrap:wrap;gap:4px}
+  html body .dpt span{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 0 0;min-width:min-content;padding-inline:0}
+}

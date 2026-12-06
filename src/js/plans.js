@@ -37,8 +37,7 @@ const mpRe=()=>{renderFood();renderToday()};
 function mpCard(){const s=$('#fSearch');const host=s&&s.closest('.glass.card');const col=host&&host.parentElement;if(!col)return;let c=$('#mpCard');
   if(!c){c=document.createElement('div');c.id='mpCard';c.className='glass card mpcard';col.prepend(c)}const p=MPL();
   if(!p){c.innerHTML=`<div class="pempty"><span class="pei">${I('utensils')}</span><b>ما عندك خطة أكل</b><small>اختار خطة جاهزة وعدّلها، أو ركّب خطتك وجبة وجبة. وبعدها بتسجّل كل وجبة بلمسة</small></div>
-    <div class="mptpl">${MPT.map(t=>`<button type="button" class="psc" data-mpt="${t[0]}"><span class="psi">${I(t[2])}</span><b>${t[1]}</b><small>${t[3]}</small></button>`).join('')}</div>
-    <button type="button" class="pill big mpnew" data-mpnew>${I('plus')}<span>ركّب خطتك من الصفر</span></button>`;return}
+    <div class="mptpl">${MPT.map(t=>`<button type="button" class="psc" data-mpt="${t[0]}"><span class="psi">${I(t[2])}</span><b>${t[1]}</b><small>${t[3]}</small></button>`).join('')}<button type="button" class="psc mpown" data-mpnew><span class="psi">${I('plus')}</span><b>من الصفر</b><small>ركّب خطتك وجبة وجبة</small></button></div>`;return}
   const tk=p.meals.reduce((s,m)=>s+mealK(m),0);
   c.innerHTML=`<div class="mph"><span class="pei sm">${I('utensils')}</span><div><b>${esc(p.n||'خطتي')}</b><small>${p.meals.length} وجبات · ${tk} سعرة باليوم</small></div><button type="button" class="fmore" data-sheet="mplan">${I('pencil')}<span>عدّل</span></button></div>
     <div class="mpl">${p.meals.map((m,i)=>`<div class="mpm${mpLogged(i)?' ok':''}"><div class="mpt"><b>${esc(m.n)}</b><small>${fmt(m.t)} · ${mealK(m)} سعرة · ${mealP(m)} غ بروتين</small><span class="mpi">${(m.items||[]).map(f=>esc(f.n)).join('، ')||'فاضية'}</span></div>

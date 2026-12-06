@@ -35,10 +35,12 @@ function dcArc(){const el=$('#dcArc');if(!el)return;const K=[['fajr','الفجر
     ${night?'':`<g class="dcsun"><circle cx="${(W-sx).toFixed(1)}" cy="${sy.toFixed(1)}" r="16" fill="url(#dcs)"/><circle cx="${(W-sx).toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="#ffffff"/></g>`}
     <line x1="10" x2="${W-10}" y1="${cy+.5}" y2="${cy+.5}" class="dca-hz"/></svg>
     <div class="dca-l">${(()=>{const Ls=K.map(([k,n])=>{const[x,y]=pt(P[k]);return{k,n,x:x/W*100,y,lo:y>88}});
-      /* اللي قريبين من الأفق بصف واحد تحت الخط، ونبعّدهم عن بعض لجوّا القوس إذا تزاحموا */
-      const lo=Ls.filter(L=>L.lo).sort((a,b)=>a.x-b.x),G=19;
+      /* اللي قريبين من الأفق بصف واحد تحت الخط، ونبعّدهم عن بعض لجوّا القوس إذا تزاحموا — المسافة على قد عرض التسمية الحقيقي (بتكبر مع الخط) */
+      const fs=parseFloat(getComputedStyle(el).fontSize)||11,cw=el.clientWidth||W,lo=Ls.filter(L=>L.lo).sort((a,b)=>a.x-b.x),G=Math.max(19,(fs*4.6+6)/cw*100);
       lo.filter(L=>L.x<50).forEach((L,i,A)=>{L.x=Math.max(L.x,7);if(i)L.x=Math.max(L.x,A[i-1].x+G)});
       const lr=lo.filter(L=>L.x>=50).reverse();lr.forEach((L,i,A)=>{L.x=Math.min(L.x,93);if(i)L.x=Math.min(L.x,A[i-1].x-G)});
+      /* إذا ما ضل محل بالصف (شاشة ضيقة + خط كبير): الشروق بيطلع فوق نقطته */
+      const ll=lo.filter(L=>L.x<50),sr=lo.find(L=>L.k==='sunrise');if(sr&&ll.length&&lr.length&&lr[lr.length-1].x-ll[ll.length-1].x<G){sr.lo=false;sr.y-=4}
       return Ls.map(L=>`<span class="${L.k===nx?'on':''}${L.k==='sunrise'?' sr':''}${L.lo?'':' up'}" style="right:${L.x.toFixed(2)}%;top:${((L.lo?cy+6:L.y-9)/(H+8)*100).toFixed(1)}%"><small>${L.n}</small><b>${fmt(P[L.k]).replace(/ [صم]$/,'')}</b></span>`).join('')})()}</div>`}
 function dcTick(){const c=$('#dcL');if(!c)return;const K=['fajr','dhuhr','asr','maghrib','isha'],nm=nowM();let nx=K.find(k=>P[k]>nm),s;
   if(!nx){c.innerHTML='<span>انتهت صلوات اليوم</span>';return}s=Math.max(0,(P[nx]-nm)*60-new Date().getSeconds());
