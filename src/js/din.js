@@ -64,10 +64,19 @@ function renderDin(){const v=$('#v-din');if(!v)return;const d=DG();
     ${on.length?'':'<p class="dnote">كل الخدمات مخفية. افتح «ترتيب الخدمات» ورجّع اللي بدك ياه.</p>'}`;
   if(d.c.hd)dinHadeethDay()}
 /* حديث اليوم: من «الفضائل» و«الآداب»، نفس الحديث طول اليوم */
-async function dinHadeethDay(){const box=$('#dHd');if(!box)return;try{
-  const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),cat=day%2?'265':'267';
+/* حديث يوم معيّن (نفس الاختيار لكل الناس بنفس اليوم) — كل طلب بينحفظ بالكاش */
+async function heDay(day){const cat=day%2?'265':'267';
   const m=await heGet('hadeeths/list/?language=ar&category_id='+cat+'&page=1&per_page=1'),n=+m.meta.total_items||1,pg=(Math.floor(day/2)*7)%n+1;
-  const L=await heGet('hadeeths/list/?language=ar&category_id='+cat+'&page='+pg+'&per_page=1'),id=L.data[0].id,h=await heGet('hadeeths/one/?language=ar&id='+id);
+  const L=await heGet('hadeeths/list/?language=ar&category_id='+cat+'&page='+pg+'&per_page=1'),id=L.data[0].id,h=await heGet('hadeeths/one/?language=ar&id='+id);return{id,h}}
+/* بدون نت: منجهّز أحاديث الـ30 يوم الجاية بالخلفية مرة بالأسبوع (إذا في نت، ومش وضع توفير البيانات) */
+function heAhead(){try{const K='zw-he-ahead',last=+localStorage.getItem(K)||0;if(Date.now()-last<7*864e5||!navigator.onLine||(navigator.connection&&navigator.connection.saveData))return;
+  const run=async()=>{const d0=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);let ok=0;
+    for(let i=0;i<30;i++){try{await heDay(d0+i);ok++}catch(_){break}await new Promise(r=>setTimeout(r,400))}
+    if(ok>=30)localStorage.setItem(K,String(Date.now()))};
+  (window.requestIdleCallback||(f=>setTimeout(f,4000)))(()=>run(),{timeout:15000})}catch(_){}}
+setTimeout(heAhead,20000);
+async function dinHadeethDay(){const box=$('#dHd');if(!box)return;try{
+  const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),{id,h}=await heDay(day);
   if(!$('#dHd'))return;box.innerHTML=`<span class="dch">${I('book')}<b>حديث اليوم</b><em class="dgr">${esc(h.grade||'')}</em></span><p class="dtx">${esc(h.hadeeth)}</p><span class="dsm">${esc(h.attribution||'')}</span><button type="button" class="dlink" data-dh="${esc(id)}">الشرح والفوائد ${I('chev')}</button>`}
   catch(_){const b=$('#dHd');if(b)b.innerHTML=`<span class="dch">${I('book')}<b>حديث اليوم</b></span><p class="dload">بيظهر حديث اليوم لما تكون متصل بالإنترنت.</p>`}}
 

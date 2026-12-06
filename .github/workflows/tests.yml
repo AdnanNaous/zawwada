@@ -1,0 +1,22 @@
+name: Tests
+
+# على كل دفعة لأي فرع وكل طلب دمج: نفس اختبارات ما قبل الإصدار، بلا بناء تطبيقات
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: دقة مواقيت الصلاة
+        run: node tests/prayer.test.js
+      - name: الملف المبني مطابق للمصدر
+        run: |
+          python3 src/build.py
+          git diff --exit-code -- index.html sw.js || { echo "::error::index.html مش مبني من آخر مصدر — شغّل python3 src/build.py"; exit 1; }

@@ -6,8 +6,21 @@ const ZW_RUN=+'__ZW_RUN__'||0;
 const natSnap=()=>{try{return JSON.stringify(backupDoc())}catch(_){return null}};
 let natLast='';
 async function natSave(force){const s=natSnap();if(!s||(!force&&s===natLast))return;natLast=s;
-  try{if(NAT==='desktop')await window.zwNative.save(s);else if(NAT==='android'){const F=Capacitor.Plugins.Filesystem;if(F)await F.writeFile({path:'zawwada-data.json',data:s,directory:'DATA',encoding:'utf8'})}}catch(_){}}
-async function natLoad(){try{if(NAT==='desktop')return await window.zwNative.load();if(NAT==='android'){const F=Capacitor.Plugins.Filesystem;if(F){const r=await F.readFile({path:'zawwada-data.json',directory:'DATA',encoding:'utf8'});return r&&r.data}}}catch(_){}return null}
+  try{if(NAT==='desktop')await window.zwNative.save(s);else if(NAT==='android')await andSave(s)}catch(_){}}
+/* أندرويد: مثل الكمبيوتر — كتابة لملف مؤقت ثم إعادة تسمية (ما بيخرب الملف لو انقطعت الكتابة)،
+   ونسخة سابقة .bak، ونسخة لكل يوم بمجلد backups (آخر 14 يوم) */
+const AF='zawwada-data.json';
+async function andSave(s){const F=Capacitor.Plugins.Filesystem;if(!F)return;const D='DATA';
+  await F.writeFile({path:AF+'.tmp',data:s,directory:D,encoding:'utf8'});
+  try{await F.copy({from:AF,to:AF+'.bak',directory:D,toDirectory:D})}catch(_){}
+  try{await F.deleteFile({path:AF,directory:D})}catch(_){}
+  await F.rename({from:AF+'.tmp',to:AF,directory:D,toDirectory:D});
+  const day=new Date().toISOString().slice(0,10),bf='backups/zawwada-'+day+'.json';
+  try{await F.stat({path:bf,directory:D})}catch(_){try{await F.writeFile({path:bf,data:s,directory:D,encoding:'utf8',recursive:true});
+    const L=(await F.readdir({path:'backups',directory:D})).files.map(f=>f.name||f).filter(n=>/^zawwada-\d{4}-\d\d-\d\d\.json$/.test(n)).sort();
+    for(const n of L.slice(0,Math.max(0,L.length-14)))try{await F.deleteFile({path:'backups/'+n,directory:D})}catch(_){}}catch(_){}}}
+async function natLoad(){try{if(NAT==='desktop')return await window.zwNative.load();if(NAT==='android'){const F=Capacitor.Plugins.Filesystem;if(F){
+  for(const f of [AF,AF+'.bak',AF+'.tmp']){try{const r=await F.readFile({path:f,directory:'DATA',encoding:'utf8'});if(r&&r.data){JSON.parse(r.data);return r.data}}catch(_){}}}}}catch(_){}return null}
 if(NAT){
   document.documentElement.classList.add('native','native-'+NAT);
   /* استرجاع تلقائي لو بيانات المتصفح انمسحت بس ملف التطبيق موجود */

@@ -5,7 +5,7 @@ name: Native apps
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'src/**', 'native/**', 'data/**', 'vendor/**', 'icons/**', '.github/workflows/native.yml']
+    paths: ['index.html', 'src/**', 'tests/**', 'native/**', 'data/**', 'vendor/**', 'icons/**', '.github/workflows/native.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,21 @@ env:
   KEEP_RELEASES: 5
 
 jobs:
+  # الاختبارات أول: مواقيت صلاة غلط أو ملف مبني قديم = ما في إصدار
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: دقة مواقيت الصلاة
+        run: node tests/prayer.test.js
+      - name: الملف المبني مطابق للمصدر
+        run: |
+          python3 src/build.py
+          git diff --exit-code -- index.html sw.js || { echo "::error::index.html مش مبني من آخر مصدر — شغّل python3 src/build.py"; exit 1; }
+
   desktop:
     strategy:
       fail-fast: false
@@ -160,7 +175,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: [desktop, android]
+    needs: [tests, desktop, android]
     if: ${{ !cancelled() && needs.desktop.result == 'success' && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
