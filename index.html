@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IsAySGYnw4atyj0ZJ5Dc/xMhurvCJ7+lS9jE4J0hVKk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GWnqtNtzD9Mrm0mNbqAxmcQf2Csj2HONTxl0Sz0b27A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6068,12 +6068,15 @@ html body #qr .qslide:is(:focus,:focus-visible){outline:none!important;box-shado
 .qrib{position:absolute;top:-14px;left:22px;width:16px;height:66px;z-index:3;pointer-events:none;background:linear-gradient(90deg,#6a2a1d,#9a4532 45%,#6a2a1d);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 .qpaper.ev .qrib{left:auto;right:22px}
 
-/* ---------- الآية المحددة: خط حبر واحد واضح تحتها (متل قلم عالورق)، بلا تظليل ولا تدرّج ---------- */
-#qr .qa{cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:underline solid transparent;text-decoration-thickness:2.5px;text-underline-offset:.62em;text-decoration-skip-ink:none;transition:text-decoration-color .12s}
-@media (hover:hover){#qr .qa:hover{text-decoration-color:color-mix(in srgb,var(--qacc) 30%,transparent)}}
-#qr .qa.mk{text-decoration-style:dotted;text-decoration-color:var(--qacc)}
-#qr .qa:is(.sel,.flash){text-decoration-style:solid;text-decoration-color:var(--qacc)}
-#qr .qa.play{text-decoration-style:solid;text-decoration-color:color-mix(in srgb,var(--qacc) 55%,transparent)}
+/* ---------- الآية المحددة: قلم تظليل بلون واحد ثابت (بلا تدرّج)، حوافه مدوّرة شوي، وكل سطر شريطه كامل ---------- */
+#qr .qa{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:.3em;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  --qhb:transparent;background-image:linear-gradient(var(--qhb),var(--qhb));background-repeat:no-repeat;background-size:100% 66%;background-position:0 72%;
+  text-decoration:underline dotted transparent;text-decoration-thickness:2px;text-underline-offset:.62em;text-decoration-skip-ink:none}
+@media (hover:hover){#qr .qa:hover{--qhb:rgba(var(--qhl),.14)}}
+#qr .qa.mk{text-decoration-color:var(--qacc)}
+#qr .qa:is(.sel,.flash){--qhb:rgba(var(--qhl),.42)}
+#qr[data-qth=night] .qa:is(.sel,.flash){--qhb:rgba(var(--qhl),.3)}
+#qr .qa.play{--qhb:rgba(var(--qhl),.24)}
 
 /* ---------- اللوحات: بلون ورقة أفتح من نفس النوع، مش بلون التطبيق ---------- */
 #qr :is(.qrmk,.qrs-in,.qrl-in,.qfxb){--bg1:var(--qpanel);--ink:var(--qfg);--mut:var(--qmut);--key:var(--qacc);--line:var(--qline);--s1:var(--qbtn);--c-quran:var(--qacc);color:var(--qfg);background:var(--qpanel)}
@@ -7667,7 +7670,7 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 
 <script>
 {
-const ZW_BUILD='c69ab14213';
+const ZW_BUILD='77e5a0a25e';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
