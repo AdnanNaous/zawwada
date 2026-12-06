@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6L9ky3ZSSPEV/EH7pwhunZJNoYpYzRv9uAQCdzhpqaw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZB81A1fTIrH0VcoDZ4mHI5Qpr2lmP716X1aykHXEKvU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -115,6 +115,8 @@
 .ii-dot{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.6%22 fill=%22%23000%22/%3E%3C/svg%3E")}
 .ii-user{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%224%22/%3E%3Cpath d=%22M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6%22/%3E%3C/svg%3E")}
 .ii-more{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%225%22 cy=%2212%22 r=%221.5%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.5%22/%3E%3Ccircle cx=%2219%22 cy=%2212%22 r=%221.5%22/%3E%3C/svg%3E")}
+/* ######## الأساس: المتغيرات (الألوان والمسافات)، الهيكل، والعناصر العامة ########
+   الترتيب جوّا الملف مقصود (القواعد الأخيرة بتغلب): أقسامه بالترتيب: 00-tokens، 02-core، 04-base */
 /* =========================================================
    زوّادة — نظام التصميم 7
    كل الألوان مشتقّة من متغيّرات الثيم (--bg1, --bg2, --ink, --mut, --pri, --pri2, --acc, --ok)
@@ -496,7 +498,8 @@ html.pwa .top{padding-top:calc(10px + env(safe-area-inset-top))}
 .prm{grid-template-columns:auto 1fr auto;border-bottom:1px solid var(--line)}
 .prm i{font-style:normal;font-size:24px}
 .prm b{display:block;font-size:15px}
-.prm small{font-size:12.5px;line-height:1.4;display:block}/* ========== الأساس ========== */
+.prm small{font-size:12.5px;line-height:1.4;display:block}
+/* ========== الأساس ========== */
 html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
 body{background:var(--bg)!important;color:var(--t1);font-size:var(--fs-md);line-height:1.65;-webkit-font-smoothing:antialiased;letter-spacing:0;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 body::before,body::after{content:none}
@@ -672,6 +675,8 @@ html{background:var(--bg)!important}
 #shX{outline:none!important}
 .row>label{flex:1 1 110px}
 .row>.seg,.row>select,.row>input,.row>button,.row>.pill{flex:none}
+/* ######## الصفحات الأولى: اليوم والرئيسية والرياضة والأكل والأوراق والإعدادات ########
+   الترتيب جوّا الملف مقصود (القواعد الأخيرة بتغلب): أقسامه بالترتيب: 06-today، 08-signature، 10-home، 12-gym، 14-food، 16-sheets، 18-settings */
 /* =========================================================
    20-today: شاشة «اليوم» + نافذة النار والإنجازات
    أقسام مسطّحة، فواصل شعرية، ألوان قليلة، رموز التصميم فقط.
@@ -1931,6 +1936,8 @@ html.fx-off :is(.sheet,#cmdk,#lock,#pwbox) *{transition:none!important}
   #sheet.is-set .sgh .zl>button.on .mt{color:var(--t1);font-weight:600}
   #sheet.is-set .sgfoot{text-align:start;padding-inline:var(--sp3)}
 }
+/* ######## الغلاف: ترتيب الكمبيوتر، صفحات النظام، الشريط السفلي، والصقل ########
+   الترتيب جوّا الملف مقصود (القواعد الأخيرة بتغلب): أقسامه بالترتيب: 20-polish، 22-pc-ltr، 24-system، 26-v8، 28-shell2، 30-dock، 32-polish، 34-fix3، 36-logo، 38-final */
 /* Polish: firmer contrast, clear hierarchy, one motion language.
    Motion rule: things you press shrink a little; things that open rise in; nothing loops. */
 :root{
@@ -3650,6 +3657,8 @@ button,a,[role=tab],label.pill,.hubt,.hubx,.lrow{touch-action:manipulation}
 html #v-gym .gogo{flex-direction:row!important;align-items:center!important;gap:10px!important;line-height:1}
 html #v-gym .gogo>svg{display:block;flex:none;width:14px!important;height:14px!important;margin:0!important;position:relative;top:-2px}
 html #v-gym .gogo>span{display:block;line-height:1.2}
+/* ######## الحياة بالواجهة: الزجاج والحركة، الكمبيوتر كنظام، البحث، البلوكات، والتحديد بالشريط ########
+   الترتيب جوّا الملف مقصود (القواعد الأخيرة بتغلب): أقسامه بالترتيب: 40-life، 42-alive، 44-desk، 46-look، 48-manage، 50-plans، 54-steady، 56-glow */
 /* ===== طبقة الحياة: انبثاق، لمعة، زجاج، ضبابية وتلاشي — للداكن والفاتح ===== */
 :root{--spring:cubic-bezier(.2,1.35,.35,1);--out:cubic-bezier(.22,1,.36,1);--glassA:78%;--glassBlur:20px}
 /* حواف الضوء البيضاء على البطاقات انشالت (بلا إضاءات): المتغيرات شفافة فكل اللي بيستعملها بيصير بلا حافة */
@@ -4743,6 +4752,8 @@ html:not(.dark) .dcw{text-shadow:0 1px 0 #fff,0 0 24px color-mix(in srgb,var(--b
 .dcl b i{font-style:normal;font-size:.62em;opacity:.55}
 
 @media (prefers-reduced-motion:reduce){.dcard,.dcsun,.dcp-ring{animation:none!important;transition:none!important}}
+/* ######## الهوية: لون لكل قسم، الختمة، الإنجازات، «حبر وورق»، «لفّة السنة»، التنقّل، القائمة الجانبية، التطبيق الأصلي ########
+   الترتيب جوّا الملف مقصود (القواعد الأخيرة بتغلب): أقسامه بالترتيب: 58-dmsq، 60-faith، 64-prog، 66-dock، 68-ink، 70-wrap، 72-nav، 76-sb، 78-native */
 /* ===== هوية دمشقية: لون لكل قسم (بلاط دمشقي)، والزخرفة بمكان ثابت ومحسوب ===== */
 :root{
 --dm-lat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M16.97 0.00L12.00 4.97L12.00 12.00L4.97 12.00L0.00 16.97L-4.97 12.00L-12.00 12.00L-12.00 4.97L-16.97 0.00L-12.00 -4.97L-12.00 -12.00L-4.97 -12.00L-0.00 -16.97L4.97 -12.00L12.00 -12.00L12.00 -4.97ZM64.97 0.00L60.00 4.97L60.00 12.00L52.97 12.00L48.00 16.97L43.03 12.00L36.00 12.00L36.00 4.97L31.03 0.00L36.00 -4.97L36.00 -12.00L43.03 -12.00L48.00 -16.97L52.97 -12.00L60.00 -12.00L60.00 -4.97ZM16.97 48.00L12.00 52.97L12.00 60.00L4.97 60.00L0.00 64.97L-4.97 60.00L-12.00 60.00L-12.00 52.97L-16.97 48.00L-12.00 43.03L-12.00 36.00L-4.97 36.00L-0.00 31.03L4.97 36.00L12.00 36.00L12.00 43.03ZM64.97 48.00L60.00 52.97L60.00 60.00L52.97 60.00L48.00 64.97L43.03 60.00L36.00 60.00L36.00 52.97L31.03 48.00L36.00 43.03L36.00 36.00L43.03 36.00L48.00 31.03L52.97 36.00L60.00 36.00L60.00 43.03ZM40.97 24.00L36.00 28.97L36.00 36.00L28.97 36.00L24.00 40.97L19.03 36.00L12.00 36.00L12.00 28.97L7.03 24.00L12.00 19.03L12.00 12.00L19.03 12.00L24.00 7.03L28.97 12.00L36.00 12.00L36.00 19.03ZM5.96 2.47L2.47 5.96L-2.47 5.96L-5.96 2.47L-5.96 -2.47L-2.47 -5.96L2.47 -5.96L5.96 -2.47ZM53.96 2.47L50.47 5.96L45.53 5.96L42.04 2.47L42.04 -2.47L45.53 -5.96L50.47 -5.96L53.96 -2.47ZM5.96 50.47L2.47 53.96L-2.47 53.96L-5.96 50.47L-5.96 45.53L-2.47 42.04L2.47 42.04L5.96 45.53ZM53.96 50.47L50.47 53.96L45.53 53.96L42.04 50.47L42.04 45.53L45.53 42.04L50.47 42.04L53.96 45.53ZM29.96 26.47L26.47 29.96L21.53 29.96L18.04 26.47L18.04 21.53L21.53 18.04L26.47 18.04L29.96 21.53ZM18.57 0.00L24.00 -5.43L29.43 0.00L24.00 5.43ZM-5.43 24.00L0.00 18.57L5.43 24.00L0.00 29.43ZM42.57 24.00L48.00 18.57L53.43 24.00L48.00 29.43ZM18.57 48.00L24.00 42.57L29.43 48.00L24.00 53.43Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
@@ -5681,6 +5692,8 @@ html body #prog .pfh-n .pfh-st b{font-size:inherit!important;line-height:inherit
 #shB .dupd small{font-size:12px;color:var(--mut);line-height:1.5}
 #shB .dupd .pill{flex:none;text-decoration:none}
 #shB .dver{margin:0 0 10px}
+/* ######## المصحف: التفسير والاستماع، مقاسات الجوال الضيقة، وشكل القارئ كامل ########
+   الترتيب جوّا الملف مقصود (القواعد الأخيرة بتغلب): أقسامه بالترتيب: 80-qr2، 82-fit، 84-mushaf3 */
 /* ===== المصحف: التفسير، الاستماع، البحث ===== */
 /* زر الاستماع جنب رقم الصفحة */
 /* شريط التلاوة */
@@ -7499,7 +7512,7 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 
 <script>
 {
-const ZW_BUILD='4a233c0cf9';
+const ZW_BUILD='6a5d2de65f';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
