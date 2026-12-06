@@ -1,7 +1,7 @@
 /* ===== المصحف: التفسير، الاستماع، البحث ===== */
 /* زر الاستماع جنب رقم الصفحة */
 /* شريط التلاوة */
-#qr .qau{position:absolute;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom) + 146px);margin:0 auto;max-width:460px;z-index:3;display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;
+#qr .qau{position:absolute;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom) + 108px);margin:0 auto;max-width:460px;z-index:3;display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;
   background:var(--qpanel);color:var(--qfg);border:1px solid var(--qline);box-shadow:0 10px 30px rgba(0,0,0,.22);animation:qfade .2s}
 #qr.qsel .qau{display:none}
 #qr .qau button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;display:grid;place-items:center;color:inherit}

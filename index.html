@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2qWDS7/4ts44OQl4RTvTVjPSiCv5+D8V/g2yfyJTTIc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IsAySGYnw4atyj0ZJ5Dc/xMhurvCJ7+lS9jE4J0hVKk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5305,8 +5305,7 @@ html body #v-more .menu5 .mgb{gap:0!important}
 /* ٢) حركة دخول قصيرة: السطور تطلع وحدة ورا التانية (بس أول ١٢) */
 @keyframes inkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes inkRule{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
-:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.on .mrow){animation:inkIn .5s cubic-bezier(.2,.8,.2,1) both}
-:is(.view.on .lgrp,.view.on .mgw>.mgb,#prog .pspec){animation:inkRule .7s cubic-bezier(.6,0,.2,1) both}
+/* (كان هون مسح من اليمين لليسار للمجموعات وصعود للصفوف — انشال: الصفحة بتظهر بالتلاشي الواحد تبع التنقّل وبس) */
 :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(2){animation-delay:40ms}
 :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(3){animation-delay:80ms}
 :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(4){animation-delay:120ms}
@@ -5876,7 +5875,7 @@ html body #prog .pfh-n .pfh-st b{font-size:inherit!important;line-height:inherit
 /* ===== المصحف: التفسير، الاستماع، البحث ===== */
 /* زر الاستماع جنب رقم الصفحة */
 /* شريط التلاوة */
-#qr .qau{position:absolute;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom) + 146px);margin:0 auto;max-width:460px;z-index:3;display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;
+#qr .qau{position:absolute;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom) + 108px);margin:0 auto;max-width:460px;z-index:3;display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;
   background:var(--qpanel);color:var(--qfg);border:1px solid var(--qline);box-shadow:0 10px 30px rgba(0,0,0,.22);animation:qfade .2s}
 #qr.qsel .qau{display:none}
 #qr .qau button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;display:grid;place-items:center;color:inherit}
@@ -5993,37 +5992,39 @@ html.qr-on .tabbar,html.qr-on #bfade{visibility:hidden}
 #qr .qmk.on{color:var(--qacc)}
 #qr .qmk.on .ic{fill:currentColor}
 
-/* ---------- الذيل (الجوال): التنقّل، وتحته الأدوات بخانات متساوية فيها اسم كل أداة ---------- */
-#qr .qrf{position:absolute;bottom:0;inset-inline:0;z-index:3;display:flex;flex-direction:column;gap:8px;padding:18px 10px calc(env(safe-area-inset-bottom) + 10px);
-  background:var(--qpbg);background-attachment:fixed;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
+/* ---------- الذيل (الجوال): شريط السورة، وتحته الأدوات بخانات متساوية — مضغوط، والقلب بالسحب عالصفحة ---------- */
+#qr .qrf{position:absolute;bottom:0;inset-inline:0;z-index:3;display:flex;flex-direction:column;gap:4px;padding:12px 10px calc(env(safe-area-inset-bottom) + 6px);
+  background:var(--qpbg);background-attachment:fixed;-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
 #qr .qrf-nav{display:flex;align-items:center;gap:4px;width:100%;max-width:640px;margin:0 auto}
 #qr .qtools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;width:100%;max-width:640px;margin:0 auto}
-#qr .qrf .qtools .qib{width:auto;height:auto;min-height:56px;padding:6px 4px;flex-direction:column;gap:3px;border-radius:16px}
-#qr .qrf .qtools .qib span{font-size:12.5px;font-weight:700;line-height:1.3;text-align:center;max-width:100%}
+#qr .qrf .qtools .qib{width:auto;height:auto;min-height:40px;padding:4px 6px;flex-wrap:wrap;gap:2px 6px;border-radius:12px}
+#qr .qrf .qtools .qib .ic{width:18px;height:18px}
+#qr .qrf .qtools .qib span{font-size:12px;font-weight:700;line-height:1.3;text-align:center;max-width:100%}
 #qr .qnav{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--qfg);background:var(--qbtn);transition:background-color .15s}
 #qr .qnav:hover{background:color-mix(in srgb,var(--qink) 12%,transparent)}
 #qr .qnav:active{transform:scale(.93)}
 #qr .qnav:disabled{opacity:.3;cursor:default;transform:none}
 #qr .qnav .ic{width:22px;height:22px}
 #qr [data-qrn="-1"] .ic{transform:scaleX(-1)}
-#qr .qscr{position:relative;flex:1;min-width:0;height:46px;cursor:grab;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+@media (max-width:1023px){#qr .qrf .qnav{display:none}}
+#qr .qscr{position:relative;flex:1;min-width:0;height:38px;cursor:grab;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #qr .qscr.drag{cursor:grabbing}
 #qr .qscr-t{position:absolute;inset-inline:34px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:color-mix(in srgb,var(--qink) 13%,transparent)}
 #qr .qscr-t i{position:absolute;top:50%;width:2px;height:10px;margin:-5px 0 0 -1px;border-radius:1px;inset-inline-start:calc(var(--t)*100%);background:color-mix(in srgb,var(--qink) 22%,transparent)}
 #qr .qscr-t .qscr-f{top:0;height:100%;margin:0;inset-inline-start:0;width:calc(var(--f,0)*100%);border-radius:inherit;background:color-mix(in srgb,var(--qacc) 75%,transparent)}
-/* بداية السورة ونهايتها (أرقام الصفحات) على طرفي الشريط */
-#qr .qscr :is(.qscr-a,.qscr-z){position:absolute;top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:700;color:var(--qmut);font-variant-numeric:tabular-nums;pointer-events:none}
-#qr .qscr .qscr-a{inset-inline-start:2px}#qr .qscr .qscr-z{inset-inline-end:2px}
+/* طرفي الشريط = أول السورة وآخرها (نقطتين)، والدائرة بتقول «صفحة كم من كم» بالسورة */
+#qr .qscr :is(.qscr-a,.qscr-z){position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;font-size:0;background:color-mix(in srgb,var(--qink) 28%,transparent);pointer-events:none}
+#qr .qscr .qscr-a{inset-inline-start:30px}#qr .qscr .qscr-z{inset-inline-end:30px}
 #qr .qscr.one{cursor:default}
-#qr .qscr.one .qscr-t,#qr .qscr.one .qscr-z{opacity:.35}
+#qr .qscr.one :is(.qscr-t,.qscr-z,.qscr-a){opacity:.35}
 #qr .qscr-k.tick{animation:qtick .18s ease-out}
 @keyframes qtick{0%{transform:scale(1.22)}100%{transform:scale(1.1)}}
-#qr .qscr-k{position:absolute;top:50%;inset-inline-start:calc(9px + var(--f,0)*(100% - 68px));width:50px;height:32px;margin-top:-16px;border-radius:16px;display:grid;place-items:center;
+#qr .qscr-k{position:absolute;top:50%;inset-inline-start:calc(34px + var(--f,0)*(100% - 68px));translate:50% 0;min-width:56px;height:30px;padding:0 12px;box-sizing:border-box;margin-top:-15px;border-radius:15px;display:grid;place-items:center;
   background:var(--qacc);color:var(--qaccfg);box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .14s}
 #qr .qscr.drag .qscr-k{transform:scale(1.1)}
 #qr .qscr:focus-visible .qscr-k{outline:2px solid var(--qfg);outline-offset:2px}
-#qr .qrno{font-weight:800;font-size:15px;line-height:1;font-variant-numeric:tabular-nums}
-#qr .qbub{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);z-index:5;transform:translate(-50%,6px);opacity:0;pointer-events:none;
+#qr .qrno{font-weight:800;font-size:13px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#qr .qbub{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:5;transform:translate(-50%,6px);opacity:0;pointer-events:none;
   display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 18px 11px;border-radius:18px;white-space:nowrap;
   background:var(--qpanel);border:1px solid var(--qline);box-shadow:0 10px 30px rgba(0,0,0,.22);transition:opacity .16s,transform .16s}
 #qr .qbub.on{opacity:1;transform:translate(-50%,0)}
@@ -6037,7 +6038,7 @@ html.qr-on .tabbar,html.qr-on #bfade{visibility:hidden}
 #qr .qtrack::-webkit-scrollbar{display:none}
 html body #qr .qslide:is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
 #qr .qslide{position:relative;flex:0 0 100%;width:100%;height:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:center;scroll-snap-stop:always;
-  padding:calc(env(safe-area-inset-top) + 78px) 0 calc(env(safe-area-inset-bottom) + 150px);outline:none;contain:layout paint style;scrollbar-width:none}
+  padding:calc(env(safe-area-inset-top) + 78px) 0 calc(env(safe-area-inset-bottom) + 108px);outline:none;contain:layout paint style;scrollbar-width:none}
 #qr .qslide::-webkit-scrollbar{display:none}
 #qr .qspread{position:relative;display:flex;justify-content:center;align-items:stretch;min-height:100%;max-width:820px;margin:0 auto}
 #qr .qsheet{flex:1 1 0;min-width:0;display:flex}
@@ -6067,13 +6068,12 @@ html body #qr .qslide:is(:focus,:focus-visible){outline:none!important;box-shado
 .qrib{position:absolute;top:-14px;left:22px;width:16px;height:66px;z-index:3;pointer-events:none;background:linear-gradient(90deg,#6a2a1d,#9a4532 45%,#6a2a1d);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 .qpaper.ev .qrib{left:auto;right:22px}
 
-/* ---------- الآية: تظليل متل قلم التظليل عالورق (شريط جوّا السطر، أطرافه مش مستقيمة تماماً) ---------- */
-#qr .qa{cursor:pointer;border-radius:.45em .25em .5em .3em;-webkit-tap-highlight-color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-@media (hover:hover){#qr .qa:hover{background-image:linear-gradient(176deg,transparent 30%,rgba(var(--qhl),.12) 31%,rgba(var(--qhl),.12) 92%,transparent 93%)}}
-#qr .qa.mk{background-image:linear-gradient(transparent 88%,rgba(var(--qhl),.75) 88%,rgba(var(--qhl),.75) 93%,transparent 93%)}
-#qr .qa:is(.sel,.flash){background-image:linear-gradient(177deg,transparent 27%,rgba(var(--qhl),.42) 29%,rgba(var(--qhl),.36) 90%,transparent 93%)}
-#qr[data-qth=night] .qa:is(.sel,.flash){background-image:linear-gradient(177deg,transparent 27%,rgba(var(--qhl),.3) 29%,rgba(var(--qhl),.26) 90%,transparent 93%)}
-#qr .qa.play{background-image:linear-gradient(177deg,transparent 29%,rgba(var(--qhl),.26) 31%,rgba(var(--qhl),.22) 90%,transparent 92%)}
+/* ---------- الآية المحددة: خط حبر واحد واضح تحتها (متل قلم عالورق)، بلا تظليل ولا تدرّج ---------- */
+#qr .qa{cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:underline solid transparent;text-decoration-thickness:2.5px;text-underline-offset:.62em;text-decoration-skip-ink:none;transition:text-decoration-color .12s}
+@media (hover:hover){#qr .qa:hover{text-decoration-color:color-mix(in srgb,var(--qacc) 30%,transparent)}}
+#qr .qa.mk{text-decoration-style:dotted;text-decoration-color:var(--qacc)}
+#qr .qa:is(.sel,.flash){text-decoration-style:solid;text-decoration-color:var(--qacc)}
+#qr .qa.play{text-decoration-style:solid;text-decoration-color:color-mix(in srgb,var(--qacc) 55%,transparent)}
 
 /* ---------- اللوحات: بلون ورقة أفتح من نفس النوع، مش بلون التطبيق ---------- */
 #qr :is(.qrmk,.qrs-in,.qrl-in,.qfxb){--bg1:var(--qpanel);--ink:var(--qfg);--mut:var(--qmut);--key:var(--qacc);--line:var(--qline);--s1:var(--qbtn);--c-quran:var(--qacc);color:var(--qfg);background:var(--qpanel)}
@@ -6683,12 +6683,14 @@ html:not(.dark) #v-yawm{--ysh:0 1px 2px rgba(60,45,20,.08),0 10px 24px -12px rgb
 .ywn{font-size:16px;font-weight:700;color:var(--t1)}
 .ywt{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
 .ywt b{font-size:17px;color:var(--t1)}.ywt small{font-size:12px;color:var(--t2)}
-.ywck{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--t1) 30%,transparent);color:transparent;transition:transform .15s,background-color .15s}
-.ywck .ic{width:20px;height:20px}
-.ywck.on{background:var(--key);border-color:var(--key);color:var(--on-key)}
-.ywck:active{transform:scale(.9)}
-.ywck:focus-visible{outline:2px solid var(--key);outline-offset:2px}
-.ywck0{width:40px;height:40px}
+/* زر «صلّيت»: دائرة صغيرة فيها علامة ✓ باهتة باينة دايماً (بتعرف شو بتعمل)، وبتنعبى لما تسجّل — الخانة 44 للمس */
+.ywck{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.ywck .ic{box-sizing:border-box;width:30px;height:30px;padding:6px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--t1) 26%,transparent);color:color-mix(in srgb,var(--t1) 38%,transparent);stroke-width:2.6;transition:transform .15s,background-color .15s,color .15s}
+.ywck:hover .ic{color:var(--key);border-color:var(--key)}
+.ywck.on .ic{background:var(--key);border-color:var(--key);color:var(--on-key)}
+.ywck:active .ic{transform:scale(.88)}
+.ywck:focus-visible{outline:none}.ywck:focus-visible .ic{outline:2px solid var(--key);outline-offset:2px}
+.ywck0{width:44px;height:44px}
 .ywext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ywext span{display:grid;gap:2px;padding:10px 8px;border-radius:12px;background:color-mix(in srgb,var(--t1) 5%,transparent);text-align:center}
 .ywext small{font-size:12px;color:var(--t2)}.ywext b{font-size:13.5px;color:var(--t1);font-variant-numeric:tabular-nums}
@@ -6968,6 +6970,20 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 @media (min-width:1024px){
   html body #v-more .mtiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
   html body #v-more .mtiles>.mtile:nth-child(n){grid-column:auto}}
+
+/* ===== الرئيسية: «أقسامك» — اختصارات الأقسام الجانبية بخانات متساوية ===== */
+#hSide{display:grid;gap:10px;margin-block:4px 18px}
+#hSide .hside-h{margin:0;padding-inline:4px;font-size:14px!important;font-weight:700;color:var(--t2)!important}
+#hSide .hside-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#hSide .hside-b{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;min-height:72px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border-radius:16px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);text-align:center;transition:transform .12s,background-color .15s;-webkit-tap-highlight-color:transparent}
+#hSide .hside-b .ic{width:22px;height:22px;flex:none;color:var(--key,var(--t2));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hSide .hside-b b{font-size:12px;font-weight:600;line-height:1.3;max-width:100%;overflow-wrap:normal;word-break:normal}
+#hSide .hside-b:active{transform:scale(.95)}
+#hSide .hside-b:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+@media (hover:hover){#hSide .hside-b:hover{background:var(--s2)}}
+@media (min-width:1024px){#hSide .hside-g{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){#hSide .hside-b{transition:none}}
 </style>
 </head>
 <body>
@@ -7651,7 +7667,7 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 
 <script>
 {
-const ZW_BUILD='4304d5a34b';
+const ZW_BUILD='c69ab14213';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -9975,7 +9991,17 @@ function applyHome(){const c=hubCfg(),hm=$('#hub .hubm'),hs=$('#hub .hubs');if(!
     (isMain?hm:hs).appendChild(all[k])});Object.keys(all).forEach(k=>{if(c.hide.includes(k))all[k].remove()});hs.hidden=!hs.children.length;
   document.querySelectorAll('#hub .hv').forEach(c0=>{c0.classList.toggle('z',/100\b/.test(c0.style.strokeDashoffset||'')&&+c0.style.strokeDashoffset>=100)});
   const S5=c.sec,set=(sel,k)=>{const e=document.querySelector(sel);if(e)e.hidden=S5[k]===false};set('#v-today .askbar','ask');set('#v-today .now','now');{const tl=$('#tl');if(tl){const card=tl.closest('.card');if(card)card.hidden=S5.tl===false}}{const g=document.querySelector('#v-today .grid2>div:last-child');if(g)g.hidden=S5.side===false}}
-{const rt0=renderToday;renderToday=function(){rt0();applyHome()}}
+/* أقسامك: اختصارات للأقسام الجانبية (الجدول والدراسة والدفتر…) تحت البطاقات الكبيرة — خانات متساوية، بس اللي مش ظاهر فوق */
+const HSIDE=[['data-hsc="plan"','i:cal','الجدول'],['data-hub="study"','h:study','الدراسة'],['data-hub="journal"','h:journal','الدفتر'],['data-hub="notes"','h:notes','ملاحظاتي'],
+  ['data-hub="alarms"','h:alarms','المنبّهات'],['data-hub="steps"','h:steps','الخطوات'],['data-sheet="khatma"','i:medal','ختمتي'],['data-go="wiki"','i:book','الموسوعة']];
+function homeSide(){const hub=$('#hub'),card=hub&&(hub.closest('.glass.card')||hub);if(!card)return;let w=$('#hSide');
+  if(!w){w=document.createElement('nav');w.id='hSide';w.className='hside';w.dataset.hpane='ov';w.setAttribute('aria-label','أقسامك');card.after(w)}
+  const ic=k=>k.startsWith('h:')?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${(typeof HUBI!=='undefined'&&HUBI[k.slice(2)])||''}</svg>`:I(k.slice(2));
+  const L=HSIDE.filter(([a])=>{const m=a.match(/^data-hub="(\w+)"/);return!m||!hub.querySelector(`[data-hub="${m[1]}"]`)});
+  const sig=L.map(x=>x[2]).join();if(w._s===sig)return;w._s=sig;
+  w.innerHTML=`<h3 class="hside-h">أقسامك</h3><div class="hside-g">${L.map(([a,k,t])=>`<button type="button" class="hside-b" ${a}>${ic(k)}<b>${t}</b></button>`).join('')}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-hsc=plan]')){setHomePane('plan');window.scrollTo({top:0,behavior:'smooth'})}});
+{const rt0=renderToday;renderToday=function(){rt0();applyHome();try{homeSide()}catch(_){}}}
 function drawCustom(B){const c=hubCfg();$('#shT').textContent='تخصيص الرئيسية';const sw=(on,attr,lab)=>`<button type="button" class="pill sm tgl${on?' pri':''}" role="switch" aria-checked="${on}" aria-label="${lab}" ${attr}>${on?'ظاهر':'مخفي'}</button>`;
   B.innerHTML=`<p class="note zf zlead">اختر ما يظهر في الرئيسية ورتّبه كما تحب. أول ${c.main} عناصر ظاهرة تظهر كبيرة.</p>
   <div class="zc"><div class="row"><label>عدد العناصر الكبيرة</label><div class="seg">${[3,6,9].map(n=>`<button data-hm="${n}" class="${c.main===n?'on':''}">${n}</button>`).join('')}</div></div></div>
@@ -12961,7 +12987,7 @@ function qGoUnit(u,show){if(!QR.tk)return;u=Math.max(0,Math.min(QR.n-1,u));qFill
   if(show){qBub(u);const s=QR.sl[u];if(s&&s.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.animate([{opacity:.15},{opacity:1}],{duration:200,easing:'ease-out'})}}
 /* الفقاعة العايمة: اسم السورة، الجزء، والصفحة — وقت السحب أو القلب، وبتختفي لحالها */
 function qBub(u,x){const b=$('#qrBub');if(!b||u<0)return;
-  if(u!==QR.bi){QR.bi=u;const P=qUnitPages(u),hd=qrHead(P[0]);b.querySelector('b').textContent=hd.t;b.querySelector('small').textContent='الجزء '+qAr(hd.j)+' · صفحة '+(P.length>1?qAr(P[0])+' – '+qAr(P[1]):qAr(P[0]))}
+  if(u!==QR.bi){QR.bi=u;const P=qUnitPages(u),hd=qrHead(P[0]);b.querySelector('b').textContent=hd.t;const R=qRange(P[0]);b.querySelector('small').textContent='صفحة '+(P.length>1?qAr(P[0])+' – '+qAr(P[1]):qAr(P[0]))+' · '+qAr(P[0]-R[0]+1)+' من '+qAr(R[1]-R[0]+1)+' بالسورة'}
   if(x==null)b.style.left='';else{const h=b.offsetWidth/2+8;b.style.left=Math.max(h,Math.min(innerWidth-h,x))+'px'}
   b.classList.add('on');clearTimeout(qBub._t);if(!QR.scr)qBub._t=setTimeout(()=>b.classList.remove('on'),1400)}
 /* شريط السحب: بحدود السورة الحالية بس (من أول صفحة فيها لآخر صفحة) — كل صفحة إلها مسافة واضحة، والسور التانية من الفهرس أو الأسهم.
@@ -12977,7 +13003,7 @@ function qScrubSet(u,keep){const sc=$('#qrSc');if(!sc)return;const p=qUnitPages(
   if(!keep||!sc._r){const R=qRange(p);if(!sc._r||sc._r[2]!==R[2]||sc._r[0]!==R[0]){sc._r=R;const n=R[1]-R[0],st=n>60?5:1;let h='';for(let q=R[0]+st;q<R[1];q+=st)h+=`<i style="--t:${qFracP(q,R).toFixed(4)}"></i>`;
     sc.querySelector('.qscr-t').innerHTML=h+'<i class="qscr-f"></i>';sc.classList.toggle('one',n===0);sc.setAttribute('aria-valuemin',R[0]);sc.setAttribute('aria-valuemax',R[1]);
     sc.querySelector('.qscr-a').textContent=qAr(R[0]);sc.querySelector('.qscr-z').textContent=qAr(R[1])}}
-  sc.style.setProperty('--f',qFracP(p,sc._r).toFixed(4));sc.querySelector('.qrno').textContent=qAr(p);
+  sc.style.setProperty('--f',qFracP(p,sc._r).toFixed(4));sc.querySelector('.qrno').textContent=qAr(p-sc._r[0]+1)+' من '+qAr(sc._r[1]-sc._r[0]+1);
   sc.setAttribute('aria-valuenow',p);sc.setAttribute('aria-valuetext','صفحة '+p+' من سورة '+MS[sc._r[2]-1][0])}
 function qScrub(sc){let on=0,mv=0,x0=0,dx=0,pc=0;
   const E=34,geo=()=>{const r=sc.getBoundingClientRect();return{r,w:Math.max(1,r.width-2*E)}};
@@ -14637,7 +14663,7 @@ function renderYawm(){const v=$('#v-yawm');if(!v)return;if(VK!==todayKey())goDay
   v.innerHTML=`<header class="ywhead"><div><small>${esc(wd)}</small><h2>${esc(hd)} <em>${hy} هـ</em></h2><p>${esc(gd)}</p></div></header>
   <div class="ywgrid">
    <section class="ywcard ywpr" aria-label="الصلاة">
-    <div class="ywnx"><small>${nx?'باقي على صلاة':'صلاة الفجر بكرة'}</small><b>${nxName}</b><strong id="ywCd" data-at="${nxAt}"></strong><span>الساعة ${fmt(nxAt)}</span></div>
+    <div class="ywnx"><small>${nx?'باقي على صلاة':'صلاة الفجر بكرة'}</small><b>${nxName}</b><strong id="ywCd" data-at="${nxAt}"></strong><span>الأذان ${fmt(nxAt)}</span></div>
     ${ywArc(P,nm)}
     <ol class="ywlist">${L.map(([k,m])=>{const isP=PK.includes(k),dn=isP&&S.done.includes(k),cur=nx&&nx[0]===k;
       return`<li class="${cur?'nx':''}${m<=nm?' past':''}"><span class="ywn">${k==='sunrise'?'الشروق':PN[k]}</span><span class="ywt">${ywT(m)}</span>${isP?`<button type="button" class="ywck${dn?' on':''}" data-ywp="${k}" aria-pressed="${dn}" aria-label="${dn?'صلّيت':'سجّل'} ${PN[k]}">${I('check')}</button>`:'<i class="ywck0"></i>'}</li>`}).join('')}</ol>

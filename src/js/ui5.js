@@ -104,7 +104,17 @@ function applyHome(){const c=hubCfg(),hm=$('#hub .hubm'),hs=$('#hub .hubs');if(!
     (isMain?hm:hs).appendChild(all[k])});Object.keys(all).forEach(k=>{if(c.hide.includes(k))all[k].remove()});hs.hidden=!hs.children.length;
   document.querySelectorAll('#hub .hv').forEach(c0=>{c0.classList.toggle('z',/100\b/.test(c0.style.strokeDashoffset||'')&&+c0.style.strokeDashoffset>=100)});
   const S5=c.sec,set=(sel,k)=>{const e=document.querySelector(sel);if(e)e.hidden=S5[k]===false};set('#v-today .askbar','ask');set('#v-today .now','now');{const tl=$('#tl');if(tl){const card=tl.closest('.card');if(card)card.hidden=S5.tl===false}}{const g=document.querySelector('#v-today .grid2>div:last-child');if(g)g.hidden=S5.side===false}}
-{const rt0=renderToday;renderToday=function(){rt0();applyHome()}}
+/* أقسامك: اختصارات للأقسام الجانبية (الجدول والدراسة والدفتر…) تحت البطاقات الكبيرة — خانات متساوية، بس اللي مش ظاهر فوق */
+const HSIDE=[['data-hsc="plan"','i:cal','الجدول'],['data-hub="study"','h:study','الدراسة'],['data-hub="journal"','h:journal','الدفتر'],['data-hub="notes"','h:notes','ملاحظاتي'],
+  ['data-hub="alarms"','h:alarms','المنبّهات'],['data-hub="steps"','h:steps','الخطوات'],['data-sheet="khatma"','i:medal','ختمتي'],['data-go="wiki"','i:book','الموسوعة']];
+function homeSide(){const hub=$('#hub'),card=hub&&(hub.closest('.glass.card')||hub);if(!card)return;let w=$('#hSide');
+  if(!w){w=document.createElement('nav');w.id='hSide';w.className='hside';w.dataset.hpane='ov';w.setAttribute('aria-label','أقسامك');card.after(w)}
+  const ic=k=>k.startsWith('h:')?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${(typeof HUBI!=='undefined'&&HUBI[k.slice(2)])||''}</svg>`:I(k.slice(2));
+  const L=HSIDE.filter(([a])=>{const m=a.match(/^data-hub="(\w+)"/);return!m||!hub.querySelector(`[data-hub="${m[1]}"]`)});
+  const sig=L.map(x=>x[2]).join();if(w._s===sig)return;w._s=sig;
+  w.innerHTML=`<h3 class="hside-h">أقسامك</h3><div class="hside-g">${L.map(([a,k,t])=>`<button type="button" class="hside-b" ${a}>${ic(k)}<b>${t}</b></button>`).join('')}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-hsc=plan]')){setHomePane('plan');window.scrollTo({top:0,behavior:'smooth'})}});
+{const rt0=renderToday;renderToday=function(){rt0();applyHome();try{homeSide()}catch(_){}}}
 function drawCustom(B){const c=hubCfg();$('#shT').textContent='تخصيص الرئيسية';const sw=(on,attr,lab)=>`<button type="button" class="pill sm tgl${on?' pri':''}" role="switch" aria-checked="${on}" aria-label="${lab}" ${attr}>${on?'ظاهر':'مخفي'}</button>`;
   B.innerHTML=`<p class="note zf zlead">اختر ما يظهر في الرئيسية ورتّبه كما تحب. أول ${c.main} عناصر ظاهرة تظهر كبيرة.</p>
   <div class="zc"><div class="row"><label>عدد العناصر الكبيرة</label><div class="seg">${[3,6,9].map(n=>`<button data-hm="${n}" class="${c.main===n?'on':''}">${n}</button>`).join('')}</div></div></div>

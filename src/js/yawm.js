@@ -46,7 +46,7 @@ function renderYawm(){const v=$('#v-yawm');if(!v)return;if(VK!==todayKey())goDay
   v.innerHTML=`<header class="ywhead"><div><small>${esc(wd)}</small><h2>${esc(hd)} <em>${hy} هـ</em></h2><p>${esc(gd)}</p></div></header>
   <div class="ywgrid">
    <section class="ywcard ywpr" aria-label="الصلاة">
-    <div class="ywnx"><small>${nx?'باقي على صلاة':'صلاة الفجر بكرة'}</small><b>${nxName}</b><strong id="ywCd" data-at="${nxAt}"></strong><span>الساعة ${fmt(nxAt)}</span></div>
+    <div class="ywnx"><small>${nx?'باقي على صلاة':'صلاة الفجر بكرة'}</small><b>${nxName}</b><strong id="ywCd" data-at="${nxAt}"></strong><span>الأذان ${fmt(nxAt)}</span></div>
     ${ywArc(P,nm)}
     <ol class="ywlist">${L.map(([k,m])=>{const isP=PK.includes(k),dn=isP&&S.done.includes(k),cur=nx&&nx[0]===k;
       return`<li class="${cur?'nx':''}${m<=nm?' past':''}"><span class="ywn">${k==='sunrise'?'الشروق':PN[k]}</span><span class="ywt">${ywT(m)}</span>${isP?`<button type="button" class="ywck${dn?' on':''}" data-ywp="${k}" aria-pressed="${dn}" aria-label="${dn?'صلّيت':'سجّل'} ${PN[k]}">${I('check')}</button>`:'<i class="ywck0"></i>'}</li>`}).join('')}</ol>

@@ -14,8 +14,7 @@ html body #v-more .menu5 .mgb{gap:0!important}
 /* ٢) حركة دخول قصيرة: السطور تطلع وحدة ورا التانية (بس أول ١٢) */
 @keyframes inkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes inkRule{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
-:is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr,.view.on .mrow){animation:inkIn .5s cubic-bezier(.2,.8,.2,1) both}
-:is(.view.on .lgrp,.view.on .mgw>.mgb,#prog .pspec){animation:inkRule .7s cubic-bezier(.6,0,.2,1) both}
+/* (كان هون مسح من اليمين لليسار للمجموعات وصعود للصفوف — انشال: الصفحة بتظهر بالتلاشي الواحد تبع التنقّل وبس) */
 :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(2){animation-delay:40ms}
 :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(3){animation-delay:80ms}
 :is(.view.on .lgrp>.lrow,.view.on .mgw>.mgb>button,#prog .psr):nth-child(4){animation-delay:120ms}

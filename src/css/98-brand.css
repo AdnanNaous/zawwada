@@ -151,3 +151,17 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 @media (min-width:1024px){
   html body #v-more .mtiles{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
   html body #v-more .mtiles>.mtile:nth-child(n){grid-column:auto}}
+
+/* ===== الرئيسية: «أقسامك» — اختصارات الأقسام الجانبية بخانات متساوية ===== */
+#hSide{display:grid;gap:10px;margin-block:4px 18px}
+#hSide .hside-h{margin:0;padding-inline:4px;font-size:14px!important;font-weight:700;color:var(--t2)!important}
+#hSide .hside-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#hSide .hside-b{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;min-height:72px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border-radius:16px;border:1px solid var(--hair);background:var(--s1);color:var(--t1);text-align:center;transition:transform .12s,background-color .15s;-webkit-tap-highlight-color:transparent}
+#hSide .hside-b .ic{width:22px;height:22px;flex:none;color:var(--key,var(--t2));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hSide .hside-b b{font-size:12px;font-weight:600;line-height:1.3;max-width:100%;overflow-wrap:normal;word-break:normal}
+#hSide .hside-b:active{transform:scale(.95)}
+#hSide .hside-b:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+@media (hover:hover){#hSide .hside-b:hover{background:var(--s2)}}
+@media (min-width:1024px){#hSide .hside-g{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){#hSide .hside-b{transition:none}}

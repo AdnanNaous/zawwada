@@ -90,7 +90,7 @@ function qGoUnit(u,show){if(!QR.tk)return;u=Math.max(0,Math.min(QR.n-1,u));qFill
   if(show){qBub(u);const s=QR.sl[u];if(s&&s.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.animate([{opacity:.15},{opacity:1}],{duration:200,easing:'ease-out'})}}
 /* الفقاعة العايمة: اسم السورة، الجزء، والصفحة — وقت السحب أو القلب، وبتختفي لحالها */
 function qBub(u,x){const b=$('#qrBub');if(!b||u<0)return;
-  if(u!==QR.bi){QR.bi=u;const P=qUnitPages(u),hd=qrHead(P[0]);b.querySelector('b').textContent=hd.t;b.querySelector('small').textContent='الجزء '+qAr(hd.j)+' · صفحة '+(P.length>1?qAr(P[0])+' – '+qAr(P[1]):qAr(P[0]))}
+  if(u!==QR.bi){QR.bi=u;const P=qUnitPages(u),hd=qrHead(P[0]);b.querySelector('b').textContent=hd.t;const R=qRange(P[0]);b.querySelector('small').textContent='صفحة '+(P.length>1?qAr(P[0])+' – '+qAr(P[1]):qAr(P[0]))+' · '+qAr(P[0]-R[0]+1)+' من '+qAr(R[1]-R[0]+1)+' بالسورة'}
   if(x==null)b.style.left='';else{const h=b.offsetWidth/2+8;b.style.left=Math.max(h,Math.min(innerWidth-h,x))+'px'}
   b.classList.add('on');clearTimeout(qBub._t);if(!QR.scr)qBub._t=setTimeout(()=>b.classList.remove('on'),1400)}
 /* شريط السحب: بحدود السورة الحالية بس (من أول صفحة فيها لآخر صفحة) — كل صفحة إلها مسافة واضحة، والسور التانية من الفهرس أو الأسهم.
@@ -106,7 +106,7 @@ function qScrubSet(u,keep){const sc=$('#qrSc');if(!sc)return;const p=qUnitPages(
   if(!keep||!sc._r){const R=qRange(p);if(!sc._r||sc._r[2]!==R[2]||sc._r[0]!==R[0]){sc._r=R;const n=R[1]-R[0],st=n>60?5:1;let h='';for(let q=R[0]+st;q<R[1];q+=st)h+=`<i style="--t:${qFracP(q,R).toFixed(4)}"></i>`;
     sc.querySelector('.qscr-t').innerHTML=h+'<i class="qscr-f"></i>';sc.classList.toggle('one',n===0);sc.setAttribute('aria-valuemin',R[0]);sc.setAttribute('aria-valuemax',R[1]);
     sc.querySelector('.qscr-a').textContent=qAr(R[0]);sc.querySelector('.qscr-z').textContent=qAr(R[1])}}
-  sc.style.setProperty('--f',qFracP(p,sc._r).toFixed(4));sc.querySelector('.qrno').textContent=qAr(p);
+  sc.style.setProperty('--f',qFracP(p,sc._r).toFixed(4));sc.querySelector('.qrno').textContent=qAr(p-sc._r[0]+1)+' من '+qAr(sc._r[1]-sc._r[0]+1);
   sc.setAttribute('aria-valuenow',p);sc.setAttribute('aria-valuetext','صفحة '+p+' من سورة '+MS[sc._r[2]-1][0])}
 function qScrub(sc){let on=0,mv=0,x0=0,dx=0,pc=0;
   const E=34,geo=()=>{const r=sc.getBoundingClientRect();return{r,w:Math.max(1,r.width-2*E)}};
