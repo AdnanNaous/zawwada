@@ -8,7 +8,7 @@ const AL_TKB='الله أكبر الله أكبر، لا إله إلا الله�
 const AL_K={adhan:['mosque','الأذان'],pre:['clock','اقتربت الصلاة'],iqama:['mosque','الإقامة'],takbir:['moon','تكبيرات العيد'],adhkar:['beads','الأذكار'],wird:['quran','الورد'],rem:['alarm','منبّه'],renew:['bell','زوّادة'],test:['bell','تجربة']};
 /* الأصوات: الأذان تسجيل حقيقي (CC0)، والباقي نغمات مولّدة (src/tones.py) — كل تذكير بصوت مختلف */
 const AL_TONES=[['pre','قبل الصلاة','نغمتين صاعدتين: استعد'],['iqama','الإقامة','ثلاث ضربات جرس'],['adhkar','الأذكار','رنين ريح ناعم'],['wird','الورد','نقرات وتر هادئة'],['rem','منبّهاتك','ماريمبا واضحة'],['eid','تكبيرات العيد','لحن جرس فرحان']];
-const AL_AS=[['adhan','الأذان كامل'],['short','أول الأذان'],['bell','جرس'],['silent','بلا صوت']];
+const AL_AS=[['adhan','كامل'],['short','مختصر'],['bell','جرس'],['silent','صامت']];
 const AL_CS=[['adhan','الأذان'],['fajr','أذان الفجر'],['takbir','تكبيرات العيد']];
 
 const alNative=()=>{try{if(NAT==='desktop')return !!(window.zwNative&&window.zwNative.alarms);if(NAT==='android')return !!(window.Capacitor&&Capacitor.isPluginAvailable&&Capacitor.isPluginAvailable('ZwAlarm'))}catch(_){}return false};
@@ -109,13 +109,15 @@ if(NAT==='android')window.zwAlarmStop=()=>{AL.e=null;alDraw()};
 
 /* ---------- الإعدادات: جوّا «الإشعارات والتنبيهات» ---------- */
 function alNextEid(){const n0=new Date();n0.setHours(12,0,0,0);for(let i=0;i<400;i++){const d=new Date(+n0+i*864e5),e=alEidOf(hijriDM(d));if(e)return 'عيد '+e+' · '+d.getDate()+' '+zwDF('ar-u-nu-latn',{month:'long'}).format(d)}return ''}
-function alPrayRows(n){const cs=n.cs||{},pv=k=>`<button type="button" class="alpv" data-alpv="${k}" aria-label="اسمع الصوت">${I('play')}</button>`;
+function alPrayRows(n,pk){const cs=n.cs||{},pv=k=>`<button type="button" class="alpv" data-alpv="${k}" aria-label="اسمع الصوت">${I('play')}</button>`,eid=alNextEid();
+  /* كل صف: نص يمين ومفتاح يسار وبس. الاختيارات (نوع الصوت، الدقايق، الصلوات) بسطر كامل تحت عنوانها */
   return `<div class="ntit"><div><b>تنبيه عند الأذان</b><small>${n.as==='silent'?'إشعار بلا صوت':'بصوت الأذان'+(alNative()?'، حتى لو زوّادة مسكّرة':'')}</small></div>${ntT(n.adhan,'data-nt="adhan"','تنبيه عند الأذان')}</div>
+  ${pk}
   ${n.adhan?`<div class="ntit alas"><div><b>صوت الأذان</b><small>${cs.adhan?'تسجيلك: '+esc(cs.adhan):'تسجيل أذان بصوت واضح'}</small></div><span class="alrow"><span class="seg ntseg">${AL_AS.map(([k,l])=>`<button type="button" data-alas="${k}" class="${n.as===k?'on':''}">${l}</button>`).join('')}</span>${n.as!=='silent'?pv(n.as==='bell'?'bell':cs.adhan?'c:adhan':'adhan'):''}</span></div>`:''}
-  <div class="ntit"><div><b>تنبيه قبل الصلاة</b><small>«اقتربت الصلاة» بنغمة خاصة فيه</small></div><span class="alrow"><span class="seg ntseg">${[0,5,10,15,20].map(v=>`<button type="button" data-ntpre="${v}" class="${(G.preP||0)===v?'on':''}">${v?v+' د':'لا'}</button>`).join('')}</span>${G.preP?pv('pre'):''}</span></div>
-  <div class="ntit"><div><b>الإقامة</b><small>${n.iq?'بعد الأذان بـ (اضغط لتغيّر الدقايق):':'جرس الإقامة بعد الأذان بدقايق تحددها'}</small></div><span class="alrow">${n.iq?pv('iqama'):''}${ntT(n.iq,'data-nt="iq"','الإقامة')}</span></div>
-  ${n.iq?`<div class="aliq">${PK.map(p=>`<button type="button" class="pill sm" data-aliq="${p}">${PN[p]} <small>${(n.iqm||{})[p]||15} د</small></button>`).join('')}</div>`:''}
-  <div class="ntit"><div><b>تكبيرات العيد</b><small>ليلة العيد بعد المغرب، وصباحه قبل الصلاة${(()=>{const x=alNextEid();return x?' · الجاي: '+esc(x):''})()}</small></div><span class="alrow">${n.tk?pv(cs.takbir?'c:takbir':'eid'):''}${ntT(n.tk,'data-nt="tk"','تكبيرات العيد')}</span></div>
+  <div class="ntit alas"><div><b>تنبيه قبل الصلاة</b><small>«اقتربت الصلاة» بنغمة خاصة فيه</small></div><span class="alrow"><span class="seg ntseg">${[0,5,10,15,20].map(v=>`<button type="button" data-ntpre="${v}" class="${(G.preP||0)===v?'on':''}">${v?v+' د':'لا'}</button>`).join('')}</span>${G.preP?pv('pre'):''}</span></div>
+  <div class="ntit"><div><b>الإقامة</b><small>جرس بعد الأذان بدقايق تحددها لكل صلاة</small></div>${ntT(n.iq,'data-nt="iq"','الإقامة')}</div>
+  ${n.iq?`<div class="alsub"><p class="alsh">كم دقيقة بعد الأذان؟<small>اضغط لتغيّر</small></p><div class="alg5">${PK.map(p=>`<button type="button" class="alc" data-aliq="${p}"><b>${PN[p]}</b><small>${(n.iqm||{})[p]||15} د</small></button>`).join('')}</div></div>`:''}
+  <div class="ntit"><div><b>تكبيرات العيد</b><small>ليلة العيد بعد المغرب، وصباحه قبل الصلاة</small>${eid?`<small>الجاي: ${esc(eid)}</small>`:''}</div>${ntT(n.tk,'data-nt="tk"','تكبيرات العيد')}</div>
   <div class="ntit"><div><b>إيقاف الصوت بحركة</b><small>${NAT==='android'?'اقلب الجوال على وجهه، أو اضغط زر الصوت':NAT==='desktop'?'زر الصوت أو زر التشغيل بالكيبورد، أو «أوقف» بالنافذة':'اقلب الجوال على وجهه، أو «أوقف» بالبطاقة'}</small></div>${ntT(n.flip,'data-nt="flip"','الإيقاف بالحركة')}</div>`}
 function alMoreRows(n){const cs=n.cs||{},nx=alList(2).filter(e=>e.at>Date.now()&&e.k!=='renew').slice(0,4);
   return `<h4 class="nth">${I('headphones')} صوت كل تذكير</h4><div class="altones">${AL_TONES.map(([k,l,d])=>`<button type="button" class="altone" data-alpv="${k}"><span><b>${l}</b><small>${d}</small></span>${I('play')}</button>`).join('')}</div>

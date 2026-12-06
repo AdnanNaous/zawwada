@@ -227,17 +227,17 @@ async function qShareImg({s,a}){const W=1080,H=1350,c=document.createElement('ca
   try{await document.fonts.load('64px zwq')}catch(_){}
   const g=x.createRadialGradient(W/2,H*.35,100,W/2,H/2,900);g.addColorStop(0,'#fbf4e2');g.addColorStop(1,'#efe2c3');x.fillStyle=g;x.fillRect(0,0,W,H);
   for(let i=0;i<9000;i++){x.fillStyle=`rgba(110,85,40,${Math.random()*.05})`;x.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*2,1)}
-  x.strokeStyle='#1d6b4f';x.lineWidth=8;x.strokeRect(44,44,W-88,H-88);x.strokeStyle='#b08a3e';x.lineWidth=3;x.strokeRect(60,60,W-120,H-120);
+  x.strokeStyle='#2c2566';x.lineWidth=8;x.strokeRect(44,44,W-88,H-88);x.strokeStyle='#b08a3e';x.lineWidth=3;x.strokeRect(60,60,W-120,H-120);
   const star=(cx,cy,R,col)=>{x.beginPath();for(let k=0;k<16;k++){const r=k%2?R*.7654:R,an=k*Math.PI/8;x.lineTo(cx+r*Math.sin(an),cy-r*Math.cos(an))}x.closePath();x.fillStyle=col;x.fill()};
   x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
-  x.fillStyle='#1d6b4f';x.font='700 58px zwq, Amiri, serif';x.fillText('سورة '+MS[s-1][0],W/2,170);star(W/2-260,170,14,'#b08a3e');star(W/2+260,170,14,'#b08a3e');
+  x.fillStyle='#2c2566';x.font='700 58px zwq, Amiri, serif';x.fillText('سورة '+MS[s-1][0],W/2,170);star(W/2-260,170,14,'#b08a3e');star(W/2+260,170,14,'#b08a3e');
   x.fillStyle='rgba(176,138,62,.6)';x.fillRect(W/2-200,222,400,2);
   const tx=qBody(s,a)+' ﴿'+qAr(a)+'﴾',words=tx.split(/\s+/);let fs=70,lines=[];
   const wrap=()=>{x.font=fs+'px zwq, Amiri, serif';lines=[];let ln='';for(const w of words){const t2=ln?ln+' '+w:w;if(x.measureText(t2).width>W-220&&ln){lines.push(ln);ln=w}else ln=t2}if(ln)lines.push(ln)};
   wrap();while(lines.length*fs*1.95>H-560&&fs>34){fs-=4;wrap()}
   x.fillStyle='#1d1912';const lh=fs*1.95,y0=H/2+40-(lines.length-1)*lh/2;lines.forEach((l,i)=>x.fillText(l,W/2,y0+i*lh));
   x.font='500 30px Alx, Alexandria, sans-serif';x.fillStyle='#7a6a4e';x.fillText(MS[s-1][0]+' · الآية '+qAr(a),W/2,H-170);
-  star(W/2,H-112,10,'#1d6b4f');x.font='600 26px Alx, Alexandria, sans-serif';x.fillStyle='#9a8a6c';x.fillText('زوّادة',W/2,H-80);
+  star(W/2,H-112,10,'#2c2566');x.font='600 26px Alx, Alexandria, sans-serif';x.fillStyle='#9a8a6c';x.fillText('زوّادة',W/2,H-80);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){toast('ما قدرنا نجهّز الصورة');return}
   const f=new File([blob],'aya-'+s+'-'+a+'.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:qTxt({s,a})});return}}catch(e){if(e&&e.name==='AbortError')return}

@@ -33,10 +33,30 @@ html:not(.dark) #zwal:is(.k-pre,.k-adhkar,.k-wird,.k-rem,.k-test,.k-renew){--ak:
 .alpv.on,.altone.on{background:var(--key);color:var(--on-key,#1c1c1c);border-color:transparent}
 .alpv:active,.altone:active{transform:scale(.94)}
 .alpv:focus-visible,.altone:focus-visible{outline:2px solid var(--key);outline-offset:2px}
-.ntit.alas{flex-wrap:wrap}
-.ntit.alas .alrow{width:100%;flex-wrap:nowrap}.ntit.alas .alrow .seg{flex:1;min-width:0}
-.aliq{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 8px}
-.aliq .pill small{opacity:.75;margin-inline-start:4px}
+/* كل صف: النص ياخد الباقي والمفتاح ثابت يسار، ما بينضغط ولا بيلتف */
+.ntit>div:first-child{flex:1}
+.ntit>.tgl,.ntit>.nttm{flex:none}
+/* صف فيه اختيار: العنوان فوق، والاختيار مع زر الاستماع بسطر واحد كامل تحته */
+.ntit.alas{flex-wrap:wrap;row-gap:10px}
+.ntit.alas>div:first-child{flex-basis:100%}
+.ntit.alas .alrow{width:100%;flex-wrap:nowrap;justify-content:flex-start}.ntit.alas .alrow .seg{flex:1;min-width:0;width:auto}
+.ntit.alas .alrow .seg button{min-width:0;padding-inline:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* اختيار لكل صلاة: خمس خانات متساوية، الاسم فوق والقيمة تحت */
+.alsub{padding:4px 2px 14px;border-bottom:1px solid var(--hair)}
+.alsh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.5}
+.alsh small{font-size:12px;font-weight:400;color:var(--t3)}
+.alg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0}
+.alc{all:unset;box-sizing:border-box;cursor:pointer;min-height:56px;padding:6px 2px;border-radius:12px;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center;
+  background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid var(--hair);overflow:hidden;transition:transform .12s,background-color .15s}
+.alc b{font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap}
+.alc small{font-size:11px;line-height:1.4;white-space:nowrap;color:color-mix(in srgb,var(--ink) 66%,transparent);font-variant-numeric:tabular-nums}
+.alc:active{transform:scale(.95)}
+.alc:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.ntpk .alc:not(.on){opacity:.5}
+.ntpk .alc:not(.on) b{text-decoration:line-through}
+.ntpk .alc.on{background:var(--brand-soft);border-color:transparent}
+.ntpk .alc.on b{color:var(--brand)}
+@media (max-width:339px){.alg5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .altones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .altone{all:unset;box-sizing:border-box;cursor:pointer;min-height:56px;padding:8px 12px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
   background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid var(--hair);transition:transform .12s}
@@ -53,3 +73,5 @@ html:not(.dark) #zwal:is(.k-pre,.k-adhkar,.k-wird,.k-rem,.k-test,.k-renew){--ak:
 /* عنوان الورقة اللاصق: كان المحتوى يبين بالفراغ فوقه وقت التمرير (على الكمبيوتر) — منغطيه بنفس لون الورقة */
 .sheet .shd::before{content:"";position:absolute;inset-inline:0;bottom:100%;height:56px;background:inherit;pointer-events:none}
 #shB .note:last-child{margin-top:16px}
+/* الصف واختياراته وحدة وحدة: بلا خط بينهم */
+.ntit:has(+.alsub){border-bottom:0;padding-bottom:4px}

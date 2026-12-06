@@ -10,7 +10,7 @@ function setMeCard(){const B=$('#shB'),h=B&&B.querySelector('.sgh');if(!h||h.que
 /* ===== شريط مضفور (تشبيك إسلامي): خطّان يتقاطعان فوق وتحت بالتناوب ===== */
 
 /* ===== بطاقة اليوم: تميل مع إصبعك، التاريخين بأرقام عربية بخط الرقعة، ومسار الشمس بين الصلوات ===== */
-const dcAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const dcAr=n=>NUL()==='arab'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
 function dayCardHtml(){const d=new Date(),L='ar-u-nu-latn';const f=(o,cal)=>{try{return zwDF(L+(cal?'-ca-islamic-umalqura':''),o).format(d)}catch(_){return''}};
   const wd=f({weekday:'long'}),gm=f({month:'long'}),gd=f({day:'numeric'}),gy=f({year:'numeric'}),hm=f({month:'long'},1),hd=f({day:'numeric'},1),hy=f({year:'numeric'},1).replace(/[^\d]/g,'');
   return`<div class="dcard" id="dcard"><i class="dmlat" aria-hidden="true"></i>
@@ -36,10 +36,10 @@ function dcArc(){const el=$('#dcArc');if(!el)return;const K=[['fajr','الفجر
     <line x1="10" x2="${W-10}" y1="${cy+.5}" y2="${cy+.5}" class="dca-hz"/></svg>
     <div class="dca-l">${(()=>{const Ls=K.map(([k,n])=>{const[x,y]=pt(P[k]);return{k,n,x:x/W*100,y,lo:y>88}});
       /* اللي قريبين من الأفق بصف واحد تحت الخط، ونبعّدهم عن بعض لجوّا القوس إذا تزاحموا */
-      const lo=Ls.filter(L=>L.lo).sort((a,b)=>a.x-b.x),G=17;
+      const lo=Ls.filter(L=>L.lo).sort((a,b)=>a.x-b.x),G=19;
       lo.filter(L=>L.x<50).forEach((L,i,A)=>{L.x=Math.max(L.x,7);if(i)L.x=Math.max(L.x,A[i-1].x+G)});
       const lr=lo.filter(L=>L.x>=50).reverse();lr.forEach((L,i,A)=>{L.x=Math.min(L.x,93);if(i)L.x=Math.min(L.x,A[i-1].x-G)});
-      return Ls.map(L=>`<span class="${L.k===nx?'on':''}${L.k==='sunrise'?' sr':''}" style="right:${L.x.toFixed(2)}%;top:${((L.lo?cy+6:L.y-31)/(H+8)*100).toFixed(1)}%"><small>${L.n}</small><b>${fmt(P[L.k]).replace(/ [صم]$/,'')}</b></span>`).join('')})()}</div>`}
+      return Ls.map(L=>`<span class="${L.k===nx?'on':''}${L.k==='sunrise'?' sr':''}${L.lo?'':' up'}" style="right:${L.x.toFixed(2)}%;top:${((L.lo?cy+6:L.y-9)/(H+8)*100).toFixed(1)}%"><small>${L.n}</small><b>${fmt(P[L.k]).replace(/ [صم]$/,'')}</b></span>`).join('')})()}</div>`}
 function dcTick(){const c=$('#dcL');if(!c)return;const K=['fajr','dhuhr','asr','maghrib','isha'],nm=nowM();let nx=K.find(k=>P[k]>nm),s;
   if(!nx){c.innerHTML='<span>انتهت صلوات اليوم</span>';return}s=Math.max(0,(P[nx]-nm)*60-new Date().getSeconds());
   const hh=Math.floor(s/3600),mm=String(Math.floor(s/60)%60).padStart(2,'0'),ss=String(s%60).padStart(2,'0');

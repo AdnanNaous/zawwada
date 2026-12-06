@@ -227,8 +227,8 @@ html:not(.dark) body{background:var(--bg1)}
 .feeds{height:1px}
 
 /* ===== ألوان هادئة لكل مجال (بدل الأبيض والأسود فقط) ===== */
-:root{--c-pray:#4f8a6b;--c-dhikr:#7f68ad;--c-quran:#2f7f86;--c-sport:#c4673d;--c-food:#868a2c;--c-water:#3b7cb3;--c-steps:#b07f26;--c-study:#5568b8;--c-ach:#b98d25;--c-health:#33907f;--c-note:#8a6a4a}
-html.dark{--c-pray:#7cb596;--c-dhikr:#a892d2;--c-quran:#62b2b8;--c-sport:#e28d66;--c-food:#b6ba5e;--c-water:#6da7da;--c-steps:#d7a650;--c-study:#8c9be0;--c-ach:#e2bc5c;--c-health:#62bfad;--c-note:#c49c75}
+:root{--c-pray:#7a5a12;--c-dhikr:#7f68ad;--c-quran:#2f7f86;--c-sport:#c4673d;--c-food:#868a2c;--c-water:#3b7cb3;--c-steps:#b07f26;--c-study:#5568b8;--c-ach:#b98d25;--c-health:#33907f;--c-note:#8a6a4a}
+html.dark{--c-pray:#e3c976;--c-dhikr:#a892d2;--c-quran:#62b2b8;--c-sport:#e28d66;--c-food:#b6ba5e;--c-water:#6da7da;--c-steps:#d7a650;--c-study:#8c9be0;--c-ach:#e2bc5c;--c-health:#62bfad;--c-note:#c49c75}
 #hub [data-hub=prs]{--dc:var(--c-pray)}#hub [data-hub=adh]{--dc:var(--c-dhikr)}#hub [data-hub=wird]{--dc:var(--c-quran)}#hub [data-hub=gym]{--dc:var(--c-sport)}
 #hub [data-hub=food]{--dc:var(--c-food)}#hub [data-hub=water]{--dc:var(--c-water)}#hub [data-hub=steps]{--dc:var(--c-steps)}#hub [data-hub=study]{--dc:var(--c-study)}
 #hub [data-hub=journal],#hub [data-hub=notes]{--dc:var(--c-note)}#hub [data-hub=alarms]{--dc:var(--c-ach)}#hub [data-hub=work]{--dc:var(--c-study)}
@@ -422,7 +422,7 @@ html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
 button,a,[role=button],[data-go],[data-sheet],[data-open],label.pill,.lrow,.hubt,.hubx{touch-action:manipulation;cursor:pointer}
 button,.pill{-webkit-user-select:none;user-select:none}
 @media (pointer:coarse){.pill.sm{min-height:40px!important}.icon,.top .icon{min-width:44px;min-height:44px}.chips>.pill{min-height:40px}.seg button{min-height:42px}}
-:focus-visible{outline:2px solid color-mix(in srgb,var(--c-pray) 70%,transparent)!important;outline-offset:2px}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--key,var(--brand)) 70%,transparent)!important;outline-offset:2px}
 .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:12px}
 .keys>div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--s1)}
 .keys kbd{font-family:inherit;font-size:12.5px;font-weight:700;padding:4px 8px;border-radius:8px;background:var(--s3);color:var(--t1);direction:ltr;white-space:nowrap}

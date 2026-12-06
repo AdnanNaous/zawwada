@@ -20,8 +20,7 @@ function drawNotif(B){$('#shT').textContent='الإشعارات والتنبيه
   <div class="ntrow"><button type="button" class="pill sm" data-nttest>${I('send')} جرّب تنبيه</button><button type="button" class="pill sm" data-ntsnd>${I('bell')} اسمع الصوت</button></div>
   <div class="ntit"><div><b>صوت التنبيه</b><small>نغمة هادئة مع كل تنبيه</small></div>${ntT(G.snd!==false,'data-nt="snd"','صوت التنبيه')}</div>
   <h4 class="nth">${I('mosque')} الصلاة</h4>
-  ${alPrayRows(n)}
-  <p class="ntpkh">التنبيه يشمل هالصلوات (اضغط لتشيل أو ترجّع):</p><div class="ntpk">${PK.map(p=>`<button type="button" class="pill sm${n.pk.includes(p)?' pri':''}" data-ntpk="${p}">${PN[p]} <small>${fmt(P[p])}</small></button>`).join('')}</div>
+  ${alPrayRows(n,`<div class="alsub"><p class="alsh">بأي صلوات؟<small>اضغط لتشيل أو ترجّع</small></p><div class="alg5 ntpk">${PK.map(p=>`<button type="button" class="alc${n.pk.includes(p)?' on':''}" data-ntpk="${p}" aria-pressed="${n.pk.includes(p)}"><b>${PN[p]}</b><small>${fmt(P[p]).replace(/ [صم]$/,'')}</small></button>`).join('')}</div></div>`)}
   <h4 class="nth">${I('beads')} الأذكار والقرآن</h4>
   <div class="ntit"><div><b>أذكار الصباح</b><small>بعد الفجر بنص ساعة · ${fmt(P.fajr+30)}</small></div>${ntT(n.adhM,'data-nt="adhM"','أذكار الصباح')}</div>
   <div class="ntit"><div><b>أذكار المساء</b><small>بعد العصر بنص ساعة · ${fmt(P.asr+30)}</small></div>${ntT(n.adhE,'data-nt="adhE"','أذكار المساء')}</div>
