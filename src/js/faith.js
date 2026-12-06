@@ -20,8 +20,11 @@ let ACX=null;const actx=()=>{try{if(!ACX)ACX=new (window.AudioContext||window.we
 /* إنشاء سياق الصوت غالي (~50ms): بننشئه وقت الفراغ بعد التحميل (بيضل موقوف)، وأول لمسة بس بتشغّله */
 setTimeout(()=>{const f=()=>{if(!ACX&&G.snd!==false)actx()};window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):f()},2500);
 addEventListener('pointerdown',()=>{if(G.snd!==false)actx()},{once:true,capture:true});
-function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const now=c.currentTime,notes=kind==='pre'?[659.25,880]:[523.25,659.25,783.99,1046.5];
-  notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;const t0=now+i*.22;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+1.6);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+1.7)})}
+/* تنبيه داخل التطبيق: نفس ضربة sounds/*.mp3 (src/tones.py) — ضربة وحدة واضحة، أو تكرار لنفس النغمة. بلا ألحان. */
+function zStrike(c,t0,f,tau,amp){const P=[[1,1,tau],[2,.42,tau*.55],[3,.15,tau*.38],[4.16,.06,tau*.22],[.5,.22,tau*.7]],end=t0+tau*5;
+  for(const[r,a,d]of P){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*r;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a*amp,t0+.003);g.gain.setTargetAtTime(0,t0+.003,d);o.connect(g).connect(c.destination);o.start(t0);o.stop(end)}}
+function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const t=c.currentTime+.01;
+  if(kind==='pre')zStrike(c,t,440,.36,.2);else{zStrike(c,t,493.88,.2,.18);zStrike(c,t+.34,493.88,.2,.18)}}
 {const sa=showAlert;showAlert=function(t,s){sa(t,s);try{chime(/بعد|قبل/.test(t+(s||''))?'pre':'')}catch(e){}}}
 /* الإشعار يعمل في المتصفح أيضاً، لا في التطبيق المثبّت فقط */
 sysNotify=function(body){try{if('Notification' in window&&Notification.permission==='granted'){const o={body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',vibrate:[200,100,200],silent:false,requireInteraction:true,tag:'zw-prayer'};

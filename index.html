@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RZOhoPQVINr2xFpN+N9OvvUXKxzyLSjkJHNH3bLJ/W0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yQOWvG15jUzHvqQpw1SQTeLRit+JlPS0HXLQjj5i62k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7814,7 +7814,7 @@ html body #hub .hubt::before{content:none!important}
 
 <script>
 {
-const ZW_BUILD='c820c46a60';
+const ZW_BUILD='619dfda3d4';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -10437,7 +10437,7 @@ function drawNotif(B){$('#shT').textContent='الإشعارات والتنبيه
     ${pc==='off'&&'Notification' in window?'<button type="button" class="pill pri sm" data-ntperm>فعّل</button>':''}</div>
   ${pc!=='ok'?`<p class="note ntwarn">${I('help')} بدون السماح، التنبيهات تطلع بس وزوّادة مفتوحة قدامك (صوت ونافذة داخل التطبيق)، وما يوصلك إشعار على الشاشة المقفولة.</p>`:''}
   <div class="ntrow"><button type="button" class="pill sm" data-nttest>${I('send')} جرّب تنبيه</button><button type="button" class="pill sm" data-ntsnd>${I('bell')} اسمع الصوت</button></div>
-  <div class="ntit"><div><b>صوت التنبيه</b><small>نغمة هادئة مع كل تنبيه</small></div>${ntT(G.snd!==false,'data-nt="snd"','صوت التنبيه')}</div>
+  <div class="ntit"><div><b>صوت التنبيه</b><small>ضربة قصيرة واضحة، بلا ألحان</small></div>${ntT(G.snd!==false,'data-nt="snd"','صوت التنبيه')}</div>
   <h4 class="nth">${I('mosque')} الصلاة</h4>
   ${alPrayRows(n,`<div class="alsub"><p class="alsh">بأي صلوات؟<small>اضغط لتشيل أو ترجّع</small></p><div class="alg5 ntpk">${PK.map(p=>`<button type="button" class="alc${n.pk.includes(p)?' on':''}" data-ntpk="${p}" aria-pressed="${n.pk.includes(p)}"><b>${PN[p]}</b><small>${fmt(P[p]).replace(/ [صم]$/,'')}</small></button>`).join('')}</div></div>`)}
   <h4 class="nth">${I('beads')} الأذكار والقرآن</h4>
@@ -11145,8 +11145,11 @@ let ACX=null;const actx=()=>{try{if(!ACX)ACX=new (window.AudioContext||window.we
 /* إنشاء سياق الصوت غالي (~50ms): بننشئه وقت الفراغ بعد التحميل (بيضل موقوف)، وأول لمسة بس بتشغّله */
 setTimeout(()=>{const f=()=>{if(!ACX&&G.snd!==false)actx()};window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):f()},2500);
 addEventListener('pointerdown',()=>{if(G.snd!==false)actx()},{once:true,capture:true});
-function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const now=c.currentTime,notes=kind==='pre'?[659.25,880]:[523.25,659.25,783.99,1046.5];
-  notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;const t0=now+i*.22;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+1.6);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+1.7)})}
+/* تنبيه داخل التطبيق: نفس ضربة sounds/*.mp3 (src/tones.py) — ضربة وحدة واضحة، أو تكرار لنفس النغمة. بلا ألحان. */
+function zStrike(c,t0,f,tau,amp){const P=[[1,1,tau],[2,.42,tau*.55],[3,.15,tau*.38],[4.16,.06,tau*.22],[.5,.22,tau*.7]],end=t0+tau*5;
+  for(const[r,a,d]of P){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*r;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a*amp,t0+.003);g.gain.setTargetAtTime(0,t0+.003,d);o.connect(g).connect(c.destination);o.start(t0);o.stop(end)}}
+function chime(kind){if(G.snd===false)return;const c=actx();if(!c)return;const t=c.currentTime+.01;
+  if(kind==='pre')zStrike(c,t,440,.36,.2);else{zStrike(c,t,493.88,.2,.18);zStrike(c,t+.34,493.88,.2,.18)}}
 {const sa=showAlert;showAlert=function(t,s){sa(t,s);try{chime(/بعد|قبل/.test(t+(s||''))?'pre':'')}catch(e){}}}
 /* الإشعار يعمل في المتصفح أيضاً، لا في التطبيق المثبّت فقط */
 sysNotify=function(body){try{if('Notification' in window&&Notification.permission==='granted'){const o={body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',vibrate:[200,100,200],silent:false,requireInteraction:true,tag:'zw-prayer'};
@@ -12375,7 +12378,7 @@ setTimeout(()=>{try{placeSpecial()}catch(_){}},500);setInterval(()=>{try{if(docu
 
 /* ---------- 10) صوت خشبي ناعم للإنجاز (اختياري، متوقف افتراضياً) ---------- */
 function woodTick(n){if(!G.fxSnd)return;try{const c=actx();if(!c)return;const t=c.currentTime;for(let i=0;i<(n||1);i++){const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
-  o.type='triangle';o.frequency.setValueAtTime(i?1180:880,t+i*.09);o.frequency.exponentialRampToValueAtTime(i?760:520,t+i*.09+.12);f.type='lowpass';f.frequency.value=2400;
+  o.type='triangle';o.frequency.setValueAtTime(880,t+i*.09);o.frequency.exponentialRampToValueAtTime(520,t+i*.09+.12);f.type='lowpass';f.frequency.value=2400;
   g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.16,t+i*.09+.006);g.gain.exponentialRampToValueAtTime(.0008,t+i*.09+.22);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t+i*.09);o.stop(t+i*.09+.25)}}catch(_){}}
 {const ds=drawSheet;drawSheet=function(){ds();try{if(SH==='notif'){const B=$('#shB');const row=B&&B.querySelector('[data-nt=snd]');const it=row&&row.closest('.ntit');if(it&&!B.querySelector('[data-fxsnd]')){it.insertAdjacentHTML('afterend',`<div class="ntit"><div><b>صوت الإنجاز</b><small>طقة خشبية خفيفة لما تخلّص صلاة أو مهمة</small></div><button type="button" class="pill sm tgl${G.fxSnd?' pri':''}" data-fxsnd aria-pressed="${!!G.fxSnd}" aria-label="صوت الإنجاز">${G.fxSnd?'مفعّل':'متوقف'}</button></div>`)}}}catch(_){}}}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-fxsnd]'))return;G.fxSnd=!G.fxSnd;saveG();drawSheet();if(G.fxSnd)woodTick(2)});
@@ -14895,7 +14898,7 @@ function alList(days,withRenew){days=days||2;const n=NT(),cs=n.cs||{},out=[],now
   for(let i=0;i<days;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);let P2;try{P2=prayers(d)}catch(_){continue}
     const dk=alDk(d),fri=d.getDay()===5;
     for(const p of PK){if(!n.pk.includes(p))continue;const nm=p==='dhuhr'&&fri?'الجمعة':PN[p];
-      if(n.adhan)add('a'+dk+p,alAt(d,P2[p]),'adhan',adS(p),'حان وقت صلاة '+nm,p==='fajr'?'الصلاة خير من النوم.':'قم فتوضأ وصلِّ، وكل شيء آخر ينتظر.',n.as==='short'?22:0);
+      if(n.adhan)add('a'+dk+p,alAt(d,P2[p]),'adhan',adS(p),'حان وقت صلاة '+nm,p==='fajr'?'الصلاة خير من النوم.':'قم فتوضأ وصلِّ، وكل شيء آخر ينتظر.',n.as==='short'?31:0);
       if(G.preP)add('p'+dk+p,alAt(d,P2[p]-G.preP),'pre','pre',nm+' بعد '+G.preP+' دقيقة','اترك ما بيدك واستعد.');
       if(n.iq&&!(fri&&p==='dhuhr')){const m=+(n.iqm||{})[p]||15;add('q'+dk+p,alAt(d,P2[p]+m),'iqama','iqama','إقامة صلاة '+nm,'قد قامت الصلاة، الحق الجماعة.')}}
     if(n.tk){const e0=alEidOf(hijriDM(d)),e1=alEidOf(hijriDM(new Date(+d+864e5))),tk=cs.takbir?'c:takbir':'eid';
@@ -14983,9 +14986,9 @@ function alPrayRows(n,pk){const cs=n.cs||{},pv=k=>`<button type="button" class="
   /* كل صف: نص يمين ومفتاح يسار وبس. الاختيارات (نوع الصوت، الدقايق، الصلوات) بسطر كامل تحت عنوانها */
   return `<div class="ntit"><div><b>تنبيه عند الأذان</b><small>${n.as==='silent'?'إشعار بلا صوت':'بصوت الأذان'+(alNative()?'، حتى لو زوّادة مسكّرة':'')}</small></div>${ntT(n.adhan,'data-nt="adhan"','تنبيه عند الأذان')}</div>
   ${pk}
-  ${n.adhan?`<div class="ntit alas"><div><b>صوت الأذان</b><small>${cs.adhan?'تسجيلك: '+esc(cs.adhan):'تسجيل أذان بصوت واضح'}</small></div><span class="alrow"><span class="seg ntseg">${AL_AS.map(([k,l])=>`<button type="button" data-alas="${k}" class="${n.as===k?'on':''}">${l}</button>`).join('')}</span>${n.as!=='silent'?pv(n.as==='bell'?'bell':cs.adhan?'c:adhan':'adhan'):''}</span></div>`:''}
-  <div class="ntit alas"><div><b>تنبيه قبل الصلاة</b><small>«اقتربت الصلاة» بنغمة خاصة فيه</small></div><span class="alrow"><span class="seg ntseg">${[0,5,10,15,20].map(v=>`<button type="button" data-ntpre="${v}" class="${(G.preP||0)===v?'on':''}">${v?v+' د':'لا'}</button>`).join('')}</span>${G.preP?pv('pre'):''}</span></div>
-  <div class="ntit"><div><b>الإقامة</b><small>جرس بعد الأذان بدقايق تحددها لكل صلاة</small></div>${ntT(n.iq,'data-nt="iq"','الإقامة')}</div>
+  ${n.adhan?`<div class="ntit alas"><div><b>صوت الأذان</b><small>${cs.adhan?'تسجيلك: '+esc(cs.adhan):'أذان المسجد الحرام، تسجيل حقيقي'}</small></div><span class="alrow"><span class="seg ntseg">${AL_AS.map(([k,l])=>`<button type="button" data-alas="${k}" class="${n.as===k?'on':''}">${l}</button>`).join('')}</span>${n.as!=='silent'?pv(n.as==='bell'?'bell':cs.adhan?'c:adhan':'adhan'):''}</span></div>`:''}
+  <div class="ntit alas"><div><b>تنبيه قبل الصلاة</b><small>ضربة وحدة واضحة قبل الأذان</small></div><span class="alrow"><span class="seg ntseg">${[0,5,10,15,20].map(v=>`<button type="button" data-ntpre="${v}" class="${(G.preP||0)===v?'on':''}">${v?v+' د':'لا'}</button>`).join('')}</span>${G.preP?pv('pre'):''}</span></div>
+  <div class="ntit"><div><b>الإقامة</b><small>ضربتين واضحتين بعد الأذان بدقايق تحددها لكل صلاة</small></div>${ntT(n.iq,'data-nt="iq"','الإقامة')}</div>
   ${n.iq?`<div class="alsub"><p class="alsh">كم دقيقة بعد الأذان؟<small>اضغط لتغيّر</small></p><div class="alg5">${PK.map(p=>`<button type="button" class="alc" data-aliq="${p}"><b>${PN[p]}</b><small>${(n.iqm||{})[p]||15} د</small></button>`).join('')}</div></div>`:''}
   <div class="ntit"><div><b>تكبيرات العيد</b><small>ليلة العيد بعد المغرب، وصباحه قبل الصلاة</small>${eid?`<small>الجاي: ${esc(eid)}</small>`:''}</div>${ntT(n.tk,'data-nt="tk"','تكبيرات العيد')}</div>
   <div class="ntit"><div><b>إيقاف الصوت بحركة</b><small>${NAT==='android'?'اقلب الجوال على وجهه، أو اضغط زر الصوت':NAT==='desktop'?'زر الصوت أو زر التشغيل بالكيبورد، أو «أوقف» بالنافذة':'اقلب الجوال على وجهه، أو «أوقف» بالبطاقة'}</small></div>${ntT(n.flip,'data-nt="flip"','الإيقاف بالحركة')}</div>`}

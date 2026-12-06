@@ -81,7 +81,7 @@ setTimeout(()=>{try{placeSpecial()}catch(_){}},500);setInterval(()=>{try{if(docu
 
 /* ---------- 10) صوت خشبي ناعم للإنجاز (اختياري، متوقف افتراضياً) ---------- */
 function woodTick(n){if(!G.fxSnd)return;try{const c=actx();if(!c)return;const t=c.currentTime;for(let i=0;i<(n||1);i++){const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
-  o.type='triangle';o.frequency.setValueAtTime(i?1180:880,t+i*.09);o.frequency.exponentialRampToValueAtTime(i?760:520,t+i*.09+.12);f.type='lowpass';f.frequency.value=2400;
+  o.type='triangle';o.frequency.setValueAtTime(880,t+i*.09);o.frequency.exponentialRampToValueAtTime(520,t+i*.09+.12);f.type='lowpass';f.frequency.value=2400;
   g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.16,t+i*.09+.006);g.gain.exponentialRampToValueAtTime(.0008,t+i*.09+.22);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t+i*.09);o.stop(t+i*.09+.25)}}catch(_){}}
 {const ds=drawSheet;drawSheet=function(){ds();try{if(SH==='notif'){const B=$('#shB');const row=B&&B.querySelector('[data-nt=snd]');const it=row&&row.closest('.ntit');if(it&&!B.querySelector('[data-fxsnd]')){it.insertAdjacentHTML('afterend',`<div class="ntit"><div><b>صوت الإنجاز</b><small>طقة خشبية خفيفة لما تخلّص صلاة أو مهمة</small></div><button type="button" class="pill sm tgl${G.fxSnd?' pri':''}" data-fxsnd aria-pressed="${!!G.fxSnd}" aria-label="صوت الإنجاز">${G.fxSnd?'مفعّل':'متوقف'}</button></div>`)}}}catch(_){}}}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-fxsnd]'))return;G.fxSnd=!G.fxSnd;saveG();drawSheet();if(G.fxSnd)woodTick(2)});

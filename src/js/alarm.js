@@ -25,7 +25,7 @@ function alList(days,withRenew){days=days||2;const n=NT(),cs=n.cs||{},out=[],now
   for(let i=0;i<days;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);let P2;try{P2=prayers(d)}catch(_){continue}
     const dk=alDk(d),fri=d.getDay()===5;
     for(const p of PK){if(!n.pk.includes(p))continue;const nm=p==='dhuhr'&&fri?'الجمعة':PN[p];
-      if(n.adhan)add('a'+dk+p,alAt(d,P2[p]),'adhan',adS(p),'حان وقت صلاة '+nm,p==='fajr'?'الصلاة خير من النوم.':'قم فتوضأ وصلِّ، وكل شيء آخر ينتظر.',n.as==='short'?22:0);
+      if(n.adhan)add('a'+dk+p,alAt(d,P2[p]),'adhan',adS(p),'حان وقت صلاة '+nm,p==='fajr'?'الصلاة خير من النوم.':'قم فتوضأ وصلِّ، وكل شيء آخر ينتظر.',n.as==='short'?31:0);
       if(G.preP)add('p'+dk+p,alAt(d,P2[p]-G.preP),'pre','pre',nm+' بعد '+G.preP+' دقيقة','اترك ما بيدك واستعد.');
       if(n.iq&&!(fri&&p==='dhuhr')){const m=+(n.iqm||{})[p]||15;add('q'+dk+p,alAt(d,P2[p]+m),'iqama','iqama','إقامة صلاة '+nm,'قد قامت الصلاة، الحق الجماعة.')}}
     if(n.tk){const e0=alEidOf(hijriDM(d)),e1=alEidOf(hijriDM(new Date(+d+864e5))),tk=cs.takbir?'c:takbir':'eid';
@@ -113,9 +113,9 @@ function alPrayRows(n,pk){const cs=n.cs||{},pv=k=>`<button type="button" class="
   /* كل صف: نص يمين ومفتاح يسار وبس. الاختيارات (نوع الصوت، الدقايق، الصلوات) بسطر كامل تحت عنوانها */
   return `<div class="ntit"><div><b>تنبيه عند الأذان</b><small>${n.as==='silent'?'إشعار بلا صوت':'بصوت الأذان'+(alNative()?'، حتى لو زوّادة مسكّرة':'')}</small></div>${ntT(n.adhan,'data-nt="adhan"','تنبيه عند الأذان')}</div>
   ${pk}
-  ${n.adhan?`<div class="ntit alas"><div><b>صوت الأذان</b><small>${cs.adhan?'تسجيلك: '+esc(cs.adhan):'تسجيل أذان بصوت واضح'}</small></div><span class="alrow"><span class="seg ntseg">${AL_AS.map(([k,l])=>`<button type="button" data-alas="${k}" class="${n.as===k?'on':''}">${l}</button>`).join('')}</span>${n.as!=='silent'?pv(n.as==='bell'?'bell':cs.adhan?'c:adhan':'adhan'):''}</span></div>`:''}
-  <div class="ntit alas"><div><b>تنبيه قبل الصلاة</b><small>«اقتربت الصلاة» بنغمة خاصة فيه</small></div><span class="alrow"><span class="seg ntseg">${[0,5,10,15,20].map(v=>`<button type="button" data-ntpre="${v}" class="${(G.preP||0)===v?'on':''}">${v?v+' د':'لا'}</button>`).join('')}</span>${G.preP?pv('pre'):''}</span></div>
-  <div class="ntit"><div><b>الإقامة</b><small>جرس بعد الأذان بدقايق تحددها لكل صلاة</small></div>${ntT(n.iq,'data-nt="iq"','الإقامة')}</div>
+  ${n.adhan?`<div class="ntit alas"><div><b>صوت الأذان</b><small>${cs.adhan?'تسجيلك: '+esc(cs.adhan):'أذان المسجد الحرام، تسجيل حقيقي'}</small></div><span class="alrow"><span class="seg ntseg">${AL_AS.map(([k,l])=>`<button type="button" data-alas="${k}" class="${n.as===k?'on':''}">${l}</button>`).join('')}</span>${n.as!=='silent'?pv(n.as==='bell'?'bell':cs.adhan?'c:adhan':'adhan'):''}</span></div>`:''}
+  <div class="ntit alas"><div><b>تنبيه قبل الصلاة</b><small>ضربة وحدة واضحة قبل الأذان</small></div><span class="alrow"><span class="seg ntseg">${[0,5,10,15,20].map(v=>`<button type="button" data-ntpre="${v}" class="${(G.preP||0)===v?'on':''}">${v?v+' د':'لا'}</button>`).join('')}</span>${G.preP?pv('pre'):''}</span></div>
+  <div class="ntit"><div><b>الإقامة</b><small>ضربتين واضحتين بعد الأذان بدقايق تحددها لكل صلاة</small></div>${ntT(n.iq,'data-nt="iq"','الإقامة')}</div>
   ${n.iq?`<div class="alsub"><p class="alsh">كم دقيقة بعد الأذان؟<small>اضغط لتغيّر</small></p><div class="alg5">${PK.map(p=>`<button type="button" class="alc" data-aliq="${p}"><b>${PN[p]}</b><small>${(n.iqm||{})[p]||15} د</small></button>`).join('')}</div></div>`:''}
   <div class="ntit"><div><b>تكبيرات العيد</b><small>ليلة العيد بعد المغرب، وصباحه قبل الصلاة</small>${eid?`<small>الجاي: ${esc(eid)}</small>`:''}</div>${ntT(n.tk,'data-nt="tk"','تكبيرات العيد')}</div>
   <div class="ntit"><div><b>إيقاف الصوت بحركة</b><small>${NAT==='android'?'اقلب الجوال على وجهه، أو اضغط زر الصوت':NAT==='desktop'?'زر الصوت أو زر التشغيل بالكيبورد، أو «أوقف» بالنافذة':'اقلب الجوال على وجهه، أو «أوقف» بالبطاقة'}</small></div>${ntT(n.flip,'data-nt="flip"','الإيقاف بالحركة')}</div>`}

@@ -18,7 +18,7 @@ function drawNotif(B){$('#shT').textContent='الإشعارات والتنبيه
     ${pc==='off'&&'Notification' in window?'<button type="button" class="pill pri sm" data-ntperm>فعّل</button>':''}</div>
   ${pc!=='ok'?`<p class="note ntwarn">${I('help')} بدون السماح، التنبيهات تطلع بس وزوّادة مفتوحة قدامك (صوت ونافذة داخل التطبيق)، وما يوصلك إشعار على الشاشة المقفولة.</p>`:''}
   <div class="ntrow"><button type="button" class="pill sm" data-nttest>${I('send')} جرّب تنبيه</button><button type="button" class="pill sm" data-ntsnd>${I('bell')} اسمع الصوت</button></div>
-  <div class="ntit"><div><b>صوت التنبيه</b><small>نغمة هادئة مع كل تنبيه</small></div>${ntT(G.snd!==false,'data-nt="snd"','صوت التنبيه')}</div>
+  <div class="ntit"><div><b>صوت التنبيه</b><small>ضربة قصيرة واضحة، بلا ألحان</small></div>${ntT(G.snd!==false,'data-nt="snd"','صوت التنبيه')}</div>
   <h4 class="nth">${I('mosque')} الصلاة</h4>
   ${alPrayRows(n,`<div class="alsub"><p class="alsh">بأي صلوات؟<small>اضغط لتشيل أو ترجّع</small></p><div class="alg5 ntpk">${PK.map(p=>`<button type="button" class="alc${n.pk.includes(p)?' on':''}" data-ntpk="${p}" aria-pressed="${n.pk.includes(p)}"><b>${PN[p]}</b><small>${fmt(P[p]).replace(/ [صم]$/,'')}</small></button>`).join('')}</div></div>`)}
   <h4 class="nth">${I('beads')} الأذكار والقرآن</h4>
