@@ -19,7 +19,7 @@ if(NAT){
 /* الكمبيوتر: إشعارات النظام حتى لو النافذة مخفية */
 if(NAT==='desktop'){const sn=sysNotify;sysNotify=function(body){try{window.zwNative.notify('زوّادة',String(body||''));return}catch(_){}return sn(body)}}
 /* أندرويد: جدولة تنبيهات الصلاة والأذكار والمنبّهات ليومين قدام، حتى لو التطبيق مسكّر */
-async function natSchedule(){if(NAT!=='android')return;const LN=Capacitor.Plugins.LocalNotifications;if(!LN)return;
+async function natSchedule(){if(NAT!=='android')return;if(typeof alNative==='function'&&alNative()){alSoon();return}const LN=Capacitor.Plugins.LocalNotifications;if(!LN)return;
   try{const pr=await LN.checkPermissions();if(pr.display!=='granted'){const r=await LN.requestPermissions();if(r.display!=='granted')return}
     if(LN.checkExactNotificationSetting){const ex=await LN.checkExactNotificationSetting();if(ex&&ex.exact_alarm!=='granted'&&!UI().exAsk){UI().exAsk=1;saveG();try{await LN.changeExactNotificationSetting()}catch(_){}}}
     const pend=await LN.getPending();if(pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});

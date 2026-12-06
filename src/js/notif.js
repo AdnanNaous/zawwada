@@ -20,8 +20,7 @@ function drawNotif(B){$('#shT').textContent='الإشعارات والتنبيه
   <div class="ntrow"><button type="button" class="pill sm" data-nttest>${I('send')} جرّب تنبيه</button><button type="button" class="pill sm" data-ntsnd>${I('bell')} اسمع الصوت</button></div>
   <div class="ntit"><div><b>صوت التنبيه</b><small>نغمة هادئة مع كل تنبيه</small></div>${ntT(G.snd!==false,'data-nt="snd"','صوت التنبيه')}</div>
   <h4 class="nth">${I('mosque')} الصلاة</h4>
-  <div class="ntit"><div><b>تنبيه عند الأذان</b><small>مع صوت هادئ واهتزاز</small></div>${ntT(n.adhan,'data-nt="adhan"','تنبيه عند الأذان')}</div>
-  <div class="ntit"><div><b>تنبيه قبل الصلاة</b><small>عشان تلحق تتوضأ</small></div><div class="seg ntseg">${[0,5,10,15,20].map(v=>`<button type="button" data-ntpre="${v}" class="${(G.preP||0)===v?'on':''}">${v?v+' د':'لا'}</button>`).join('')}</div></div>
+  ${alPrayRows(n)}
   <p class="ntpkh">التنبيه يشمل هالصلوات (اضغط لتشيل أو ترجّع):</p><div class="ntpk">${PK.map(p=>`<button type="button" class="pill sm${n.pk.includes(p)?' pri':''}" data-ntpk="${p}">${PN[p]} <small>${fmt(P[p])}</small></button>`).join('')}</div>
   <h4 class="nth">${I('beads')} الأذكار والقرآن</h4>
   <div class="ntit"><div><b>أذكار الصباح</b><small>بعد الفجر بنص ساعة · ${fmt(P.fajr+30)}</small></div>${ntT(n.adhM,'data-nt="adhM"','أذكار الصباح')}</div>
@@ -34,7 +33,8 @@ function drawNotif(B){$('#shT').textContent='الإشعارات والتنبيه
   <h4 class="nth">${I('alarm')} منبّهاتي</h4>
   <button type="button" class="ntlink" data-sheet="alarms"><span><b>منبّهاتك الخاصة</b><small>${R.length?on+' مفعّل من '+R.length:'أضف منبّه للدواء، المذاكرة، قيام الليل…'}</small></span>${I('chev')}</button>
   <button type="button" class="ntlink" data-sheet="ics"><span><b>أضف الصلوات لتقويم جوالك</b><small>تنبيهات تشتغل حتى لو زوّادة مسكّرة</small></span>${I('chev')}</button>
-  <p class="note">على الجوال، المتصفح ما يرسل إشعار إذا زوّادة مسكّرة تماماً. للتنبيهات المهمة جداً استخدم «أضف الصلوات لتقويم جوالك» أو منبّه الجوال.</p>`}
+  ${alMoreRows(n)}
+  <p class="note">${alNote()}</p>`}
 document.addEventListener('click',e=>{const t=e.target;if(SH!=='notif'||!t.closest('#shB'))return;const n=NT();
   const x=t.closest('[data-nt]');if(x){const k=x.dataset.nt;
     if(k==='snd')G.snd=G.snd===false?true:false;
@@ -47,7 +47,7 @@ document.addEventListener('click',e=>{const t=e.target;if(SH!=='notif'||!t.close
   const pr=t.closest('[data-ntpre]');if(pr){G.preP=+pr.dataset.ntpre;saveG();drawSheet();return}
   const pk=t.closest('[data-ntpk]');if(pk){const p=pk.dataset.ntpk;n.pk=n.pk.includes(p)?n.pk.filter(z=>z!==p):n.pk.concat(p);saveG();drawSheet();return}
   if(t.closest('[data-ntperm]')){try{Notification.requestPermission().then(()=>drawSheet())}catch(_){}return}
-  if(t.closest('[data-nttest]')){showAlert('تجربة من زوّادة','هيك بيوصلك التنبيه');return}
+  if(t.closest('[data-nttest]')){const ev={id:'test',at:Date.now(),k:'test',s:'rem',t:'تجربة من زوّادة',b:'هيك بيوصلك التنبيه، مع صوته'};if(NAT==='android'&&alNative())CP('ZwAlarm').test({ev}).catch(()=>alFire(ev));else if(NAT==='desktop'&&alNative()&&window.zwNative.alarmTest)window.zwNative.alarmTest(ev);else alFire(ev);return}
   if(t.closest('[data-ntsnd]')){const s=G.snd;G.snd=true;try{chime('')}catch(_){}G.snd=s;return}},true);
 document.addEventListener('change',e=>{if(SH!=='notif')return;const n=NT(),id=e.target.id;
   if(id==='ntWird'){n.wird=toM(e.target.value);saveG();drawSheet()}else if(id==='ntGym'){n.gym=toM(e.target.value);saveG();drawSheet()}});

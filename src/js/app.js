@@ -672,5 +672,5 @@ let BIP=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(
 if(STANDALONE&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))document.documentElement.classList.add('pwa');
 if(STANDALONE&&'serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 load();const h0=location.hash.slice(1);renderToday();if(VIEWS.includes(h0)&&h0!=='today')go(h0);
-Promise.race([syncReady,new Promise(r=>setTimeout(r,4000))]).then(()=>{if(!G.onb){ONB=0;openSheet('onb');return}autoBackup();if(G.ver!==VERSION){const first=!Object.keys(ALL).some(isDay);G.ver=VERSION;saveG();if(!first)setTimeout(()=>openSheet('news'),900)}});prayerAlert();checkReminders();
+Promise.race([syncReady,new Promise(r=>setTimeout(r,4000))]).then(()=>{if(!G.onb){ONB=0;openSheet('onb');return}autoBackup();if(G.ver!==VERSION){const first=!Object.keys(ALL).some(isDay);G.ver=VERSION;saveG();if(!first)setTimeout(()=>openSheet('news'),900)}});
 let lastT=todayKey();setInterval(()=>{const t=todayKey();if(t!==lastT){if(VK===lastT)VK=t;lastT=t;load();autoAI()}if(!SH)renderToday();prayerAlert();checkReminders();deskTray()},30000);

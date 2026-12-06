@@ -89,6 +89,7 @@ JS_ORDER = [
     'tajweed.js',    # المصحف: وضع التجويد (ألوان الأحكام من علامات الضبط) والتكرار للحفظ والترتيل
     'ahdath.js',     # الأحداث الدينية: المواسم بسننها وأدلتها، وصانع بطاقات التهنئة
     'yawm.js',       # يومي: عمق ويدجت الصلاة (المواقيت الحية والتواريخ وعبادات اليوم)
+    'alarm.js',      # التنبيهات بالصوت: الأذان والإقامة والتكبير والتذكيرات، لكل المنصات (المتصفح، أندرويد، الكمبيوتر)
 ]
 
 
@@ -170,14 +171,14 @@ def build():
 
     ver = hashlib.md5(html.encode()).hexdigest()[:8]
     sw = r'''const V='zw-%s';
-const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable.png','icons/logo-word.png'];
+const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable.png','icons/logo-word.png',%s];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&!k.startsWith('zw-keep')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(u.origin===location.origin){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));return}
   if(/fonts\.(googleapis|gstatic)\.com/.test(u.host)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res})))}});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(cs=>cs.length?cs[0].focus():self.clients.openWindow('./')))});
-''' % ver
+''' % (ver, ','.join("'sounds/%s'" % f for f in sorted(os.listdir(os.path.join(ROOT, 'sounds'))) if f.endswith('.mp3')))
     with open(os.path.join(ROOT, 'sw.js'), 'w', encoding='utf-8') as f:
         f.write(sw)
     print('built', ver, len(html.encode()), 'bytes')
