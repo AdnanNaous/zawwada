@@ -12,7 +12,7 @@ function putSub(v){const el=$('#v-'+v);if(!el)return;const grp=TABOF[v];if(!SUBN
 function afterGo(v){if(v==='life')renderLife();if(v==='stats')renderProg();if(['gym','food','life','notes'].includes(v))putSub(v)}
 document.addEventListener('click',e=>{const t=e.target;
   const sb=t.closest('.subnav [data-sub]');if(sb){e.stopPropagation();const k=sb.dataset.sub;if(k==='plan'||k==='life'){LIFEP=k==='plan'?'plan':'worship';go('life')}else go(k);return}
-  const tb=t.closest('.tabbar>button[data-tab]');if(tb&&tb.dataset.tab==='life'){e.stopPropagation();go('life');return}
+  const tb=t.closest('.tabbar>button[data-tab]');if(tb&&tb.dataset.tab==='life'){e.stopPropagation();go('din');return}
   const wy=t.closest('#whyEd');if(wy){e.stopPropagation();editWhy();return}},true);
 
 /* ----- الحياة: العبادة والتنظيم ----- */

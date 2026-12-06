@@ -165,3 +165,23 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 @media (hover:hover){#hSide .hside-b:hover{background:var(--s2)}}
 @media (min-width:1024px){#hSide .hside-g{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){#hSide .hside-b{transition:none}}
+
+/* ===== «الدين»: عبادات اليوم فوق الخدمات — خانات متساوية، والمنتهي عليه علامة ===== */
+#v-din .dwork{display:grid;gap:10px;margin-block:6px 18px}
+#v-din .dwh{margin:0;padding-inline:4px;font-size:15px!important;font-weight:700;color:var(--t2,var(--mut))!important}
+#v-din .dwg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#v-din .dwor{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;min-height:60px;padding:10px 12px;display:flex;align-items:center;gap:10px;border-radius:16px;
+  border:1px solid var(--hair);background:var(--s1);color:var(--t1,var(--ink));transition:transform .12s,background-color .15s;-webkit-tap-highlight-color:transparent}
+#v-din .dwi{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--key);background:color-mix(in srgb,var(--key) 12%,transparent)}
+#v-din .dwi .li{width:20px;height:20px}
+#v-din .dwt{display:grid;gap:2px;min-width:0}
+#v-din .dwt b{font-size:14px;font-weight:700;line-height:1.35}
+#v-din .dwt small{font-size:12px;line-height:1.45;color:var(--t2,var(--mut))}
+#v-din .dwor.ok .dwi{background:var(--key);color:var(--on-key,#fff)}
+#v-din .dwor.ok .dwt small{color:var(--key);font-weight:700}
+#v-din .dwor:active{transform:scale(.97)}
+#v-din .dwor:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+@media (hover:hover){#v-din .dwor:hover{background:var(--s2)}}
+@media (max-width:420px){#v-din .dwor{padding:10px 8px;gap:8px}#v-din .dwi{width:30px;height:30px;border-radius:10px}#v-din .dwi .li{width:18px;height:18px}#v-din .dwt b{font-size:13.5px}#v-din .dwt small{font-size:11.5px}}
+@media (min-width:1024px){#v-din .dwg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){#v-din .dwor{transition:none}}

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GWnqtNtzD9Mrm0mNbqAxmcQf2Csj2HONTxl0Sz0b27A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KSP2eCjdJ2CSguMF8+sxaBXiy4Uu+Hk7TetMTEsmtFc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6987,6 +6987,26 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 @media (hover:hover){#hSide .hside-b:hover{background:var(--s2)}}
 @media (min-width:1024px){#hSide .hside-g{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){#hSide .hside-b{transition:none}}
+
+/* ===== «الدين»: عبادات اليوم فوق الخدمات — خانات متساوية، والمنتهي عليه علامة ===== */
+#v-din .dwork{display:grid;gap:10px;margin-block:6px 18px}
+#v-din .dwh{margin:0;padding-inline:4px;font-size:15px!important;font-weight:700;color:var(--t2,var(--mut))!important}
+#v-din .dwg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#v-din .dwor{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;min-height:60px;padding:10px 12px;display:flex;align-items:center;gap:10px;border-radius:16px;
+  border:1px solid var(--hair);background:var(--s1);color:var(--t1,var(--ink));transition:transform .12s,background-color .15s;-webkit-tap-highlight-color:transparent}
+#v-din .dwi{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--key);background:color-mix(in srgb,var(--key) 12%,transparent)}
+#v-din .dwi .li{width:20px;height:20px}
+#v-din .dwt{display:grid;gap:2px;min-width:0}
+#v-din .dwt b{font-size:14px;font-weight:700;line-height:1.35}
+#v-din .dwt small{font-size:12px;line-height:1.45;color:var(--t2,var(--mut))}
+#v-din .dwor.ok .dwi{background:var(--key);color:var(--on-key,#fff)}
+#v-din .dwor.ok .dwt small{color:var(--key);font-weight:700}
+#v-din .dwor:active{transform:scale(.97)}
+#v-din .dwor:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+@media (hover:hover){#v-din .dwor:hover{background:var(--s2)}}
+@media (max-width:420px){#v-din .dwor{padding:10px 8px;gap:8px}#v-din .dwi{width:30px;height:30px;border-radius:10px}#v-din .dwi .li{width:18px;height:18px}#v-din .dwt b{font-size:13.5px}#v-din .dwt small{font-size:11.5px}}
+@media (min-width:1024px){#v-din .dwg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){#v-din .dwor{transition:none}}
 </style>
 </head>
 <body>
@@ -7656,7 +7676,7 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 <nav class="tabbar glass" role="tablist">
   <button role="tab" data-tab="today" aria-selected="true" aria-label="الرئيسية" title="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span class="tlab">الرئيسية</span></button>
   <button role="tab" data-tab="health" aria-selected="false" aria-label="الصحة" title="الصحة"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg><span class="tlab">الصحة</span></button>
-  <button role="tab" data-tab="life" aria-selected="false" aria-label="الحياة" title="الحياة"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="tlab">الحياة</span></button>
+  <button role="tab" data-tab="life" aria-selected="false" aria-label="الدين" title="الدين"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="tlab">الدين</span></button>
   <button role="tab" data-tab="stats" aria-selected="false" aria-label="الإنجازات" title="الإنجازات"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/></svg><span class="tlab">الإنجازات</span></button>
   <button role="tab" data-tab="more" aria-selected="false" aria-label="المزيد" title="المزيد"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span class="tlab">المزيد</span></button>
 </nav>
@@ -7670,7 +7690,7 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 
 <script>
 {
-const ZW_BUILD='77e5a0a25e';
+const ZW_BUILD='4920374a5d';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -10113,7 +10133,7 @@ function putSub(v){const el=$('#v-'+v);if(!el)return;const grp=TABOF[v];if(!SUBN
 function afterGo(v){if(v==='life')renderLife();if(v==='stats')renderProg();if(['gym','food','life','notes'].includes(v))putSub(v)}
 document.addEventListener('click',e=>{const t=e.target;
   const sb=t.closest('.subnav [data-sub]');if(sb){e.stopPropagation();const k=sb.dataset.sub;if(k==='plan'||k==='life'){LIFEP=k==='plan'?'plan':'worship';go('life')}else go(k);return}
-  const tb=t.closest('.tabbar>button[data-tab]');if(tb&&tb.dataset.tab==='life'){e.stopPropagation();go('life');return}
+  const tb=t.closest('.tabbar>button[data-tab]');if(tb&&tb.dataset.tab==='life'){e.stopPropagation();go('din');return}
   const wy=t.closest('#whyEd');if(wy){e.stopPropagation();editWhy();return}},true);
 
 /* ----- الحياة: العبادة والتنظيم ----- */
@@ -14867,6 +14887,31 @@ document.addEventListener('click',async e=>{const t=e.target;if(SH!=='notif'||!t
   if(t.closest('[data-albat]')){e.stopPropagation();try{CP('ZwAlarm').openBattery()}catch(_){}return}},true);
 document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('[data-alfile]');if(!f||SH!=='notif')return;const x=f.files&&f.files[0];if(x)alSetFile(f.dataset.alfile,x)});
 {const ds=drawSheet;drawSheet=function(){if(SH!=='notif'&&AL.pv){alStop();AL.pv=null}const r=ds();if(SH==='notif')alAfterDraw();return r}}
+
+/* ===== «الدين» و«العبادة» صاروا قسم واحد =====
+   زر القمر بالشريط بيفتح «الدين»، وأول شي فيه «عبادات اليوم» (الأذكار والورد والختمة ورمضان) بخانات متساوية تحت العنوان مباشرة، وبعدها الصلاة والحديث والخدمات.
+   «الحياة» بقي منها «نظّم يومك» (الدفتر والتركيز والمنبّهات والعمل)، وأدواتها بالرئيسية («أقسامك») وبـ«المزيد». */
+TABOF.life='today';TABOF.notes='more';delete SUBN.life;LIFEP='plan';
+SBALL.life=['الدين','moon',()=>go('din')];delete SBALL.din;
+{const i=SB_ORDER.indexOf('din');if(i>=0)SB_ORDER.splice(i,1)}
+{const i=CKQUICK.indexOf('din');if(i>=0)CKQUICK.splice(i,1)}
+{const k=KEYS.find(x=>x[0]==='Alt+3');if(k){k[1]='الدين';k[2]=()=>go('din')}}
+function dinToday(){const A=k=>{try{return adhkarDone(S,k)}catch(_){return false}},nm=nowM(),pg=(S.c&&S.c.pages)||0,goal=(G.ppp||2)*5;
+  let P=null;try{P=prayers(new Date())}catch(_){}
+  /* الأذكار اللي وقتها هلق بتطلع أول */
+  const morn=P?nm<P.asr:true;
+  const L=[[morn?'morning':'evening',morn?'sun':'moon',morn?'أذكار الصباح':'أذكار المساء',morn?'من الفجر حتى الشروق':'من العصر حتى المغرب'],
+    [morn?'evening':'morning',morn?'moon':'sun',morn?'أذكار المساء':'أذكار الصباح',morn?'من العصر حتى المغرب':'من الفجر حتى الشروق'],
+    ['after','spark','بعد الصلاة','بعد كل فريضة',1],['sleep','moon','أذكار النوم','قبل أن تنام']];
+  let h=L.map(([k,ic,t,s,na])=>{const d=!na&&A(k);return`<button type="button" class="dwor${d?' ok':''}" data-open="${k}"><span class="dwi">${svgI(ic)}</span><span class="dwt"><b>${t}</b><small>${d?'تمّت ✓':s}</small></span></button>`}).join('');
+  h+=`<button type="button" class="dwor${pg>=goal?' ok':''}" data-open="wird"><span class="dwi">${svgI('book')}</span><span class="dwt"><b>وردي اليوم</b><small>${pg>=goal?'تمّ ✓':pg+' من '+goal+' صفحات'}</small></span></button>`;
+  try{const o=kInfo();h+=`<button type="button" class="dwor" data-sheet="khatma"><span class="dwi">${svgI('medal')}</span><span class="dwt"><b>ختمتي</b><small>${o.plan?'ورد اليوم '+o.target+' صفحة':Math.round(o.pct*100)+'% من الختمة'}</small></span></button>`}catch(_){}
+  try{const r=ramInfo();if(r.on||r.until<=40)h+=`<button type="button" class="dwor" data-sheet="ramadan"><span class="dwi">${svgI('moon')}</span><span class="dwt"><b>رمضان</b><small>${r.on?'اليوم '+r.day+' من رمضان':'بعد '+r.until+' يوماً'}</small></span></button>`}catch(_){}
+  return`<section class="dwork" aria-label="عبادات اليوم"><h3 class="dwh">عبادات اليوم</h3><div class="dwg">${h}</div></section>`}
+{const rd=renderDin;renderDin=function(...a){const r=rd.apply(this,a);try{if(!DSUB){const v=$('#v-din'),c=v&&v.querySelector('.dhead');if(c&&!v.querySelector('.dwork'))c.insertAdjacentHTML('afterend',dinToday())}}catch(e){console.error(e)}return r}}
+/* ترجع من الأذكار أو الورد؟ منحدّث علامات «تمّت» */
+{const cs=closeSheet;closeSheet=function(...a){const r=cs.apply(this,a);try{if(curView()==='din'&&!DSUB){const w=document.querySelector('#v-din .dwork');if(w)w.outerHTML=dinToday()}}catch(_){}return r}}
+try{const a=document.getElementById('sbar');if(a)a.dataset.sig='';renderSb()}catch(_){}
 
 }
 </script>
