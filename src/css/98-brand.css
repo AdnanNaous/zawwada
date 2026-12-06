@@ -1,0 +1,28 @@
+/* ===== شعار زوّادة الموحّد =====
+   نفس الشعار بكل مكان (الشريط الجانبي، شاشة البداية، القفل، التعريف): الاسم بخط الرقعة بتركيب ديواني صاعد
+   وتدرّج أصفر ← أحمر ← بني (icons/logo-word.png)، وبالشريط الجانبي جنبه أيقونة القبّة نفسها اللي على الجوال والكمبيوتر.
+   النص الحقيقي بيضل موجود للقارئ الصوتي (aria-label) بس مخفي بصرياً. */
+html body .zlogo{background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:initial!important;color:transparent!important;display:inline-block!important;position:relative;width:3.2em;height:1.6em;padding:0!important;
+  text-shadow:none!important;filter:none;animation:none}
+html body .zlogo>b{position:absolute!important;inset:0;opacity:0!important;pointer-events:none;animation:none!important}
+html body .zlogo>i.zcar,html body .zlogo>i.zfrost{display:none!important}
+html body .zlogo::before,html body .zlogo::after{content:none}
+#splash .zlogo{animation:emerge 1.1s var(--ease) both}
+/* الشريط الجانبي: أيقونة القبّة + الاسم */
+@media (min-width:1024px){
+  html body #sbar .zlogo.sbl{background-image:url(icons/logo-word.png)!important;background-repeat:no-repeat!important;font-size:28px!important;width:calc(3.2em + 1.9em)!important;height:1.6em!important;background-position:left center!important;background-size:3.2em 1.6em!important}
+  html body #sbar .zlogo.sbl::before{content:""!important;display:block!important;position:absolute;right:0;top:50%;width:1.6em;height:1.6em;transform:translateY(-50%);border-radius:.4em;
+    background:url(icons/icon-192.png) center/cover;box-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 12px -6px rgba(0,0,0,.5)}
+  html:not(.dark) body #sbar .zlogo.sbl::before{box-shadow:0 1px 2px rgba(60,30,10,.2),0 6px 12px -6px rgba(60,30,10,.35)}
+  /* الشريط المصغّر: الأيقونة بس */
+  html.sb-mini body #sbar .zlogo.sbl{font-size:24px!important;width:1.6em!important;background:none!important}
+}
+/* بطاقة السنة: بلا نجمة كبيرة بالخلفية */
+html body .ycard::after{content:none!important;display:none!important}
+/* شريط «الحين» بالرئيسية على الكمبيوتر: كل بطاقة بعرض محتواها، مو شريط فاضي بعرض الصفحة */
+@media (min-width:1024px){html body #v-today #smartRow>.sma{flex:0 1 360px}}
+/* شعار شاشة الترحيب وترويسة اليوم: نفس الشعار الموحّد، بلا وهج وراه */
+html body .hi3d::before{content:none!important}
+html body .hi3d .w3{display:inline-block;width:3.2em;height:1.6em;overflow:hidden;white-space:nowrap;color:transparent!important;-webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;filter:none!important;background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}

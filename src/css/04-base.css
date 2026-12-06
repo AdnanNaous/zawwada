@@ -165,7 +165,6 @@ svg.li{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .orn-band{height:22px;background:var(--t3);opacity:.14;-webkit-mask:var(--orn-lat) center/22px 22px repeat-x;mask:var(--orn-lat) center/22px 22px repeat-x;margin:var(--sp2) 0}
 
 #v-today{position:relative}
-#v-today::before{content:"";position:absolute;inset:-8px -16px auto -16px;height:220px;z-index:-1;background:var(--t3);opacity:.07;-webkit-mask:var(--orn-lat) 0 0/44px 44px repeat,linear-gradient(#000,transparent);-webkit-mask-composite:source-in;mask:var(--orn-lat) 0 0/44px 44px repeat,linear-gradient(#000,transparent);mask-composite:intersect;pointer-events:none}
 
 .fadeT,.fadeB{display:none!important}
 #shX:focus:not(:focus-visible),.sheet button:focus:not(:focus-visible){outline:none}

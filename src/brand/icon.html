@@ -1,0 +1,42 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:R;src:url(/f/ruqaa700.woff2)}
+html,body{margin:0;width:1024px;height:1024px;overflow:hidden;background:transparent}
+#ic{position:absolute;inset:0;overflow:hidden}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.wd{position:absolute;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.wd span{font-family:R;font-weight:700;line-height:1;padding:.18em .12em .3em;white-space:nowrap;display:inline-block}
+</style></head><body><div id="ic"></div>
+<script>
+/* أيقونة زوّادة: قبّة بثلاث طبقات (بني، أحمر، غامق) وحافة ذهبية، والاسم بالرقعة بتركيب ديواني صاعد ولون متدرج أصفر ← أحمر ← بني
+   P: s=حجم الخط، y=موضع الاسم، sc=تصغير كل شي (للأيقونة المقنّعة)، bg=1 الخلفية بس، fg=1 بلا خلفية */
+const P=new URLSearchParams(location.search),S=+(P.get('sc')||1),FS=+(P.get('s')||300),WY=+(P.get('y')||600),ROT=+(P.get('rot')||-5);
+const dome=(k,cy)=>{/* قبّة بصلية فوق جسم مستطيل، متمركزة على (500,cy) ومكبّرة بـ k */
+  const T=(x,y)=>[(500+(x-500)*k).toFixed(1),(cy+(y-560)*k).toFixed(1)].join(' ');
+  return `M${T(64,470)} C${T(64,320)} ${T(300,300)} ${T(405,215)} C${T(462,168)} ${T(490,128)} ${T(500,78)} C${T(510,128)} ${T(538,168)} ${T(595,215)} C${T(700,300)} ${T(936,320)} ${T(936,470)} L${T(936,940)} L${T(64,940)} Z`};
+const L=[[1,'#6a3219','#3d1a0d'],[.9,'#a8361f','#5e1a10'],[.8,'#2e140c','#170905']];
+let h=`<svg viewBox="0 0 1024 1024"><defs>
+<radialGradient id="bg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#4a1f12"/><stop offset=".6" stop-color="#25100a"/><stop offset="1" stop-color="#130805"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a1"/><stop offset=".5" stop-color="#e0a646"/><stop offset="1" stop-color="#9a5a1e"/></linearGradient>
+${L.map(([k,a,b],i)=>`<linearGradient id="l${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+<filter id="sh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".5"/></filter>
+</defs>`;
+if(!P.get('fg'))h+=`<rect width="1024" height="1024" fill="url(#bg)"/>`;
+if(!P.get('bg')){
+  h+=`<g transform="translate(512 512) scale(${S}) translate(-500 -512)">`;
+  L.forEach(([k],i)=>{const d=dome(k,560+ (1-k)*190);h+=`<path d="${d}" fill="url(#l${i})" filter="url(#${i?'sh2':'sh'})"/><path d="${d}" fill="none" stroke="url(#rim)" stroke-width="${i==2?5:3.5}" opacity="${i==2?1:.8}"/>`});
+  /* هلال ذهبي فوق القبة */
+  const fy=560+(78-560)*1-34;h+=`<g transform="translate(500 ${fy})"><rect x="-3" y="10" width="6" height="34" rx="3" fill="url(#rim)"/><circle cx="0" cy="44" r="9" fill="url(#rim)"/><path d="M14 -10 A22 22 0 1 0 14 22 A17 17 0 1 1 14 -10Z" transform="rotate(-30)" fill="url(#rim)" filter="url(#sh2)"/></g>`;
+  /* نقاط معينية ديوانية */
+  for(const [x,y,r] of [[770,505,10],[300,470,8]])h+=`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" transform="rotate(45 ${x} ${y})" fill="url(#rim)" filter="url(#sh2)"/>`;
+  h+=`</g>`}
+h+=`</svg>`;
+if(!P.get('bg'))h+=`<div class="wd" style="top:${512+(WY-512)*S}px;transform:translateY(-50%) rotate(${ROT}deg)"><span id="w" style="font-size:${FS*S}px">زوّادة</span></div>`;
+document.getElementById('ic').innerHTML=h;
+document.fonts.ready.then(()=>{const w=document.getElementById('w');if(w){
+  /* الاسم: وجه متدرج أصفر ← أحمر ← بني، فوق ظل غامق نازل لتحت (طبقة عمق) */
+  const base=w.cloneNode(true);base.removeAttribute('id');base.style.cssText+=`;position:absolute;color:#2a0d06;-webkit-text-stroke:${10*S}px #2a0d06;transform:translateY(${9*S}px);filter:drop-shadow(0 ${14*S}px ${14*S}px rgba(0,0,0,.55))`;
+  w.parentNode.insertBefore(base,w);w.style.cssText+=`;position:relative;background:linear-gradient(180deg,#fff3c4 22%,#f9cc55 40%,#ee8a34 56%,#c9442a 70%,#8d3418 84%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:${3*S}px transparent`;
+}
+  document.body.dataset.ok=1});
+</script></body></html>

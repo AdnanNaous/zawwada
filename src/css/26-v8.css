@@ -524,7 +524,6 @@ html.dark{--brand:#d4a45c}
 #v-fatla .fhd h2,.feed .fhd h2{padding-inline-start:30px!important}#v-fatla .fhd h2::before,.feed .fhd h2::before{width:22px;height:22px;margin-top:-11px}
 /* بطاقات بحدود واضحة وزاوية هندسية */
 .glass.card{position:relative;border-radius:22px!important;border:1px solid var(--hair)!important;background:var(--s1)!important;padding:18px!important;margin-bottom:16px!important;overflow:hidden}
-.glass.card::after{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:150px;height:150px;background:var(--brand);opacity:.045;-webkit-mask:var(--orn-rose) center/contain no-repeat;mask:var(--orn-rose) center/contain no-repeat;pointer-events:none}
 #v-today .glass.card:has(#hub)::after{display:none}
 /* فواصل بين الأقسام */
 .view>.gpanes,.view>.hpanes{border-bottom:0}

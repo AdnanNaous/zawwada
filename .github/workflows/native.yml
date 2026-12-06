@@ -81,7 +81,7 @@ jobs:
           sed -i "s/__ZW_RUN__/${{ github.run_number }}/" native/android/www/index.html
           grep -q "ZW_RUN=+'${{ github.run_number }}'" native/android/www/index.html || { echo "run number not injected"; exit 1; }
           cp icons/icon-512.png native/android/assets/icon-only.png
-          cp icons/icon-maskable.png native/android/assets/icon-foreground.png
+          cp native/android/icon-foreground.png native/android/assets/icon-foreground.png
           cp native/android/icon-background.png native/android/assets/icon-background.png
           cp icons/icon-maskable.png native/android/assets/logo.png
           cp icons/icon-maskable.png native/android/assets/logo-dark.png
@@ -92,7 +92,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npx cap add android
-          npx @capacitor/assets generate --android --iconBackgroundColor '#3d3b38' --iconBackgroundColorDark '#3d3b38' --splashBackgroundColor '#2a2927' --splashBackgroundColorDark '#2a2927'
+          npx @capacitor/assets generate --android --iconBackgroundColor '#25100a' --iconBackgroundColorDark '#25100a' --splashBackgroundColor '#1c1c1c' --splashBackgroundColorDark '#1c1c1c'
           # شاشة كاملة (بلا شريط حالة ولا شريط تنقل)
           MA=android/app/src/main/java/com/zawwada/app/MainActivity.java
           test -f $MA || { find android/app/src/main/java -name MainActivity.java; echo "MainActivity not found"; exit 1; }

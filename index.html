@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iAOZ0i4sWlPmwrzUr1uPhZXCBHOKQfvojld+qWPCJJA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P2IbL6HVYxqKz4bpEUedput7guubIH1OY5WkW9mkDAM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -704,7 +704,6 @@ svg.li{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .orn-band{height:22px;background:var(--t3);opacity:.14;-webkit-mask:var(--orn-lat) center/22px 22px repeat-x;mask:var(--orn-lat) center/22px 22px repeat-x;margin:var(--sp2) 0}
 
 #v-today{position:relative}
-#v-today::before{content:"";position:absolute;inset:-8px -16px auto -16px;height:220px;z-index:-1;background:var(--t3);opacity:.07;-webkit-mask:var(--orn-lat) 0 0/44px 44px repeat,linear-gradient(#000,transparent);-webkit-mask-composite:source-in;mask:var(--orn-lat) 0 0/44px 44px repeat,linear-gradient(#000,transparent);mask-composite:intersect;pointer-events:none}
 
 .fadeT,.fadeB{display:none!important}
 #shX:focus:not(:focus-visible),.sheet button:focus:not(:focus-visible){outline:none}
@@ -2677,7 +2676,6 @@ html.dark{--brand:#d4a45c}
 #v-fatla .fhd h2,.feed .fhd h2{padding-inline-start:30px!important}#v-fatla .fhd h2::before,.feed .fhd h2::before{width:22px;height:22px;margin-top:-11px}
 /* بطاقات بحدود واضحة وزاوية هندسية */
 .glass.card{position:relative;border-radius:22px!important;border:1px solid var(--hair)!important;background:var(--s1)!important;padding:18px!important;margin-bottom:16px!important;overflow:hidden}
-.glass.card::after{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:150px;height:150px;background:var(--brand);opacity:.045;-webkit-mask:var(--orn-rose) center/contain no-repeat;mask:var(--orn-rose) center/contain no-repeat;pointer-events:none}
 #v-today .glass.card:has(#hub)::after{display:none}
 /* فواصل بين الأقسام */
 .view>.gpanes,.view>.hpanes{border-bottom:0}
@@ -3577,9 +3575,11 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   html #v-today .glass.hero .heroin>.ring{position:absolute!important;top:22px;left:24px;width:92px!important;height:92px!important;z-index:2;border-radius:50%;background:color-mix(in srgb,var(--bg1) 72%,transparent);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--hair)}
   html #v-today .glass.hero .heroin>.ring svg{width:92px!important;height:92px!important}
   html #v-today .glass.hero .heroin>.ring b{font-size:20px!important}
-  /* البطاقات تحت البطل: الخطة السنوية والخطوة التالية متساويتين */
-  html #v-today.on[data-hp=ov]>#ycardH{grid-column:1/span 6}
-  html #v-today.on[data-hp=ov]>.grid2{grid-column:7/-1;grid-template-columns:minmax(0,1fr)!important}
+  /* الصف التاني بيمشي على نفس أعمدة الصف الأول (7 + 5): الخطوة التالية تحت بطاقة الصلاة، والسنة تحت الأقسام، وبنفس الطول */
+  html #v-today.on[data-hp=ov]{grid-auto-flow:row dense!important}
+  html #v-today.on[data-hp=ov]>.grid2{grid-column:1/span 7;grid-template-columns:minmax(0,1fr)!important;align-self:stretch}
+  html #v-today.on[data-hp=ov]>#ycardH{grid-column:8/-1;display:flex;flex-direction:column;align-self:stretch}
+  html #v-today.on[data-hp=ov]>#ycardH>.ycard{flex:1;align-items:center;justify-content:center}
   /* فتلة بالرئيسية: عمودين مثل صفحتها */
   html #v-today.on[data-hp=ov]>#feed .feedl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
   html #v-today.on[data-hp=ov]>#feed .feedl>*{margin:0!important}
@@ -3588,6 +3588,8 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   html #v-today.on[data-hp=ov]>.glass.hero{grid-column:1/-1}
   html #v-today.on[data-hp=ov]>#feed .feedl.feedl{grid-template-columns:repeat(3,minmax(0,1fr))}
   html #v-today.on[data-hp=ov]>.glass.card{grid-column:1/-1}
+  html #v-today.on[data-hp=ov]>.grid2{grid-column:1/span 6}
+  html #v-today.on[data-hp=ov]>#ycardH{grid-column:7/-1}
   html #v-today.on[data-hp=ov] .hubm{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   html #v-today.on[data-hp=ov]>#feed .feedl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -5566,15 +5568,7 @@ html:not(.dark) body #sbar{
 html body #sbar::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;border-radius:inherit!important;padding:1px!important;pointer-events:none!important;z-index:3!important;
   background:linear-gradient(160deg,color-mix(in srgb,var(--key) 38%,transparent),transparent 26%,transparent 74%,color-mix(in srgb,var(--kglow) 60%,transparent))!important;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;mask-composite:exclude!important;opacity:.7}
-/* الزخرفة: شبكة النجمة الثمانية الشامية، خافتة وبتذوب */
-@media (min-width:1024px){
-  html body #sbar::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:var(--key);opacity:.07;
-    -webkit-mask:var(--star8) 0 0/30px 30px repeat,linear-gradient(180deg,#000,transparent 62%);-webkit-mask-composite:source-in;
-    mask:var(--star8) 0 0/30px 30px repeat,linear-gradient(180deg,#000,transparent 62%);mask-composite:intersect}
-  html:not(.dark) body #sbar::before{opacity:.045}
-  html body #sbar>*{position:relative;z-index:1}
-  html.fx-off body #sbar::before{display:none}
-}
+/* الشريط الجانبي: سطح سادة بلا زخرفة (الزخرفة كانت بتشوّش وراء الشعار والقائمة) */
 html body #sbar{position:fixed}
 /* التبويب النشط: عدسة زجاج أفتح، والأيقونة بلون المفتاح */
 html.dk.dk.dk body nav.tabbar>button.on{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),0 4px 14px -6px rgba(0,0,0,.5)!important;color:var(--key)!important}
@@ -6804,6 +6798,34 @@ html:not(.dark) #zwal:is(.k-pre,.k-adhkar,.k-wird,.k-rem,.k-test,.k-renew){--ak:
 #shB .note:last-child{margin-top:16px}
 /* الصف واختياراته وحدة وحدة: بلا خط بينهم */
 .ntit:has(+.alsub){border-bottom:0;padding-bottom:4px}
+/* ===== شعار زوّادة الموحّد =====
+   نفس الشعار بكل مكان (الشريط الجانبي، شاشة البداية، القفل، التعريف): الاسم بخط الرقعة بتركيب ديواني صاعد
+   وتدرّج أصفر ← أحمر ← بني (icons/logo-word.png)، وبالشريط الجانبي جنبه أيقونة القبّة نفسها اللي على الجوال والكمبيوتر.
+   النص الحقيقي بيضل موجود للقارئ الصوتي (aria-label) بس مخفي بصرياً. */
+html body .zlogo{background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:initial!important;color:transparent!important;display:inline-block!important;position:relative;width:3.2em;height:1.6em;padding:0!important;
+  text-shadow:none!important;filter:none;animation:none}
+html body .zlogo>b{position:absolute!important;inset:0;opacity:0!important;pointer-events:none;animation:none!important}
+html body .zlogo>i.zcar,html body .zlogo>i.zfrost{display:none!important}
+html body .zlogo::before,html body .zlogo::after{content:none}
+#splash .zlogo{animation:emerge 1.1s var(--ease) both}
+/* الشريط الجانبي: أيقونة القبّة + الاسم */
+@media (min-width:1024px){
+  html body #sbar .zlogo.sbl{background-image:url(icons/logo-word.png)!important;background-repeat:no-repeat!important;font-size:28px!important;width:calc(3.2em + 1.9em)!important;height:1.6em!important;background-position:left center!important;background-size:3.2em 1.6em!important}
+  html body #sbar .zlogo.sbl::before{content:""!important;display:block!important;position:absolute;right:0;top:50%;width:1.6em;height:1.6em;transform:translateY(-50%);border-radius:.4em;
+    background:url(icons/icon-192.png) center/cover;box-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 12px -6px rgba(0,0,0,.5)}
+  html:not(.dark) body #sbar .zlogo.sbl::before{box-shadow:0 1px 2px rgba(60,30,10,.2),0 6px 12px -6px rgba(60,30,10,.35)}
+  /* الشريط المصغّر: الأيقونة بس */
+  html.sb-mini body #sbar .zlogo.sbl{font-size:24px!important;width:1.6em!important;background:none!important}
+}
+/* بطاقة السنة: بلا نجمة كبيرة بالخلفية */
+html body .ycard::after{content:none!important;display:none!important}
+/* شريط «الحين» بالرئيسية على الكمبيوتر: كل بطاقة بعرض محتواها، مو شريط فاضي بعرض الصفحة */
+@media (min-width:1024px){html body #v-today #smartRow>.sma{flex:0 1 360px}}
+/* شعار شاشة الترحيب وترويسة اليوم: نفس الشعار الموحّد، بلا وهج وراه */
+html body .hi3d::before{content:none!important}
+html body .hi3d .w3{display:inline-block;width:3.2em;height:1.6em;overflow:hidden;white-space:nowrap;color:transparent!important;-webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;filter:none!important;background:url(icons/logo-word.png) center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
 </style>
 </head>
 <body>
@@ -7475,7 +7497,7 @@ html:not(.dark) #zwal:is(.k-pre,.k-adhkar,.k-wird,.k-rem,.k-test,.k-renew){--ak:
 
 <script>
 {
-const ZW_BUILD='36d8bd689d';
+const ZW_BUILD='a3b22a17d9';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
