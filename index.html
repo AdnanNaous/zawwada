@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5sZNhIk5PFbxbbOboqL4yFGJp1Ar0uND2Fp6KLjC5B0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RZOhoPQVINr2xFpN+N9OvvUXKxzyLSjkJHNH3bLJ/W0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://adnannaous.github.io https://hadeethenc.com; media-src 'self' blob: https://everyayah.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6354,6 +6354,32 @@ html:not(.dark) .dti{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px -3p
 .drc .ic{width:16px;height:16px;stroke-width:2.6}
 .drw.ok .drc{background:var(--key);border-color:var(--key);color:var(--on-key,#fff)}
 .drw:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+
+/* ===== الدين (3): السبحة، الأذكار حسب الحاجة، الرقية، الفضائل، أذكاري ===== */
+.dhb{display:grid;gap:var(--sp3)}
+.dhb .dtx{margin:0;font-size:19px;line-height:2.15;overflow-wrap:anywhere}
+.dhb .dtx+.dtx{padding-top:var(--sp3);border-top:1px solid var(--hair)}
+.dhb .dn{display:inline-block;font-family:var(--font);font-size:12.5px;font-weight:700;color:var(--key);padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--key) 14%,transparent);vertical-align:middle}
+.dhb .dsrc{font-size:12px;color:var(--t3)}
+.dqv .dq{font-size:21px;line-height:2.3}
+.dan{font-size:.8em;color:var(--key);white-space:nowrap}
+.dac .dlist{display:grid;gap:6px}
+.dmyt{width:100%;box-sizing:border-box;min-height:88px;padding:12px;border-radius:14px;resize:vertical;font:inherit;font-size:16px;line-height:1.8}
+.dmyn{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0}
+.dmyn button{all:unset;box-sizing:border-box;text-align:center;min-height:44px;display:grid;place-items:center;border-radius:12px;background:var(--s2);border:1px solid var(--hair);font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.dmyn button.on{background:var(--key);color:var(--on-key);border-color:transparent}
+.dmyl{display:grid;gap:var(--sp3);margin-top:var(--sp3)}
+.dmy{display:grid;gap:var(--sp3)}
+.dmy .dtx{margin:0;font-size:18px;line-height:2;overflow-wrap:anywhere}
+.dmyr{display:flex;align-items:center;gap:10px}
+.dmyc{all:unset;box-sizing:border-box;flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:color-mix(in srgb,var(--key) 16%,var(--s1));border:1px solid color-mix(in srgb,var(--key) 30%,transparent);cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:var(--z1)}
+.dmyc:active{transform:scale(.96);box-shadow:var(--z0)}
+.dmyc b{font-size:24px}.dmyc small{color:var(--t2)}
+.dmy.ok .dmyc{background:var(--key);color:var(--on-key)}.dmy.ok .dmyc small{color:inherit;opacity:.8}
+.dmyx{all:unset;box-sizing:border-box;flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--s2);color:var(--t2);cursor:pointer}
+.dmyx .ic{width:18px;height:18px}
+/* الرقية: الآيات داخل بطاقتها مباشرة — بلا علبة جوّا علبة */
+.dqv .dq{margin:0;padding:0;border:0;background:none;box-shadow:none!important;border-radius:0}
 /* ===== الشريط السفلي: أيقونات أكبر بظل، المحددة بتضوي بلون القسم وبتنبثق، بلا كبسولة خلفها =====
    (طبقة فوق 72-nav.css؛ نفس القواعد: أيقونات بس، كل زر نفس العرض، بلا مؤشر منزلق، بلا هالة 0 0) */
 html.dk.dk.dk.dk body :is(nav.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button),
@@ -6932,6 +6958,199 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 }
 /* عبادات اليوم: إذا العدد فردي بالجوال، الخانة الأخيرة بتاخد العرض كله بدل ما تضل لحالها */
 @media (max-width:1023px){#v-din .dwg>.dwor:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ===== جولة لقطات الجوال (6 ديسمبر): كل قصّ وتداخل ظهر باللقطات ===== */
+/* الرئيسية: اقتراحات «عندك 53 د فاضية» كانت طالعة برا البطاقة (nowrap) — النص بيلتف جوا الخانة */
+html body #v-today #smartRow>.sma>span:last-child{flex:1;min-width:0}
+html body #v-today #smartRow>.sma :is(b,small){white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+/* الرئيسية: خط فاصل قديم من أيام القائمة كان ظاهر فوق خانات الصلاة والورد */
+html body #v-today #hub .hubt::before{content:none!important}
+/* المزيد: صناديق مربعة الزوايا ورا كل مجموعة (ظل قديم على الحاوية) */
+html body #v-more .mgw{box-shadow:none!important;background:none!important;border-radius:0!important}
+/* المزيد: قائمة الإعدادات — الأيقونة كانت لازقة بالحافة (حشوة 2px) */
+html body #v-more .menu5 .mgw>.mgb>button{padding:12px 16px!important;min-height:60px;background:none!important}
+html body #v-more .menu5 .mgw>.mgb>button+button{border-top:1px solid var(--hair)!important}
+html body #v-more .menu5 .mgw>.mgb>button{border-bottom:0!important}
+/* الأكل: «غدا وعشا» كانت مقصوصة، والمطابخ طالعة برا البطاقة (هامش سالب) */
+html body main .seg.mtype>button{white-space:normal!important;line-height:1.25;min-height:44px;padding:6px 4px!important;text-wrap:balance}
+html body #fCuis{margin:8px 0 6px!important;padding:0!important}
+@media (max-width:520px){html body #fCuis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body #fCuis>button{overflow-wrap:anywhere;padding:6px 4px!important;min-height:44px}
+/* الدين ← ترتيب الخدمات: المفتاح كان طوله 44 بدل 30 (قاعدة الحقول العامة) فالدائرة طالعة لفوق */
+html body .dsw{width:50px!important;height:30px!important;min-height:30px!important;max-height:30px;padding:0!important;align-self:center;box-sizing:border-box}
+/* الإشعارات: وصف النغمة اللي عم تشتغل كان غامق على غامق */
+.altone.on small{color:inherit!important;opacity:.78}
+/* الإنجازات: مربع «اليوم» كان طالع من آخر الصف */
+html body #prog .ptone>i.t{outline:0;box-shadow:inset 0 0 0 1.5px var(--t1)}
+/* الروابط: سهم الرابط بالنص عمودياً، ورمز تشغيل مرسوم بدل ▶ */
+html body a.lk::after{content:""!important;top:50%!important;translate:0 -50%;width:14px;height:14px;background:var(--t3);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/contain no-repeat}
+html body a.lk[href*="youtube.com"]::after{width:16px;height:16px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M8 5.5v13l10-6.5z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M8 5.5v13l10-6.5z'/%3E%3C/svg%3E")}
+/* حديث اليوم: التشكيل كان يلامس السطر اللي فوقه */
+html body .dtx{line-height:2.15}
+/* المصحف بوضع التركيز: النص ما بيطلع تحت الكاميرا */
+@media (max-width:1023px){html body #qr.qfocus .qslide{padding-top:max(calc(env(safe-area-inset-top) + 14px),46px)!important}}
+/* المصحف بالجوال: فقاعة «سورة · صفحة» كانت تغطي الآيات وقت السحب — المعلومة صارت بالرأس نفسه */
+@media (max-width:1023px){html body #qr .qbub{display:none!important}}
+/* الإنجازات: الشعلة المنطفية شكل مرسوم بخط (بدل الكتلة) */
+html body #prog .pfh-off{width:92px;height:116px;fill:none;stroke:color-mix(in srgb,var(--key) 70%,var(--t3));stroke-width:1.25;stroke-linejoin:round;opacity:.9;margin-top:24px}
+@media (min-width:1024px){html body #prog .pfh-off{width:120px;height:150px}}
+/* المصحف بوضع التركيز (جوال): شريط «إنهاء التركيز» تحت فوق رقم الصفحة بس، مش فوق الآيات */
+@media (max-width:1023px){
+  html body #qr .qfxb{top:auto;bottom:calc(env(safe-area-inset-bottom) + 6px);padding-block:4px}
+  html body #qr .qfxb button{min-height:40px}
+  html body #qr.qfocus .qslide{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)!important}
+}
+
+/* ===== عمق وانبثاق (طلب صاحب المشروع): الخانات والأزرار بتطلع من الأرضية ===== */
+/* ظل بإزاحة وتمويه ناعم (مش هالة ملونة) + حافة ضوء فوق؛ الضغط بيدفع الخانة لجوا، والتحويم بيرفعها */
+:root{--z1:inset 0 1px 0 rgba(255,255,255,.75),0 1px 1px rgba(40,28,10,.05),0 3px 6px -2px rgba(40,28,10,.08),0 12px 22px -12px rgba(40,28,10,.22);
+  --z2:inset 0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(40,28,10,.06),0 8px 14px -6px rgba(40,28,10,.12),0 22px 34px -16px rgba(40,28,10,.3);
+  --z0:inset 0 2px 4px rgba(40,28,10,.12),0 1px 0 rgba(255,255,255,.6)}
+html.dark{--z1:inset 0 1px 0 rgba(255,255,255,.07),0 1px 1px rgba(0,0,0,.3),0 4px 8px -3px rgba(0,0,0,.35),0 14px 24px -12px rgba(0,0,0,.6);
+  --z2:inset 0 1px 0 rgba(255,255,255,.09),0 2px 3px rgba(0,0,0,.35),0 10px 16px -6px rgba(0,0,0,.45),0 24px 36px -16px rgba(0,0,0,.7);
+  --z0:inset 0 2px 5px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.04)}
+html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-today #smartRow>.sma,#v-links a.lk,.altone,.dolist li){box-shadow:var(--z1)!important}
+html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-today #smartRow>.sma,#v-links a.lk,.altone):active{box-shadow:var(--z0)!important;transform:scale(.96)!important}
+@media (hover:hover) and (pointer:fine){
+  html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-links a.lk):hover{box-shadow:var(--z2)!important;transform:translateY(-2px)}
+}
+html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-links a.lk) :is(svg.li,.ic,.dti svg){filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+@media (prefers-reduced-motion:no-preference){
+  html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-links a.lk){transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s cubic-bezier(.2,.8,.2,1),background-color .2s}
+  /* انبثاق عند فتح الصفحة: مرة وحدة، والحالة النهائية هي الطبيعية (backwards) فما بتعلّق التحويم */
+  @keyframes zPop{from{opacity:0;transform:translateY(10px) scale(.94)}}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor){animation:zPop .42s cubic-bezier(.2,.9,.25,1.15) backwards}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(2){animation-delay:30ms}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(3){animation-delay:60ms}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(4){animation-delay:90ms}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(5){animation-delay:120ms}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(n+6){animation-delay:150ms}
+}
+
+/* ===== يوميات الأكل: شريط الأسبوع، الهدف/أكلت/الباقي، الوجبات، اختيار الوجبة، تقرير الأسبوع ===== */
+#v-food .fwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 var(--sp3)}
+#v-food .fwk>button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:58px;padding:4px 0;border:0;background:none;border-radius:14px;color:var(--t2);font:inherit;cursor:pointer;min-width:0}
+#v-food .fwk>button small{font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+#v-food .fwk>button i{--p:0;position:relative;display:block;width:34px;height:34px;border-radius:50%;font-style:normal}
+#v-food .fwk>button i b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--t1)}
+#v-food .fwk>button i::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--key) calc(var(--p)*360deg),color-mix(in srgb,var(--t2) 20%,transparent) 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+#v-food .fwk>button.on{background:var(--krest);color:var(--t1)}
+#v-food .fwk>button.on small{color:var(--key);font-weight:700}
+#v-food .fwk>button.fut{opacity:.45}
+#v-food .fstk{display:flex;align-items:center;gap:8px;margin:0 0 var(--sp4);font-size:13px;color:var(--t2);line-height:1.5}
+#v-food .fstk svg{flex:none;width:18px;height:18px;color:var(--key)}
+#v-food .fstk b{color:var(--t1)}
+#v-food .fsum3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:var(--sp4) 0 0}
+#v-food .fsum3:has(.fsetg){grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-food .fsum3>div,#v-food .fsum3>.fsetg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 4px;border-radius:14px;background:var(--s1);border:1px solid var(--hair);text-align:center;min-width:0}
+#v-food .fsum3 b{font-size:18px;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums}
+#v-food .fsum3 small{font-size:12px;color:var(--t2)}
+#v-food .fsum3 .left b{color:var(--key)}
+#v-food .fsum3 .over b{color:var(--t1);text-decoration:underline wavy color-mix(in srgb,var(--key) 60%,transparent) 1px;text-underline-offset:5px}
+#v-food .fsum3>.fsetg{flex-direction:row;gap:6px;font:inherit;font-size:14px;font-weight:700;color:var(--key);cursor:pointer}
+#v-food .fsum3>.fsetg svg{width:17px;height:17px}
+
+#v-food .fslsel{margin:0 0 var(--sp3)}
+#v-food .fslsel>small{display:block;font-size:12px;color:var(--t2);margin:0 2px 6px}
+#v-food .fslsel>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#v-food .fslsel button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:6px 2px;border-radius:14px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font:inherit;font-size:13px;font-weight:600;min-width:0;cursor:pointer}
+#v-food .fslsel button span{max-width:100%;overflow-wrap:anywhere;line-height:1.25}
+#v-food .fslsel button svg{width:18px;height:18px}
+#v-food .fslsel button.on{background:var(--key);border-color:transparent;color:var(--on-key)}
+
+#v-food ol.fdiary{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#v-food ol.fdiary>li.fml{display:block;grid-template-columns:none;border-radius:16px;background:var(--s1);border:1px solid var(--hair);padding:10px 12px;transition:border-color .2s}
+#v-food .fml.on{border-color:color-mix(in srgb,var(--key) 70%,transparent)}
+#v-food .fmh{display:flex;align-items:center;gap:10px;min-height:44px}
+#v-food .fmi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--krest);color:var(--key)}
+#v-food .fmi svg{width:19px;height:19px}
+#v-food .fmn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#v-food .fmn b{font-size:15.5px;color:var(--t1)}
+#v-food .fmn small{font-size:12.5px;color:var(--t2);overflow-wrap:anywhere}
+#v-food .fmadd{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--key);color:var(--on-key);cursor:pointer;box-shadow:var(--z1,none)}
+#v-food .fmadd svg{width:20px;height:20px}
+#v-food .fmadd:active{transform:scale(.92)}
+#v-food .fmb{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--hair)}
+#v-food .fmb>li{display:block;padding:9px 0;border-bottom:1px solid var(--hair)}
+#v-food .fmb>li:last-child{border-bottom:0;padding-bottom:2px}
+#v-food .fmb .t{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#v-food .fmb .t>span:first-child{min-width:0;overflow-wrap:anywhere;font-weight:600;color:var(--t1)}
+#v-food .fmb .t small{color:var(--t2);font-weight:500}
+#v-food .fmb .fq{flex:none;display:flex;gap:6px}
+#v-food .fmb .fq .pill{min-width:36px;min-height:36px;padding:0;justify-content:center}
+#v-food .fmb .s{display:block;font-size:12.5px;color:var(--t2);margin-top:2px}
+#v-food .fcopy{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;min-height:42px;padding:8px 12px;border-radius:12px;border:1px dashed var(--hair);background:none;color:var(--t2);font:inherit;font-size:13.5px;cursor:pointer;text-align:start}
+#v-food .fcopy svg{flex:none;width:17px;height:17px;color:var(--key)}
+#v-food .fcopy span{min-width:0;overflow-wrap:anywhere}
+
+#v-food .frep h4{font-size:13.5px;color:var(--t2);font-weight:600;margin:var(--sp5) 0 8px}
+#v-food .frk{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+#v-food .frk>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:var(--s1);border:1px solid var(--hair);text-align:center;min-width:0}
+#v-food .frk b{font-size:19px;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums}
+#v-food .frk b small{font-size:12px;color:var(--t2);font-weight:600}
+#v-food .frk>div>small{font-size:11.5px;color:var(--t2);line-height:1.35}
+#v-food .frc{display:block;width:100%;height:auto;margin-top:var(--sp4);overflow:visible}
+#v-food .frc rect{fill:color-mix(in srgb,var(--key) 55%,var(--s2))}
+#v-food .frc rect.td{fill:var(--key)}
+#v-food .frc rect.ov{fill:color-mix(in srgb,var(--t2) 70%,var(--s2))}
+#v-food .frc text{fill:var(--t2);font-size:11px;font-family:inherit}
+#v-food .frc .gl{stroke:var(--t1);stroke-width:1.2;stroke-dasharray:5 4;opacity:.55}
+#v-food .frl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);margin:6px 0 0}
+#v-food .frl i{width:22px;border-top:1.5px dashed var(--t1);opacity:.6}
+#v-food .fsb{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:var(--s2)}
+#v-food .fsb i,#v-food .fsl i{background:var(--key)}
+#v-food [data-m=ln] i,#v-food .fsb i[data-m=ln]{background:color-mix(in srgb,var(--key) 72%,var(--t1))}
+#v-food [data-m=bf] i,#v-food .fsb i[data-m=bf]{background:var(--key)}
+#v-food [data-m=dn] i,#v-food .fsb i[data-m=dn]{background:color-mix(in srgb,var(--key) 45%,var(--s2))}
+#v-food [data-m=sn] i,#v-food .fsb i[data-m=sn]{background:color-mix(in srgb,var(--t2) 55%,var(--s2))}
+#v-food .fsl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+#v-food .fsl.fmc{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+#v-food .fsl>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:12px;background:var(--s1);border:1px solid var(--hair);min-width:0;text-align:center}
+#v-food .fsl>div i{width:10px;height:10px;border-radius:3px}
+#v-food .fsl span{font-size:12px;color:var(--t2);overflow-wrap:anywhere;line-height:1.3}
+#v-food .fsl b{font-size:15px;color:var(--t1);font-variant-numeric:tabular-nums}
+#v-food .fmb .t>.fq{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0}
+#v-food .fmb .fq>.pill{width:38px;height:38px;min-width:38px;min-height:38px;padding:0!important;display:grid;place-items:center;font-size:18px;line-height:1;overflow:visible}
+#v-food .fmadd{width:42px;height:42px}
+/* أهدافك: القوائم بعرض الخانة كاملة (كانت تنقص «تنشيف وبناء عضل» على الكمبيوتر)، وخانة الماء بتساع «تلقائي 2730» */
+#fProf .row>select{flex:1 1 100%;width:100%!important;max-width:100%;min-width:0}
+#fProf #pwt{width:140px!important;min-width:0}
+#v-food .fwk{gap:2px}
+#v-food .fwk>button small{font-size:clamp(9.5px,2.8vw,11.5px);letter-spacing:-.2px}
+
+/* ===== القائمة الجانبية: محور واحد بالنص (طلب صاحب المشروع: الرأس بالنص بالزبط) =====
+   الرئيسية صارت خانات متساوية 2×2 بنفس شكل «المثبّت» (مكوّن واحد لنفس الدور)، العناوين بالنص،
+   وزر التصغير بنفس شكل أسهم شريط اليوم وبنفس عموده. القسم الأب بيتلوّن لما تكون جوّا قسم فرعي. */
+@media (min-width:1024px){
+  html:not(.sb-mini) body #sbar .zsb-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-row{min-width:0;height:auto;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-i{flex-direction:column;justify-content:center;gap:6px;height:auto;min-height:62px;padding:8px 6px;text-align:center}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-i span{flex:none;max-width:100%;font-size:13px;line-height:1.3}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-i small{display:none}
+  html:not(.sb-mini) body #sbar.zt1 .zsb-main .zsb-i{min-height:52px;gap:4px;padding:6px}
+  html:not(.sb-mini) body #sbar.zt3 .zsb-main .zsb-i{flex-direction:row;min-height:var(--sbr);padding:0 8px;gap:6px}
+  html body #sbar .zsb-main .zsb-row.on{border-color:color-mix(in srgb,var(--key) 28%,transparent)!important}
+  html body #sbar .zsb-main .zsb-row.in{border-color:color-mix(in srgb,var(--key) 22%,transparent)}
+  html body #sbar .zsb-main .zsb-row.in .zsb-i{color:var(--key)}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-row:hover,html:not(.sb-mini) body #sbar .zsb-pl .zsb-row:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  html:not(.sb-mini) body #sbar .zsb-top{grid-template-columns:34px minmax(0,1fr) 34px!important;padding-inline:4px!important}
+  html:not(.sb-mini) body #sbar .zsb-top .sbm{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--mut);background:none;border:0}
+  html:not(.sb-mini) body #sbar .zsb-top .sbm:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+  html:not(.sb-mini) body #sbar .zsb-h{justify-content:center}
+  html:not(.sb-mini) body #sbar .zsb-main{padding-bottom:0;border-bottom:0}
+  html:not(.sb-mini) body #sbar .zsb-pins .zsb-h small{display:none}
+  html:not(.sb-mini) body #sbar .zsb-nav{margin-top:8px}
+}
+/* بلاطات الرئيسية: الاسم ما بينقص أبداً — الوصف هو اللي بيلتف لسطرين لما يضيق المكان (خط مكبّر / كمبيوتر بعمودين) */
+@media (min-width:1024px){html body #hub .hubt{grid-template-columns:44px max-content minmax(0,1fr)!important}}
+html body #hub .hubt>b{white-space:nowrap;overflow:visible;text-overflow:clip}
+html body #hub .hubt>small{min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.35}
+html body #hub .hubt::before{content:none!important}
 </style>
 </head>
 <body>
@@ -7056,7 +7275,7 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
     <button data-sheet="settings"><span>الإعدادات</span><span>‹</span></button>
     <button data-sheet="install"><span>ثبّت زوّادة كتطبيق على جوالك</span><span>‹</span></button>
     <button id="deskInst" class="hide pconly2"><span>ثبّت زوّادة كتطبيق على الكمبيوتر</span><span>‹</span></button>
-    <button data-go="links"><span>روابط مهمة <small>· المساحة السورية، جَرد، عمل ودراسة</small></span><span>‹</span></button>
+    <button data-go="links"><span>روابط مهمة <small>· المساحة السورية، جَرد، تعلّم</small></span><span>‹</span></button>
     <button data-sheet="move"><span>النقل بين الجوال والكمبيوتر <small>· ملف واحد يدمج كل بياناتك</small></span><span>‹</span></button>
     <button data-sheet="perms"><span>صلاحيات زوّادة <small>· إشعارات، موقع، حفظ دائم</small></span><span>‹</span></button>
     <button data-sheet="fb"><span>أرسل لنا ملاحظتك <small>· مشكلة، اقتراح، سؤال</small></span><span>‹</span></button>
@@ -7088,28 +7307,9 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 <section class="view" id="v-yawm" aria-label="يومي"></section>
 <section class="view" id="v-fatla" aria-label="فتلة"></section>
 <section class="view" id="v-links">
-  <div class="glass card"><h3>المساحة السورية <small>syrian.zone</small></h3>
-  <p class="note" style="margin-top:0">منصة سورية مفتوحة المصدر: خدمات يومية، وخرائط، ومؤسسات الدولة، وأدوات للمجتمع.</p>
-  <div class="lks">
-  <a class="lk" href="https://syrian.zone/" target="_blank" rel="noopener"><b>الصفحة الرئيسية</b><small>كل الأقسام</small></a>
-  <a class="lk" href="https://syrian.zone/currency" target="_blank" rel="noopener"><b>محوّل العملات</b><small>الليرة والدولار والريال</small></a>
-  <a class="lk" href="https://syrian.zone/crossings" target="_blank" rel="noopener"><b>المعابر الحدودية</b><small>حالة المعابر</small></a>
-  <a class="lk" href="https://syrian.zone/govapps" target="_blank" rel="noopener"><b>التطبيقات الحكومية</b><small>تطبيقات الدولة الرسمية</small></a>
-  <a class="lk" href="https://syrian.zone/phonebook" target="_blank" rel="noopener"><b>دليل الهواتف</b><small>أرقام الجهات</small></a>
-  <a class="lk" href="https://syrian.zone/transit" target="_blank" rel="noopener"><b>المواصلات</b><small>النقل داخل سوريا</small></a>
-  <a class="lk" href="https://syrian.zone/roznama" target="_blank" rel="noopener"><b>الروزنامة</b><small>تقويم ومناسبات</small></a>
-  <a class="lk" href="https://syrian.zone/ministries" target="_blank" rel="noopener"><b>الوزارات</b><small>هيكل الدولة</small></a>
-  <a class="lk" href="https://syrian.zone/atlas" target="_blank" rel="noopener"><b>الأطلس</b><small>خرائط سوريا</small></a>
-  <a class="lk" href="https://syrian.zone/sites" target="_blank" rel="noopener"><b>دليل المواقع السورية</b><small>مواقع مفيدة</small></a>
-  <a class="lk" href="https://food.syrian.zone" target="_blank" rel="noopener"><b>وصفات سورية</b><small>الأكل الشامي</small></a>
-  <a class="lk" href="https://answers.syrian.zone" target="_blank" rel="noopener"><b>أجوبة سوريا</b><small>أسئلة وأجوبة</small></a>
-  </div></div>
-  <div class="glass card"><h3>جَرد <small>jard.chat</small></h3>
-  <p class="note" style="margin-top:0">بحث بالعربية في جميع القرارات والمراسيم والتعاميم السورية الرسمية من قنوات الحكومة، وكل إجابة مرتبطة بالمنشور الأصلي.</p>
-  <div class="lks">
-  <a class="lk" href="https://jard.chat/" target="_blank" rel="noopener"><b>جَرد</b><small>اسأل عن أي قرار رسمي</small></a>
-  <a class="lk" href="https://news.jard.chat" target="_blank" rel="noopener"><b>أخبار سوريا</b><small>آخر الأخبار</small></a>
-  <a class="lk" href="https://digest.jard.chat" target="_blank" rel="noopener"><b>الملخص الأسبوعي</b><small>أهم قرارات الأسبوع</small></a>
+  <div class="glass card"><h3>سوريا</h3><div class="lks">
+  <a class="lk" href="https://syrian.zone/" target="_blank" rel="noopener"><b>المساحة السورية</b><small>خدمات وخرائط ودليل · <bdi>syrian.zone</bdi></small></a>
+  <a class="lk" href="https://jard.chat/" target="_blank" rel="noopener"><b>جَرد</b><small>اسأل عن أي قرار رسمي · <bdi>jard.chat</bdi></small></a>
   </div></div>
 
   <div class="glass card"><h3>مصادر إسلامية <small>سعودية موثوقة</small></h3><div class="lks">
@@ -7138,23 +7338,22 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
   <a class="lk" href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener"><b>كتابة الأوامر (Prompting)</b><small>دليل Anthropic الرسمي</small></a>
   </div></div>
   <div class="glass card"><h3>قنوات عربية <small>كلهم رجال</small></h3><div class="lks">
-  <a class="lk" href="https://www.youtube.com/results?search_query=Elzero+Web+School" target="_blank" rel="noopener"><b>▶ Elzero Web School</b><small>أسامة الزيرو: برمجة وويب</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Programming+Advices+محمد+أبو+هدهود" target="_blank" rel="noopener"><b>▶ Programming Advices</b><small>محمد أبو هدهود: أساسيات البرمجة</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=أحمد+أبو+زيد+برمجة" target="_blank" rel="noopener"><b>▶ أحمد أبو زيد</b><small>نصائح برمجة ومسار مهني</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Mostafa+Saad+Ibrahim" target="_blank" rel="noopener"><b>▶ Mostafa Saad</b><small>خوارزميات وحل مسائل</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=الدحيح" target="_blank" rel="noopener"><b>▶ الدحيح</b><small>أحمد الغندور: علوم بشكل ممتع</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Elzero+Web+School" target="_blank" rel="noopener"><b>Elzero Web School</b><small>أسامة الزيرو: برمجة وويب</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Programming+Advices+محمد+أبو+هدهود" target="_blank" rel="noopener"><b>Programming Advices</b><small>محمد أبو هدهود: أساسيات البرمجة</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=أحمد+أبو+زيد+برمجة" target="_blank" rel="noopener"><b>أحمد أبو زيد</b><small>نصائح برمجة ومسار مهني</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Mostafa+Saad+Ibrahim" target="_blank" rel="noopener"><b>Mostafa Saad</b><small>خوارزميات وحل مسائل</small></a>
   </div></div>
   <div class="glass card"><h3>قنوات أجنبية <small>كلهم رجال</small></h3><div class="lks">
-  <a class="lk" href="https://www.youtube.com/results?search_query=CS50+David+Malan" target="_blank" rel="noopener"><b>▶ CS50</b><small>ديفيد مالان: علوم حاسب من هارفارد</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=3Blue1Brown+neural+networks" target="_blank" rel="noopener"><b>▶ 3Blue1Brown</b><small>رياضيات وشبكات عصبية بالرسوم</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Andrej+Karpathy+Zero+to+Hero" target="_blank" rel="noopener"><b>▶ Andrej Karpathy</b><small>بناء نماذج اللغة من الصفر</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Corey+Schafer+Python" target="_blank" rel="noopener"><b>▶ Corey Schafer</b><small>بايثون خطوة بخطوة</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=sentdex+python" target="_blank" rel="noopener"><b>▶ sentdex</b><small>بايثون وذكاء اصطناعي</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Fireship" target="_blank" rel="noopener"><b>▶ Fireship</b><small>تقنية في 100 ثانية</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Veritasium" target="_blank" rel="noopener"><b>▶ Veritasium</b><small>فيزياء وعلوم</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Ali+Abdaal+productivity" target="_blank" rel="noopener"><b>▶ Ali Abdaal</b><small>إنتاجية ودراسة</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Thomas+Frank+study+tips" target="_blank" rel="noopener"><b>▶ Thomas Frank</b><small>طرق دراسة وتنظيم</small></a>
-  <a class="lk" href="https://www.youtube.com/results?search_query=Jeff+Nippard" target="_blank" rel="noopener"><b>▶ Jeff Nippard</b><small>تمرين مبني على العلم</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=CS50+David+Malan" target="_blank" rel="noopener"><b>CS50</b><small>ديفيد مالان: علوم حاسب من هارفارد</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=3Blue1Brown+neural+networks" target="_blank" rel="noopener"><b>3Blue1Brown</b><small>رياضيات وشبكات عصبية بالرسوم</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Andrej+Karpathy+Zero+to+Hero" target="_blank" rel="noopener"><b>Andrej Karpathy</b><small>بناء نماذج اللغة من الصفر</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Corey+Schafer+Python" target="_blank" rel="noopener"><b>Corey Schafer</b><small>بايثون خطوة بخطوة</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=sentdex+python" target="_blank" rel="noopener"><b>sentdex</b><small>بايثون وذكاء اصطناعي</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Fireship" target="_blank" rel="noopener"><b>Fireship</b><small>تقنية في 100 ثانية</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Veritasium" target="_blank" rel="noopener"><b>Veritasium</b><small>فيزياء وعلوم</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Ali+Abdaal+productivity" target="_blank" rel="noopener"><b>Ali Abdaal</b><small>إنتاجية ودراسة</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Thomas+Frank+study+tips" target="_blank" rel="noopener"><b>Thomas Frank</b><small>طرق دراسة وتنظيم</small></a>
+  <a class="lk" href="https://www.youtube.com/results?search_query=Jeff+Nippard" target="_blank" rel="noopener"><b>Jeff Nippard</b><small>تمرين مبني على العلم</small></a>
   </div></div>
   <div class="glass card"><h3>للعمل <small>بالسعودية</small></h3><div class="lks">
   <a class="lk" href="https://jadarat.sa/" target="_blank" rel="noopener"><b>جدارات</b><small>منصة التوظيف الوطنية</small></a>
@@ -7615,7 +7814,7 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 
 <script>
 {
-const ZW_BUILD='61e4672a1b';
+const ZW_BUILD='c820c46a60';
 /* ===== راحة الحركة =====
    الزخارف المتحركة (الهاف‌تون، كرة الحبر، الشعلة) بتوقف على آخر إطار إذا ما في لمس ولا تمرير ولا كتابة 10 ثواني،
    أو التطبيق بالخلفية، وبترجع فوراً مع أول حركة. هيك ما بتضل تاكل المعالج والبطارية وانت عم تقرأ. */
@@ -12897,11 +13096,17 @@ function qFill(u,force){const s=QR.sl&&QR.sl[u];if(!s)return;if(QR.fill.has(u)&&
   s.scrollTop=0;QR.fill.add(u);qFit(s)}
 /* الكمبيوتر (صفحتين): الصفحة بطول الشاشة متل الورق — إذا النص أطول منها منصغّر خط هالشريحة بس (خطوتين تلاتة بالكثير، وبوقت الفراغ للجيران) */
 const qFitOn=()=>QR.sp&&(G.qz==null?2:G.qz)<=2;
-function qFit(s){if(!s)return;s.style.removeProperty('--qfs');if(!qFitOn())return;const Q=[...s.querySelectorAll('.qin')];if(!Q.length)return;
+function qFit(s){if(!s)return;s.style.removeProperty('--qfs');if(!qFitOn()){if(!QR.sp&&(G.qz==null?2:G.qz)<=2)qGrow(s);return}const Q=[...s.querySelectorAll('.qin')];if(!Q.length)return;
   const over=()=>Q.some(q=>q.scrollHeight>q.clientHeight+1);if(!over())return;
   /* أكبر خط بيساع الصفحة (بحث ثنائي، ست قياسات بالكثير) — ما بيصغّر أكتر من اللازم */
   let lo=14,hi=qrFs();for(let k=0;k<6&&hi-lo>.4;k++){const m=(lo+hi)/2;s.style.setProperty('--qfs',m.toFixed(2)+'px');if(over())hi=m;else lo=m}
   s.style.setProperty('--qfs',lo.toFixed(2)+'px')}
+/* الجوال (صفحة وحدة): إذا نص الصفحة أقصر من الشاشة منكبّر خطها شوي لحد ما تعبّي (للحد 1.3×)، واللي بيضل منوزّعه فوق وتحت بدل فراغ كبير تحت */
+function qGrow(s){const q=s.querySelector('.qin');if(!q)return;q.style.paddingTop='';const cs=getComputedStyle(q),avail=q.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2;if(avail<120)return;
+  const rg=document.createRange(),h=()=>{rg.selectNodeContents(q);return rg.getBoundingClientRect().height};if(h()>=avail*.94)return;
+  const base=qrFs();let lo=base,hi=base*1.3;s.style.setProperty('--qfs',hi.toFixed(2)+'px');
+  if(h()>avail){for(let k=0;k<6&&hi-lo>.3;k++){const m=(lo+hi)/2;s.style.setProperty('--qfs',m.toFixed(2)+'px');if(h()>avail)hi=m;else lo=m}s.style.setProperty('--qfs',lo.toFixed(2)+'px')}
+  const gap=avail-h();if(gap>20)q.style.paddingTop=Math.round(parseFloat(cs.paddingTop)+gap/2)+'px'}
 /* الخط بيوصل متأخر أحياناً: لما يجهز منعيد الملاءمة (القياس بخط بديل كان يصغّر النص زيادة) */
 try{document.fonts.load('24px zwq').then(()=>{if(QR.sl)qRefit()})}catch(_){}
 const qRefit=()=>{const el=$('#qr');if(el)el.classList.toggle('qfit',qFitOn());for(const u of QR.fill)qFit(QR.sl[u])};
@@ -12934,7 +13139,7 @@ function qGoUnit(u,show){if(!QR.tk)return;u=Math.max(0,Math.min(QR.n-1,u));qFill
   QR.tk.scrollTo({left:qLeft(u),behavior:'instant'});qSettle(u);
   if(show){qBub(u);const s=QR.sl[u];if(s&&s.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.animate([{opacity:.15},{opacity:1}],{duration:200,easing:'ease-out'})}}
 /* الفقاعة العايمة: اسم السورة، الجزء، والصفحة — وقت السحب أو القلب، وبتختفي لحالها */
-function qBub(u,x){const b=$('#qrBub');if(!b||u<0)return;
+function qBub(u,x){const b=$('#qrBub');if(!b||u<0)return;if(!ZW_DESK.matches){try{qrHeadSet(u)}catch(_){}return}
   if(u!==QR.bi){QR.bi=u;const P=qUnitPages(u),hd=qrHead(P[0]);b.querySelector('b').textContent=hd.t;const R=qRange(P[0]);b.querySelector('small').textContent='صفحة '+(P.length>1?qAr(P[0])+' – '+qAr(P[1]):qAr(P[0]))+' · '+qAr(P[0]-R[0]+1)+' من '+qAr(R[1]-R[0]+1)+' بالسورة'}
   if(x==null)b.style.left='';else{const h=b.offsetWidth/2+8;b.style.left=Math.max(h,Math.min(innerWidth-h,x))+'px'}
   b.classList.add('on');clearTimeout(qBub._t);if(!QR.scr)qBub._t=setTimeout(()=>b.classList.remove('on'),1400)}
@@ -13625,6 +13830,8 @@ function sbMark(){const a=$('#sbar');if(!a)return;const{cur,tab}=sbCur();const r
   const exact=rows.some(b=>b.dataset.sbk===cur&&!b.closest('.zsb-main'));
   rows.forEach(b=>{const k=b.dataset.sbk;const on=exact?k===cur:(k===cur||k===tab||(k==='health'&&(cur==='gym'||cur==='food'))||(k==='life'&&cur==='notes'&&!rows.some(x=>x.dataset.sbk==='notes')));
     (b.closest('.zsb-row,.zsb-t')||b).classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  /* لما تكون بقسم فرعي (الأكل أو الرياضة) القسم الأب بالرئيسية بيبيّن إنك جوّاته — لون بلا توهج */
+  const par=exact&&(cur==='gym'||cur==='food')?'health':exact&&cur==='notes'?'life':'';a.querySelectorAll('.zsb-main .zsb-row').forEach(r=>r.classList.toggle('in',r.dataset.k===par));
   a.querySelectorAll('.zsb-row small').forEach(s=>{const k=s.closest('[data-k]').dataset.k,m=sbMeta(k);if(s.textContent!==m)s.textContent=m})}
 /* بلا تمرير: إذا ما ساع، صفوف أقصر، وبعدين بلا عناوين، وبعدين شبكة أصغر */
 function sbFitH(){const a=$('#sbar');if(!a||!ZW_DESK.matches)return;const z=a.querySelector('.zsb');if(!z)return;
@@ -13757,6 +13964,9 @@ function zFlame2(cv,o){o=o||{};cancelAnimationFrame(cv._raf);clearTimeout(cv._to
 progFlame=function(){const c=document.querySelector('#prog .pfhc');if(!c)return;const pc=ZW_DESK.matches;zFlame2(c,{n:+c.dataset.n||0,loop:1,size:pc?[220,270]:[170,210]})};
 /* احتفال الإنجاز: نفس الشعلة الناعمة، بتشتعل من جمرة */
 zFlameRun=function(cv,P,o){o=o||{};const sz=o.size||(typeof ZSIZE!=='undefined'&&ZSIZE[P])||[120,150];zFlame2(cv,{L:[0,2.5,4.5,6.5,9.2][P]||3,size:sz,loop:o.loop,ignite:!o.loop})};
+/* الشعلة المنطفية: الرسم بالحقل كان يطلع كتلة بنية مبهمة — منحط شكل شعلة مرسوم بخط واضح (فاضي) بدل الكانفاس */
+{const h1=progHero;progHero=function(si,...a){const r=h1.call(this,si,...a);if(zfStage(si.n).i!==0)return r;
+  return r.replace(/<canvas class="pfhc"[^>]*><\/canvas>/,'<svg class="pfh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-5.5.5-8z"/></svg>')}}
 
 /* ===== المصحف: تفسير، استماع، وبحث =====
    ١. التفسير الميسّر (مجمع الملك فهد، عبر مشروع تنزيل) من ملف محلي — بيشتغل بدون نت بعد أول مرة.
@@ -14976,6 +15186,142 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   const as=t.closest('[data-dasm]');if(as){const d=DG();if(!Array.isArray(d.hz))d.hz=[];const k=as.dataset.dasm,i=d.hz.indexOf(k);if(i>=0)d.hz.splice(i,1);else d.hz.push(k);saveG();
     const on=i<0;as.classList.toggle('ok',on);as.setAttribute('aria-pressed',on);const c=$('#dAsN');if(c)c.textContent=d.hz.length;const bar=document.querySelector('#v-din .dasp i');if(bar)bar.style.setProperty('--f',(d.hz.length/99).toFixed(3));
     if(on&&d.hz.length===99)toast('ما شاء الله، حفظت الأسماء التسعة والتسعين');return}});
+
+/* ===== الدين (3): اللي بتلاقيه بتطبيقات الأذكار المشهورة — بمحتوى من حصن المسلم الموجود بزوّادة ونص القرآن نفسه =====
+   · السبحة: صفحة لحالها (نفس عدّاد «الصلاة والقبلة» وبنفس بياناته).
+   · الرقية الشرعية: آيات من القرآن (الفاتحة، آية الكرسي، خواتيم البقرة، الإخلاص والمعوذتان) بنصّها من المصحف،
+     وأدعية الرقية من أبواب حصن المسلم نفسها (الوجع، عيادة المريض، العين، تعويذ الأولاد).
+   · الأذكار حسب حاجتك: أبواب حصن المسلم مجمّعة بحسب الحاجة (همّ، مرض، سفر، رزق…).
+   · الفضائل: أبواب الفضائل من حصن المسلم بنصّها.
+   · أذكاري: أذكار تضيفها بنفسك، بعدد مستهدف وعدّاد بيتصفّر كل يوم. */
+
+DSV.splice(DSV.findIndex(s=>s[0]==='adhkar')+1,0,
+  ['tasbih','السبحة','عدّاد بلمسة، بهدف أو بلا حد','beads','#2a2a40'],
+  ['adcat','الأذكار حسب حاجتك','للهم، للمرض، للسفر، للرزق…','listcheck','#2b2638'],
+  ['ruqya','الرقية الشرعية','من القرآن ومن حصن المسلم','shield','#22303a'],
+  ['fadl','الفضائل','فضل الذكر والصلاة على النبي ﷺ','sparkles','#3a2a1c'],
+  ['myadh','أذكاري','أذكار تضيفها بنفسك مع عدّاد','pencil','#2f2a24']);
+
+/* عرض باب من حصن المسلم بنصّه، كل ذكر بعدده */
+const hisnBox=(id,title)=>{const c=HC(id);if(!c)return'';return`<section class="dbox dhb"><h3>${esc(title||c[1])}</h3>${c[2].map(([t,n])=>`<p class="dtx">${esc(t)}${n>1?` <small class="dn">${n} مرات</small>`:''}</p>`).join('')}<small class="dsrc">من «حصن المسلم» · باب ${esc(c[1])}</small></section>`};
+
+/* ----- السبحة ----- */
+DPG.tasbih=()=>{const h=DPG.salah(),i=h.indexOf('<section class="dbox dtsb">');return(i>=0?h.slice(i):'')+hisnBox(131,'كيف كان النبي ﷺ يسبّح')};
+
+/* ----- الأذكار حسب الحاجة: [العنوان، الأيقونة، أبواب حصن المسلم] ----- */
+const ADCAT=[['الهم والحزن والكرب','heart',[34,35,46,106,53]],['المرض والوجع','shield',[124,49,51,83]],['التحصين والحفظ','shield',[27,28,48,45,128,88,125]],
+  ['الرزق والدين','wallet',[41,90,91]],['السفر والتنقّل','globe',[95,96,97,98,100,101,102,105]],['البيت والطعام','home',[10,11,69,70,71,73]],
+  ['الصلاة والمسجد','mosque',[12,13,14,15,16,25,26]],['النوم والليل','moon',[28,29,30,31,1]],['المطر والطقس','cloud',[61,62,63,64,65,66]],
+  ['الأفراح والمناسبات','sparkles',[47,79,93,122,123]],['الوفاة والعزاء','book',[52,53,55,57,59,60]],['التوبة والاستغفار','undo',[129,44,85]]];
+DPG.adcat=()=>`<p class="dnote">أبواب «حصن المسلم» مجمّعة بحسب حاجتك. لمسة على الباب بتفتح أذكاره مع العدّاد.</p>
+  ${ADCAT.map(([t,ic,L])=>`<section class="dbox dac"><h3>${I(ic)} ${t}</h3><div class="dlist">${L.map(id=>{const c=HC(id);return c?`<button type="button" class="drow" data-sheet="h${id}"><span>${esc(c[1])}</span><small>${c[2].length}</small>${I('chev')}</button>`:''}).join('')}</div></section>`).join('')}`;
+
+/* ----- الرقية الشرعية ----- */
+const RQ_Q=[['سورة الفاتحة',1,1,7],['آية الكرسي',2,255,255],['خواتيم سورة البقرة',2,285,286],['سورة الإخلاص',112,1,4],['سورة الفلق',113,1,5],['سورة الناس',114,1,6]];
+DPG.ruqya=()=>`<p class="dnote">الرقية بالقرآن وبالأدعية الثابتة عن النبي ﷺ. الآيات بنصّها من المصحف، والأدعية من أبوابها في «حصن المسلم».</p>
+  <h3 class="dh3">${I('quran')} من القرآن الكريم</h3><div id="dRq"><p class="dload">نجهّز الآيات…</p></div>
+  <h3 class="dh3">${I('beads')} من السنة</h3>${[124,49,125,48].map(id=>hisnBox(id)).join('')}`;
+DAFT.ruqya=()=>{qrLoad().then(()=>{const b=$('#dRq');if(!b)return;
+  b.innerHTML=RQ_Q.map(([t,s,a,z])=>{let x='';for(let k=a;k<=z;k++)x+=esc(qBody(s,k))+` <span class="dan">﴿${k}﴾</span> `;return`<section class="dbox dhb dqv"><h3>${t}</h3><p class="dtx dq">${x}</p></section>`}).join('')}).catch(()=>{const b=$('#dRq');if(b)b.innerHTML=dOff()})};
+
+/* ----- الفضائل ----- */
+DPG.fadl=()=>`<p class="dnote">أحاديث الفضائل بنصّها من «حصن المسلم».</p>${[130,107,129,50].map(id=>hisnBox(id)).join('')}`;
+
+/* ----- أذكاري (مخصّصة) ----- */
+function myA(){const d=DG();if(!Array.isArray(d.my))d.my=[];const k=dKey();if(!d.myc||d.myc.d!==k)d.myc={d:k,c:{}};return d}
+DPG.myadh=()=>{const d=myA();return`<section class="dbox"><h3>${I('plus')} أضف ذكر</h3>
+    <textarea class="in dmyt" id="dMyT" rows="3" placeholder="اكتب الذكر أو الدعاء بنصّه" maxlength="600"></textarea>
+    <div class="dmyn" role="group" aria-label="العدد">${[1,3,7,10,33,100].map(n=>`<button type="button" data-dmyn="${n}" class="${n===3?'on':''}">${n}</button>`).join('')}</div>
+    <button type="button" class="pill pri" data-dmyadd>${I('plus')}<span>أضف لأذكاري</span></button></section>
+  ${d.my.length?`<div class="dmyl">${d.my.map(x=>{const c=d.myc.c[x.id]||0,ok=c>=x.n;return`<section class="dbox dmy${ok?' ok':''}">
+    <p class="dtx">${esc(x.t)}</p><div class="dmyr"><button type="button" class="dmyc" data-dmyc="${x.id}" aria-label="عدّ، ${c} من ${x.n}"><b>${c}</b><small>من ${x.n}</small></button>
+    <button type="button" class="dmyx" data-dmydel="${x.id}" aria-label="احذف">${I('minus')}</button></div></section>`}).join('')}</div>`:'<p class="dnote">لسا ما أضفت أذكار. اللي بتضيفه بيضل هون، والعدّاد بيرجع صفر كل يوم.</p>'}`};
+
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#v-din'))return;
+  const n=t.closest('[data-dmyn]');if(n){n.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===n));return}
+  if(t.closest('[data-dmyadd]')){const ta=$('#dMyT'),v=(ta&&ta.value||'').trim();if(!v){ta&&ta.focus();toast('اكتب الذكر أول');return}
+    const sel=document.querySelector('#v-din [data-dmyn].on'),d=myA();d.my.push({id:Date.now().toString(36),t:v,n:sel?+sel.dataset.dmyn:3});saveG();ta.value='';ta.dispatchEvent(new Event('input',{bubbles:true}));renderDin();toast('أضفناه لأذكارك');return}
+  const c=t.closest('[data-dmyc]');if(c){const d=myA(),x=d.my.find(y=>y.id===c.dataset.dmyc);if(!x)return;const v=(d.myc.c[x.id]||0)+1;d.myc.c[x.id]=v;saveG();
+    c.querySelector('b').textContent=v;c.setAttribute('aria-label','عدّ، '+v+' من '+x.n);const done=v>=x.n;c.closest('.dmy').classList.toggle('ok',done);
+    try{navigator.vibrate&&navigator.vibrate(v===x.n?[20,40,20]:8)}catch(_){}return}
+  const dl=t.closest('[data-dmydel]');if(dl){if(!confirm('نحذف هالذكر من أذكارك؟'))return;const d=myA(),i=d.my.findIndex(y=>y.id===dl.dataset.dmydel);if(i<0)return;d.my.splice(i,1);saveG();renderDin();
+    toast('حذفنا الذكر');return}});
+
+/* ===== يوميات الأكل (على طريقة تطبيقات عدّ السعرات): وجبات اليوم مقسّمة، شريط الأسبوع مع سلسلة التسجيل،
+   الهدف/أكلت/الباقي، وتقرير أسبوعي (السعرات كل يوم مقابل الهدف، توزّعها على الوجبات، ونسب البروتين والكربوهيدرات والدهون).
+   كل وجبة بتنحفظ مع خانتها (m) ووقتها (t). القديم بلا خانة بنحزره من نوع الأكلة (FMT). ===== */
+
+const FSLOT=[['bf','الفطور','sun'],['ln','الغدا','utensils'],['dn','العشا','moon'],['sn','سناك','bulb']];
+const fsName=m=>(FSLOT.find(s=>s[0]===m)||FSLOT[1])[1];
+/* الخانة الحالية: لو ضغطت + على وجبة من شي ربع ساعة منمشي عليها، وإلا حسب الوقت ونوع الأكلة */
+function fSlotNow(n){const u=UI().fslot;if(u&&Date.now()-u.t<15*6e4)return u.m;
+  if(n&&FMT[n]==='sn')return'sn';if(VK!==todayKey())return n&&FMT[n]==='bf'?'bf':'ln';
+  const h=new Date().getHours();return h>=4&&h<11?'bf':h<17?'ln':'dn'}
+const fSlotOf=f=>f.m||(FMT[f.n]==='bf'?'bf':FMT[f.n]==='sn'?'sn':'ln');
+const FWD=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const dayFood=k=>(k===VK?S.food:(ALL[k]&&ALL[k].food))||[];
+const kOf=f=>(+f.k||0)*(f.q||1);
+
+{const af=addFood;addFood=function(o,...a){o=Object.assign({},o);if(!o.m)o.m=fSlotNow(o.n);if(!o.t)o.t=Date.now();return af.call(this,o,...a)}}
+
+/* سلسلة التسجيل: أيام ورا بعض فيها أكل مسجّل (لو اليوم لسا فاضي، منبلّش من مبارح) */
+function fStreak(){const tk=todayKey();let k=dayFood(tk).length?tk:shift(tk,-1),n=0;while(n<400&&dayFood(k).length){n++;k=shift(k,-1)}return n}
+
+function fWeekStrip(T0){const tk=todayKey();let end=tk;if(VK<shift(tk,-6)){end=shift(VK,3);if(end>tk)end=tk}const ks=lastDays(7,end);
+  const cells=ks.map(k=>{const L=dayFood(k),kc=Math.round(L.reduce((a,f)=>a+kOf(f),0)),d=fromKey(k),p=T0&&kc?Math.min(1,kc/T0.kcal):kc?1:0;
+    return`<button type="button" data-fday="${k}" class="${k===VK?'on':''}${L.length?' has':''}${k>tk?' fut':''}" aria-label="${dname(d,{weekday:'long',day:'numeric'})}${L.length?'، '+kc+' سعرة':''}">
+      <small>${FWD[d.getDay()]}</small><i style="--p:${p}"><b>${d.getDate()}</b></i></button>`}).join('');
+  const s=fStreak();return`<div class="fwk">${cells}</div><p class="fstk">${I('flame')}<span>${s?`سجّلت أكلك <b>${s}</b> ${s===1?'يوم':s<11?'أيام':'يوم'} ورا بعض`:'سجّل أكلك اليوم لتبلّش سلسلة جديدة'}</span></p>`}
+
+function fSum3(t,T0){const c=(v,l,cls='')=>`<div class="${cls}"><b>${v}</b><small>${l}</small></div>`;
+  return T0?c(T0.kcal,'الهدف')+c(t.k,'أكلت')+c(Math.abs(T0.kcal-t.k),t.k>T0.kcal?'زيادة':'الباقي',t.k>T0.kcal?'over':'left')
+    :c(t.k,'أكلت')+`<button type="button" class="fsetg" data-fgoal>${I('pencil')}<span>حدّد هدفك</span></button>`}
+
+function fDiary(){const tot=S.food.reduce((a,f)=>a+kOf(f),0)||1,y=dayFood(shift(VK,-1)),cur=(UI().fslot&&Date.now()-UI().fslot.t<15*6e4)?UI().fslot.m:'';
+  return FSLOT.map(([m,n,ic])=>{const L=S.food.map((f,j)=>[f,j]).filter(([f])=>fSlotOf(f)===m),kc=Math.round(L.reduce((a,[f])=>a+kOf(f),0)),yc=y.filter(f=>fSlotOf(f)===m).length;
+    return`<li class="fml${cur===m?' on':''}" data-fm="${m}"><div class="fmh"><span class="fmi">${I(ic)}</span><span class="fmn"><b>${n}</b><small>${L.length?kc+' سعرة · <bdi>'+Math.round(kc/tot*100)+'%</bdi>':'لسا ما سجّلت'}</small></span>
+      <button type="button" class="fmadd" data-fslot="${m}" aria-label="أضف لـ${n}">${I('plus')}</button></div>
+      ${L.length?`<ol class="fmb">${L.map(([f,j])=>`<li><div class="t"><span>${esc(f.n)} <small>× ${f.q}</small></span><span class="fq"><button type="button" class="pill sm" data-fd="${j}" data-dq="-0.5" aria-label="أنقص">−</button><button type="button" class="pill sm" data-fd="${j}" data-dq="0.5" aria-label="زِد">+</button></span></div><span class="s">${Math.round(kOf(f))} سعرة · ${Math.round((+f.p||0)*f.q*10)/10} غ بروتين</span></li>`).join('')}</ol>`
+        :yc?`<button type="button" class="fcopy" data-fcopy="${m}">${I('undo')}<span>نفس ${n} مبارح (${yc})</span></button>`:''}</li>`}).join('')}
+
+function fReport(T0){const tk=todayKey(),ks=lastDays(7,tk),days=ks.map(k=>dayFood(k)),kc=days.map(L=>Math.round(L.reduce((a,f)=>a+kOf(f),0))),logged=kc.filter(v=>v>0);
+  if(!logged.length)return`<p class="empty">سجّل أكلك كم يوم، وهون بيطلع تقريرك: معدّل سعراتك، وكل وجبة قدّيش من يومك، ونسب البروتين والكربوهيدرات والدهون.</p>`;
+  const avg=Math.round(logged.reduce((a,b)=>a+b,0)/logged.length),mx=Math.max(...kc,T0?T0.kcal:0)*1.12||1,W=320,H=130,B=20,bw=W/7;
+  let g=T0?`<line class="gl" x1="0" x2="${W}" y1="${(H-B)*(1-T0.kcal/mx)}" y2="${(H-B)*(1-T0.kcal/mx)}"/>`:'';
+  kc.forEach((v,i)=>{const h=(H-B)*v/mx,x=W-(i+1)*bw+bw*.22,d=fromKey(ks[i]);g+=`<rect class="${T0&&v>T0.kcal*1.05?'ov':''}${ks[i]===tk?' td':''}" x="${x}" y="${H-B-h}" width="${bw*.56}" height="${Math.max(v?3:0,h)}" rx="5"/><text x="${x+bw*.28}" y="${H-5}" text-anchor="middle">${d.getDate()}</text>`});
+  const sl={bf:0,ln:0,dn:0,sn:0};let P=0,C=0,F=0;for(const L of days)for(const f of L){sl[fSlotOf(f)]+=kOf(f);P+=(+f.p||0)*f.q;C+=(+f.c||0)*f.q;F+=(+f.f||0)*f.q}
+  const st=Object.values(sl).reduce((a,b)=>a+b,0)||1,mc=P*4+C*4+F*9,pc=v=>Math.round(v/st*100);
+  return`<div class="frk"><div><b>${avg}</b><small>معدّل سعراتك باليوم</small></div><div><b>${logged.length}<small>/7</small></b><small>أيام سجّلت فيها</small></div>${T0?`<div><b>${Math.round(avg/T0.kcal*100)}%</b><small>من هدفك</small></div>`:''}</div>
+    <svg class="frc" viewBox="0 0 ${W} ${H}" role="img" aria-label="سعرات آخر 7 أيام">${g}</svg>${T0?`<p class="frl"><i></i>هدفك ${T0.kcal} سعرة</p>`:''}
+    <h4>كل وجبة قدّيش من أكلك</h4><div class="fsb" aria-hidden="true">${FSLOT.map(([m])=>`<i data-m="${m}" style="flex:${sl[m]||0}"></i>`).join('')}</div>
+    <div class="fsl">${FSLOT.map(([m,n])=>`<div data-m="${m}"><i></i><span>${n}</span><b>${pc(sl[m])}%</b></div>`).join('')}</div>
+    ${mc?`<h4>من وين إجت سعراتك</h4><div class="fsl fmc"><div><span>بروتين</span><b>${Math.round(P*4/mc*100)}%</b></div><div><span>كربوهيدرات</span><b>${Math.round(C*4/mc*100)}%</b></div><div><span>دهون</span><b>${Math.round(F*9/mc*100)}%</b></div></div>`:''}`}
+
+/* أي أكلة جديدة دخلت S.food من أي طريق (البحث، المسح بالصورة، الخطط، المتكررة) بتاخد خانة الوجبة الحالية.
+   اللي كان موجود لما فتحنا اليوم ما منلمسه (منحزره من نوعه بس). */
+let fSeen=new WeakSet(),fSOf=null;
+function fStamp(){if(S!==fSOf){fSOf=S;fSeen=new WeakSet();for(const f of S.food)fSeen.add(f);return}
+  let ch=0;for(const f of S.food){if(fSeen.has(f))continue;fSeen.add(f);if(!f.m){f.m=fSlotNow(f.n);f.t=f.t||Date.now();ch=1}}if(ch)save()}
+function fDiaryAll(){const lg=$('#fLog');if(!lg)return;fStamp();const T0=targets(),t=foodTot();
+  const c1=$('#fRing')&&$('#fRing').closest('.glass.card');
+  if(c1){let w=$('#fWeek');if(!w){w=document.createElement('div');w.id='fWeek';c1.querySelector('h3').after(w)}w.innerHTML=fWeekStrip(T0);
+    let s3=$('#fSum3');if(!s3){s3=document.createElement('div');s3.id='fSum3';s3.className='fsum3';c1.querySelector('.fring').after(s3)}s3.innerHTML=fSum3(t,T0)}
+  const se=$('#fSearch');if(se){let ss=$('#fSlotSel');if(!ss){ss=document.createElement('div');ss.id='fSlotSel';ss.className='fslsel';ss.setAttribute('role','group');ss.setAttribute('aria-label','لأي وجبة');se.before(ss)}
+    const cm=fSlotNow();ss.innerHTML=`<small>بتنضاف لـ</small><div>${FSLOT.map(([m,n,ic])=>`<button type="button" data-fpick="${m}" class="${m===cm?'on':''}" aria-pressed="${m===cm}">${I(ic)}<span>${n}</span></button>`).join('')}</div>`}
+  lg.classList.remove('lst');lg.classList.add('fdiary');lg.innerHTML=fDiary();
+  const lc=lg.closest('.glass.card');if(lc){const h=lc.querySelector('h3');if(h&&h.textContent!=='يوميات الأكل')h.textContent='يوميات الأكل';
+    let r=$('#fRep');if(!r){r=document.createElement('div');r.className='glass card frep';r.innerHTML='<h3>تقرير الأسبوع</h3><div id="fRep"></div>';lc.after(r);r=$('#fRep')}r.innerHTML=fReport(T0)}}
+{const rf=renderFood;renderFood=function(...a){const r=rf.apply(this,a);try{fDiaryAll()}catch(e){console.error(e)}return r}}
+
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#v-food'))return;
+  const d=t.closest('[data-fday]');if(d){const k=d.dataset.fday;if(k>todayKey()){toast('هاليوم لسا ما إجا');return}if(k!==VK)goDay(k);return}
+  const sl=t.closest('[data-fslot]');if(sl){const m=sl.dataset.fslot;UI().fslot={m,t:Date.now()};saveG();renderFood();const ad=$('#fSearch');
+    if(ad){ad.closest('.glass.card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}toast('اختار أكلة، ومنضيفها لـ'+fsName(m));return}
+  const cp=t.closest('[data-fcopy]');if(cp){const m=cp.dataset.fcopy,L=dayFood(shift(VK,-1)).filter(f=>fSlotOf(f)===m);if(!L.length)return;
+    const n0=S.food.length;for(const f of L)S.food.push(Object.assign({},f,{m,t:Date.now()}));save();renderFood();renderToday();
+    try{snack('نسخنا '+fsName(m)+' مبارح ('+L.length+')',()=>{S.food.splice(n0,L.length);save();renderFood();renderToday()})}catch(_){toast('نسخنا '+fsName(m)+' مبارح')}return}
+  const pk=t.closest('[data-fpick]');if(pk){UI().fslot={m:pk.dataset.fpick,t:Date.now()};saveG();renderFood();return}
+  if(t.closest('[data-fgoal]')){const p=$('#fProf');if(p){p.closest('.glass.card').scrollIntoView({block:'start'});const w=$('#pw');w&&w.focus({preventScroll:true})}}});
 
 }
 </script>

@@ -52,11 +52,17 @@ function qFill(u,force){const s=QR.sl&&QR.sl[u];if(!s)return;if(QR.fill.has(u)&&
   s.scrollTop=0;QR.fill.add(u);qFit(s)}
 /* الكمبيوتر (صفحتين): الصفحة بطول الشاشة متل الورق — إذا النص أطول منها منصغّر خط هالشريحة بس (خطوتين تلاتة بالكثير، وبوقت الفراغ للجيران) */
 const qFitOn=()=>QR.sp&&(G.qz==null?2:G.qz)<=2;
-function qFit(s){if(!s)return;s.style.removeProperty('--qfs');if(!qFitOn())return;const Q=[...s.querySelectorAll('.qin')];if(!Q.length)return;
+function qFit(s){if(!s)return;s.style.removeProperty('--qfs');if(!qFitOn()){if(!QR.sp&&(G.qz==null?2:G.qz)<=2)qGrow(s);return}const Q=[...s.querySelectorAll('.qin')];if(!Q.length)return;
   const over=()=>Q.some(q=>q.scrollHeight>q.clientHeight+1);if(!over())return;
   /* أكبر خط بيساع الصفحة (بحث ثنائي، ست قياسات بالكثير) — ما بيصغّر أكتر من اللازم */
   let lo=14,hi=qrFs();for(let k=0;k<6&&hi-lo>.4;k++){const m=(lo+hi)/2;s.style.setProperty('--qfs',m.toFixed(2)+'px');if(over())hi=m;else lo=m}
   s.style.setProperty('--qfs',lo.toFixed(2)+'px')}
+/* الجوال (صفحة وحدة): إذا نص الصفحة أقصر من الشاشة منكبّر خطها شوي لحد ما تعبّي (للحد 1.3×)، واللي بيضل منوزّعه فوق وتحت بدل فراغ كبير تحت */
+function qGrow(s){const q=s.querySelector('.qin');if(!q)return;q.style.paddingTop='';const cs=getComputedStyle(q),avail=q.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2;if(avail<120)return;
+  const rg=document.createRange(),h=()=>{rg.selectNodeContents(q);return rg.getBoundingClientRect().height};if(h()>=avail*.94)return;
+  const base=qrFs();let lo=base,hi=base*1.3;s.style.setProperty('--qfs',hi.toFixed(2)+'px');
+  if(h()>avail){for(let k=0;k<6&&hi-lo>.3;k++){const m=(lo+hi)/2;s.style.setProperty('--qfs',m.toFixed(2)+'px');if(h()>avail)hi=m;else lo=m}s.style.setProperty('--qfs',lo.toFixed(2)+'px')}
+  const gap=avail-h();if(gap>20)q.style.paddingTop=Math.round(parseFloat(cs.paddingTop)+gap/2)+'px'}
 /* الخط بيوصل متأخر أحياناً: لما يجهز منعيد الملاءمة (القياس بخط بديل كان يصغّر النص زيادة) */
 try{document.fonts.load('24px zwq').then(()=>{if(QR.sl)qRefit()})}catch(_){}
 const qRefit=()=>{const el=$('#qr');if(el)el.classList.toggle('qfit',qFitOn());for(const u of QR.fill)qFit(QR.sl[u])};
@@ -89,7 +95,7 @@ function qGoUnit(u,show){if(!QR.tk)return;u=Math.max(0,Math.min(QR.n-1,u));qFill
   QR.tk.scrollTo({left:qLeft(u),behavior:'instant'});qSettle(u);
   if(show){qBub(u);const s=QR.sl[u];if(s&&s.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.animate([{opacity:.15},{opacity:1}],{duration:200,easing:'ease-out'})}}
 /* الفقاعة العايمة: اسم السورة، الجزء، والصفحة — وقت السحب أو القلب، وبتختفي لحالها */
-function qBub(u,x){const b=$('#qrBub');if(!b||u<0)return;
+function qBub(u,x){const b=$('#qrBub');if(!b||u<0)return;if(!ZW_DESK.matches){try{qrHeadSet(u)}catch(_){}return}
   if(u!==QR.bi){QR.bi=u;const P=qUnitPages(u),hd=qrHead(P[0]);b.querySelector('b').textContent=hd.t;const R=qRange(P[0]);b.querySelector('small').textContent='صفحة '+(P.length>1?qAr(P[0])+' – '+qAr(P[1]):qAr(P[0]))+' · '+qAr(P[0]-R[0]+1)+' من '+qAr(R[1]-R[0]+1)+' بالسورة'}
   if(x==null)b.style.left='';else{const h=b.offsetWidth/2+8;b.style.left=Math.max(h,Math.min(innerWidth-h,x))+'px'}
   b.classList.add('on');clearTimeout(qBub._t);if(!QR.scr)qBub._t=setTimeout(()=>b.classList.remove('on'),1400)}

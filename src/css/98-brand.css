@@ -234,3 +234,196 @@ html body #v-more .mgw.mgt:not(:has(.mtile:not(.dupnav))){display:none}
 }
 /* عبادات اليوم: إذا العدد فردي بالجوال، الخانة الأخيرة بتاخد العرض كله بدل ما تضل لحالها */
 @media (max-width:1023px){#v-din .dwg>.dwor:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ===== جولة لقطات الجوال (6 ديسمبر): كل قصّ وتداخل ظهر باللقطات ===== */
+/* الرئيسية: اقتراحات «عندك 53 د فاضية» كانت طالعة برا البطاقة (nowrap) — النص بيلتف جوا الخانة */
+html body #v-today #smartRow>.sma>span:last-child{flex:1;min-width:0}
+html body #v-today #smartRow>.sma :is(b,small){white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+/* الرئيسية: خط فاصل قديم من أيام القائمة كان ظاهر فوق خانات الصلاة والورد */
+html body #v-today #hub .hubt::before{content:none!important}
+/* المزيد: صناديق مربعة الزوايا ورا كل مجموعة (ظل قديم على الحاوية) */
+html body #v-more .mgw{box-shadow:none!important;background:none!important;border-radius:0!important}
+/* المزيد: قائمة الإعدادات — الأيقونة كانت لازقة بالحافة (حشوة 2px) */
+html body #v-more .menu5 .mgw>.mgb>button{padding:12px 16px!important;min-height:60px;background:none!important}
+html body #v-more .menu5 .mgw>.mgb>button+button{border-top:1px solid var(--hair)!important}
+html body #v-more .menu5 .mgw>.mgb>button{border-bottom:0!important}
+/* الأكل: «غدا وعشا» كانت مقصوصة، والمطابخ طالعة برا البطاقة (هامش سالب) */
+html body main .seg.mtype>button{white-space:normal!important;line-height:1.25;min-height:44px;padding:6px 4px!important;text-wrap:balance}
+html body #fCuis{margin:8px 0 6px!important;padding:0!important}
+@media (max-width:520px){html body #fCuis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body #fCuis>button{overflow-wrap:anywhere;padding:6px 4px!important;min-height:44px}
+/* الدين ← ترتيب الخدمات: المفتاح كان طوله 44 بدل 30 (قاعدة الحقول العامة) فالدائرة طالعة لفوق */
+html body .dsw{width:50px!important;height:30px!important;min-height:30px!important;max-height:30px;padding:0!important;align-self:center;box-sizing:border-box}
+/* الإشعارات: وصف النغمة اللي عم تشتغل كان غامق على غامق */
+.altone.on small{color:inherit!important;opacity:.78}
+/* الإنجازات: مربع «اليوم» كان طالع من آخر الصف */
+html body #prog .ptone>i.t{outline:0;box-shadow:inset 0 0 0 1.5px var(--t1)}
+/* الروابط: سهم الرابط بالنص عمودياً، ورمز تشغيل مرسوم بدل ▶ */
+html body a.lk::after{content:""!important;top:50%!important;translate:0 -50%;width:14px;height:14px;background:var(--t3);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E") center/contain no-repeat}
+html body a.lk[href*="youtube.com"]::after{width:16px;height:16px;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M8 5.5v13l10-6.5z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M8 5.5v13l10-6.5z'/%3E%3C/svg%3E")}
+/* حديث اليوم: التشكيل كان يلامس السطر اللي فوقه */
+html body .dtx{line-height:2.15}
+/* المصحف بوضع التركيز: النص ما بيطلع تحت الكاميرا */
+@media (max-width:1023px){html body #qr.qfocus .qslide{padding-top:max(calc(env(safe-area-inset-top) + 14px),46px)!important}}
+/* المصحف بالجوال: فقاعة «سورة · صفحة» كانت تغطي الآيات وقت السحب — المعلومة صارت بالرأس نفسه */
+@media (max-width:1023px){html body #qr .qbub{display:none!important}}
+/* الإنجازات: الشعلة المنطفية شكل مرسوم بخط (بدل الكتلة) */
+html body #prog .pfh-off{width:92px;height:116px;fill:none;stroke:color-mix(in srgb,var(--key) 70%,var(--t3));stroke-width:1.25;stroke-linejoin:round;opacity:.9;margin-top:24px}
+@media (min-width:1024px){html body #prog .pfh-off{width:120px;height:150px}}
+/* المصحف بوضع التركيز (جوال): شريط «إنهاء التركيز» تحت فوق رقم الصفحة بس، مش فوق الآيات */
+@media (max-width:1023px){
+  html body #qr .qfxb{top:auto;bottom:calc(env(safe-area-inset-bottom) + 6px);padding-block:4px}
+  html body #qr .qfxb button{min-height:40px}
+  html body #qr.qfocus .qslide{padding-bottom:calc(env(safe-area-inset-bottom) + 30px)!important}
+}
+
+/* ===== عمق وانبثاق (طلب صاحب المشروع): الخانات والأزرار بتطلع من الأرضية ===== */
+/* ظل بإزاحة وتمويه ناعم (مش هالة ملونة) + حافة ضوء فوق؛ الضغط بيدفع الخانة لجوا، والتحويم بيرفعها */
+:root{--z1:inset 0 1px 0 rgba(255,255,255,.75),0 1px 1px rgba(40,28,10,.05),0 3px 6px -2px rgba(40,28,10,.08),0 12px 22px -12px rgba(40,28,10,.22);
+  --z2:inset 0 1px 0 rgba(255,255,255,.8),0 2px 3px rgba(40,28,10,.06),0 8px 14px -6px rgba(40,28,10,.12),0 22px 34px -16px rgba(40,28,10,.3);
+  --z0:inset 0 2px 4px rgba(40,28,10,.12),0 1px 0 rgba(255,255,255,.6)}
+html.dark{--z1:inset 0 1px 0 rgba(255,255,255,.07),0 1px 1px rgba(0,0,0,.3),0 4px 8px -3px rgba(0,0,0,.35),0 14px 24px -12px rgba(0,0,0,.6);
+  --z2:inset 0 1px 0 rgba(255,255,255,.09),0 2px 3px rgba(0,0,0,.35),0 10px 16px -6px rgba(0,0,0,.45),0 24px 36px -16px rgba(0,0,0,.7);
+  --z0:inset 0 2px 5px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.04)}
+html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-today #smartRow>.sma,#v-links a.lk,.altone,.dolist li){box-shadow:var(--z1)!important}
+html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-today #smartRow>.sma,#v-links a.lk,.altone):active{box-shadow:var(--z0)!important;transform:scale(.96)!important}
+@media (hover:hover) and (pointer:fine){
+  html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-links a.lk):hover{box-shadow:var(--z2)!important;transform:translateY(-2px)}
+}
+html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-links a.lk) :is(svg.li,.ic,.dti svg){filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+@media (prefers-reduced-motion:no-preference){
+  html body :is(#v-more .mtile,#v-today #hub .hubt,#v-din .dtile,#v-din .dwor,#v-links a.lk){transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s cubic-bezier(.2,.8,.2,1),background-color .2s}
+  /* انبثاق عند فتح الصفحة: مرة وحدة، والحالة النهائية هي الطبيعية (backwards) فما بتعلّق التحويم */
+  @keyframes zPop{from{opacity:0;transform:translateY(10px) scale(.94)}}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor){animation:zPop .42s cubic-bezier(.2,.9,.25,1.15) backwards}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(2){animation-delay:30ms}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(3){animation-delay:60ms}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(4){animation-delay:90ms}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(5){animation-delay:120ms}
+  html:not(.fx-off) body .view.on :is(.mtiles>.mtile,#hub .hubt,.dgrid>.dtile,.dwg>.dwor):nth-child(n+6){animation-delay:150ms}
+}
+
+/* ===== يوميات الأكل: شريط الأسبوع، الهدف/أكلت/الباقي، الوجبات، اختيار الوجبة، تقرير الأسبوع ===== */
+#v-food .fwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 var(--sp3)}
+#v-food .fwk>button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:58px;padding:4px 0;border:0;background:none;border-radius:14px;color:var(--t2);font:inherit;cursor:pointer;min-width:0}
+#v-food .fwk>button small{font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+#v-food .fwk>button i{--p:0;position:relative;display:block;width:34px;height:34px;border-radius:50%;font-style:normal}
+#v-food .fwk>button i b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--t1)}
+#v-food .fwk>button i::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--key) calc(var(--p)*360deg),color-mix(in srgb,var(--t2) 20%,transparent) 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+#v-food .fwk>button.on{background:var(--krest);color:var(--t1)}
+#v-food .fwk>button.on small{color:var(--key);font-weight:700}
+#v-food .fwk>button.fut{opacity:.45}
+#v-food .fstk{display:flex;align-items:center;gap:8px;margin:0 0 var(--sp4);font-size:13px;color:var(--t2);line-height:1.5}
+#v-food .fstk svg{flex:none;width:18px;height:18px;color:var(--key)}
+#v-food .fstk b{color:var(--t1)}
+#v-food .fsum3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:var(--sp4) 0 0}
+#v-food .fsum3:has(.fsetg){grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-food .fsum3>div,#v-food .fsum3>.fsetg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 4px;border-radius:14px;background:var(--s1);border:1px solid var(--hair);text-align:center;min-width:0}
+#v-food .fsum3 b{font-size:18px;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums}
+#v-food .fsum3 small{font-size:12px;color:var(--t2)}
+#v-food .fsum3 .left b{color:var(--key)}
+#v-food .fsum3 .over b{color:var(--t1);text-decoration:underline wavy color-mix(in srgb,var(--key) 60%,transparent) 1px;text-underline-offset:5px}
+#v-food .fsum3>.fsetg{flex-direction:row;gap:6px;font:inherit;font-size:14px;font-weight:700;color:var(--key);cursor:pointer}
+#v-food .fsum3>.fsetg svg{width:17px;height:17px}
+
+#v-food .fslsel{margin:0 0 var(--sp3)}
+#v-food .fslsel>small{display:block;font-size:12px;color:var(--t2);margin:0 2px 6px}
+#v-food .fslsel>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#v-food .fslsel button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:6px 2px;border-radius:14px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font:inherit;font-size:13px;font-weight:600;min-width:0;cursor:pointer}
+#v-food .fslsel button span{max-width:100%;overflow-wrap:anywhere;line-height:1.25}
+#v-food .fslsel button svg{width:18px;height:18px}
+#v-food .fslsel button.on{background:var(--key);border-color:transparent;color:var(--on-key)}
+
+#v-food ol.fdiary{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#v-food ol.fdiary>li.fml{display:block;grid-template-columns:none;border-radius:16px;background:var(--s1);border:1px solid var(--hair);padding:10px 12px;transition:border-color .2s}
+#v-food .fml.on{border-color:color-mix(in srgb,var(--key) 70%,transparent)}
+#v-food .fmh{display:flex;align-items:center;gap:10px;min-height:44px}
+#v-food .fmi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--krest);color:var(--key)}
+#v-food .fmi svg{width:19px;height:19px}
+#v-food .fmn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#v-food .fmn b{font-size:15.5px;color:var(--t1)}
+#v-food .fmn small{font-size:12.5px;color:var(--t2);overflow-wrap:anywhere}
+#v-food .fmadd{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--key);color:var(--on-key);cursor:pointer;box-shadow:var(--z1,none)}
+#v-food .fmadd svg{width:20px;height:20px}
+#v-food .fmadd:active{transform:scale(.92)}
+#v-food .fmb{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--hair)}
+#v-food .fmb>li{display:block;padding:9px 0;border-bottom:1px solid var(--hair)}
+#v-food .fmb>li:last-child{border-bottom:0;padding-bottom:2px}
+#v-food .fmb .t{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#v-food .fmb .t>span:first-child{min-width:0;overflow-wrap:anywhere;font-weight:600;color:var(--t1)}
+#v-food .fmb .t small{color:var(--t2);font-weight:500}
+#v-food .fmb .fq{flex:none;display:flex;gap:6px}
+#v-food .fmb .fq .pill{min-width:36px;min-height:36px;padding:0;justify-content:center}
+#v-food .fmb .s{display:block;font-size:12.5px;color:var(--t2);margin-top:2px}
+#v-food .fcopy{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;min-height:42px;padding:8px 12px;border-radius:12px;border:1px dashed var(--hair);background:none;color:var(--t2);font:inherit;font-size:13.5px;cursor:pointer;text-align:start}
+#v-food .fcopy svg{flex:none;width:17px;height:17px;color:var(--key)}
+#v-food .fcopy span{min-width:0;overflow-wrap:anywhere}
+
+#v-food .frep h4{font-size:13.5px;color:var(--t2);font-weight:600;margin:var(--sp5) 0 8px}
+#v-food .frk{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+#v-food .frk>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:var(--s1);border:1px solid var(--hair);text-align:center;min-width:0}
+#v-food .frk b{font-size:19px;font-weight:800;color:var(--t1);font-variant-numeric:tabular-nums}
+#v-food .frk b small{font-size:12px;color:var(--t2);font-weight:600}
+#v-food .frk>div>small{font-size:11.5px;color:var(--t2);line-height:1.35}
+#v-food .frc{display:block;width:100%;height:auto;margin-top:var(--sp4);overflow:visible}
+#v-food .frc rect{fill:color-mix(in srgb,var(--key) 55%,var(--s2))}
+#v-food .frc rect.td{fill:var(--key)}
+#v-food .frc rect.ov{fill:color-mix(in srgb,var(--t2) 70%,var(--s2))}
+#v-food .frc text{fill:var(--t2);font-size:11px;font-family:inherit}
+#v-food .frc .gl{stroke:var(--t1);stroke-width:1.2;stroke-dasharray:5 4;opacity:.55}
+#v-food .frl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2);margin:6px 0 0}
+#v-food .frl i{width:22px;border-top:1.5px dashed var(--t1);opacity:.6}
+#v-food .fsb{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:var(--s2)}
+#v-food .fsb i,#v-food .fsl i{background:var(--key)}
+#v-food [data-m=ln] i,#v-food .fsb i[data-m=ln]{background:color-mix(in srgb,var(--key) 72%,var(--t1))}
+#v-food [data-m=bf] i,#v-food .fsb i[data-m=bf]{background:var(--key)}
+#v-food [data-m=dn] i,#v-food .fsb i[data-m=dn]{background:color-mix(in srgb,var(--key) 45%,var(--s2))}
+#v-food [data-m=sn] i,#v-food .fsb i[data-m=sn]{background:color-mix(in srgb,var(--t2) 55%,var(--s2))}
+#v-food .fsl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+#v-food .fsl.fmc{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+#v-food .fsl>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:12px;background:var(--s1);border:1px solid var(--hair);min-width:0;text-align:center}
+#v-food .fsl>div i{width:10px;height:10px;border-radius:3px}
+#v-food .fsl span{font-size:12px;color:var(--t2);overflow-wrap:anywhere;line-height:1.3}
+#v-food .fsl b{font-size:15px;color:var(--t1);font-variant-numeric:tabular-nums}
+#v-food .fmb .t>.fq{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0}
+#v-food .fmb .fq>.pill{width:38px;height:38px;min-width:38px;min-height:38px;padding:0!important;display:grid;place-items:center;font-size:18px;line-height:1;overflow:visible}
+#v-food .fmadd{width:42px;height:42px}
+/* أهدافك: القوائم بعرض الخانة كاملة (كانت تنقص «تنشيف وبناء عضل» على الكمبيوتر)، وخانة الماء بتساع «تلقائي 2730» */
+#fProf .row>select{flex:1 1 100%;width:100%!important;max-width:100%;min-width:0}
+#fProf #pwt{width:140px!important;min-width:0}
+#v-food .fwk{gap:2px}
+#v-food .fwk>button small{font-size:clamp(9.5px,2.8vw,11.5px);letter-spacing:-.2px}
+
+/* ===== القائمة الجانبية: محور واحد بالنص (طلب صاحب المشروع: الرأس بالنص بالزبط) =====
+   الرئيسية صارت خانات متساوية 2×2 بنفس شكل «المثبّت» (مكوّن واحد لنفس الدور)، العناوين بالنص،
+   وزر التصغير بنفس شكل أسهم شريط اليوم وبنفس عموده. القسم الأب بيتلوّن لما تكون جوّا قسم فرعي. */
+@media (min-width:1024px){
+  html:not(.sb-mini) body #sbar .zsb-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-row{min-width:0;height:auto;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-i{flex-direction:column;justify-content:center;gap:6px;height:auto;min-height:62px;padding:8px 6px;text-align:center}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-i span{flex:none;max-width:100%;font-size:13px;line-height:1.3}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-i small{display:none}
+  html:not(.sb-mini) body #sbar.zt1 .zsb-main .zsb-i{min-height:52px;gap:4px;padding:6px}
+  html:not(.sb-mini) body #sbar.zt3 .zsb-main .zsb-i{flex-direction:row;min-height:var(--sbr);padding:0 8px;gap:6px}
+  html body #sbar .zsb-main .zsb-row.on{border-color:color-mix(in srgb,var(--key) 28%,transparent)!important}
+  html body #sbar .zsb-main .zsb-row.in{border-color:color-mix(in srgb,var(--key) 22%,transparent)}
+  html body #sbar .zsb-main .zsb-row.in .zsb-i{color:var(--key)}
+  html:not(.sb-mini) body #sbar .zsb-main .zsb-row:hover,html:not(.sb-mini) body #sbar .zsb-pl .zsb-row:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  html:not(.sb-mini) body #sbar .zsb-top{grid-template-columns:34px minmax(0,1fr) 34px!important;padding-inline:4px!important}
+  html:not(.sb-mini) body #sbar .zsb-top .sbm{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--mut);background:none;border:0}
+  html:not(.sb-mini) body #sbar .zsb-top .sbm:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+  html:not(.sb-mini) body #sbar .zsb-h{justify-content:center}
+  html:not(.sb-mini) body #sbar .zsb-main{padding-bottom:0;border-bottom:0}
+  html:not(.sb-mini) body #sbar .zsb-pins .zsb-h small{display:none}
+  html:not(.sb-mini) body #sbar .zsb-nav{margin-top:8px}
+}
+/* بلاطات الرئيسية: الاسم ما بينقص أبداً — الوصف هو اللي بيلتف لسطرين لما يضيق المكان (خط مكبّر / كمبيوتر بعمودين) */
+@media (min-width:1024px){html body #hub .hubt{grid-template-columns:44px max-content minmax(0,1fr)!important}}
+html body #hub .hubt>b{white-space:nowrap;overflow:visible;text-overflow:clip}
+html body #hub .hubt>small{min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.35}
+html body #hub .hubt::before{content:none!important}

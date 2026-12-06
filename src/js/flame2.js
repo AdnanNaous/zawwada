@@ -96,3 +96,6 @@ function zFlame2(cv,o){o=o||{};cancelAnimationFrame(cv._raf);clearTimeout(cv._to
 progFlame=function(){const c=document.querySelector('#prog .pfhc');if(!c)return;const pc=ZW_DESK.matches;zFlame2(c,{n:+c.dataset.n||0,loop:1,size:pc?[220,270]:[170,210]})};
 /* احتفال الإنجاز: نفس الشعلة الناعمة، بتشتعل من جمرة */
 zFlameRun=function(cv,P,o){o=o||{};const sz=o.size||(typeof ZSIZE!=='undefined'&&ZSIZE[P])||[120,150];zFlame2(cv,{L:[0,2.5,4.5,6.5,9.2][P]||3,size:sz,loop:o.loop,ignite:!o.loop})};
+/* الشعلة المنطفية: الرسم بالحقل كان يطلع كتلة بنية مبهمة — منحط شكل شعلة مرسوم بخط واضح (فاضي) بدل الكانفاس */
+{const h1=progHero;progHero=function(si,...a){const r=h1.call(this,si,...a);if(zfStage(si.n).i!==0)return r;
+  return r.replace(/<canvas class="pfhc"[^>]*><\/canvas>/,'<svg class="pfh-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-5.5.5-8z"/></svg>')}}

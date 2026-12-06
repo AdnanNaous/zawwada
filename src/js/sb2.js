@@ -46,6 +46,8 @@ function sbMark(){const a=$('#sbar');if(!a)return;const{cur,tab}=sbCur();const r
   const exact=rows.some(b=>b.dataset.sbk===cur&&!b.closest('.zsb-main'));
   rows.forEach(b=>{const k=b.dataset.sbk;const on=exact?k===cur:(k===cur||k===tab||(k==='health'&&(cur==='gym'||cur==='food'))||(k==='life'&&cur==='notes'&&!rows.some(x=>x.dataset.sbk==='notes')));
     (b.closest('.zsb-row,.zsb-t')||b).classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  /* لما تكون بقسم فرعي (الأكل أو الرياضة) القسم الأب بالرئيسية بيبيّن إنك جوّاته — لون بلا توهج */
+  const par=exact&&(cur==='gym'||cur==='food')?'health':exact&&cur==='notes'?'life':'';a.querySelectorAll('.zsb-main .zsb-row').forEach(r=>r.classList.toggle('in',r.dataset.k===par));
   a.querySelectorAll('.zsb-row small').forEach(s=>{const k=s.closest('[data-k]').dataset.k,m=sbMeta(k);if(s.textContent!==m)s.textContent=m})}
 /* بلا تمرير: إذا ما ساع، صفوف أقصر، وبعدين بلا عناوين، وبعدين شبكة أصغر */
 function sbFitH(){const a=$('#sbar');if(!a||!ZW_DESK.matches)return;const z=a.querySelector('.zsb');if(!z)return;
