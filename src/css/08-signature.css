@@ -1,14 +1,12 @@
 /* Signature: neutral white/grey like AI apps; one faint Damascene star band under the prayer line. */
 :root{--inlay:linear-gradient(var(--t1),var(--t1))}
 
-#v-today .nxt b{background:var(--inlay);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:500}
+#v-today .nxt b{background:var(--inlay);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
 #v-today .hero{border-bottom:0;padding-bottom:var(--sp2)}
 #v-today .hero::after{content:"";display:block;position:static;height:18px;margin-top:var(--sp5);
   background:var(--brass);opacity:.18;
   -webkit-mask:var(--orn-lat) center/18px 18px repeat-x;mask:var(--orn-lat) center/18px 18px repeat-x}
 html.dark #v-today .hero::after{opacity:.16}
-
-
 
 /* the next-prayer dot on the timeline gets the brass ring */
 #v-today .hero .on::before,#v-today .tl .on .dot{border-color:var(--brass)}

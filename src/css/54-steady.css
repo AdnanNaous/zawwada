@@ -2,8 +2,7 @@
 @media (max-width:1023.98px){
   html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){transition:none!important;animation:none!important;will-change:auto;transform:none!important}
   html body .tabbar>button[data-tab]{transition:none!important}
-  
-  
+
   html body .view.on>:is(.subnav,.gpanes,.hpanes)>button,html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{transition:color .2s!important}
   
   /* منطقة لمس كاملة لكل زر */

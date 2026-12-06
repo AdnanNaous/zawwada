@@ -1,6 +1,6 @@
 /* Home: greeting + ask bar + suggestions, then the day as a calm list. */
 #v-today .greet{padding:var(--sp6) 0 var(--sp5)}
-#v-today .greet h1{margin:0;font-size:clamp(26px,7vw,34px);font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--t1)}
+#v-today .greet h1{margin:0;font-size:clamp(26px,7vw,34px);line-height:1.25;color:var(--t1)}
 #v-today .greet p{margin:var(--sp1) 0 0;font-size:var(--fs-sm);color:var(--t3)}
 #v-today .greet .gask{margin-top:var(--sp5)}
 #v-today .greet .askbar{display:flex!important;align-items:center;gap:var(--sp3);width:100%;min-height:52px;margin:0;padding:0 var(--sp5);border:1px solid var(--hair2);border-radius:var(--r4);background:var(--s1);color:var(--t3);font:inherit;font-size:var(--fs-md);text-align:start;cursor:text;transition:border-color var(--d1) var(--ease),background var(--d1) var(--ease)}
@@ -30,7 +30,7 @@
 #v-today #hub .hubt+.hubt{position:relative}
 #v-today #hub .hubt+.hubt::before{content:""!important;position:absolute;top:0;inset-inline:calc(44px + var(--sp5)) var(--sp2);height:1px;background:var(--hair)}
 @media (min-width:1024px){
-  #v-today .greet{padding:var(--sp8) 0 var(--sp6);max-width:680px}
+  #v-today .greet{padding:var(--sp8) 0 var(--sp6);}
   #v-today #hub .hubm{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--sp5)}
   #v-today #hub .hubt:nth-child(2)::before{content:none!important}
 }
@@ -39,5 +39,5 @@
   #v-today .gsug{justify-content:center;flex-wrap:wrap;overflow:visible}
 }
 /* the day's thread: fills from Fajr toward Isha as the day passes */
-#v-today .prs::after{content:"";position:absolute;top:20px;inset-inline-start:10%;width:calc(var(--dp,0) * 1%);height:2px;margin-top:-.5px;border-radius:2px;background:var(--t1);opacity:.85;transition:width 600ms var(--ease);pointer-events:none}
+#v-today .prs::after{content:"";position:absolute;top:20px;inset-inline-start:10%;width:calc(var(--dp,0) * 1%);height:2px;margin-top:-.5px;border-radius:2px;background:var(--t1);transition:width 600ms var(--ease);pointer-events:none}
 #v-today .prs button{z-index:1}

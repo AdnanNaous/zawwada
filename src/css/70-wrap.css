@@ -74,7 +74,6 @@ html.fx-off #zgrain{display:none}
 @media (hover:none),(pointer:coarse){#zgrain{animation:none}}
 html.zw-rest #zgrain,html.zw-rest #v-today .glass.hero .ppulse{animation-play-state:paused!important}
 
-
 /* ── ٨) زجاج سائل: الشريط السفلي (ضبابية بس، ألوانه بـ 72-nav) والشريط الجانبي ── */
 html.dk.dk.dk body nav.tabbar{-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;backdrop-filter:blur(22px) saturate(1.5)!important}
 /* الشريط الجانبي: زجاج غامق مصبوغ بلون القسم، بلا أي لمعة بيضاء.

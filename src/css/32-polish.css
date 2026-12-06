@@ -1,6 +1,6 @@
 /* ===== صقل عام ===== */
 /* «فتلة»: رأس مرتّب بدون تداخل */
-#v-fatla .fhd{display:grid!important;gap:10px;align-items:start!important}
+#v-fatla .fhd{display:grid!important;align-items:start!important}
 #v-fatla .fhd .fcnt{justify-self:start;position:static!important}
 .fq{padding:8px 12px;border-radius:14px;background:var(--s1);border:1px solid var(--hair)}
 .fq .fmore,.spact .fmore{all:unset;flex:none;display:inline-grid;place-items:center;height:32px;padding:0 14px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font:600 13px var(--font);cursor:pointer;transition:transform .15s var(--rise)}
@@ -45,7 +45,7 @@
 .ntpkh{margin:10px 0 0;font-size:12.5px;color:var(--t3)}
 .ntpk .pill{min-height:44px}
 .ntseg button{min-height:42px!important}
-.sheet .pill.tgl.tgl{width:54px!important;min-width:54px!important;height:32px!important}
+
 /* أنظف: زخرفة الزاوية كانت تتداخل مع المحتوى بكل بطاقة، نخليها بس للبطاقات الرئيسية */
 .glass.card::after{display:none!important}
 .glass.hero::after,.ycard::after,.mhero::after{display:block}
@@ -66,7 +66,7 @@
   #sbar .sbnp svg{width:15px;height:15px;flex:none}
   html.sb-mini #sbar .sbst{display:none}
   /* عرض محتوى ثابت بكل الصفحات حتى ما تقفز الحواف */
-  main.wrap>.view{max-width:1180px!important;margin-inline:auto!important}
+  main.wrap>.view{margin-inline:auto!important}
   #v-today .greet .gask,#v-today .greet{max-width:860px;margin-inline:auto}
 }
 @media (min-width:1600px){main.wrap>.view{max-width:1320px!important}}
@@ -97,7 +97,7 @@ html #v-gym.spx[data-pane] #gHero[data-pane],html #v-gym.spx[data-pane] [data-le
 html:not(.dark) .fpost header>span,html:not(.dark) .fpost header>svg{color:color-mix(in srgb,currentColor 60%,#000)}
 html:not(.dark) .fcats button:not(.on){color:color-mix(in srgb,currentColor 70%,#000)}
 /* حدّ البطاقة الملوّن: شريط داخلي نظيف بدل الحد المائل */
-.fpost{border-inline-start:1px solid var(--hair)!important;box-shadow:inset -3px 0 0 color-mix(in srgb,var(--fc,var(--hair)) 60%,transparent)}
+.fpost{border-inline-start:1px solid var(--hair)!important;}
 /* تبويبات الصحة والأكل بنفس الشكل */
 @media (max-width:420px){#fPanes>button svg,#fPanes>button .ic{display:none!important}}
 /* شارة الذكر فوق التبويبات العائمة وما تغطي المحتوى */

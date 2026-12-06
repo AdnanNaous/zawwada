@@ -14,9 +14,9 @@
 }
 
 /* --- نظام هندسي واحد: النجمة الثمانية (خاتم) بنفس الهندسة بكل مكان --- */
-:root{--star8:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='6.2' y='6.2' width='11.6' height='11.6'/%3E%3Crect x='6.2' y='6.2' width='11.6' height='11.6' transform='rotate%2845 12 12%29'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3C/g%3E%3C/svg%3E");--star8band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='16' viewBox='0 0 36 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cpath d='M0 8H7M29 8H36'/%3E%3Crect x='12' y='3' width='10' height='10'/%3E%3Crect x='12' y='3' width='10' height='10' transform='rotate%2845 17 8%29'/%3E%3Ccircle cx='17' cy='8' r='1.3'/%3E%3C/g%3E%3C/svg%3E");--star8big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate%2845 100 100%29'/%3E%3Ccircle cx='100' cy='100' r='20'/%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Crect x='70' y='70' width='60' height='60' transform='rotate%2822.5 100 100%29'/%3E%3Crect x='70' y='70' width='60' height='60' transform='rotate%2867.5 100 100%29'/%3E%3C/g%3E%3C/svg%3E")}
-.glass.card>h3::before,.sttl::before,.feed .fhd h2::before,#v-fatla .fhd h2::before,.yqh::before,.aiplan h3::before{-webkit-mask:var(--star8) center/contain no-repeat!important;mask:var(--star8) center/contain no-repeat!important;width:15px!important;height:15px!important;margin-top:-7.5px!important}
-.gband{-webkit-mask:var(--star8band) center/36px 16px repeat-x!important;mask:var(--star8band) center/36px 16px repeat-x!important;height:16px!important;opacity:.45!important}
+:root{--star8band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='16' viewBox='0 0 36 16'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cpath d='M0 8H7M29 8H36'/%3E%3Crect x='12' y='3' width='10' height='10'/%3E%3Crect x='12' y='3' width='10' height='10' transform='rotate%2845 17 8%29'/%3E%3Ccircle cx='17' cy='8' r='1.3'/%3E%3C/g%3E%3C/svg%3E");--star8big:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate%2845 100 100%29'/%3E%3Ccircle cx='100' cy='100' r='20'/%3E%3Ccircle cx='100' cy='100' r='88'/%3E%3Crect x='70' y='70' width='60' height='60' transform='rotate%2822.5 100 100%29'/%3E%3Crect x='70' y='70' width='60' height='60' transform='rotate%2867.5 100 100%29'/%3E%3C/g%3E%3C/svg%3E")}
+.glass.card>h3::before,.sttl::before,.feed .fhd h2::before,#v-fatla .fhd h2::before,.yqh::before,.aiplan h3::before{-webkit-mask:var(--star8) center/contain no-repeat!important;mask:var(--star8) center/contain no-repeat!important;}
+
 .ycard::after,.mhero::after{-webkit-mask:var(--star8big) center/contain no-repeat!important;mask:var(--star8big) center/contain no-repeat!important}
 #v-today .glass.hero .hrose{display:none!important}
 
@@ -38,8 +38,8 @@
   html #v-today.on[data-hp=ov]>#suCard{grid-column:1/-1}
   html #v-today.on[data-hp=ov]>.glass.hero{grid-column:1/span 7;grid-row:auto!important;width:auto!important;min-height:380px;padding:26px 28px 20px!important}
   html #v-today.on[data-hp=ov]>.glass.card{grid-column:8/-1;align-self:stretch}
-  html #v-today.on[data-hp=ov]>#ycardH{grid-column:1/span 5}
-  html #v-today.on[data-hp=ov]>.grid2{grid-column:6/-1;display:grid!important;grid-template-columns:1fr 1fr;gap:20px}
+  
+  html #v-today.on[data-hp=ov]>.grid2{display:grid!important;grid-template-columns:1fr 1fr;gap:20px}
   html #v-today.on[data-hp=ov]>.grid2>*{margin:0!important}
   html #v-today.on[data-hp=ov]>#feed{grid-column:1/-1}
   #v-today[data-hp=ov] .gband{display:none}
@@ -48,7 +48,7 @@
   #v-today .glass.hero .nxt b{font-size:min(84px,18cqi)!important}
   /* --- الصحة: عمودين --- */
   html #v-gym .sptop{display:grid!important;grid-template-columns:minmax(0,1fr) 400px!important;gap:22px;align-items:start;max-width:none!important}
-  html #v-gym .sptop>#spTools{grid-column:2;grid-row:1/span 3;position:sticky!important;top:24px}
+  html #v-gym .sptop>#spTools{grid-column:2;position:sticky!important;top:24px}
   html #v-gym .sptop>#spToday,html #v-gym .sptop>#spFin{grid-column:1}
   #v-gym .sptools .ttabs,#v-gym .sptools .tbtns{max-width:none!important}
   html #v-gym>.grid2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
@@ -130,7 +130,7 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
   /* حلقة التقدم صغيرة بزاوية البطاقة حتى ما تغطي المدينة على الخريطة */
   html #v-today .glass.hero{position:relative}
   html #v-today .glass.hero .heroin{grid-template-columns:minmax(0,1fr)!important;position:static!important;container-type:normal!important}
-  html #v-today .glass.hero .heroin>.ring{position:absolute!important;top:22px;left:24px;width:92px!important;height:92px!important;z-index:2;border-radius:50%;background:color-mix(in srgb,var(--bg1) 72%,transparent);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--hair)}
+  html #v-today .glass.hero .heroin>.ring{position:absolute!important;top:22px;left:24px;z-index:2;border-radius:50%;background:color-mix(in srgb,var(--bg1) 72%,transparent);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--hair)}
   html #v-today .glass.hero .heroin>.ring svg{width:92px!important;height:92px!important}
   html #v-today .glass.hero .heroin>.ring b{font-size:20px!important}
   /* الصف التاني بيمشي على نفس أعمدة الصف الأول (7 + 5): الخطوة التالية تحت بطاقة الصلاة، والسنة تحت الأقسام، وبنفس الطول */
@@ -172,7 +172,7 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
 }
 /* --- الإنجازات بالكمبيوتر: لوحة بعمودين --- */
 @media (min-width:1024px){
-  html #v-stats.on #prog{display:grid!important;grid-template-columns:minmax(0,1fr) 380px;gap:16px 24px;align-items:start}
+  html #v-stats.on #prog{grid-template-columns:minmax(0,1fr) 380px;}
   html #v-stats.on #prog>*{margin:0!important}
   html #v-stats.on #prog>.phero{grid-column:1;grid-row:1}
   html #v-stats.on #prog>#whyBox{grid-column:2;grid-row:1;align-self:stretch;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
@@ -194,7 +194,7 @@ html body #v-today .glass.hero>i.ppulse{position:absolute!important;display:bloc
 /* ===== مراجعة التصميم: رأس صفحة حقيقي للكمبيوتر ===== */
 .pgt{display:none}
 @media (min-width:1024px){
-  html .view.on>.pgt{display:block;grid-column:1/-1;margin:4px 0 10px!important;font-size:30px;font-weight:800;line-height:1.25;letter-spacing:0;color:var(--t1)}
+  html .view.on>.pgt{grid-column:1/-1;margin:4px 0 10px!important;font-size:30px;font-weight:800;line-height:1.25;letter-spacing:0;color:var(--t1)}
   /* تبويبات تحت العنوان: خط سفلي بدل الحبوب */
   html .view.on>.gpanes,html .view.on>.subnav,html #v-today.on[data-hp]>#hPanes{display:flex!important;width:100%!important;justify-self:stretch!important;grid-column:1/-1;background:transparent!important;border:0!important;border-bottom:1px solid var(--hair)!important;border-radius:0!important;padding:0!important;gap:8px!important;margin:0 0 24px!important;box-shadow:none!important}
   html .view.on>.gpanes>button,html .view.on>.subnav>button,html #v-today.on[data-hp]>#hPanes>button{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;min-height:44px!important;padding:0 6px!important;margin:0 0 -1px!important;color:var(--t2)!important;font-weight:600!important;box-shadow:none!important}

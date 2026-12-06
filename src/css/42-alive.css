@@ -93,11 +93,11 @@ html.fx-lite #prog .phero>.rosw svg,html.fx-off #prog .phero>.rosw svg{animation
 
 /* 11) القائمة الجانبية بعمق */
 @media (min-width:1024px){
-  html body #sbar{box-shadow:inset 1px 0 0 var(--edge,transparent),-18px 0 40px -28px rgba(0,0,0,.45)!important;border-inline-start:1px solid var(--hair)!important}
+  html body #sbar{border-inline-start:1px solid var(--hair)!important}
   html.dark body #sbar{background:linear-gradient(180deg,color-mix(in srgb,var(--bg1) 90%,#fff 2%),var(--bg1))!important}
   #sbar{position:fixed}
   #sbar>.sbind{position:absolute;z-index:0;top:0;pointer-events:none;border-radius:12px;background:var(--brand-soft);box-shadow:inset 0 1px 0 var(--edge,transparent),0 6px 18px -10px color-mix(in srgb,var(--brand) 60%,transparent);transition:transform .5s var(--spring,ease),height .3s,opacity .2s;will-change:transform}
-  #sbar .sbi{position:relative;z-index:1;transition:color .2s,transform .35s var(--spring,ease)!important}
+  #sbar .sbi{position:relative;z-index:1;}
   #sbar .sbi.on{background:transparent!important}
   #sbar .sbi:not(.on):hover{transform:translateX(-3px)}
   #sbar .sbi svg{transition:transform .4s var(--spring,ease)}
@@ -107,25 +107,24 @@ html.fx-lite #prog .phero>.rosw svg,html.fx-off #prog .phero>.rosw svg{animation
 
 /* 12) الشريط السفلي: انبثاق ناعم */
 @media (max-width:1023.98px){
-  html body .tabbar{box-shadow:inset 0 1px 0 var(--edge,transparent),0 -14px 40px -18px rgba(0,0,0,.45)!important}
+  
   .tabbar>button[data-tab]>svg{transition:transform .5s var(--spring,ease),color .25s,stroke .25s!important}
   .tabbar>button[data-tab] .tlab{transition:color .25s,transform .4s var(--spring,ease),font-weight .2s}
   .tabbar>button[data-tab][aria-selected=true] .tlab{transform:translateY(-1px)}
 }
-
 
 @media (prefers-reduced-motion:reduce){.kdraw,.rd,.emptyg::before,#prog .phero>.rosw svg{animation:none!important}.kdraw{display:none}.kdraw :is(rect,circle){stroke-dashoffset:0}}
 html.fx-off .kdraw{display:none}
 
 /* ===== إصلاح: تبويبات الصفحة بالجوال متساوية والنص بالنص تماماً ===== */
 @media (max-width:1023.98px){
-  html body .view.on>:is(.subnav,.gpanes,.hpanes){display:flex!important;gap:4px!important;padding-inline:10px!important}
-  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:0 4px!important;font-size:clamp(11px,3.45vw,15px)!important}
-  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{text-align:center;white-space:nowrap;overflow:visible;line-height:1.7}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes){display:flex!important;padding-inline:10px!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{min-width:0!important;text-align:center!important;font-size:clamp(11px,3.45vw,15px)!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{text-align:center;line-height:1.7}
 }
 
 /* ===== إشعار الذكر داخل التطبيق: تعريف واحد نظيف لكل المقاسات ===== */
-html body #edge{position:fixed!important;z-index:40!important;top:auto!important;right:auto!important;inset-inline:auto!important;
+html body #edge{position:fixed!important;top:auto!important;right:auto!important;inset-inline:auto!important;
   left:var(--edgex,50%)!important;bottom:var(--edgeb,calc(140px + env(safe-area-inset-bottom)))!important;
   width:max-content!important;max-width:min(520px,calc(100vw - 32px))!important;margin:0!important;
   display:flex!important;align-items:center;gap:10px;padding:12px 16px!important;border-radius:18px!important;
@@ -150,9 +149,9 @@ html body #edge>span em{font-style:normal;font-size:15px;line-height:1.6;color:v
 /* 2) منطقة ضبابية متدرجة فوق الشريط وتحت حافة الشاشة العليا */
 #bfade,#tfade{position:fixed;left:0;right:0;z-index:22;pointer-events:none;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
 #bfade{bottom:0;height:var(--fadeH,140px);background:linear-gradient(to top,color-mix(in srgb,var(--bg) 72%,transparent) 0,color-mix(in srgb,var(--bg) 40%,transparent) 55%,transparent 100%);
-  -webkit-mask-image:linear-gradient(to top,#000 0,#000 calc(100% - 64px),transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 calc(100% - 64px),transparent 100%)}
+  }
 #tfade{top:0;height:calc(env(safe-area-inset-top) + 30px);opacity:0;transition:opacity .3s;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 75%,transparent),transparent);
-  -webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+  }
 html.scrolled #tfade{opacity:1}
 @media (min-width:1024px){#bfade{display:none}#tfade{inset-inline-start:calc(var(--side,240px) + 24px);height:34px}}
 html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -179,7 +178,7 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
 @media (min-width:1024px){
   :root{--sbi:12px}
   html body #sbar{top:var(--sbi)!important;bottom:var(--sbi)!important;inset-inline-start:var(--sbi)!important;border-radius:24px!important;border:1px solid var(--hair)!important;
-    box-shadow:inset 0 1px 0 var(--edge,transparent),0 24px 60px -20px rgba(0,0,0,.55),0 4px 16px -8px rgba(0,0,0,.3)!important;overflow:hidden auto}
+    box-shadow:inset 0 1px 0 var(--edge,transparent),0 24px 60px -20px rgba(0,0,0,.55),0 4px 16px -8px rgba(0,0,0,.3)!important;}
   html:not(.dark) body #sbar{box-shadow:inset 0 1px 0 var(--edge,transparent),0 24px 50px -22px rgba(70,45,10,.3),0 4px 14px -8px rgba(70,45,10,.16)!important}
   html body main.wrap{margin-inline-start:calc(var(--side) + var(--sbi) * 2)!important}
   html.sb-hidden body main.wrap{margin-inline-start:0!important}
@@ -200,16 +199,12 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
 
 /* ===== الشريط السفلي: أحدث وأكثر انبثاقاً + تنقل بالسحب ===== */
 @media (max-width:1023.98px){
-  html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){touch-action:none;transition:bottom .45s var(--spring,ease),border-radius .3s,box-shadow .3s,transform .45s var(--spring,ease)!important}
-  html body .tabbar>button[data-tab]{transition:min-height .45s var(--spring,ease),height .45s var(--spring,ease)!important}
+  html body .tabbar,html body .view.on>:is(.subnav,.gpanes,.hpanes){touch-action:none;}
+  
   /* السحب: الشريط يبرز والعنصر تحت الإصبع يكبر */
-  
-  
-  
-  
+
   /* وضع مصغّر أثناء التمرير لتحت */
-  
-  
+
   html body .tabbar>button .tlab{transition:opacity .25s,transform .35s var(--spring,ease),max-height .35s;max-height:20px}
 }
 
@@ -239,13 +234,7 @@ html.fx-off #bfade,html.fx-off #tfade,html.fx-lite #bfade,html.fx-lite #tfade{-w
 
 /* ===== الجزيرة: خلفية واحدة خلف الصفّين + فاصل ناعم ===== */
 
-
-
-
 /* الفاصل: خط رفيع بالنص يتلاشى عند الطرفين */
-
-
-
 
 /* ===== بروز دائم للأيقونات والأسماء بكل الواجهة ===== */
 /* حاويات الأيقونات: نقش بارز (ضوء من فوق وظل خفيف تحت) */
@@ -337,14 +326,13 @@ html:not(.dark) .hi3d .w3{color:#3a2814;
 @media (max-width:1023.98px){
   /* الشريط الرئيسي: أيقونات فقط دائماً */
   html body .tabbar>button[data-tab] .tlab,html body .tabbar>button[data-tab=today]::before{display:none!important}
-  :root{--dock-h:52px}
-  html body .tabbar>button[data-tab]>svg{width:25px!important;height:25px!important;padding:8px 18px!important;stroke-width:2!important}
+
   /* التبويبات الفرعية: أيقونة لكل واحد، والاسم للمختار فقط ويتمدد بنعومة */
   html body .view.on>:is(.subnav,.gpanes,.hpanes){gap:6px!important;padding:7px 10px!important}
-  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{flex:0 0 auto!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;min-height:42px!important;padding:0 13px!important;border-radius:99px!important;transition:flex-grow .45s var(--spring,ease),padding .35s,color .2s!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button{flex:0 0 auto!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;min-height:42px!important;padding:0 13px!important;border-radius:99px!important;}
   html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>svg{display:block!important;width:21px!important;height:21px!important;flex:none;stroke-width:2}
-  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{display:block!important;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .45s var(--spring,ease),opacity .25s,margin .35s}
-  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on{flex:1 1 auto!important}
+  html body .view.on>:is(.subnav,.gpanes,.hpanes)>button>span{display:block!important;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;}
+  
   html body .view.on>:is(.subnav,.gpanes,.hpanes)>button.on>span{max-width:9em;opacity:1;margin-inline-start:8px}
   html body .view.on>:is(.subnav,.gpanes,.hpanes){justify-content:space-between!important}
 }
@@ -353,12 +341,11 @@ html:not(.dark) .hi3d .w3{color:#3a2814;
 html:not(.dark) :is(.tabbar>button[data-tab],.view.on>:is(.subnav,.gpanes,.hpanes)>button)>svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 3px rgba(80,50,15,.22))}
 /* الكمبيوتر: أيقونات القائمة الجانبية بلاطات بارزة */
 @media (min-width:1024px){
-  html body #sbar .sbi>svg{box-sizing:content-box;width:18px!important;height:18px!important;padding:7px;border-radius:11px;background:var(--s2);flex:none;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.25),0 4px 10px -5px rgba(0,0,0,.5);transition:transform .4s var(--spring,ease),background .2s,color .2s}
+  html body #sbar .sbi>svg{box-sizing:content-box;border-radius:11px;
+    transition:transform .4s var(--spring,ease),background .2s,color .2s}
   html:not(.dark) body #sbar .sbi>svg{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(60,40,10,.08),0 4px 10px -6px rgba(60,40,10,.3)}
-  html body #sbar .sbi.on>svg{background:color-mix(in srgb,var(--brand) 24%,var(--s2));color:var(--brand)}
-  html body #sbar .sbi:hover>svg{transform:translateY(-1px) scale(1.06)}
-  html body #sbar .sbi{min-height:46px!important;gap:12px!important}
+  html body #sbar .sbi.on>svg{background:color-mix(in srgb,var(--brand) 24%,var(--s2));}
+
   /* تبويبات الصفحات: أيقونة بارزة، والاسم يبقى (الشاشة واسعة) */
   html .view.on>:is(.gpanes,.subnav)>button>svg,html #v-today.on[data-hp]>#hPanes>button>svg{display:block!important;width:18px!important;height:18px!important}
 }

@@ -15,7 +15,7 @@
 /* =========================================================
    1) البطل: شرائح + تاريخ + عدّاد + حلقة + خط الصلوات
    ========================================================= */
-#v-today .hero{position:relative;margin:0;padding:var(--sp4) 0 var(--sp6);overflow:visible;background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;box-shadow:none}
+#v-today .hero{position:relative;margin:0;padding:var(--sp4) 0 var(--sp6);overflow:visible;background:none;border:0;border-radius:0;box-shadow:none}
 #v-today .hero::before,#v-today .hero::after{content:none}
 #v-today .sadu{display:none}
 
@@ -43,7 +43,7 @@
 #v-today .hdate{font-size:var(--fs-sm);color:var(--t3);line-height:1.5}
 #v-today .nxt{margin-top:var(--sp4)}
 #v-today .nxt span{display:block;font-size:var(--fs-md);color:var(--t2);font-weight:500;line-height:1.4}
-#v-today .nxt b{display:block;margin:var(--sp1) 0;font-size:calc(var(--fs-2xl) * 1.6);font-weight:400;line-height:1.1;letter-spacing:-.02em;color:var(--t1);font-variant-numeric:tabular-nums;white-space:nowrap}
+#v-today .nxt b{display:block;margin:var(--sp1) 0;font-size:calc(var(--fs-2xl) * 1.6);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
 #v-today .nxt b:empty{display:none}
 #v-today #nxA{font-size:var(--fs-sm);color:var(--t3);font-weight:400;font-variant-numeric:tabular-nums}
 #v-today .ring{position:relative;width:88px;height:88px;flex:none}
@@ -56,7 +56,7 @@
 
 /* خط الصلوات الخمس */
 #v-today .prs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;margin-top:var(--sp6)}
-#v-today .prs::before{content:"";position:absolute;top:20px;inset-inline:10%;height:1px;background:var(--hair2)}
+#v-today .prs::before{content:"";position:absolute;top:20px;inset-inline:10%;}
 #v-today .prs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;min-height:var(--tap);padding:15px 0 var(--sp2);border:0;border-radius:var(--r2);background:none;box-shadow:none;color:var(--t2);text-align:center;cursor:pointer;transition:background var(--d1) var(--ease)}
 #v-today .prs button::before{content:"";width:10px;height:10px;margin-bottom:var(--sp2);border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--hair2),0 0 0 4px var(--bg);transition:background var(--d2) var(--ease),box-shadow var(--d2) var(--ease),transform var(--d2) var(--ease)}
 #v-today .prs button:hover{background:var(--s1)}
@@ -84,8 +84,8 @@
    2) المربعات الرئيسية والثانوية
    ========================================================= */
 #v-today #hub{display:block}
-#v-today #hub .hubm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp4) var(--sp2)}
-#v-today #hub .hubt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:0;min-height:0;padding:var(--sp2) var(--sp1) var(--sp3);margin:0;border:0;border-radius:var(--r3);background:none;box-shadow:none;overflow:visible;text-align:center;color:var(--t1);cursor:pointer;transform:none;transition:background var(--d1) var(--ease)}
+#v-today #hub .hubm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+#v-today #hub .hubt{position:relative;flex-direction:column;justify-content:flex-start;min-width:0;margin:0;border:0;background:none;box-shadow:none;overflow:visible;color:var(--t1);cursor:pointer;transform:none;transition:background var(--d1) var(--ease)}
 #v-today #hub .hubt::before,#v-today #hub .hubt::after,#v-today #hub .hubx::before,#v-today #hub .hubx::after{content:none}
 #v-today #hub .hubt:hover{background:var(--s1)}
 #v-today #hub .hubt:active,#v-today #hub .hubx:active{transform:none}
@@ -96,8 +96,8 @@
 #v-today #hub .hi .hr .hv{stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset var(--d3) var(--ease)}
 #v-today #hub .hi .hv.z{stroke-opacity:0}
 #v-today #hub .hi>svg:not(.hr){width:22px;height:22px;fill:none;stroke:var(--t2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#v-today #hub .hubt b{display:block;max-width:100%;font-size:var(--fs-sm);font-weight:600;line-height:1.4;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#v-today #hub .hubt small{display:block;max-width:100%;font-size:var(--fs-xs);line-height:1.4;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-today #hub .hubt b{display:block;max-width:100%;line-height:1.4;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-today #hub .hubt small{display:block;max-width:100%;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* صف الأيقونات الثانوية */
 #v-today #hub .hubs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(52px,1fr);gap:0;margin:var(--sp4) 0 0;padding:var(--sp4) 0 0;border-top:1px solid var(--hair);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -291,8 +291,4 @@ html.fx-lite .view.enter #hub .hubt,html.fx-lite .view.enter #hub .hubx{animatio
 #v-today .prs button.nx:hover::before{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 4px var(--s1)}
 
 /* نافذة الاحتفال بالإنجاز (game.js) */
-
-
-
-
 

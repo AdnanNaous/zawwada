@@ -34,7 +34,7 @@ html.pc-ltr .tabbar>button[data-tab=today] .hday{translate:-50% 0}
   main.wrap{margin-inline-start:var(--side)!important}
   html.pc-ltr main.wrap{margin-left:var(--side)!important;margin-right:0!important}
   main.wrap{padding-top:var(--sp6,28px)!important}
-  #sbar{display:flex;flex-direction:column;gap:6px;position:fixed;z-index:30;top:0;bottom:0;inset-inline-start:0;width:var(--side);padding:18px 12px 14px;
+  #sbar{display:flex;flex-direction:column;gap:6px;z-index:30;top:0;bottom:0;inset-inline-start:0;width:var(--side);padding:18px 12px 14px;
     background:color-mix(in srgb,var(--bg1) 90%,#000);border-inline-end:1px solid var(--hair);overflow:hidden auto;scrollbar-width:thin;
     transition:width .32s var(--rise),translate .32s var(--rise);contain:layout paint}
   html.pc-ltr #sbar{left:0;right:auto;border-inline-end:0;border-right:1px solid var(--hair)}
@@ -53,10 +53,10 @@ html.pc-ltr .tabbar>button[data-tab=today] .hday{translate:-50% 0}
   #sbar .daynav label{flex:1;min-width:0;position:relative;display:grid;place-items:center;min-height:34px;border-radius:10px;background:var(--s1);font-size:13.5px;font-weight:600;color:var(--t1);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #sbar .daynav input[type=date]{position:absolute;inset:0;opacity:0;cursor:pointer}
   #sbar .sbnav{display:grid;gap:2px;align-content:start}
-  #sbar .sbi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--t2);font:500 15px var(--font);text-align:start;cursor:pointer;white-space:nowrap;position:relative;transition:background .15s,color .15s}
+  #sbar .sbi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--t2);font:500 15px var(--font);text-align:start;cursor:pointer;white-space:nowrap;}
   #sbar .sbi svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
   #sbar .sbi:hover{background:var(--s2);color:var(--t1)}
-  #sbar .sbi.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  #sbar .sbi.on{color:var(--brand);font-weight:600}
   #sbar .sbi.on::before{content:"";position:absolute;inset-inline-start:-12px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--brand)}
   #sbar .sbfoot{margin-top:auto;display:grid;gap:2px;padding-top:8px;border-top:1px solid var(--hair)}
   #sbar .sbfoot .sbi{min-height:38px;font-size:13.5px;color:var(--t3)}
@@ -137,7 +137,7 @@ ol.sbcfg .tgl{min-width:64px}
 .ntit>div:first-child{display:grid;gap:2px;min-width:0}
 .ntit b{font-size:14.5px;font-weight:600}.ntit small{font-size:12.5px;color:var(--t3)}
 .ntseg{display:flex;gap:4px;flex:none}
-.ntseg button{min-width:38px;min-height:34px;padding:0 8px;border-radius:10px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font:600 12.5px var(--font);cursor:pointer}
+.ntseg button{min-width:38px;padding:0 8px;border-radius:10px;border:1px solid var(--hair);background:var(--s1);color:var(--t2);font:600 12.5px var(--font);cursor:pointer}
 .ntseg button.on{background:var(--brand-soft);color:var(--brand);border-color:transparent}
 .ntpk{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 2px}
 .ntpk small{opacity:.7;font-size:11px;margin-inline-start:3px}

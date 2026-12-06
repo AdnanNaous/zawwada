@@ -48,8 +48,7 @@ html body main{--halo:0 0 1px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg),0 0 
 html body main :is(button,a,label,kbd,.chip,.pill,[role=tab],[aria-pressed],[aria-selected]){text-shadow:none}
 html body main :is(.lgrp>.lrow,.mgw>.mgb>button,.menu5 .mgb>button,.fspec .psr){text-shadow:var(--halo)}
 html body main :is(input,textarea,select,canvas,svg){text-shadow:none}
-html.dark body main{--t2:color-mix(in srgb,var(--t1) 84%,var(--bg));--t3:color-mix(in srgb,var(--t1) 74%,var(--bg));--mut:color-mix(in srgb,var(--t1) 74%,var(--bg))}
-html:not(.dark) body main{--t2:color-mix(in srgb,var(--t1) 80%,var(--bg));--t3:color-mix(in srgb,var(--t1) 70%,var(--bg));--mut:color-mix(in srgb,var(--t1) 70%,var(--bg))}
+
 html body main :is(small,em,.lt>small,.psr>small,.psr>span,.pqv small,.mt small,p){font-weight:500}
 html body main :is(.sttl,h2,h3,.lt>b,.psr>b,.pqt>b){font-weight:800}
 html body .view .glass.card.menu5{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-inline:0!important}
@@ -111,7 +110,7 @@ html body #v-fatla .fneed{border-top:1px solid color-mix(in srgb,var(--t1) 80%,t
    إذا الشاشة ≥1720 (يعني مساحة الوسط ≥1100): لوحة جانبية ثابتة 320 + عمود القراءة. كل المسافات من شبكة 8. */
 @media (min-width:1024px){
   html body #v-fatla .fatla{display:block!important;max-width:760px;margin-inline:auto}
-  html body #v-fatla .fside{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start;margin-bottom:32px}
+  html body #v-fatla .fside{margin-bottom:32px}
   html body #v-fatla .fside>.fhero2{grid-column:1;grid-row:1;margin:0}
   html body #v-fatla .fside>.fq{grid-column:1;grid-row:2;margin-top:16px!important}
   html body #v-fatla .fside>.fneed{grid-column:2;grid-row:1;margin-top:0!important}
@@ -126,7 +125,7 @@ html body #v-fatla .fneed{border-top:1px solid color-mix(in srgb,var(--t1) 80%,t
 @media (min-width:1720px){
     html body #v-fatla .fatla{display:grid!important;grid-template-columns:320px minmax(0,680px);gap:0 48px;max-width:none;justify-content:center;align-items:start}
     html body #v-fatla .fatla>.fhd{grid-column:1/-1}
-    html body #v-fatla .fside{display:block;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:none;margin:0}
+    html body #v-fatla .fside{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:none;margin:0}
     html body #v-fatla .fside>*+*{margin-top:24px!important}
     html body #v-fatla .fmain{margin:0}}
 html body #v-fatla .fpost::before,html body #v-fatla .fpost::after{display:none!important}
@@ -136,7 +135,7 @@ html body #v-fatla .fmain>#fatlaL{display:block!important;columns:auto!important
 
 /* ٨) الشريط الجانبي (كمبيوتر): شبكة 8 — كل سطر 40، فراغات 8/16/24، بلا توهج ولا ظلال على الكلام */
 @media (min-width:1024px){
-  html body #sbar{padding:24px 16px 16px!important;gap:0!important}
+  html body #sbar{gap:0!important}
   html body #sbar *{text-shadow:none!important}
   html body #sbar .sbtop{height:40px!important;min-height:0!important;margin:0 0 16px!important;padding:0 4px!important;align-items:center!important}
   html body #sbar .zlogo.sbl b{font-size:24px!important;line-height:40px!important;filter:none!important}
@@ -152,8 +151,8 @@ html body #v-fatla .fmain>#fatlaL{display:block!important;columns:auto!important
   html body #sbar .sbi{height:40px!important;min-height:0!important;margin:0!important;padding:0 12px!important;gap:12px!important;border-radius:8px!important;background:none!important;box-shadow:none!important;border:0!important;color:var(--t2)!important;font-size:14.5px!important;font-weight:600!important;transform:none!important}
   html body #sbar .sbi>svg{width:18px!important;height:18px!important;color:var(--t3)!important;flex:none!important}
   html body #sbar .sbi:hover{background:color-mix(in srgb,var(--t1) 6%,transparent)!important;color:var(--t1)!important}
-  html body #sbar .sbi.on{background:color-mix(in srgb,var(--t1) 9%,transparent)!important;color:var(--t1)!important;font-weight:800!important}
-  html body #sbar .sbi.on>svg{color:var(--t1)!important}
+  html body #sbar .sbi.on{background:color-mix(in srgb,var(--t1) 9%,transparent)!important;font-weight:800!important}
+  
   html body #sbar .sbsearch{margin:8px 0 16px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--t1) 4%,transparent)!important;color:var(--t3)!important}
   html body #sbar .sbsearch kbd{margin-inline-start:auto!important;font-size:11px!important;padding:2px 6px!important;border-radius:6px!important}
   html body #sbar .sbnav{gap:4px!important;display:flex!important;flex-direction:column!important}

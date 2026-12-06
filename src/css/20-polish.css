@@ -7,7 +7,7 @@
   --hair:color-mix(in srgb,var(--ink) 11%,transparent);
   --hair2:color-mix(in srgb,var(--ink) 18%,transparent);
   --press:cubic-bezier(.3,0,.3,1);
-  --rise:cubic-bezier(.16,1,.3,1);
+  
 }
 
 /* hierarchy: section titles carry weight, small text stays quiet */
@@ -26,10 +26,9 @@ button,.pill,a.pill,[data-item],[data-hub],label.pill{transition:transform 140ms
 
 /* keyboard focus: clear, never on tap */
 :focus{outline:none}
-:focus-visible{outline:2px solid var(--t1);outline-offset:2px;border-radius:var(--r1)}
+:focus-visible{border-radius:var(--r1)}
 
-/* sheets rise in; desktop dialogs settle in */
-.sheet.on>.glass{animation:shUp 360ms var(--rise) both}
+/* sheets rise in; 
 
 @media(min-width:720px){
   .sheet.on>.glass{animation:shIn 260ms var(--rise) both}
@@ -37,7 +36,7 @@ button,.pill,a.pill,[data-item],[data-hub],label.pill{transition:transform 140ms
 }
 
 /* toast drops in from the top */
-.toast.on{animation:toastIn 300ms var(--rise) both!important;box-shadow:var(--e2)}
+.toast.on{box-shadow:var(--e2)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* checking something off: a small pop and a soft flash on its row */
@@ -54,9 +53,6 @@ button,.pill,a.pill,[data-item],[data-hub],label.pill{transition:transform 140ms
   .tabbar>button[data-tab=today]{animation:homeIn 520ms var(--spring) 120ms both}
   @keyframes homeIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 }
-
-/* splash: the wordmark pops, no blur */
-#splash .zlogo{animation:emerge 900ms var(--rise) both}
 
 html.fx-lite .sheet.on>.glass{animation-duration:180ms}
 html.fx-lite .tabbar>button[data-tab=today]{animation:none}

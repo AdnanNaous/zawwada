@@ -7,7 +7,7 @@
   html.pc-ltr .top{margin-inline-start:0!important;margin-left:var(--side)!important}
   html.pc-ltr .top .wrap{direction:ltr}
   html.pc-ltr .top .wrap>*{direction:rtl}
-  html.pc-ltr main.wrap{margin-inline-start:0!important;margin-left:var(--side)!important}
+  html.pc-ltr main.wrap{margin-inline-start:0!important;}
   html.pc-ltr #sheet.is-set #shB{direction:ltr}
   html.pc-ltr #sheet.is-set #shB>*{direction:rtl}
   html.pc-ltr #sheet.is-set #shB>.sgh{border-inline-end:0;border-right:1px solid var(--hair);padding-inline-end:0;padding-right:var(--sp3);direction:ltr}

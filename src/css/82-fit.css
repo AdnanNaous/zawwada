@@ -4,7 +4,7 @@ html body #v-today #hub .hubt small{white-space:normal!important;overflow:visibl
 /* أوقات الصلاة: كل عمود قد محتواه على الأقل، والباقي بالتساوي — ما عاد «5:00 ص11:44 ص» يلزقوا */
 html body #v-today .glass.hero .prs{grid-template-columns:repeat(5,minmax(max-content,1fr))}
 html body #v-today .glass.hero .prs>button{padding-inline:3px}
-html body #v-today .glass.hero .prs small{white-space:nowrap}
+
 /* مكتبة التمارين: الاسم الإنجليزي ما بينكسر «Push- / up»، والسطر بينكسر بين العناصر بس */
 .xrow .xt small bdi,.xrow .xt small span{white-space:nowrap}
 .xrow .xt b,.xrow .xt small{hyphens:none;-webkit-hyphens:none}
